@@ -87,3 +87,9 @@ url = "https://github.com/tigrbl/tigrbl_auth/blob/master/tools/readme/POLICY.md"
 [tool.readme_standards.statuses.evidence]
 label = "source and CI"
 url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.yml"
+
+[dependency-groups]
+dev = [
+    'readme-standards==0.1.3; python_version >= "3.11"',
+    "license-gate>=0.1.0; python_version < '3.15'",
+]
