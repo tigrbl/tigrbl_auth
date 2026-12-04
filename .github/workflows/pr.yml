@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   quality:
-    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@master
+    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@7e717016665bf57ed493bf716bac030c6b347a17
     permissions:
       actions: read
       contents: read
@@ -21,7 +21,7 @@ jobs:
       run-dependency-review: true
       run-codeql: true
   contract-build:
-    uses: tigrbl/tigrbl_auth/.github/workflows/_contract-build.yml@master
+    uses: tigrbl/tigrbl_auth/.github/workflows/_contract-build.yml@7e717016665bf57ed493bf716bac030c6b347a17
     with:
       python-version: '3.11'
       artifact-name: generated-contracts
