@@ -20,17 +20,37 @@ permissions:
   contents: read
 
 jobs:
+  runner-policy:
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'master' && !endsWith(github.actor, '[bot]') && !endsWith(github.event.pull_request.user.login, '[bot]') }}
+    runs-on:
+      group: tba-trusted
+      labels: ${{ 'sad-lewin' }}
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      trusted: ${{ steps.verify.outputs.trusted }}
+    steps:
+      - id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          trust=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq '[.head.repo.full_name, .head.sha, .author_association] | join(":")')
+          case "$trust" in
+            "$GITHUB_REPOSITORY:$PR_HEAD_SHA:OWNER"|"$GITHUB_REPOSITORY:$PR_HEAD_SHA:MEMBER"|"$GITHUB_REPOSITORY:$PR_HEAD_SHA:COLLABORATOR")
+              echo "trusted=true" >> "$GITHUB_OUTPUT" ;;
+          esac
   dependency-review:
-    if: ${{ inputs.run-dependency-review && github.event_name == 'pull_request' }}
-    runs-on: &trusted-runner >-
+    needs: runner-policy
+    if: ${{ !cancelled() && inputs.run-dependency-review && github.event_name == 'pull_request' }}
+    runs-on: >-
       ${{ github.repository == 'tigrbl/tigrbl_auth' &&
         ((github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
-         (github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.ref == 'master' &&
-          !endsWith(github.event.pull_request.user.login, '[bot]') &&
-          !endsWith(github.actor, '[bot]') &&
-          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))) &&
+         needs.runner-policy.outputs.trusted == 'true') &&
         fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-24.04' }}
     permissions:
       contents: read
@@ -42,7 +62,13 @@ jobs:
           fail-on-severity: high
 
   governance-and-devtest:
-    runs-on: *trusted-runner
+    needs: runner-policy
+    if: ${{ !cancelled() }}
+    runs-on: >-
+      ${{ github.repository == 'tigrbl/tigrbl_auth' &&
+        ((github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+         needs.runner-policy.outputs.trusted == 'true') &&
+        fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-24.04' }}
     permissions:
       contents: read
     steps:
@@ -105,8 +131,13 @@ jobs:
         run: uv run --locked --only-group dev --python 3.11 tox run -e py311-devtest
 
   codeql:
-    if: ${{ inputs.run-codeql }}
-    runs-on: *trusted-runner
+    needs: runner-policy
+    if: ${{ !cancelled() && (inputs.run-codeql) }}
+    runs-on: >-
+      ${{ github.repository == 'tigrbl/tigrbl_auth' &&
+        ((github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+         needs.runner-policy.outputs.trusted == 'true') &&
+        fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-24.04' }}
     permissions:
       actions: read
       contents: read
