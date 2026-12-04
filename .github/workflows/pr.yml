@@ -1,17 +1,16 @@
-# Reusable CI policy is pinned to a reviewed immutable revision.
-# The checkout still tests the pull-request merge revision.
-# Update these pins when changing workflow definitions.
+# The runner group authorizes the reusable workflows at master.
 name: pr
 on:
   pull_request:
 permissions:
   contents: read
+  pull-requests: read
 concurrency:
   group: pull-request-ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
   quality:
-    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@12ec516cfdd82546de4ce504e7672ab5062deac9
+    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@7e717016665bf57ed493bf716bac030c6b347a17
     permissions:
       actions: read
       contents: read
@@ -22,13 +21,13 @@ jobs:
       run-dependency-review: true
       run-codeql: true
   contract-build:
-    uses: tigrbl/tigrbl_auth/.github/workflows/_contract-build.yml@c48235311f1a4ec1b81543f3838c981943b1dc0e
+    uses: tigrbl/tigrbl_auth/.github/workflows/_contract-build.yml@7e717016665bf57ed493bf716bac030c6b347a17
     with:
       python-version: '3.11'
       artifact-name: generated-contracts
   package-python-matrix:
-    uses: ./.github/workflows/package-python-matrix.yml
+    uses: tigrbl/tigrbl_auth/.github/workflows/package-python-matrix.yml@master
   package-node-matrix:
-    uses: ./.github/workflows/package-node-matrix.yml
+    uses: tigrbl/tigrbl_auth/.github/workflows/package-node-matrix.yml@master
   readme-standards:
-    uses: tigrbl/tigrbl_auth/.github/workflows/readme-standards.yml@12ec516cfdd82546de4ce504e7672ab5062deac9
+    uses: tigrbl/tigrbl_auth/.github/workflows/readme-standards.yml@master

@@ -33,7 +33,16 @@ concurrency:
 
 jobs:
   workspace-tests:
-    runs-on: ${{ (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/docs/readme-standards-20261119' || (github.event_name == 'pull_request' && github.event.pull_request.number == 109 && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["sad-lewin","shortlived","testing","trusted-public-ci","Linux","X64"]') || 'ubuntu-24.04' }}
+    runs-on: &trusted-runner >-
+      ${{ github.repository == 'tigrbl/tigrbl_auth' &&
+        ((github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+         (github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.ref == 'master' &&
+          !endsWith(github.event.pull_request.user.login, '[bot]') &&
+          !endsWith(github.actor, '[bot]') &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))) &&
+        fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@v7
       - name: Read WIMSE test fixture revision
@@ -95,7 +104,7 @@ jobs:
             pkgs/120-tests/tba-tests-release/tests/unit/test_oauth_gnap_distribution_boundary.py
 
   discover-package-matrix:
-    runs-on: ${{ (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/docs/readme-standards-20261119' || (github.event_name == 'pull_request' && github.event.pull_request.number == 109 && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["sad-lewin","shortlived","testing","trusted-public-ci","Linux","X64"]') || 'ubuntu-24.04' }}
+    runs-on: *trusted-runner
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       count: ${{ steps.matrix.outputs.count }}
@@ -153,7 +162,7 @@ jobs:
   isolated-package-tests:
     needs: discover-package-matrix
     if: ${{ needs.discover-package-matrix.outputs.count != '0' }}
-    runs-on: ${{ (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/docs/readme-standards-20261119' || (github.event_name == 'pull_request' && github.event.pull_request.number == 109 && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["sad-lewin","shortlived","testing","trusted-public-ci","Linux","X64"]') || 'ubuntu-24.04' }}
+    runs-on: *trusted-runner
     strategy:
       fail-fast: false
       max-parallel: 6
