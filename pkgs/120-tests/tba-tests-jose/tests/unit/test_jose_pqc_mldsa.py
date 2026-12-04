@@ -122,3 +122,58 @@ def test_oauth_metadata_advertises_ml_dsa_when_pqc_profile_enabled(monkeypatch) 
     metadata = discovery_policy_metadata(resolve_deployment(runtime_settings, profile="production"))
 
     assert ML_DSA_65_ALG in metadata["access_token_signing_alg_values_supported"]
+
+def test_pqc_jwks_publication_interoperates_with_cryptography(monkeypatch, tmp_path) -> None:
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA65PrivateKey, MLDSA65PublicKey
+    from tba_provider_identity_jose import jwks_publication
+    from tba_provider_security_signing_pqc import PQCError, b64url, public_key_from_pqc_jwk
+
+    private_path = tmp_path / "signing.json"
+    key_management.generate_pqc_jwt_keypair(path=private_path)
+    signing_key = key_management.load_pqc_signing_jwk(path=private_path)
+    config = SimpleNamespace(jwt_signing_alg="EdDSA", enable_pqc_jose=False)
+    monkeypatch.setattr(jwks_publication, "settings", config)
+    monkeypatch.setattr(jwks_publication, "ensure_rsa_jwt_key", AsyncMock())
+    monkeypatch.setattr(jwks_publication, "ensure_ed25519_key", AsyncMock())
+    monkeypatch.setattr(jwks_publication, "rotation_jwks_cache", lambda: ())
+    monkeypatch.setattr(
+        jwks_publication, "rsa_key_provider",
+        lambda: SimpleNamespace(jwks=AsyncMock(return_value={"keys": [{"kid": "rsa", "kty": "RSA"}]})),
+    )
+    monkeypatch.setattr(
+        jwks_publication, "ed25519_provider",
+        lambda: SimpleNamespace(jwks=AsyncMock(return_value={"keys": [{"kid": "ed", "kty": "OKP"}]})),
+    )
+    monkeypatch.setattr(
+        jwks_publication, "load_pqc_public_jwk",
+        lambda: key_management.load_pqc_public_jwk(path=private_path),
+    )
+
+    before = asyncio.run(jwks_publication.build_combined_jwks_document())
+    assert {key["kid"] for key in before["keys"]} == {"rsa", "ed"}
+    config.enable_pqc_jose = True
+    document = asyncio.run(jwks_publication.build_combined_jwks_document())
+    akp = next(key for key in document["keys"] if key["kty"] == "AKP")
+    assert set(akp) == {"kty", "alg", "use", "kid", "pub"}
+    assert akp["kid"] == signing_key["kid"]
+    assert akp["pub"] == signing_key["x"]
+    with pytest.raises(PQCError):
+        public_key_from_pqc_jwk({**akp, "priv": "should-not-be-public"})
+    with pytest.raises(PQCError):
+        public_key_from_pqc_jwk({**akp, "pub": "AA"})
+
+    token = asyncio.run(sign_jws('{"sub":"tba-pilot"}', signing_key, alg=ML_DSA_65_ALG))
+    signing_input, signature = token.rsplit(".", 1)
+    public_key = MLDSA65PublicKey.from_public_bytes(base64.urlsafe_b64decode(akp["pub"] + "=="))
+    public_key.verify(base64.urlsafe_b64decode(signature + "=="), signing_input.encode("ascii"))
+    assert asyncio.run(verify_jws(token, akp)) == '{"sub":"tba-pilot"}'
+    with pytest.raises(RuntimeError, match="key identifier mismatch"):
+        asyncio.run(verify_jws(token, {**akp, "kid": "another-key"}))
+
+    peer_key = MLDSA65PrivateKey.generate()
+    peer_jwk = {**akp, "pub": b64url(peer_key.public_key().public_bytes_raw())}
+    peer_sig = b64url(peer_key.sign(signing_input.encode("ascii")))
+    assert asyncio.run(verify_jws(f"{signing_input}.{peer_sig}", peer_jwk)) == '{"sub":"tba-pilot"}'
