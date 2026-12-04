@@ -22,7 +22,16 @@ permissions:
 jobs:
   dependency-review:
     if: ${{ inputs.run-dependency-review && github.event_name == 'pull_request' }}
-    runs-on: ${{ (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/docs/readme-standards-20261119' || (github.event_name == 'pull_request' && github.event.pull_request.number == 109 && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["sad-lewin","shortlived","testing","trusted-public-ci","Linux","X64"]') || 'ubuntu-24.04' }}
+    runs-on: &trusted-runner >-
+      ${{ github.repository == 'tigrbl/tigrbl_auth' &&
+        ((github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+         (github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.ref == 'master' &&
+          github.event.pull_request.user.type == 'User' &&
+          github.event.sender.type == 'User' &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))) &&
+        fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-24.04' }}
     permissions:
       contents: read
       pull-requests: read
@@ -33,7 +42,7 @@ jobs:
           fail-on-severity: high
 
   governance-and-devtest:
-    runs-on: ${{ (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/docs/readme-standards-20261119' || (github.event_name == 'pull_request' && github.event.pull_request.number == 109 && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["sad-lewin","shortlived","testing","trusted-public-ci","Linux","X64"]') || 'ubuntu-24.04' }}
+    runs-on: *trusted-runner
     permissions:
       contents: read
     steps:
@@ -97,7 +106,7 @@ jobs:
 
   codeql:
     if: ${{ inputs.run-codeql }}
-    runs-on: ${{ (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/docs/readme-standards-20261119' || (github.event_name == 'pull_request' && github.event.pull_request.number == 109 && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["sad-lewin","shortlived","testing","trusted-public-ci","Linux","X64"]') || 'ubuntu-24.04' }}
+    runs-on: *trusted-runner
     permissions:
       actions: read
       contents: read
