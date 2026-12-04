@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   quality:
-    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@7e717016665bf57ed493bf716bac030c6b347a17
+    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@7d063896f04d604c77cc3f7442381ad4d6902b2a
     permissions:
       actions: read
       contents: read
