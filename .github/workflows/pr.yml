@@ -31,4 +31,4 @@ jobs:
   package-node-matrix:
     uses: ./.github/workflows/package-node-matrix.yml
   readme-standards:
-    uses: tigrbl/tigrbl_auth/.github/workflows/readme-standards.yml@12ec516cfdd82546de4ce504e7672ab5062deac9
+    uses: tigrbl/tigrbl_auth/.github/workflows/readme-standards.yml@d38fe4685da5f9900999098c7b29fe5a36b6046e
