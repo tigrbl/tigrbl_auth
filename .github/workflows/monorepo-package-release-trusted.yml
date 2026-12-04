@@ -252,7 +252,7 @@ jobs:
           name: python-dist-${{ steps.package.outputs.name }}
           path: dist/${{ steps.package.outputs.name }}
       - name: Create package GitHub release
-        uses: cobycloud/actions/actions/github-release@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
+        uses: cobycloud/actions/actions/github-release@81c7af437701d42ab77efd6733e35560c35de8b9
         with:
           tag-name: ${{ steps.package.outputs.tag }}
           name: ${{ steps.package.outputs.tag }}
