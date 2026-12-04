@@ -32,6 +32,7 @@ jobs:
     uses: ./.github/workflows/_contract-build.yml
     permissions:
       contents: read
+      pull-requests: read
     with:
       python-version: '3.11'
       artifact-name: generated-contracts
