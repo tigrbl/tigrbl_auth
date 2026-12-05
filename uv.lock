@@ -12226,7 +12226,7 @@ dev = [
 
 [[package]]
 name = "tba-runtime-hosted-authorization-continuation"
-version = "0.4.0.dev1"
+version = "0.4.0"
 source = { editable = "pkgs/060-runtime/tba-runtime-hosted-authorization-continuation" }
 
 [package.metadata]
@@ -12498,7 +12498,7 @@ dev = [
 
 [[package]]
 name = "tba-runtime-mfa-lifecycle"
-version = "0.4.0.dev1"
+version = "0.4.0"
 source = { editable = "pkgs/060-runtime/tba-runtime-mfa-lifecycle" }
 
 [package.optional-dependencies]
@@ -12522,7 +12522,7 @@ dev = [
 
 [[package]]
 name = "tba-runtime-oidc-provider-logout"
-version = "0.4.0.dev0"
+version = "0.4.0"
 source = { editable = "pkgs/060-runtime/tba-runtime-oidc-provider-logout" }
 
 [package.metadata]
@@ -12623,7 +12623,7 @@ requires-dist = [
     { name = "tba-provider-secret-hashing-bcrypt", specifier = "==0.1.1.dev1" },
     { name = "tba-runtime-identity", specifier = "==0.4.0.dev4" },
     { name = "tba-runtime-identity-storage", specifier = "==0.4.0.dev3" },
-    { name = "tba-runtime-oidc-provider-logout", specifier = "==0.4.0.dev0" },
+    { name = "tba-runtime-oidc-provider-logout", specifier = "==0.4.0" },
     { name = "tba-storage-audit", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-operator", specifier = "==0.4.0.dev3" },

@@ -1,6 +1,6 @@
 [project]
 name = "tba-provider-secret-hashing-pbkdf2"
-version = "0.1.0.dev1"
+version = "0.1.0"
 description = "PBKDF2-SHA256 shared-secret hashing and verification for encoded legacy records."
 readme = "README.md"
 requires-python = ">=3.10,<3.16"
@@ -54,7 +54,7 @@ notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-provider-secret-hashing-pbkdf2"
-published = false
+published = true
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"

@@ -1,6 +1,6 @@
 [project]
 name = "tba-runtime-mfa-lifecycle"
-version = "0.4.0.dev1"
+version = "0.4.0"
 description = "Carrier-neutral multi-factor enrollment, replacement, replay protection, and step-up lifecycle."
 readme = "README.md"
 requires-python = ">=3.10,<3.16"
@@ -62,7 +62,7 @@ notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-runtime-mfa-lifecycle"
-published = false
+published = true
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"
