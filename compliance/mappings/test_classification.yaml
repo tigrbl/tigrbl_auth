@@ -80,8 +80,6 @@ categories:
   - pkgs/120-tests/tba-tests-bimi/tests/unit/test_bimi_mark_certificate.py
   - pkgs/120-tests/tba-tests-bimi/tests/unit/test_bimi_readiness.py
   - pkgs/120-tests/tba-tests-communications-identity/tests/unit/test_communications_identity_workflow.py
-  - pkgs/120-tests/tba-tests-dns/tests/unit/test_dns_contract_compatibility.py
-  - pkgs/120-tests/tba-tests-dns/tests/unit/test_dns_txt_provider.py
   - pkgs/120-tests/tba-tests-totp/tests/unit/test_native_totp.py
   - pkgs/120-tests/tba-tests-x509-certificates/tests/unit/test_x509_certificate_evidence_boundaries.py
   - pkgs/120-tests/tba-testkit-workload-credential-conformance/tests/test_workload_identity_conformance_testkit.py

@@ -184,7 +184,8 @@ def test_monorepo_release_builds_package_python_test_matrix() -> None:
         for cell in matrix
         if cell["name"] == "tba-provider-authorization-resource-server-verifier"
     } == {"3.10", "3.11", "3.12", "3.13", "3.14"}
-    testkit_cells = [cell for cell in matrix if cell["name"] == "tba-tests-identity"]
+    testkit_name = "tba-tests-identity"
+    testkit_cells = [cell for cell in matrix if cell["name"] == testkit_name]
     assert len(testkit_cells) == 3
     assert all(cell["cross_cutting"] == "true" for cell in testkit_cells)
     assert all("pkgs/120-tests/tba-tests-identity/tests" in cell["package_test_paths"] for cell in testkit_cells)
@@ -209,7 +210,10 @@ def test_monorepo_release_builds_package_python_test_matrix() -> None:
         assert paths == [ROOT / expected]
         assert any(paths[0].glob("test_*.py"))
         assert {cell["package_test_paths"] for cell in matrix if cell["name"] == name} == {expected}
-    testkit_paths = "\n".join(path.relative_to(ROOT).as_posix() for path in _package_test_paths(packages["tba-testkit-identity"]))
+    testkit_paths = "\n".join(
+        path.relative_to(ROOT).as_posix()
+        for path in _package_test_paths(packages[testkit_name])
+    )
     assert {cell["package_test_paths"] for cell in testkit_cells} == {testkit_paths}
 
 
@@ -345,5 +349,5 @@ def test_testkit_wheel_closure_uses_active_replacements_and_extras() -> None:
     assert "tba-provider-security-cose" not in names
     assert "tba-concrete-cose" in names
     assert "tba-provider-cose-cryptography" in names
-    assert "tba-contracts-dns" in names
+    assert "tba-contracts-dns" not in names
     assert "tba-profile-communications-identity-bimi" in names

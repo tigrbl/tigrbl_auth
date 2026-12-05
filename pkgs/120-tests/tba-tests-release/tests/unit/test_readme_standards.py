@@ -65,7 +65,7 @@ def test_push_pull_request_quality_and_release_workflows_keep_the_gate():
 
 @pytest.fixture
 def package_fixture(tmp_path):
-    relative = Path("pkgs/002-contracts/tba-contracts-dns")
+    relative = Path("pkgs/002-contracts/tba-contracts-identity")
     shutil.copytree(ROOT / relative, tmp_path / relative)
     shutil.copytree(ROOT / "tools/readme", tmp_path / "tools/readme")
     return tmp_path, tmp_path / relative / "README.md"
@@ -139,7 +139,7 @@ def test_invalid_maintained_python_example_fails(package_fixture):
 def test_package_name_is_the_only_variable_heading(package_fixture):
     _, readme = package_fixture
     headings, _ = parse(readme.read_text("utf-8"))
-    assert headings[0].title == "tba-contracts-dns"
+    assert headings[0].title == "tba-contracts-identity"
     assert [(h.level, h.title) for h in headings[1:]] == [
         (s.level, s.title) for s in SECTIONS
     ]

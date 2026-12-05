@@ -23,7 +23,7 @@ def package_fixture(tmp_path):
     brand = tmp_path / "docs/assets/tba-brand.png"
     brand.parent.mkdir(parents=True)
     brand.write_bytes(b"\x89PNG\r\n\x1a\n")
-    relative = Path("pkgs/002-contracts/tba-contracts-dns")
+    relative = Path("pkgs/002-contracts/tba-contracts-identity")
     shutil.copytree(ROOT / relative, tmp_path / relative)
     shutil.copytree(ROOT / "tools/readme", tmp_path / "tools/readme")
     return tmp_path, tmp_path / relative
@@ -57,7 +57,7 @@ def test_download_badge_cannot_count_another_project(package_fixture):
     readme = package / "README.md"
     readme.write_text(
         readme.read_text().replace(
-            "img.shields.io/pypi/dm/tba-contracts-dns",
+            "img.shields.io/pypi/dm/tba-contracts-identity",
             "img.shields.io/pypi/dm/tba-auth",
         )
     )
@@ -71,7 +71,7 @@ def test_hit_badge_cannot_count_another_readme(package_fixture):
     readme = package / "README.md"
     readme.write_text(
         readme.read_text().replace(
-            "002-contracts/tba-contracts-dns/README.md.svg",
+            "002-contracts/tba-contracts-identity/README.md.svg",
             "070-facade/tba-auth/README.md.svg",
         )
     )
