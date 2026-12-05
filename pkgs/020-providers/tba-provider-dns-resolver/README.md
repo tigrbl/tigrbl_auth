@@ -5,7 +5,7 @@
 <p align="center"><strong>tba-provider-dns-resolver</strong></p>
 <p align="center">In-house DNS resolver and encrypted network transports.</p>
 <p align="center">
-<a href="https://pypi.org/project/tba-provider-dns-resolver/"><img alt="pypi: tba-provider-dns-resolver unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=tba-provider-dns-resolver%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
+<a href="https://pypi.org/project/tba-provider-dns-resolver/"><img alt="pypi: tba-provider-dns-resolver" src="https://img.shields.io/pypi/v/tba-provider-dns-resolver?labelColor=1E293B&amp;color=1D4ED8"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/020-providers/tba-provider-dns-resolver/pyproject.toml"><img alt="Source version: 0.4.0.dev3" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.0.dev3&amp;labelColor=1E293B&amp;color=4338CA"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/020-providers/tba-provider-dns-resolver/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/020-providers/tba-provider-dns-resolver/pyproject.toml"><img alt="Layer: 020-providers" src="https://img.shields.io/static/v1?label=Layer&amp;message=020-providers&amp;labelColor=1E293B&amp;color=6D28D9"></a>
@@ -14,7 +14,7 @@
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/020-providers/tba-provider-dns-resolver/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=1E293B&amp;color=86198F"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/tba-provider-dns-resolver/"><img alt="pypi downloads: tba-provider-dns-resolver: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=tba-provider-dns-resolver%3A%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
+<a href="https://pypi.org/project/tba-provider-dns-resolver/"><img alt="Monthly PyPI downloads: tba-provider-dns-resolver" src="https://img.shields.io/pypi/dm/tba-provider-dns-resolver?labelColor=1E293B&amp;color=0E7490"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/020-providers/tba-provider-dns-resolver/README.md"><img alt="README hits: tba-provider-dns-resolver" src="https://hits.sh/github.com/tigrbl/tigrbl_auth/pkgs/020-providers/tba-provider-dns-resolver/README.md.svg?label=README%20hits&amp;labelColor=1E293B&amp;color=0E7490"></a>
 </p>
 <p align="center">
@@ -133,30 +133,24 @@ Use Python 3.10–3.15 in the repository workspace. The examples use local input
 #### uv
 
 <!-- readme-standards:begin installation.uv -->
-`tba-provider-dns-resolver` is not declared published. From the source checkout:
-
 ```bash
-uv pip install .
+uv add tba-provider-dns-resolver
 ```
 <!-- readme-standards:end installation.uv -->
 
 #### pip
 
 <!-- readme-standards:begin installation.pip -->
-`tba-provider-dns-resolver` is not declared published. From the source checkout:
-
 ```bash
-python -m pip install .
+python -m pip install tba-provider-dns-resolver
 ```
 <!-- readme-standards:end installation.pip -->
 
 #### Poetry
 
 <!-- readme-standards:begin installation.poetry -->
-`tba-provider-dns-resolver` is not declared published. From a separate Poetry project, replace the path with your checkout:
-
 ```bash
-poetry add /path/to/tba-provider-dns-resolver
+poetry add tba-provider-dns-resolver
 ```
 <!-- readme-standards:end installation.poetry -->
 
