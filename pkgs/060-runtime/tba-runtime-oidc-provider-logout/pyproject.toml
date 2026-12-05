@@ -1,6 +1,6 @@
 [project]
 name = "tba-runtime-oidc-provider-logout"
-version = "0.4.0.dev0"
+version = "0.4.0"
 description = "Transport-neutral OpenID Provider end-session lifecycle."
 readme = "README.md"
 requires-python = ">=3.10,<3.16"
@@ -60,7 +60,7 @@ notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-runtime-oidc-provider-logout"
-published = false
+published = true
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"
