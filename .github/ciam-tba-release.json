@@ -131,7 +131,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-did",
@@ -148,7 +148,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-proof-of-possession",
@@ -165,7 +165,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-protected-envelope",
@@ -182,7 +182,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-security-trust",
@@ -199,7 +199,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-token",
@@ -216,7 +216,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-workload-identity",
@@ -233,7 +233,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-claim",
@@ -250,7 +250,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-protected-artifact",
@@ -267,7 +267,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-protected-envelope",
@@ -284,7 +284,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-token",
@@ -301,7 +301,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-attestation",
@@ -318,7 +318,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-encryption",
@@ -340,7 +340,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-proof-of-possession",
@@ -367,7 +367,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-signing",
@@ -389,7 +389,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-access-token-digest",
@@ -411,7 +411,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-access-token-hash",
@@ -433,7 +433,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-actor",
@@ -455,7 +455,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-address",
@@ -477,7 +477,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-address-country-code",
@@ -494,7 +494,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-also-known-as",
@@ -511,7 +511,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-authentication-context",
@@ -533,7 +533,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-authentication-methods",
@@ -555,7 +555,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-authentication-time",
@@ -577,7 +577,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-authorization-code-hash",
@@ -599,7 +599,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-authorized-party",
@@ -621,7 +621,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-birth-family-name",
@@ -638,7 +638,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-birth-given-name",
@@ -655,7 +655,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-birth-middle-name",
@@ -672,7 +672,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-birthdate",
@@ -694,7 +694,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-client-id",
@@ -716,7 +716,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-confirmation",
@@ -738,7 +738,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-email",
@@ -760,7 +760,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-email-verified",
@@ -782,7 +782,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-family-name",
@@ -804,7 +804,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-gender",
@@ -826,7 +826,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-given-name",
@@ -848,7 +848,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-http-method",
@@ -870,7 +870,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-http-uri",
@@ -892,7 +892,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-issued-at",
@@ -914,7 +914,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-jwt-id",
@@ -936,7 +936,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-locale",
@@ -958,7 +958,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-may-act",
@@ -980,7 +980,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-middle-name",
@@ -1002,7 +1002,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-msisdn",
@@ -1019,7 +1019,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-name",
@@ -1041,7 +1041,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-nationalities",
@@ -1058,7 +1058,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-nickname",
@@ -1080,7 +1080,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-nonce",
@@ -1102,7 +1102,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-phone-number",
@@ -1124,7 +1124,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-phone-number-verified",
@@ -1146,7 +1146,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-picture-uri",
@@ -1168,7 +1168,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-place-of-birth",
@@ -1185,7 +1185,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-preferred-username",
@@ -1207,7 +1207,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-profile-uri",
@@ -1229,7 +1229,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-salutation",
@@ -1246,7 +1246,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-scope",
@@ -1268,7 +1268,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-session-id",
@@ -1290,7 +1290,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-state-hash",
@@ -1312,7 +1312,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-title",
@@ -1329,7 +1329,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-transaction-id",
@@ -1351,7 +1351,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-updated-at",
@@ -1373,7 +1373,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-verified-claims",
@@ -1395,7 +1395,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-website-uri",
@@ -1417,7 +1417,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-claim-zoneinfo",
@@ -1439,7 +1439,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-contracts-identity",
@@ -1511,7 +1511,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-authenticator",
@@ -1533,7 +1533,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-authorization-policy",
@@ -1550,7 +1550,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-capability",
@@ -1572,7 +1572,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-identity",
@@ -1589,7 +1589,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-bases-jose",
@@ -1616,7 +1616,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-identity-assurance",
@@ -1633,7 +1633,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-pkce",
@@ -1655,7 +1655,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-claims-local",
@@ -1682,7 +1682,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-secret-hashing-bcrypt",
@@ -1700,7 +1700,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-security-signing-pqc",
@@ -1723,7 +1723,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-authorization-policy-rules",
@@ -1745,7 +1745,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-authorization-scope-set-matcher",
@@ -1767,7 +1767,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-capability",
@@ -1794,7 +1794,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-jose",
@@ -1836,7 +1836,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-pairwise-subject-identifier",
@@ -1858,7 +1858,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-public-subject-identifier",
@@ -1880,7 +1880,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-authenticator-password-local",
@@ -1907,7 +1907,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-authenticator-totp-local",
@@ -1934,7 +1934,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-security-proof-pkce",
@@ -1951,7 +1951,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-capability-authorization-request-staging",
@@ -1973,7 +1973,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-capability-client-registration",
@@ -1995,7 +1995,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-capability-token-introspection",
@@ -2017,7 +2017,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-capability-token-issuance",
@@ -2039,7 +2039,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-capability-token-revocation",
@@ -2061,7 +2061,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-concrete-policy-decision-engine-default",
@@ -2088,7 +2088,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-provider-identity-jose",
@@ -2136,7 +2136,7 @@
         "0.1.1"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-protocol-oauth",
@@ -2292,7 +2292,7 @@
         "0.4.0"
       ]
     ],
-    "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
+    "publisher_workflow": ".github/workflows/monorepo-package-release-trusted.yml"
   },
   {
     "name": "tba-protocol-oidc",
