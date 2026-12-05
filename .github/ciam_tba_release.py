@@ -18,7 +18,14 @@ ROWS = json.loads(Path(".github/ciam-tba-release.json").read_text())
 
 
 def normalize(req):
-    return re.sub(r"[\s()]", "", req)
+    constraint, separator, marker = req.partition(";")
+    constraint = re.sub(r"[\s()]", "", constraint)
+    specifier = re.search(r"[<>=!~]", constraint)
+    if specifier:
+        name = constraint[:specifier.start()]
+        versions = sorted(constraint[specifier.start():].split(","))
+        constraint = name + ",".join(versions)
+    return constraint + separator + marker.strip()
 
 
 def read_public(name, version):
