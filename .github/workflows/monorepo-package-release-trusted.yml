@@ -74,7 +74,6 @@ jobs:
       - uses: cobycloud/actions/actions/pypi-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
         with:
           packages-dir: dist
-          password: ${{ matrix.package.environment == 'pypi' && secrets.PYPI_API_TOKEN || '' }}
           skip-existing: 'true'
   verify:
     needs: [plan, build, publish]
