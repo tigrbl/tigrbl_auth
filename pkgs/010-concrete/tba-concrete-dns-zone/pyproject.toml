@@ -57,7 +57,7 @@ notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-concrete-dns-zone"
-published = true
+published = false
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"
