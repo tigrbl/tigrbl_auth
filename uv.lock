@@ -11974,7 +11974,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tigrbl", specifier = "==0.4.6.dev4" }]
+requires-dist = [{ name = "tigrbl", specifier = ">=0.4.6.dev4,<0.4.7" }]
 
 [package.metadata.requires-dev]
 dev = [
