@@ -2580,7 +2580,7 @@ requires-dist = [
     { name = "tba-router-oauth-token", specifier = "==0.4.0.dev3" },
     { name = "tba-router-oauth-token-exchange", specifier = "==0.4.0.dev3" },
     { name = "tba-router-oidc-discovery", specifier = "==0.4.0.dev3" },
-    { name = "tba-router-oidc-logout", specifier = "==0.4.0.dev3" },
+    { name = "tba-router-oidc-logout", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oidc-userinfo", specifier = "==0.4.0.dev3" },
     { name = "tba-router-resource-validation-metadata", specifier = "==0.4.0.dev3" },
     { name = "tba-router-session-login", specifier = "==0.4.0.dev3" },
@@ -2748,7 +2748,7 @@ requires-dist = [
     { name = "tba-router-oauth-token", specifier = "==0.4.0.dev3" },
     { name = "tba-router-oauth-token-exchange", specifier = "==0.4.0.dev3" },
     { name = "tba-router-oidc-discovery", specifier = "==0.4.0.dev3" },
-    { name = "tba-router-oidc-logout", specifier = "==0.4.0.dev3" },
+    { name = "tba-router-oidc-logout", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oidc-userinfo", specifier = "==0.4.0.dev3" },
     { name = "tba-router-session-login", specifier = "==0.4.0.dev3" },
     { name = "tba-router-webauthn", specifier = "==0.4.0.dev3" },
@@ -11967,14 +11967,14 @@ dev = [
 
 [[package]]
 name = "tba-router-oidc-logout"
-version = "0.4.0.dev3"
+version = "0.4.0.dev5"
 source = { editable = "pkgs/080-routers/tba-router-oidc-logout" }
 dependencies = [
     { name = "tigrbl" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tigrbl", specifier = "==0.4.6.dev4" }]
+requires-dist = [{ name = "tigrbl", specifier = ">=0.4.6.dev4,<0.4.7" }]
 
 [package.metadata.requires-dev]
 dev = [
