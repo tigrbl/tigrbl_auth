@@ -1,0 +1,2444 @@
+[
+  {
+    "name": "tba-concrete-totp",
+    "version": "0.1.1",
+    "wave": "1",
+    "path": "pkgs/010-concrete/tba-concrete-totp",
+    "environment": "pypi-tba-concrete-totp",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-authorization",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-authorization",
+    "environment": "pypi-tba-contracts-authorization",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-digital-credential",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-digital-credential",
+    "environment": "pypi-tba-contracts-digital-credential",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-identity-assurance",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-identity-assurance",
+    "environment": "pypi-tba-contracts-identity-assurance",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-public-key-authentication",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-public-key-authentication",
+    "environment": "pypi-tba-contracts-public-key-authentication",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-replay",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-replay",
+    "environment": "pypi-tba-contracts-replay",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-security-event",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-security-event",
+    "environment": "pypi-tba-contracts-security-event",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-security-key-rotation-policy",
+    "version": "0.1.1",
+    "wave": "1",
+    "path": "pkgs/002-contracts/tba-contracts-security-key-rotation-policy",
+    "environment": "pypi-tba-contracts-security-key-rotation-policy",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-primitives-identity",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/000-primitives/tba-primitives-identity",
+    "environment": "pypi-tba-primitives-identity",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-router-oidc-logout",
+    "version": "0.4.0",
+    "wave": "logout",
+    "path": "pkgs/080-routers/tba-router-oidc-logout",
+    "environment": "pypi-tba-router-oidc-logout",
+    "requirements": [
+      "tigrbl>=0.4.6,<0.4.7"
+    ],
+    "prerequisites": [
+      [
+        "tigrbl",
+        "0.4.6"
+      ]
+    ]
+  },
+  {
+    "name": "tba-runtime-hosted-authorization-continuation",
+    "version": "0.4.0",
+    "wave": "1",
+    "path": "pkgs/060-runtime/tba-runtime-hosted-authorization-continuation",
+    "environment": "pypi-tba-runtime-hosted-authorization-continuation",
+    "requirements": [],
+    "prerequisites": []
+  },
+  {
+    "name": "tba-contracts-claim",
+    "version": "0.4.0",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-claim",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-did",
+    "version": "0.4.0",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-did",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-proof-of-possession",
+    "version": "0.4.0",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-proof-of-possession",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-protected-envelope",
+    "version": "0.4.0",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-protected-envelope",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-security-trust",
+    "version": "0.1.1",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-security-trust",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-token",
+    "version": "0.4.0",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-token",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-workload-identity",
+    "version": "0.4.0",
+    "wave": "2",
+    "path": "pkgs/002-contracts/tba-contracts-workload-identity",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-claim",
+    "version": "0.4.0",
+    "wave": "3",
+    "path": "pkgs/005-bases/tba-bases-claim",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-protected-artifact",
+    "version": "0.4.0",
+    "wave": "3",
+    "path": "pkgs/005-bases/tba-bases-protected-artifact",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-protected-envelope",
+    "version": "0.4.0",
+    "wave": "3",
+    "path": "pkgs/005-bases/tba-bases-protected-envelope",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-protected-envelope==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-protected-envelope",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-token",
+    "version": "0.4.0",
+    "wave": "3",
+    "path": "pkgs/005-bases/tba-bases-token",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-token==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-token",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-attestation",
+    "version": "0.4.0",
+    "wave": "3",
+    "path": "pkgs/002-contracts/tba-contracts-attestation",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-token==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-token",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-encryption",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/005-bases/tba-bases-encryption",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-protected-artifact==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-protected-artifact",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-proof-of-possession",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/005-bases/tba-bases-proof-of-possession",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-proof-of-possession==0.4.0",
+      "tba-bases-protected-artifact==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-proof-of-possession",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-protected-artifact",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-signing",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/005-bases/tba-bases-signing",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-protected-artifact==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-protected-artifact",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-access-token-digest",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-access-token-digest",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-access-token-hash",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-access-token-hash",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-actor",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-actor",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-address",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-address",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-address-country-code",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-address-country-code",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-also-known-as",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-also-known-as",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-authentication-context",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-authentication-context",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-authentication-methods",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-authentication-methods",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-authentication-time",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-authentication-time",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-authorization-code-hash",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-authorization-code-hash",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-authorized-party",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-authorized-party",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-birth-family-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-birth-family-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-birth-given-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-birth-given-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-birth-middle-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-birth-middle-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-birthdate",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-birthdate",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-client-id",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-client-id",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-confirmation",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-confirmation",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-email",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-email",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-email-verified",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-email-verified",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-family-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-family-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-gender",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-gender",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-given-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-given-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-http-method",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-http-method",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-http-uri",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-http-uri",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-issued-at",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-issued-at",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-jwt-id",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-jwt-id",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-locale",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-locale",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-may-act",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-may-act",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-middle-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-middle-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-msisdn",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-msisdn",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-name",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-name",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-nationalities",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-nationalities",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-nickname",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-nickname",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-nonce",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-nonce",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-phone-number",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-phone-number",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-phone-number-verified",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-phone-number-verified",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-picture-uri",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-picture-uri",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-place-of-birth",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-place-of-birth",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-preferred-username",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-preferred-username",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-profile-uri",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-profile-uri",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-salutation",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-salutation",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-scope",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-scope",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-session-id",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-session-id",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-state-hash",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-state-hash",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-title",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-title",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-transaction-id",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-transaction-id",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-updated-at",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-updated-at",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-verified-claims",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-verified-claims",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-website-uri",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-website-uri",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-claim-zoneinfo",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/010-concrete/tba-concrete-claim-zoneinfo",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-claim==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-contracts-identity",
+    "version": "0.4.0",
+    "wave": "4",
+    "path": "pkgs/002-contracts/tba-contracts-identity",
+    "environment": "pypi",
+    "requirements": [
+      "tba-primitives-identity==0.4.0",
+      "tba-contracts-identity-assurance==0.4.0",
+      "tba-contracts-attestation==0.4.0",
+      "tba-contracts-claim==0.4.0",
+      "tba-contracts-did==0.4.0",
+      "tba-contracts-digital-credential==0.4.0",
+      "tba-contracts-public-key-authentication==0.4.0",
+      "tba-contracts-replay==0.4.0",
+      "tba-contracts-security-event==0.4.0",
+      "tba-contracts-security-trust==0.1.1",
+      "tba-contracts-token==0.4.0",
+      "tba-contracts-workload-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity-assurance",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-attestation",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-claim",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-did",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-digital-credential",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-public-key-authentication",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-replay",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-event",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ],
+      [
+        "tba-contracts-token",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-workload-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-authenticator",
+    "version": "0.1.1",
+    "wave": "5",
+    "path": "pkgs/005-bases/tba-bases-authenticator",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-authorization-policy",
+    "version": "0.4.0",
+    "wave": "5",
+    "path": "pkgs/005-bases/tba-bases-authorization-policy",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-capability",
+    "version": "0.4.0",
+    "wave": "5",
+    "path": "pkgs/005-bases/tba-bases-capability",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-identity",
+    "version": "0.4.0",
+    "wave": "5",
+    "path": "pkgs/005-bases/tba-bases-identity",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-bases-jose",
+    "version": "0.4.0",
+    "wave": "5",
+    "path": "pkgs/005-bases/tba-bases-jose",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-bases-protected-envelope==0.4.0",
+      "tba-bases-token==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-protected-envelope",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-token",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-identity-assurance",
+    "version": "0.4.0",
+    "wave": "5",
+    "path": "pkgs/010-concrete/tba-concrete-identity-assurance",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-pkce",
+    "version": "0.4.0",
+    "wave": "5",
+    "path": "pkgs/010-concrete/tba-concrete-pkce",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-proof-of-possession==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-proof-of-possession",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-claims-local",
+    "version": "0.1.1",
+    "wave": "5",
+    "path": "pkgs/020-providers/tba-provider-claims-local",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-bases-claim==0.4.0",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-claim",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-secret-hashing-bcrypt",
+    "version": "0.1.1",
+    "wave": "5",
+    "path": "pkgs/020-providers/tba-provider-secret-hashing-bcrypt",
+    "environment": "pypi",
+    "requirements": [
+      "bcrypt==5.0.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-security-signing-pqc",
+    "version": "0.1.1",
+    "wave": "5",
+    "path": "pkgs/020-providers/tba-provider-security-signing-pqc",
+    "environment": "pypi",
+    "requirements": [
+      "pqcrypto==0.4.0",
+      "tba-contracts-security-trust==0.1.1",
+      "tba-bases-signing==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ],
+      [
+        "tba-bases-signing",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-authorization-policy-rules",
+    "version": "0.4.0",
+    "wave": "6",
+    "path": "pkgs/010-concrete/tba-concrete-authorization-policy-rules",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-authorization-policy==0.4.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-authorization-policy",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-authorization-scope-set-matcher",
+    "version": "0.4.0",
+    "wave": "6",
+    "path": "pkgs/010-concrete/tba-concrete-authorization-scope-set-matcher",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-bases-authorization-policy==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-authorization-policy",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-capability",
+    "version": "0.4.0",
+    "wave": "6",
+    "path": "pkgs/010-concrete/tba-concrete-capability",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-capability==0.4.0",
+      "tba-contracts-identity==0.4.0",
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-capability",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-jose",
+    "version": "0.4.0",
+    "wave": "6",
+    "path": "pkgs/010-concrete/tba-concrete-jose",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-primitives-identity==0.4.0",
+      "tba-bases-jose==0.4.0",
+      "tba-bases-encryption==0.4.0",
+      "tba-contracts-security-key-rotation-policy==0.1.1",
+      "tba-contracts-security-trust==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-jose",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-encryption",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-key-rotation-policy",
+        "0.1.1"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-pairwise-subject-identifier",
+    "version": "0.4.0",
+    "wave": "6",
+    "path": "pkgs/010-concrete/tba-concrete-pairwise-subject-identifier",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-bases-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-public-subject-identifier",
+    "version": "0.4.0",
+    "wave": "6",
+    "path": "pkgs/010-concrete/tba-concrete-public-subject-identifier",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-bases-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-authenticator-password-local",
+    "version": "0.1.1",
+    "wave": "6",
+    "path": "pkgs/020-providers/tba-provider-authenticator-password-local",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-identity==0.4.0",
+      "tba-bases-authenticator==0.1.1",
+      "tba-provider-secret-hashing-bcrypt==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-authenticator",
+        "0.1.1"
+      ],
+      [
+        "tba-provider-secret-hashing-bcrypt",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-authenticator-totp-local",
+    "version": "0.1.1",
+    "wave": "6",
+    "path": "pkgs/020-providers/tba-provider-authenticator-totp-local",
+    "environment": "pypi",
+    "requirements": [
+      "tba-bases-authenticator==0.1.1",
+      "tba-contracts-identity==0.4.0",
+      "tba-concrete-totp==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-bases-authenticator",
+        "0.1.1"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-totp",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-security-proof-pkce",
+    "version": "0.1.1",
+    "wave": "6",
+    "path": "pkgs/020-providers/tba-provider-security-proof-pkce",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-pkce==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-pkce",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-capability-authorization-request-staging",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/040-capabilities/tba-capability-authorization-request-staging",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-capability==0.4.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-capability",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-capability-client-registration",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/040-capabilities/tba-capability-client-registration",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-capability==0.4.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-capability",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-capability-token-introspection",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/040-capabilities/tba-capability-token-introspection",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-capability==0.4.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-capability",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-capability-token-issuance",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/040-capabilities/tba-capability-token-issuance",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-capability==0.4.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-capability",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-capability-token-revocation",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/040-capabilities/tba-capability-token-revocation",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-capability==0.4.0",
+      "tba-contracts-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-capability",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-concrete-policy-decision-engine-default",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/010-concrete/tba-concrete-policy-decision-engine-default",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-authorization-policy-rules==0.4.0",
+      "tba-contracts-identity==0.4.0",
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-authorization-policy-rules",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-identity-jose",
+    "version": "0.4.0",
+    "wave": "7",
+    "path": "pkgs/020-providers/tba-provider-identity-jose",
+    "environment": "pypi",
+    "requirements": [
+      "tba-concrete-jose==0.4.0",
+      "cryptography>=45.0.0",
+      "tba-bases-jose==0.4.0",
+      "tba-contracts-security-key-rotation-policy==0.1.1",
+      "tba-provider-secret-hashing-bcrypt==0.1.1",
+      "tba-contracts-identity==0.4.0",
+      "tba-primitives-identity==0.4.0",
+      "tba-provider-security-signing-pqc==0.1.1"
+    ],
+    "prerequisites": [
+      [
+        "tba-concrete-jose",
+        "0.4.0"
+      ],
+      [
+        "tba-bases-jose",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-key-rotation-policy",
+        "0.1.1"
+      ],
+      [
+        "tba-provider-secret-hashing-bcrypt",
+        "0.1.1"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-provider-security-signing-pqc",
+        "0.1.1"
+      ]
+    ]
+  },
+  {
+    "name": "tba-protocol-oauth",
+    "version": "0.4.0",
+    "wave": "8",
+    "path": "pkgs/050-protocols/tba-protocol-oauth",
+    "environment": "pypi-tba-protocol-oauth",
+    "requirements": [
+      "pydantic>=2.12.5,<3",
+      "idna>=3,<4",
+      "tba-contracts-identity==0.4.0",
+      "tba-capability-token-introspection==0.4.0",
+      "tba-capability-token-issuance==0.4.0",
+      "tba-capability-token-revocation==0.4.0",
+      "tba-capability-authorization-request-staging==0.4.0",
+      "tba-capability-client-registration==0.4.0",
+      "tba-primitives-identity==0.4.0",
+      "tba-provider-identity-jose==0.4.0",
+      "tba-contracts-security-trust==0.1.1",
+      "tba-provider-security-proof-pkce==0.1.1",
+      "tba-concrete-authorization-scope-set-matcher==0.4.0",
+      "tba-concrete-claim-client-id==0.4.0",
+      "tba-concrete-claim-confirmation==0.4.0",
+      "tba-concrete-claim-scope==0.4.0",
+      "tba-concrete-claim-http-method==0.4.0",
+      "tba-concrete-claim-http-uri==0.4.0",
+      "tba-concrete-claim-access-token-digest==0.4.0",
+      "tba-concrete-claim-actor==0.4.0",
+      "tba-concrete-claim-may-act==0.4.0",
+      "tba-concrete-claim-jwt-id==0.4.0",
+      "tba-concrete-claim-issued-at==0.4.0",
+      "tba-concrete-claim-nonce==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-capability-token-introspection",
+        "0.4.0"
+      ],
+      [
+        "tba-capability-token-issuance",
+        "0.4.0"
+      ],
+      [
+        "tba-capability-token-revocation",
+        "0.4.0"
+      ],
+      [
+        "tba-capability-authorization-request-staging",
+        "0.4.0"
+      ],
+      [
+        "tba-capability-client-registration",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-provider-identity-jose",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-security-trust",
+        "0.1.1"
+      ],
+      [
+        "tba-provider-security-proof-pkce",
+        "0.1.1"
+      ],
+      [
+        "tba-concrete-authorization-scope-set-matcher",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-client-id",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-confirmation",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-scope",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-http-method",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-http-uri",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-access-token-digest",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-actor",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-may-act",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-jwt-id",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-issued-at",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-nonce",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-provider-authorization-policy-decision-engine",
+    "version": "0.4.0",
+    "wave": "8",
+    "path": "pkgs/020-providers/tba-provider-authorization-policy-decision-engine",
+    "environment": "pypi",
+    "requirements": [
+      "tba-contracts-authorization==0.4.0",
+      "tba-concrete-policy-decision-engine-default==0.4.0",
+      "tba-contracts-identity==0.4.0",
+      "tba-primitives-identity==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-contracts-authorization",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-policy-decision-engine-default",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ]
+    ]
+  },
+  {
+    "name": "tba-protocol-oidc",
+    "version": "0.4.0",
+    "wave": "9",
+    "path": "pkgs/050-protocols/tba-protocol-oidc",
+    "environment": "pypi-tba-protocol-oidc",
+    "requirements": [
+      "pydantic>=2.12.5,<3",
+      "tba-protocol-oauth==0.4.0",
+      "tba-contracts-identity==0.4.0",
+      "tba-primitives-identity==0.4.0",
+      "tba-provider-identity-jose==0.4.0",
+      "tba-concrete-identity-assurance==0.4.0",
+      "tba-provider-claims-local==0.1.1",
+      "tba-concrete-public-subject-identifier==0.4.0",
+      "tba-concrete-pairwise-subject-identifier==0.4.0",
+      "tba-concrete-claim-authentication-time==0.4.0",
+      "tba-concrete-claim-nonce==0.4.0",
+      "tba-concrete-claim-authentication-context==0.4.0",
+      "tba-concrete-claim-authentication-methods==0.4.0",
+      "tba-concrete-claim-authorized-party==0.4.0",
+      "tba-concrete-claim-verified-claims==0.4.0",
+      "tba-concrete-claim-place-of-birth==0.4.0",
+      "tba-concrete-claim-nationalities==0.4.0",
+      "tba-concrete-claim-birth-family-name==0.4.0",
+      "tba-concrete-claim-birth-given-name==0.4.0",
+      "tba-concrete-claim-birth-middle-name==0.4.0",
+      "tba-concrete-claim-salutation==0.4.0",
+      "tba-concrete-claim-title==0.4.0",
+      "tba-concrete-claim-msisdn==0.4.0",
+      "tba-concrete-claim-also-known-as==0.4.0",
+      "tba-concrete-claim-address-country-code==0.4.0",
+      "tba-concrete-claim-transaction-id==0.4.0",
+      "tba-concrete-claim-name==0.4.0",
+      "tba-concrete-claim-given-name==0.4.0",
+      "tba-concrete-claim-family-name==0.4.0",
+      "tba-concrete-claim-middle-name==0.4.0",
+      "tba-concrete-claim-nickname==0.4.0",
+      "tba-concrete-claim-preferred-username==0.4.0",
+      "tba-concrete-claim-profile-uri==0.4.0",
+      "tba-concrete-claim-picture-uri==0.4.0",
+      "tba-concrete-claim-website-uri==0.4.0",
+      "tba-concrete-claim-email==0.4.0",
+      "tba-concrete-claim-email-verified==0.4.0",
+      "tba-concrete-claim-gender==0.4.0",
+      "tba-concrete-claim-birthdate==0.4.0",
+      "tba-concrete-claim-zoneinfo==0.4.0",
+      "tba-concrete-claim-locale==0.4.0",
+      "tba-concrete-claim-phone-number==0.4.0",
+      "tba-concrete-claim-phone-number-verified==0.4.0",
+      "tba-concrete-claim-address==0.4.0",
+      "tba-concrete-claim-updated-at==0.4.0",
+      "tba-concrete-claim-access-token-hash==0.4.0",
+      "tba-concrete-claim-authorization-code-hash==0.4.0",
+      "tba-concrete-claim-state-hash==0.4.0",
+      "tba-concrete-claim-session-id==0.4.0"
+    ],
+    "prerequisites": [
+      [
+        "tba-protocol-oauth",
+        "0.4.0"
+      ],
+      [
+        "tba-contracts-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-primitives-identity",
+        "0.4.0"
+      ],
+      [
+        "tba-provider-identity-jose",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-identity-assurance",
+        "0.4.0"
+      ],
+      [
+        "tba-provider-claims-local",
+        "0.1.1"
+      ],
+      [
+        "tba-concrete-public-subject-identifier",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-pairwise-subject-identifier",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-authentication-time",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-nonce",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-authentication-context",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-authentication-methods",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-authorized-party",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-verified-claims",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-place-of-birth",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-nationalities",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-birth-family-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-birth-given-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-birth-middle-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-salutation",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-title",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-msisdn",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-also-known-as",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-address-country-code",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-transaction-id",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-given-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-family-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-middle-name",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-nickname",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-preferred-username",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-profile-uri",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-picture-uri",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-website-uri",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-email",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-email-verified",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-gender",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-birthdate",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-zoneinfo",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-locale",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-phone-number",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-phone-number-verified",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-address",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-updated-at",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-access-token-hash",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-authorization-code-hash",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-state-hash",
+        "0.4.0"
+      ],
+      [
+        "tba-concrete-claim-session-id",
+        "0.4.0"
+      ]
+    ]
+  }
+]
