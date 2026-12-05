@@ -96,12 +96,12 @@
     "path": "pkgs/080-routers/tba-router-oidc-logout",
     "environment": "pypi-tba-router-oidc-logout",
     "requirements": [
-      "tigrbl>=0.4.6,<0.4.7"
+      "tigrbl>=0.4.5,<0.4.7"
     ],
     "prerequisites": [
       [
         "tigrbl",
-        "0.4.6"
+        "0.4.5"
       ]
     ],
     "publisher_workflow": ".github/workflows/monorepo-package-release.yml"
