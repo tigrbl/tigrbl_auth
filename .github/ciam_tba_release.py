@@ -41,7 +41,7 @@ def check_requirements(row, requirements):
 
 def select():
     wave = os.environ["RELEASE_WAVE"]
-    return [row for row in ROWS if row["wave"] == wave]
+    return [row for row in ROWS if row["wave"] == wave and row["publisher_workflow"] == os.environ["PUBLISHER_WORKFLOW"]]
 
 
 def plan():

@@ -26,6 +26,7 @@ jobs:
       - name: Check scope and public dependency versions
         id: plan
         env:
+          PUBLISHER_WORKFLOW: ".github/workflows/monorepo-package-release-trusted.yml"
           RELEASE_WAVE: ${{ inputs.wave }}
         run: python .github/ciam_tba_release.py plan
   build:
@@ -71,7 +72,7 @@ jobs:
         with:
           name: python-dist-${{ matrix.package.name }}
           path: dist
-      - uses: cobycloud/actions/actions/pypi-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
+      - uses: cobycloud/actions/actions/pypi-trusted-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
         with:
           packages-dir: dist
           skip-existing: 'true'
@@ -87,6 +88,7 @@ jobs:
           python-version: '3.12'
       - name: Install the published wave from public PyPI
         env:
+          PUBLISHER_WORKFLOW: ".github/workflows/monorepo-package-release-trusted.yml"
           RELEASE_WAVE: ${{ inputs.wave }}
         run: |
           python .github/ciam_tba_release.py verify
