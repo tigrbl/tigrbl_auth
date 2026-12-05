@@ -71,5 +71,11 @@ jobs:
         run: |
           python .github/ciam_tba_release.py verify
           uv venv .wave-venv
-          uv pip install --python .wave-venv/bin/python --default-index https://pypi.org/simple --prerelease disallow -r wave-requirements.txt
+          for attempt in 1 2 3 4 5 6; do
+            if uv --no-config pip install --python .wave-venv/bin/python --no-cache --default-index https://pypi.org/simple --prerelease disallow -r wave-requirements.txt; then
+              break
+            fi
+            if [[ "$attempt" == 6 ]]; then exit 1; fi
+            sleep 15
+          done
           uv pip check --python .wave-venv/bin/python
