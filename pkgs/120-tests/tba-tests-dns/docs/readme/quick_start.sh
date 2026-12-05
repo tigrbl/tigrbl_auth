@@ -1,1 +1,0 @@
-uv sync --group dev

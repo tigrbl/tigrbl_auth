@@ -345,5 +345,5 @@ def test_testkit_wheel_closure_uses_active_replacements_and_extras() -> None:
     assert "tba-provider-security-cose" not in names
     assert "tba-concrete-cose" in names
     assert "tba-provider-cose-cryptography" in names
-    assert "tba-contracts-dns" in names
+    assert "tba-contracts-dns" not in names
     assert "tba-profile-communications-identity-bimi" in names

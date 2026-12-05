@@ -68,7 +68,6 @@ canonical_providers:
   remote_and_resolution:
   - tba-provider-did-resolver
   - tba-provider-dns-resolver
-  - tba-provider-dns-txt
   - tba-provider-security-oidc-federation
   - tba-provider-token-introspection
   - tba-provider-security-token-jwks-cache
