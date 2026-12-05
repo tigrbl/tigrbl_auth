@@ -123,7 +123,7 @@ jobs:
             pkgs/120-tests/tba-tests-browser-session/tests/integration/test_hosted_authorization_continuation.py \
             pkgs/120-tests/tba-tests-authentication/tests/unit/test_mfa_enrollment_step_up_runtime.py \
             pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_protocol_delivery.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
