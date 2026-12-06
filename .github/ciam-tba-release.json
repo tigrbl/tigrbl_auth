@@ -121,7 +121,7 @@
     "version": "0.4.0",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-claim",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -138,7 +138,7 @@
     "version": "0.4.0",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-did",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -155,7 +155,7 @@
     "version": "0.4.0",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-proof-of-possession",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -172,7 +172,7 @@
     "version": "0.4.0",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-protected-envelope",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -189,7 +189,7 @@
     "version": "0.1.1",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-security-trust",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -206,7 +206,7 @@
     "version": "0.4.0",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-token",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -223,7 +223,7 @@
     "version": "0.4.0",
     "wave": "2",
     "path": "pkgs/002-contracts/tba-contracts-workload-identity",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-2-1",
     "requirements": [
       "tba-primitives-identity==0.4.0"
     ],
@@ -240,7 +240,7 @@
     "version": "0.4.0",
     "wave": "3",
     "path": "pkgs/005-bases/tba-bases-claim",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-3-1",
     "requirements": [
       "tba-contracts-claim==0.4.0"
     ],
@@ -257,7 +257,7 @@
     "version": "0.4.0",
     "wave": "3",
     "path": "pkgs/005-bases/tba-bases-protected-artifact",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-3-1",
     "requirements": [
       "tba-contracts-security-trust==0.1.1"
     ],
@@ -274,7 +274,7 @@
     "version": "0.4.0",
     "wave": "3",
     "path": "pkgs/005-bases/tba-bases-protected-envelope",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-3-1",
     "requirements": [
       "tba-contracts-protected-envelope==0.4.0"
     ],
@@ -291,7 +291,7 @@
     "version": "0.4.0",
     "wave": "3",
     "path": "pkgs/005-bases/tba-bases-token",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-3-1",
     "requirements": [
       "tba-contracts-token==0.4.0"
     ],
@@ -308,7 +308,7 @@
     "version": "0.4.0",
     "wave": "3",
     "path": "pkgs/002-contracts/tba-contracts-attestation",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-3-1",
     "requirements": [
       "tba-contracts-token==0.4.0"
     ],
@@ -325,7 +325,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/005-bases/tba-bases-encryption",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-protected-artifact==0.4.0",
       "tba-contracts-security-trust==0.1.1"
@@ -347,7 +347,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/005-bases/tba-bases-proof-of-possession",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-contracts-proof-of-possession==0.4.0",
       "tba-bases-protected-artifact==0.4.0",
@@ -374,7 +374,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/005-bases/tba-bases-signing",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-protected-artifact==0.4.0",
       "tba-contracts-security-trust==0.1.1"
@@ -396,7 +396,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-access-token-digest",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -418,7 +418,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-access-token-hash",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -440,7 +440,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-actor",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -462,7 +462,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-address",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -484,7 +484,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-address-country-code",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -501,7 +501,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-also-known-as",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -518,7 +518,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-authentication-context",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -540,7 +540,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-authentication-methods",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -562,7 +562,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-authentication-time",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -584,7 +584,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-authorization-code-hash",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -606,7 +606,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-authorized-party",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -628,7 +628,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-birth-family-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -645,7 +645,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-birth-given-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -662,7 +662,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-birth-middle-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -679,7 +679,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-birthdate",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-1",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -701,7 +701,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-client-id",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -723,7 +723,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-confirmation",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -745,7 +745,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-email",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -767,7 +767,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-email-verified",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -789,7 +789,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-family-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -811,7 +811,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-gender",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -833,7 +833,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-given-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -855,7 +855,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-http-method",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -877,7 +877,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-http-uri",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -899,7 +899,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-issued-at",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -921,7 +921,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-jwt-id",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -943,7 +943,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-locale",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -965,7 +965,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-may-act",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -987,7 +987,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-middle-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1009,7 +1009,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-msisdn",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -1026,7 +1026,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-name",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1048,7 +1048,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-nationalities",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -1065,7 +1065,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-nickname",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-2",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1087,7 +1087,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-nonce",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1109,7 +1109,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-phone-number",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1131,7 +1131,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-phone-number-verified",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1153,7 +1153,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-picture-uri",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1175,7 +1175,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-place-of-birth",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -1192,7 +1192,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-preferred-username",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1214,7 +1214,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-profile-uri",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1236,7 +1236,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-salutation",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -1253,7 +1253,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-scope",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1275,7 +1275,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-session-id",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1297,7 +1297,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-state-hash",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1319,7 +1319,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-title",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-bases-claim==0.4.0"
     ],
@@ -1336,7 +1336,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-transaction-id",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1358,7 +1358,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-updated-at",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1380,7 +1380,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-verified-claims",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1402,7 +1402,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-website-uri",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1424,7 +1424,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/010-concrete/tba-concrete-claim-zoneinfo",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-bases-claim==0.4.0"
@@ -1446,7 +1446,7 @@
     "version": "0.4.0",
     "wave": "4",
     "path": "pkgs/002-contracts/tba-contracts-identity",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-4-3",
     "requirements": [
       "tba-primitives-identity==0.4.0",
       "tba-contracts-identity-assurance==0.4.0",
@@ -1518,7 +1518,7 @@
     "version": "0.1.1",
     "wave": "5",
     "path": "pkgs/005-bases/tba-bases-authenticator",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-contracts-security-trust==0.1.1"
@@ -1540,7 +1540,7 @@
     "version": "0.4.0",
     "wave": "5",
     "path": "pkgs/005-bases/tba-bases-authorization-policy",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0"
     ],
@@ -1557,7 +1557,7 @@
     "version": "0.4.0",
     "wave": "5",
     "path": "pkgs/005-bases/tba-bases-capability",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-contracts-security-trust==0.1.1"
@@ -1579,7 +1579,7 @@
     "version": "0.4.0",
     "wave": "5",
     "path": "pkgs/005-bases/tba-bases-identity",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0"
     ],
@@ -1596,7 +1596,7 @@
     "version": "0.4.0",
     "wave": "5",
     "path": "pkgs/005-bases/tba-bases-jose",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-bases-protected-envelope==0.4.0",
@@ -1623,7 +1623,7 @@
     "version": "0.4.0",
     "wave": "5",
     "path": "pkgs/010-concrete/tba-concrete-identity-assurance",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0"
     ],
@@ -1640,7 +1640,7 @@
     "version": "0.4.0",
     "wave": "5",
     "path": "pkgs/010-concrete/tba-concrete-pkce",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-bases-proof-of-possession==0.4.0",
       "tba-contracts-security-trust==0.1.1"
@@ -1662,7 +1662,7 @@
     "version": "0.1.1",
     "wave": "5",
     "path": "pkgs/020-providers/tba-provider-claims-local",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-bases-claim==0.4.0",
@@ -1689,7 +1689,7 @@
     "version": "0.1.1",
     "wave": "5",
     "path": "pkgs/020-providers/tba-provider-secret-hashing-bcrypt",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "bcrypt==5.0.0",
       "tba-contracts-identity==0.4.0"
@@ -1707,7 +1707,7 @@
     "version": "0.1.1",
     "wave": "5",
     "path": "pkgs/020-providers/tba-provider-security-signing-pqc",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-5-1",
     "requirements": [
       "pqcrypto==0.4.0",
       "tba-contracts-security-trust==0.1.1",
@@ -1730,7 +1730,7 @@
     "version": "0.4.0",
     "wave": "6",
     "path": "pkgs/010-concrete/tba-concrete-authorization-policy-rules",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-bases-authorization-policy==0.4.0",
       "tba-contracts-identity==0.4.0"
@@ -1752,7 +1752,7 @@
     "version": "0.4.0",
     "wave": "6",
     "path": "pkgs/010-concrete/tba-concrete-authorization-scope-set-matcher",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-bases-authorization-policy==0.4.0"
@@ -1774,7 +1774,7 @@
     "version": "0.4.0",
     "wave": "6",
     "path": "pkgs/010-concrete/tba-concrete-capability",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-bases-capability==0.4.0",
       "tba-contracts-identity==0.4.0",
@@ -1801,7 +1801,7 @@
     "version": "0.4.0",
     "wave": "6",
     "path": "pkgs/010-concrete/tba-concrete-jose",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-primitives-identity==0.4.0",
@@ -1843,7 +1843,7 @@
     "version": "0.4.0",
     "wave": "6",
     "path": "pkgs/010-concrete/tba-concrete-pairwise-subject-identifier",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-bases-identity==0.4.0"
@@ -1865,7 +1865,7 @@
     "version": "0.4.0",
     "wave": "6",
     "path": "pkgs/010-concrete/tba-concrete-public-subject-identifier",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-bases-identity==0.4.0"
@@ -1887,7 +1887,7 @@
     "version": "0.1.1",
     "wave": "6",
     "path": "pkgs/020-providers/tba-provider-authenticator-password-local",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-contracts-identity==0.4.0",
       "tba-bases-authenticator==0.1.1",
@@ -1914,7 +1914,7 @@
     "version": "0.1.1",
     "wave": "6",
     "path": "pkgs/020-providers/tba-provider-authenticator-totp-local",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-bases-authenticator==0.1.1",
       "tba-contracts-identity==0.4.0",
@@ -1941,7 +1941,7 @@
     "version": "0.1.1",
     "wave": "6",
     "path": "pkgs/020-providers/tba-provider-security-proof-pkce",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-6-1",
     "requirements": [
       "tba-concrete-pkce==0.4.0"
     ],
@@ -1958,7 +1958,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/040-capabilities/tba-capability-authorization-request-staging",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-capability==0.4.0",
       "tba-contracts-identity==0.4.0"
@@ -1980,7 +1980,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/040-capabilities/tba-capability-client-registration",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-capability==0.4.0",
       "tba-contracts-identity==0.4.0"
@@ -2002,7 +2002,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/040-capabilities/tba-capability-token-introspection",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-capability==0.4.0",
       "tba-contracts-identity==0.4.0"
@@ -2024,7 +2024,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/040-capabilities/tba-capability-token-issuance",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-capability==0.4.0",
       "tba-contracts-identity==0.4.0"
@@ -2046,7 +2046,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/040-capabilities/tba-capability-token-revocation",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-capability==0.4.0",
       "tba-contracts-identity==0.4.0"
@@ -2068,7 +2068,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/010-concrete/tba-concrete-policy-decision-engine-default",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-authorization-policy-rules==0.4.0",
       "tba-contracts-identity==0.4.0",
@@ -2095,7 +2095,7 @@
     "version": "0.4.0",
     "wave": "7",
     "path": "pkgs/020-providers/tba-provider-identity-jose",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-7-1",
     "requirements": [
       "tba-concrete-jose==0.4.0",
       "cryptography>=45.0.0",
@@ -2267,7 +2267,7 @@
     "version": "0.4.0",
     "wave": "8",
     "path": "pkgs/020-providers/tba-provider-authorization-policy-decision-engine",
-    "environment": "pypi",
+    "environment": "pypi-ciam-wave-8-1",
     "requirements": [
       "tba-contracts-authorization==0.4.0",
       "tba-concrete-policy-decision-engine-default==0.4.0",
