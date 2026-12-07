@@ -1,17 +1,5 @@
-name: Publish one Wave 1 storage package
-run-name: Publish ${{ inputs.package }} from Wave 1
-
-on:
-  workflow_dispatch:
-    inputs:
-      package:
-        description: Exact Wave 1 package name
-        required: true
-        type: string
-      version:
-        description: Exact Wave 1 package version
-        required: true
-        type: string
+name: Publish Wave 1 sequentially
+on: workflow_dispatch
 
 permissions:
   actions: read
@@ -24,6 +12,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment: pypi
     permissions:
       actions: read
@@ -33,59 +22,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          sparse-checkout: .github/tba-wave-1-serial.json
+          sparse-checkout: |
+            .github/tba-wave-1-serial.json
+            .github/tba_wave_1_serial.py
           sparse-checkout-cone-mode: false
-      - id: selection
-        name: Select the recorded build artifact
+      - uses: astral-sh/setup-uv@v6
+      - name: Publish and verify each authorized exact version
         env:
-          RELEASE_PACKAGE: ${{ inputs.package }}
-          RELEASE_VERSION: ${{ inputs.version }}
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          selection = json.loads(Path(".github/tba-wave-1-serial.json").read_text())
-          package = os.environ["RELEASE_PACKAGE"]
-          version = os.environ["RELEASE_VERSION"]
-          row = selection[package]
-          assert row["version"] == version, (row["version"], version)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print(f"run-id={row['run_id']}", file=output)
-              print(f"artifact=python-dist-{package}", file=output)
-          PY
-      - uses: actions/download-artifact@v8
-        with:
-          name: ${{ steps.selection.outputs.artifact }}
-          path: dist
-          run-id: ${{ steps.selection.outputs.run-id }}
-          github-token: ${{ github.token }}
-      - name: Verify artifact identity
-        env:
-          RELEASE_PACKAGE: ${{ inputs.package }}
-          RELEASE_VERSION: ${{ inputs.version }}
-        run: |
-          python3 - <<'PY'
-          import email
-          import os
-          import zipfile
-          from pathlib import Path
-
-          package = os.environ["RELEASE_PACKAGE"]
-          version = os.environ["RELEASE_VERSION"]
-          prefix = f"{package.replace('-', '_')}-{version}"
-          [wheel] = list(Path("dist").glob(f"{prefix}-*.whl"))
-          [sdist] = list(Path("dist").glob(f"{prefix}.tar.gz"))
-          assert sorted(Path("dist").iterdir()) == sorted([wheel, sdist])
-          with zipfile.ZipFile(wheel) as archive:
-              [metadata] = [entry for entry in archive.namelist() if entry.endswith(".dist-info/METADATA")]
-              message = email.message_from_bytes(archive.read(metadata))
-              assert message["Name"].replace("_", "-").lower() == package
-              assert message["Version"] == version
-          PY
-      - name: Publish the one verified package
-        uses: cobycloud/actions/actions/pypi-trusted-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
-        with:
-          packages-dir: dist
-          skip-existing: "true"
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/tba_wave_1_serial.py

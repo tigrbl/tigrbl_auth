@@ -1,20 +1,4 @@
 {
-  "tba-storage-principals": {
-    "version": "0.4.0.dev3",
-    "run_id": "47928980964"
-  },
-  "tba-storage-oauth": {
-    "version": "0.4.0.dev3",
-    "run_id": "47929515158"
-  },
-  "tba-storage-authentication": {
-    "version": "0.4.0.dev3",
-    "run_id": "47929515158"
-  },
-  "tba-storage-federation": {
-    "version": "0.4.0.dev3",
-    "run_id": "47929515158"
-  },
   "tba-storage-tenancy": {
     "version": "0.4.0.dev3",
     "run_id": "47929515158"
