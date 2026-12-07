@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         id: target-python
         with:
           python-version: ${{ matrix.python-version }}
@@ -151,7 +151,7 @@ jobs:
         shell: bash
         run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         id: target-python
         with:
           python-version: ${{ matrix.python-version }}
@@ -213,7 +213,7 @@ jobs:
         shell: bash
         run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Install toolchain
@@ -274,7 +274,7 @@ jobs:
         shell: bash
         run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Download validated artifacts
