@@ -2,5 +2,6 @@
   "tba-storage-tenancy",
   "tba-storage-workload-identity",
   "tba-storage-access-governance",
-  "tba-storage-attestation"
+  "tba-storage-attestation",
+  "tba-storage-audit"
 ]
