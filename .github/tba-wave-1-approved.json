@@ -8,5 +8,6 @@
   "tba-storage-authorization-policy",
   "tba-storage-certificate",
   "tba-storage-claims",
-  "tba-storage-consent"
+  "tba-storage-consent",
+  "tba-storage-delegation"
 ]
