@@ -1,0 +1,3 @@
+from tba_concrete_principal_directory import DirectoryIdentity
+
+assert DirectoryIdentity is not None

@@ -1,0 +1,3 @@
+from tba_capability_workspace_administration import WorkspaceAdministrationCapability
+
+print(WorkspaceAdministrationCapability.__name__)

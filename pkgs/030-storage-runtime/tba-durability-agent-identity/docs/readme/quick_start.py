@@ -1,0 +1,3 @@
+from tba_durability_agent_identity import AgentIdentityRepository
+
+print(AgentIdentityRepository.__class__.__name__)

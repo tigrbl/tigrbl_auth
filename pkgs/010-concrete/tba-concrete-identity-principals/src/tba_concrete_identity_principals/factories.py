@@ -93,6 +93,15 @@ def create_nonhuman_principal(
     principal_kind = PrincipalKind(kind)
     if principal_kind not in NONHUMAN_PRINCIPAL_KINDS:
         raise ValueError(f"{principal_kind.value!r} is not a nonhuman principal kind")
+    if principal_kind is PrincipalKind.AGENT_IDENTITY:
+        return Identity(
+            id=id or new_principal_id(),
+            kind=principal_kind,
+            subject=subject,
+            tenant_id=tenant_id,
+            display_name=display_name,
+            attributes=_normalize_attributes(attributes),
+        )
     identity_cls = {
         PrincipalKind.CLIENT_IDENTITY: ClientIdentity,
         PrincipalKind.DEVICE_IDENTITY: DeviceIdentity,

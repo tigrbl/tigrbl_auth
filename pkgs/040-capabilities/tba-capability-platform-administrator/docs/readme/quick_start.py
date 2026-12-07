@@ -1,0 +1,3 @@
+from tba_capability_platform_administrator import PlatformAdministratorCapability
+
+print(PlatformAdministratorCapability.__class__.__name__)

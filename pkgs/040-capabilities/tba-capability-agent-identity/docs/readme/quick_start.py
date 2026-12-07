@@ -1,0 +1,3 @@
+from tba_capability_agent_identity import AgentIdentityCapability
+
+print(AgentIdentityCapability.__class__.__name__)

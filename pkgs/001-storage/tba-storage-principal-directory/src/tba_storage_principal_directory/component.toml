@@ -1,0 +1,44 @@
+manifest_version = "1.0.0"
+
+[component]
+id = "tigrbl.identity.storage.principal-directory"
+distribution = "tba-storage-principal-directory"
+import_root = "tba_storage_principal_directory"
+
+[schema]
+contract = "1.0.0"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda82"
+migrations_package = "tba_storage_principal_directory.migrations.versions"
+
+[[schema.objects]]
+id = "tigrbl.identity.storage.principal-directory:table:principal_directories"
+kind = "table"
+physical_name = "authn.principal_directories"
+model = "tba_storage_principal_directory.tables:PrincipalDirectoryRecord"
+
+[[schema.objects]]
+id = "tigrbl.identity.storage.principal-directory:table:directory_memberships"
+kind = "table"
+physical_name = "authn.directory_memberships"
+model = "tba_storage_principal_directory.tables:DirectoryMembershipRecord"
+
+[[schema.objects]]
+id = "tigrbl.identity.storage.principal-directory:table:directory_client_bindings"
+kind = "table"
+physical_name = "authn.directory_client_bindings"
+model = "tba_storage_principal_directory.tables:DirectoryClientBinding"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.tenancy"
+contract = "==1.0.0"
+minimum_revision = "8aa5aeda-7744-499b-923e-eb31104fda84"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.principals"
+contract = "==1.0.0"
+minimum_revision = "44ff280d-bf80-54b1-9bb2-c796f258bd4d"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.oauth"
+contract = "==1.0.0"
+minimum_revision = "d4b74406-754c-5424-9009-4dff55e1e1c4"

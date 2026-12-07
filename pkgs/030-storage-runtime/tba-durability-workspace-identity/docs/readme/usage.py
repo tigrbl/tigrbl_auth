@@ -1,0 +1,3 @@
+from tba_durability_workspace_identity import WorkspaceRepository
+
+assert WorkspaceRepository is not None

@@ -17,4 +17,6 @@ class AdminIdentity(IdentityBase):
         IdentityBase.__post_init__(self)
 
 
-__all__ = ["AdminIdentity"]
+from .platform import PlatformAdministratorIdentity
+
+__all__ = ["AdminIdentity", "PlatformAdministratorIdentity"]

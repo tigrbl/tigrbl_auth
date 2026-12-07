@@ -1,0 +1,3 @@
+from tba_durability_platform_administrator import PlatformAdministratorRepository
+
+print(PlatformAdministratorRepository.__class__.__name__)

@@ -1,0 +1,3 @@
+from tba_router_platform_administrator import build_platform_administrator_router
+
+print(build_platform_administrator_router.__class__.__name__)

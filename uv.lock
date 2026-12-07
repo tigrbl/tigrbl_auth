@@ -3655,6 +3655,23 @@ dev = [
 ]
 
 [[package]]
+name = "tba-capability-agent-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/040-capabilities/tba-capability-agent-identity" }
+dependencies = [
+    { name = "tba-concrete-capability" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-agent-identity" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-concrete-capability", specifier = "==0.4.0.dev3" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-agent-identity", specifier = "==0.1.0.dev1" },
+]
+
+[[package]]
 name = "tba-capability-api-key-authentication"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/040-capabilities/tba-capability-api-key-authentication" }
@@ -4016,6 +4033,23 @@ dev = [
 ]
 
 [[package]]
+name = "tba-capability-platform-administrator"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/040-capabilities/tba-capability-platform-administrator" }
+dependencies = [
+    { name = "tba-concrete-capability" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-platform-administrator" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-concrete-capability", specifier = "==0.4.0.dev3" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-platform-administrator", specifier = "==0.1.0.dev1" },
+]
+
+[[package]]
 name = "tba-capability-policy-administration"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/040-capabilities/tba-capability-policy-administration" }
@@ -4113,6 +4147,23 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-capability-principal-directory"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/040-capabilities/tba-capability-principal-directory" }
+dependencies = [
+    { name = "tba-concrete-capability" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-principal-directory" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-concrete-capability", specifier = "==0.4.0.dev3" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-principal-directory", specifier = "==0.1.0.dev1" },
 ]
 
 [[package]]
@@ -4464,6 +4515,31 @@ dev = [
 ]
 
 [[package]]
+name = "tba-capability-workspace-administration"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/040-capabilities/tba-capability-workspace-administration" }
+dependencies = [
+    { name = "tba-concrete-capability" },
+    { name = "tba-concrete-workspace-identity" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-workspace-identity" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-concrete-capability", specifier = "==0.4.0.dev3" },
+    { name = "tba-concrete-workspace-identity", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-workspace-identity", specifier = "==0.1.0.dev1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
 name = "tba-certification-release"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/060-runtime/tba-certification-release" }
@@ -4701,6 +4777,17 @@ dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
+
+[[package]]
+name = "tba-concrete-agent-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/010-concrete/tba-concrete-agent-identity" }
+dependencies = [
+    { name = "tba-contracts-agent-identity" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tba-contracts-agent-identity", specifier = "==0.1.0.dev1" }]
 
 [[package]]
 name = "tba-concrete-amr-evaluator-basic"
@@ -7294,6 +7381,17 @@ dev = [
 ]
 
 [[package]]
+name = "tba-concrete-principal-directory"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/010-concrete/tba-concrete-principal-directory" }
+dependencies = [
+    { name = "tba-contracts-principal-directory" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tba-contracts-principal-directory", specifier = "==0.1.0.dev1" }]
+
+[[package]]
 name = "tba-concrete-public-subject-identifier"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/010-concrete/tba-concrete-public-subject-identifier" }
@@ -7657,6 +7755,17 @@ dev = [
 ]
 
 [[package]]
+name = "tba-concrete-workspace-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/010-concrete/tba-concrete-workspace-identity" }
+dependencies = [
+    { name = "tba-contracts-identity" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tba-contracts-identity", specifier = "==0.4.0.dev3" }]
+
+[[package]]
 name = "tba-concrete-wpt"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/010-concrete/tba-concrete-wpt" }
@@ -7697,6 +7806,11 @@ dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
+
+[[package]]
+name = "tba-contracts-agent-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/002-contracts/tba-contracts-agent-identity" }
 
 [[package]]
 name = "tba-contracts-attestation"
@@ -7856,6 +7970,11 @@ dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
+
+[[package]]
+name = "tba-contracts-principal-directory"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/002-contracts/tba-contracts-principal-directory" }
 
 [[package]]
 name = "tba-contracts-proof-of-possession"
@@ -8050,6 +8169,33 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-durability-agent-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/030-storage-runtime/tba-durability-agent-identity" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-concrete-agent-identity" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-identity" },
+    { name = "tba-storage-agent-identity" },
+    { name = "tba-storage-principals" },
+    { name = "tba-storage-tenancy" },
+    { name = "tba-storage-workload-identity" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-concrete-agent-identity", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-agent-identity", specifier = "==0.1.0.dev1" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-workload-identity", specifier = "==0.4.0.dev3" },
 ]
 
 [[package]]
@@ -8308,6 +8454,7 @@ name = "tba-durability-identity"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/030-storage-runtime/tba-durability-identity" }
 dependencies = [
+    { name = "sqlalchemy" },
     { name = "tba-bases-replay" },
     { name = "tba-contracts-identity" },
     { name = "tba-contracts-security-trust" },
@@ -8321,6 +8468,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
     { name = "tba-bases-replay", specifier = "==0.4.0.dev3" },
     { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
     { name = "tba-contracts-security-trust", specifier = "==0.1.1.dev1" },
@@ -8443,6 +8591,29 @@ dev = [
 ]
 
 [[package]]
+name = "tba-durability-platform-administrator"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/030-storage-runtime/tba-durability-platform-administrator" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-concrete-administrator-identity" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-identity" },
+    { name = "tba-storage-platform-administrator" },
+    { name = "tba-storage-principals" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-concrete-administrator-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev1" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+]
+
+[[package]]
 name = "tba-durability-presentation"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/030-storage-runtime/tba-durability-presentation" }
@@ -8469,6 +8640,33 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-durability-principal-directory"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/030-storage-runtime/tba-durability-principal-directory" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-concrete-principal-directory" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-identity" },
+    { name = "tba-storage-oauth" },
+    { name = "tba-storage-principal-directory" },
+    { name = "tba-storage-principals" },
+    { name = "tba-storage-tenancy" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-concrete-principal-directory", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev1" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
 ]
 
 [[package]]
@@ -8664,6 +8862,25 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-durability-workspace-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/030-storage-runtime/tba-durability-workspace-identity" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-durability-identity" },
+    { name = "tba-storage-tenancy" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-durability-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
 ]
 
 [[package]]
@@ -11479,6 +11696,8 @@ name = "tba-router-administration-gate"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/080-routers/tba-router-administration-gate" }
 dependencies = [
+    { name = "pydantic" },
+    { name = "tba-contracts-identity" },
     { name = "tba-primitives-identity" },
     { name = "tba-runtime-identity" },
     { name = "tigrbl" },
@@ -11486,6 +11705,8 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "pydantic", specifier = ">=2.12.5,<3" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
     { name = "tba-primitives-identity", specifier = "==0.4.0.dev3" },
     { name = "tba-runtime-identity", specifier = "==0.4.0.dev4" },
     { name = "tigrbl", specifier = "==0.4.6.dev4" },
@@ -11495,6 +11716,25 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-router-agent-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/080-routers/tba-router-agent-identity" }
+dependencies = [
+    { name = "tba-capability-agent-identity" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-router-administration-gate" },
+    { name = "tigrbl" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-capability-agent-identity", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-router-administration-gate", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.6.dev4" },
 ]
 
 [[package]]
@@ -11780,6 +12020,25 @@ dev = [
 ]
 
 [[package]]
+name = "tba-router-platform-administrator"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/080-routers/tba-router-platform-administrator" }
+dependencies = [
+    { name = "tba-capability-platform-administrator" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-router-administration-gate" },
+    { name = "tigrbl" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-capability-platform-administrator", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-router-administration-gate", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.6.dev4" },
+]
+
+[[package]]
 name = "tba-router-policy-decision"
 version = "0.4.0.dev4"
 source = { editable = "pkgs/080-routers/tba-router-policy-decision" }
@@ -11798,6 +12057,25 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-router-principal-directory"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/080-routers/tba-router-principal-directory" }
+dependencies = [
+    { name = "tba-capability-principal-directory" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-router-administration-gate" },
+    { name = "tigrbl" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-capability-principal-directory", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-router-administration-gate", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.6.dev4" },
 ]
 
 [[package]]
@@ -11936,6 +12214,25 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-router-workspace-administration"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/080-routers/tba-router-workspace-administration" }
+dependencies = [
+    { name = "tba-capability-workspace-administration" },
+    { name = "tba-contracts-identity" },
+    { name = "tba-router-administration-gate" },
+    { name = "tigrbl" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-capability-workspace-administration", specifier = "==0.1.0.dev1" },
+    { name = "tba-contracts-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-router-administration-gate", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.6.dev4" },
 ]
 
 [[package]]
@@ -12443,6 +12740,29 @@ dev = [
 ]
 
 [[package]]
+name = "tba-storage-agent-identity"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/001-storage/tba-storage-agent-identity" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-primitives-identity" },
+    { name = "tba-storage-principals" },
+    { name = "tba-storage-tenancy" },
+    { name = "tba-storage-workload-identity" },
+    { name = "tigrbl-migrations" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-primitives-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-workload-identity", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl-migrations", specifier = ">=0.4.5.dev4,<0.5" },
+]
+
+[[package]]
 name = "tba-storage-attestation"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/001-storage/tba-storage-attestation" }
@@ -12650,6 +12970,7 @@ dependencies = [
     { name = "tba-contracts-security-trust" },
     { name = "tba-primitives-identity" },
     { name = "tba-storage-access-governance" },
+    { name = "tba-storage-agent-identity" },
     { name = "tba-storage-attestation" },
     { name = "tba-storage-audit" },
     { name = "tba-storage-authentication" },
@@ -12667,7 +12988,9 @@ dependencies = [
     { name = "tba-storage-oauth" },
     { name = "tba-storage-oidc" },
     { name = "tba-storage-operator" },
+    { name = "tba-storage-platform-administrator" },
     { name = "tba-storage-presentation" },
+    { name = "tba-storage-principal-directory" },
     { name = "tba-storage-principals" },
     { name = "tba-storage-release-governance" },
     { name = "tba-storage-replay-protection" },
@@ -12689,6 +13012,7 @@ requires-dist = [
     { name = "tba-contracts-security-trust", specifier = "==0.1.1.dev1" },
     { name = "tba-primitives-identity", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-access-governance", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-agent-identity", specifier = "==0.1.0.dev1" },
     { name = "tba-storage-attestation", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-audit", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-authentication", specifier = "==0.4.0.dev3" },
@@ -12706,7 +13030,9 @@ requires-dist = [
     { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-oidc", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-operator", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev1" },
     { name = "tba-storage-presentation", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev1" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-release-governance", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-replay-protection", specifier = "==0.4.0.dev3" },
@@ -12951,6 +13277,25 @@ dev = [
 ]
 
 [[package]]
+name = "tba-storage-platform-administrator"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/001-storage/tba-storage-platform-administrator" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-primitives-identity" },
+    { name = "tba-storage-principals" },
+    { name = "tigrbl-migrations" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-primitives-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl-migrations", specifier = ">=0.4.5.dev4,<0.5" },
+]
+
+[[package]]
 name = "tba-storage-presentation"
 version = "0.4.0.dev3"
 source = { editable = "pkgs/001-storage/tba-storage-presentation" }
@@ -12971,6 +13316,29 @@ requires-dist = [
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-storage-principal-directory"
+version = "0.1.0.dev1"
+source = { editable = "pkgs/001-storage/tba-storage-principal-directory" }
+dependencies = [
+    { name = "sqlalchemy" },
+    { name = "tba-primitives-identity" },
+    { name = "tba-storage-oauth" },
+    { name = "tba-storage-principals" },
+    { name = "tba-storage-tenancy" },
+    { name = "tigrbl-migrations" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "sqlalchemy", specifier = ">=2,<3" },
+    { name = "tba-primitives-identity", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl-migrations", specifier = ">=0.4.5.dev4,<0.5" },
 ]
 
 [[package]]
@@ -13331,6 +13699,7 @@ dependencies = [
     { name = "tba-capability-account-self-service" },
     { name = "tba-capability-adaptive-authentication" },
     { name = "tba-capability-administrative-resource" },
+    { name = "tba-capability-agent-identity" },
     { name = "tba-capability-api-key-authentication" },
     { name = "tba-capability-artifact-processing" },
     { name = "tba-capability-attestation-appraisal" },
@@ -13347,10 +13716,12 @@ dependencies = [
     { name = "tba-capability-mfa-challenge" },
     { name = "tba-capability-operator-administration" },
     { name = "tba-capability-password-authentication" },
+    { name = "tba-capability-platform-administrator" },
     { name = "tba-capability-policy-administration" },
     { name = "tba-capability-policy-assurance" },
     { name = "tba-capability-policy-evaluation" },
     { name = "tba-capability-possession-proof" },
+    { name = "tba-capability-principal-directory" },
     { name = "tba-capability-protected-envelope" },
     { name = "tba-capability-protected-resource-authorization" },
     { name = "tba-capability-public-key-authentication" },
@@ -13367,6 +13738,7 @@ dependencies = [
     { name = "tba-capability-token-revocation" },
     { name = "tba-capability-workload-credential-brokering" },
     { name = "tba-capability-workload-identity" },
+    { name = "tba-capability-workspace-administration" },
     { name = "tba-certification-release" },
     { name = "tba-cli-identity" },
     { name = "tba-client-authorization-administration" },
@@ -13378,6 +13750,7 @@ dependencies = [
     { name = "tba-codec-multibase" },
     { name = "tba-concrete-acr-evaluator-basic" },
     { name = "tba-concrete-administrator-identity" },
+    { name = "tba-concrete-agent-identity" },
     { name = "tba-concrete-amr-evaluator-basic" },
     { name = "tba-concrete-authority-graph" },
     { name = "tba-concrete-authorization-policy-attributes-mapping" },
@@ -13505,6 +13878,7 @@ dependencies = [
     { name = "tba-concrete-passwordless-credential" },
     { name = "tba-concrete-pkce" },
     { name = "tba-concrete-policy-decision-engine-default" },
+    { name = "tba-concrete-principal-directory" },
     { name = "tba-concrete-public-subject-identifier" },
     { name = "tba-concrete-sd-jwt" },
     { name = "tba-concrete-sd-jwt-vc-credential" },
@@ -13524,8 +13898,10 @@ dependencies = [
     { name = "tba-concrete-wit" },
     { name = "tba-concrete-wit-svid-credential" },
     { name = "tba-concrete-workload-identity" },
+    { name = "tba-concrete-workspace-identity" },
     { name = "tba-concrete-wpt" },
     { name = "tba-concrete-x509-svid-credential" },
+    { name = "tba-contracts-agent-identity" },
     { name = "tba-contracts-attestation" },
     { name = "tba-contracts-authorization" },
     { name = "tba-contracts-claim" },
@@ -13534,6 +13910,7 @@ dependencies = [
     { name = "tba-contracts-identity" },
     { name = "tba-contracts-identity-assurance" },
     { name = "tba-contracts-identity-document" },
+    { name = "tba-contracts-principal-directory" },
     { name = "tba-contracts-proof-of-possession" },
     { name = "tba-contracts-protected-envelope" },
     { name = "tba-contracts-public-key-authentication" },
@@ -13545,6 +13922,7 @@ dependencies = [
     { name = "tba-contracts-token" },
     { name = "tba-contracts-workload-identity" },
     { name = "tba-credentials" },
+    { name = "tba-durability-agent-identity" },
     { name = "tba-durability-attestation" },
     { name = "tba-durability-audit" },
     { name = "tba-durability-authority-graph" },
@@ -13559,7 +13937,9 @@ dependencies = [
     { name = "tba-durability-key-material" },
     { name = "tba-durability-oauth-state" },
     { name = "tba-durability-oidc-state" },
+    { name = "tba-durability-platform-administrator" },
     { name = "tba-durability-presentation" },
+    { name = "tba-durability-principal-directory" },
     { name = "tba-durability-replay-protection" },
     { name = "tba-durability-security-event" },
     { name = "tba-durability-session" },
@@ -13567,6 +13947,7 @@ dependencies = [
     { name = "tba-durability-trust-federation-graph" },
     { name = "tba-durability-webauthn" },
     { name = "tba-durability-workload-identity" },
+    { name = "tba-durability-workspace-identity" },
     { name = "tba-example-workload-credential-profiles" },
     { name = "tba-middleware-policy-enforcement-asgi" },
     { name = "tba-operator-identity" },
@@ -13675,6 +14056,7 @@ dependencies = [
     { name = "tba-provider-trust-anchor" },
     { name = "tba-provider-wallet-attestation-verifier" },
     { name = "tba-router-administration-gate" },
+    { name = "tba-router-agent-identity" },
     { name = "tba-router-authorization-administration" },
     { name = "tba-router-oauth-authorization" },
     { name = "tba-router-oauth-authorization-server-metadata" },
@@ -13689,13 +14071,16 @@ dependencies = [
     { name = "tba-router-oidc-discovery" },
     { name = "tba-router-oidc-logout" },
     { name = "tba-router-oidc-userinfo" },
+    { name = "tba-router-platform-administrator" },
     { name = "tba-router-policy-decision" },
+    { name = "tba-router-principal-directory" },
     { name = "tba-router-relying-party-session" },
     { name = "tba-router-resource-validation-metadata" },
     { name = "tba-router-session-login" },
     { name = "tba-router-webauthn" },
     { name = "tba-router-wic-ca" },
     { name = "tba-router-wit-issuance" },
+    { name = "tba-router-workspace-administration" },
     { name = "tba-router-wpt-verification" },
     { name = "tba-runtime-authorization-policy" },
     { name = "tba-runtime-identity" },
@@ -13705,6 +14090,7 @@ dependencies = [
     { name = "tba-runtime-relying-party-session" },
     { name = "tba-server-identity" },
     { name = "tba-storage-access-governance" },
+    { name = "tba-storage-agent-identity" },
     { name = "tba-storage-attestation" },
     { name = "tba-storage-audit" },
     { name = "tba-storage-authentication" },
@@ -13723,7 +14109,9 @@ dependencies = [
     { name = "tba-storage-oauth" },
     { name = "tba-storage-oidc" },
     { name = "tba-storage-operator" },
+    { name = "tba-storage-platform-administrator" },
     { name = "tba-storage-presentation" },
+    { name = "tba-storage-principal-directory" },
     { name = "tba-storage-principals" },
     { name = "tba-storage-release-governance" },
     { name = "tba-storage-replay-protection" },
@@ -13905,6 +14293,7 @@ requires-dist = [
     { name = "tba-capability-account-self-service", editable = "pkgs/040-capabilities/tba-capability-account-self-service" },
     { name = "tba-capability-adaptive-authentication", editable = "pkgs/040-capabilities/tba-capability-adaptive-authentication" },
     { name = "tba-capability-administrative-resource", editable = "pkgs/040-capabilities/tba-capability-administrative-resource" },
+    { name = "tba-capability-agent-identity", editable = "pkgs/040-capabilities/tba-capability-agent-identity" },
     { name = "tba-capability-api-key-authentication", editable = "pkgs/040-capabilities/tba-capability-api-key-authentication" },
     { name = "tba-capability-artifact-processing", editable = "pkgs/040-capabilities/tba-capability-artifact-processing" },
     { name = "tba-capability-attestation-appraisal", editable = "pkgs/040-capabilities/tba-capability-attestation-appraisal" },
@@ -13923,10 +14312,12 @@ requires-dist = [
     { name = "tba-capability-mfa-challenge", editable = "pkgs/040-capabilities/tba-capability-mfa-challenge" },
     { name = "tba-capability-operator-administration", editable = "pkgs/040-capabilities/tba-capability-operator-administration" },
     { name = "tba-capability-password-authentication", editable = "pkgs/040-capabilities/tba-capability-password-authentication" },
+    { name = "tba-capability-platform-administrator", editable = "pkgs/040-capabilities/tba-capability-platform-administrator" },
     { name = "tba-capability-policy-administration", editable = "pkgs/040-capabilities/tba-capability-policy-administration" },
     { name = "tba-capability-policy-assurance", editable = "pkgs/040-capabilities/tba-capability-policy-assurance" },
     { name = "tba-capability-policy-evaluation", editable = "pkgs/040-capabilities/tba-capability-policy-evaluation" },
     { name = "tba-capability-possession-proof", editable = "pkgs/040-capabilities/tba-capability-possession-proof" },
+    { name = "tba-capability-principal-directory", editable = "pkgs/040-capabilities/tba-capability-principal-directory" },
     { name = "tba-capability-protected-envelope", editable = "pkgs/040-capabilities/tba-capability-protected-envelope" },
     { name = "tba-capability-protected-resource-authorization", editable = "pkgs/040-capabilities/tba-capability-protected-resource-authorization" },
     { name = "tba-capability-public-key-authentication", editable = "pkgs/040-capabilities/tba-capability-public-key-authentication" },
@@ -13943,6 +14334,7 @@ requires-dist = [
     { name = "tba-capability-token-revocation", editable = "pkgs/040-capabilities/tba-capability-token-revocation" },
     { name = "tba-capability-workload-credential-brokering", editable = "pkgs/040-capabilities/tba-capability-workload-credential-brokering" },
     { name = "tba-capability-workload-identity", editable = "pkgs/040-capabilities/tba-capability-workload-identity" },
+    { name = "tba-capability-workspace-administration", editable = "pkgs/040-capabilities/tba-capability-workspace-administration" },
     { name = "tba-certification-release", editable = "pkgs/060-runtime/tba-certification-release" },
     { name = "tba-cli-identity", editable = "pkgs/060-runtime/tba-cli-identity" },
     { name = "tba-client-authorization-administration", editable = "pkgs/075-clients/tba-client-authorization-administration" },
@@ -13956,6 +14348,7 @@ requires-dist = [
     { name = "tba-codec-x509-logotype", marker = "extra == 'test'", editable = "pkgs/003-codecs/tba-codec-x509-logotype" },
     { name = "tba-concrete-acr-evaluator-basic", editable = "pkgs/010-concrete/tba-concrete-acr-evaluator-basic" },
     { name = "tba-concrete-administrator-identity", editable = "pkgs/010-concrete/tba-concrete-administrator-identity" },
+    { name = "tba-concrete-agent-identity", editable = "pkgs/010-concrete/tba-concrete-agent-identity" },
     { name = "tba-concrete-amr-evaluator-basic", editable = "pkgs/010-concrete/tba-concrete-amr-evaluator-basic" },
     { name = "tba-concrete-authority-graph", editable = "pkgs/010-concrete/tba-concrete-authority-graph" },
     { name = "tba-concrete-authorization-policy-attributes-mapping", editable = "pkgs/010-concrete/tba-concrete-authorization-policy-attributes-mapping" },
@@ -14083,6 +14476,7 @@ requires-dist = [
     { name = "tba-concrete-passwordless-credential", editable = "pkgs/010-concrete/tba-concrete-passwordless-credential" },
     { name = "tba-concrete-pkce", editable = "pkgs/010-concrete/tba-concrete-pkce" },
     { name = "tba-concrete-policy-decision-engine-default", editable = "pkgs/010-concrete/tba-concrete-policy-decision-engine-default" },
+    { name = "tba-concrete-principal-directory", editable = "pkgs/010-concrete/tba-concrete-principal-directory" },
     { name = "tba-concrete-public-subject-identifier", editable = "pkgs/010-concrete/tba-concrete-public-subject-identifier" },
     { name = "tba-concrete-sd-jwt", editable = "pkgs/010-concrete/tba-concrete-sd-jwt" },
     { name = "tba-concrete-sd-jwt-vc-credential", editable = "pkgs/010-concrete/tba-concrete-sd-jwt-vc-credential" },
@@ -14102,8 +14496,10 @@ requires-dist = [
     { name = "tba-concrete-wit", editable = "pkgs/010-concrete/tba-concrete-wit" },
     { name = "tba-concrete-wit-svid-credential", editable = "pkgs/010-concrete/tba-concrete-wit-svid-credential" },
     { name = "tba-concrete-workload-identity", editable = "pkgs/010-concrete/tba-concrete-workload-identity" },
+    { name = "tba-concrete-workspace-identity", editable = "pkgs/010-concrete/tba-concrete-workspace-identity" },
     { name = "tba-concrete-wpt", editable = "pkgs/010-concrete/tba-concrete-wpt" },
     { name = "tba-concrete-x509-svid-credential", editable = "pkgs/010-concrete/tba-concrete-x509-svid-credential" },
+    { name = "tba-contracts-agent-identity", editable = "pkgs/002-contracts/tba-contracts-agent-identity" },
     { name = "tba-contracts-attestation", editable = "pkgs/002-contracts/tba-contracts-attestation" },
     { name = "tba-contracts-authorization", editable = "pkgs/002-contracts/tba-contracts-authorization" },
     { name = "tba-contracts-claim", editable = "pkgs/002-contracts/tba-contracts-claim" },
@@ -14114,6 +14510,7 @@ requires-dist = [
     { name = "tba-contracts-identity", editable = "pkgs/002-contracts/tba-contracts-identity" },
     { name = "tba-contracts-identity-assurance", editable = "pkgs/002-contracts/tba-contracts-identity-assurance" },
     { name = "tba-contracts-identity-document", editable = "pkgs/002-contracts/tba-contracts-identity-document" },
+    { name = "tba-contracts-principal-directory", editable = "pkgs/002-contracts/tba-contracts-principal-directory" },
     { name = "tba-contracts-proof-of-possession", editable = "pkgs/002-contracts/tba-contracts-proof-of-possession" },
     { name = "tba-contracts-protected-envelope", editable = "pkgs/002-contracts/tba-contracts-protected-envelope" },
     { name = "tba-contracts-public-key-authentication", editable = "pkgs/002-contracts/tba-contracts-public-key-authentication" },
@@ -14125,6 +14522,7 @@ requires-dist = [
     { name = "tba-contracts-token", editable = "pkgs/002-contracts/tba-contracts-token" },
     { name = "tba-contracts-workload-identity", editable = "pkgs/002-contracts/tba-contracts-workload-identity" },
     { name = "tba-credentials", editable = "pkgs/070-facade/tba-credentials" },
+    { name = "tba-durability-agent-identity", editable = "pkgs/030-storage-runtime/tba-durability-agent-identity" },
     { name = "tba-durability-attestation", editable = "pkgs/030-storage-runtime/tba-durability-attestation" },
     { name = "tba-durability-audit", editable = "pkgs/030-storage-runtime/tba-durability-audit" },
     { name = "tba-durability-authority-graph", editable = "pkgs/030-storage-runtime/tba-durability-authority-graph" },
@@ -14139,7 +14537,9 @@ requires-dist = [
     { name = "tba-durability-key-material", editable = "pkgs/030-storage-runtime/tba-durability-key-material" },
     { name = "tba-durability-oauth-state", editable = "pkgs/030-storage-runtime/tba-durability-oauth-state" },
     { name = "tba-durability-oidc-state", editable = "pkgs/030-storage-runtime/tba-durability-oidc-state" },
+    { name = "tba-durability-platform-administrator", editable = "pkgs/030-storage-runtime/tba-durability-platform-administrator" },
     { name = "tba-durability-presentation", editable = "pkgs/030-storage-runtime/tba-durability-presentation" },
+    { name = "tba-durability-principal-directory", editable = "pkgs/030-storage-runtime/tba-durability-principal-directory" },
     { name = "tba-durability-replay-protection", editable = "pkgs/030-storage-runtime/tba-durability-replay-protection" },
     { name = "tba-durability-security-event", editable = "pkgs/030-storage-runtime/tba-durability-security-event" },
     { name = "tba-durability-session", editable = "pkgs/030-storage-runtime/tba-durability-session" },
@@ -14147,6 +14547,7 @@ requires-dist = [
     { name = "tba-durability-trust-federation-graph", editable = "pkgs/030-storage-runtime/tba-durability-trust-federation-graph" },
     { name = "tba-durability-webauthn", editable = "pkgs/030-storage-runtime/tba-durability-webauthn" },
     { name = "tba-durability-workload-identity", editable = "pkgs/030-storage-runtime/tba-durability-workload-identity" },
+    { name = "tba-durability-workspace-identity", editable = "pkgs/030-storage-runtime/tba-durability-workspace-identity" },
     { name = "tba-example-oauth-device-authorization-cli", marker = "extra == 'examples'", editable = "pkgs/110-examples/tba-example-oauth-device-authorization-cli" },
     { name = "tba-example-workload-credential-profiles", editable = "pkgs/110-examples/tba-example-workload-credential-profiles" },
     { name = "tba-middleware-policy-enforcement-asgi", editable = "pkgs/085-middleware/tba-middleware-policy-enforcement-asgi" },
@@ -14268,6 +14669,7 @@ requires-dist = [
     { name = "tba-provider-trust-anchor", editable = "pkgs/020-providers/tba-provider-trust-anchor" },
     { name = "tba-provider-wallet-attestation-verifier", editable = "pkgs/020-providers/tba-provider-wallet-attestation-verifier" },
     { name = "tba-router-administration-gate", editable = "pkgs/080-routers/tba-router-administration-gate" },
+    { name = "tba-router-agent-identity", editable = "pkgs/080-routers/tba-router-agent-identity" },
     { name = "tba-router-authorization-administration", editable = "pkgs/080-routers/tba-router-authorization-administration" },
     { name = "tba-router-oauth-authorization", editable = "pkgs/080-routers/tba-router-oauth-authorization" },
     { name = "tba-router-oauth-authorization-server-metadata", editable = "pkgs/080-routers/tba-router-oauth-authorization-server-metadata" },
@@ -14282,13 +14684,16 @@ requires-dist = [
     { name = "tba-router-oidc-discovery", editable = "pkgs/080-routers/tba-router-oidc-discovery" },
     { name = "tba-router-oidc-logout", editable = "pkgs/080-routers/tba-router-oidc-logout" },
     { name = "tba-router-oidc-userinfo", editable = "pkgs/080-routers/tba-router-oidc-userinfo" },
+    { name = "tba-router-platform-administrator", editable = "pkgs/080-routers/tba-router-platform-administrator" },
     { name = "tba-router-policy-decision", editable = "pkgs/080-routers/tba-router-policy-decision" },
+    { name = "tba-router-principal-directory", editable = "pkgs/080-routers/tba-router-principal-directory" },
     { name = "tba-router-relying-party-session", editable = "pkgs/080-routers/tba-router-relying-party-session" },
     { name = "tba-router-resource-validation-metadata", editable = "pkgs/080-routers/tba-router-resource-validation-metadata" },
     { name = "tba-router-session-login", editable = "pkgs/080-routers/tba-router-session-login" },
     { name = "tba-router-webauthn", editable = "pkgs/080-routers/tba-router-webauthn" },
     { name = "tba-router-wic-ca", editable = "pkgs/080-routers/tba-router-wic-ca" },
     { name = "tba-router-wit-issuance", editable = "pkgs/080-routers/tba-router-wit-issuance" },
+    { name = "tba-router-workspace-administration", editable = "pkgs/080-routers/tba-router-workspace-administration" },
     { name = "tba-router-wpt-verification", editable = "pkgs/080-routers/tba-router-wpt-verification" },
     { name = "tba-runtime-authorization-policy", editable = "pkgs/060-runtime/tba-runtime-authorization-policy" },
     { name = "tba-runtime-identity", editable = "pkgs/060-runtime/tba-runtime-identity" },
@@ -14302,6 +14707,7 @@ requires-dist = [
     { name = "tba-runtime-relying-party-session", editable = "pkgs/030-storage-runtime/tba-runtime-relying-party-session" },
     { name = "tba-server-identity", editable = "pkgs/060-runtime/tba-server-identity" },
     { name = "tba-storage-access-governance", editable = "pkgs/001-storage/tba-storage-access-governance" },
+    { name = "tba-storage-agent-identity", editable = "pkgs/001-storage/tba-storage-agent-identity" },
     { name = "tba-storage-attestation", editable = "pkgs/001-storage/tba-storage-attestation" },
     { name = "tba-storage-audit", editable = "pkgs/001-storage/tba-storage-audit" },
     { name = "tba-storage-authentication", editable = "pkgs/001-storage/tba-storage-authentication" },
@@ -14320,7 +14726,9 @@ requires-dist = [
     { name = "tba-storage-oauth", editable = "pkgs/001-storage/tba-storage-oauth" },
     { name = "tba-storage-oidc", editable = "pkgs/001-storage/tba-storage-oidc" },
     { name = "tba-storage-operator", editable = "pkgs/001-storage/tba-storage-operator" },
+    { name = "tba-storage-platform-administrator", editable = "pkgs/001-storage/tba-storage-platform-administrator" },
     { name = "tba-storage-presentation", editable = "pkgs/001-storage/tba-storage-presentation" },
+    { name = "tba-storage-principal-directory", editable = "pkgs/001-storage/tba-storage-principal-directory" },
     { name = "tba-storage-principals", editable = "pkgs/001-storage/tba-storage-principals" },
     { name = "tba-storage-release-governance", editable = "pkgs/001-storage/tba-storage-release-governance" },
     { name = "tba-storage-replay-protection", editable = "pkgs/001-storage/tba-storage-replay-protection" },

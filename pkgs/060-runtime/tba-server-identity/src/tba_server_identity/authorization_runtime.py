@@ -163,6 +163,13 @@ async def authorize_request(
                 "error_description": "the temporary password must be changed before authorization",
             },
         )
+    app_state = getattr(getattr(request, "app", None), "state", None)
+    directory_policy = getattr(app_state, "tba_directory_sign_in_policy", None)
+    if directory_policy is not None and not await directory_policy.allows(
+        client_uuid, client.tenant_id, session.user_id
+    ):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, {"error": "access_denied"})
+
     if max_age is not None:
         auth_time = session.auth_time
         if auth_time is not None and auth_time.tzinfo is None:

@@ -1,0 +1,61 @@
+"""Authorized agent-identity operations."""
+
+from uuid import UUID
+
+from tba_concrete_capability import Capability
+from tba_contracts_identity.capabilities import CapabilityDefinition, CapabilityOperation
+
+from tba_contracts_identity.scoped_identities import IdentityAuthorizer, IdentityScope, require_identity_permission, identity_name
+from tba_durability_agent_identity import AgentIdentityRepository
+
+
+class AgentIdentityCapability(Capability):
+    def __init__(self, repository: AgentIdentityRepository, authorize: IdentityAuthorizer) -> None:
+        self.repository = repository
+        self.authorize = authorize
+        super().__init__(
+            CapabilityDefinition("identity-admin.agent-identity", "1.0"),
+            operations={
+                "register": CapabilityOperation(target=self.register, delegated=True),
+                "list_agents": CapabilityOperation(target=self.list_agents, delegated=True),
+                "read_agent": CapabilityOperation(target=self.read_agent, delegated=True),
+                "suspend": CapabilityOperation(target=self.suspend, delegated=True),
+                "reinstate": CapabilityOperation(target=self.reinstate, delegated=True),
+                "revoke": CapabilityOperation(target=self.revoke, delegated=True),
+                "bind_workload": CapabilityOperation(target=self.bind_workload, delegated=True),
+                "unbind_workload": CapabilityOperation(target=self.unbind_workload, delegated=True),
+            },
+        )
+
+    async def register(self, actor_id: str, workspace_id: UUID, name: str):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.register", IdentityScope("workspace", str(workspace_id)))
+        name = identity_name(name)
+        return await self.repository.register(workspace_id, name)
+
+    async def list_agents(self, actor_id: str, workspace_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.read", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.list_agents(workspace_id)
+
+    async def read_agent(self, actor_id: str, workspace_id: UUID, agent_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.read", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.read_agent(workspace_id, agent_id)
+
+    async def suspend(self, actor_id: str, workspace_id: UUID, agent_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.suspend", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.set_status(workspace_id, agent_id, "suspended")
+
+    async def reinstate(self, actor_id: str, workspace_id: UUID, agent_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.reinstate", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.set_status(workspace_id, agent_id, "active")
+
+    async def revoke(self, actor_id: str, workspace_id: UUID, agent_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.revoke", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.set_status(workspace_id, agent_id, "revoked")
+
+    async def bind_workload(self, actor_id: str, workspace_id: UUID, agent_id: UUID, workload_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.bind", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.bind_workload(workspace_id, agent_id, workload_id)
+
+    async def unbind_workload(self, actor_id: str, workspace_id: UUID, agent_id: UUID, workload_id: UUID):
+        await require_identity_permission(self.authorize, actor_id, "workspace.agents.bind", IdentityScope("workspace", str(workspace_id)))
+        return await self.repository.unbind_workload(workspace_id, agent_id, workload_id)

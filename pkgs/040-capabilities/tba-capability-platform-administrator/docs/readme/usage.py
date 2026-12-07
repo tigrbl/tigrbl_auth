@@ -1,0 +1,3 @@
+from tba_capability_platform_administrator import PlatformAdministratorCapability
+
+assert PlatformAdministratorCapability is not None

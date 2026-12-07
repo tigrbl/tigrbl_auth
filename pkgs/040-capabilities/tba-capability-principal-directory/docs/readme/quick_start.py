@@ -1,0 +1,3 @@
+from tba_capability_principal_directory import PrincipalDirectoryCapability
+
+print(PrincipalDirectoryCapability.__class__.__name__)

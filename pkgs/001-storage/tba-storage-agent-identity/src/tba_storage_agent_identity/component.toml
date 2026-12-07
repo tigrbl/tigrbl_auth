@@ -1,0 +1,38 @@
+manifest_version = "1.0.0"
+
+[component]
+id = "tigrbl.identity.storage.agent-identity"
+distribution = "tba-storage-agent-identity"
+import_root = "tba_storage_agent_identity"
+
+[schema]
+contract = "1.0.0"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda83"
+migrations_package = "tba_storage_agent_identity.migrations.versions"
+
+[[schema.objects]]
+id = "tigrbl.identity.storage.agent-identity:table:agent_identities"
+kind = "table"
+physical_name = "authn.agent_identities"
+model = "tba_storage_agent_identity.tables:AgentIdentityRecord"
+
+[[schema.objects]]
+id = "tigrbl.identity.storage.agent-identity:table:agent_workload_bindings"
+kind = "table"
+physical_name = "authn.agent_workload_bindings"
+model = "tba_storage_agent_identity.tables:AgentWorkloadBindingRecord"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.tenancy"
+contract = "==1.0.0"
+minimum_revision = "8aa5aeda-7744-499b-923e-eb31104fda84"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.principals"
+contract = "==1.0.0"
+minimum_revision = "44ff280d-bf80-54b1-9bb2-c796f258bd4d"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.workload-identity"
+contract = "==1.0.0"
+minimum_revision = "0bcee998-b0a3-5ba2-b04c-d049cad65127"

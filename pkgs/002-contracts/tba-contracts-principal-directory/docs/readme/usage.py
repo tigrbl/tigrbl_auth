@@ -1,0 +1,3 @@
+from tba_contracts_principal_directory import DirectoryIdentityContract
+
+assert DirectoryIdentityContract is not None

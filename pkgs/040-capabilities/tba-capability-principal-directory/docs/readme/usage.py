@@ -1,0 +1,3 @@
+from tba_capability_principal_directory import PrincipalDirectoryCapability
+
+assert PrincipalDirectoryCapability is not None
