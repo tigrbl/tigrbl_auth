@@ -17,5 +17,6 @@
   "tba-storage-oidc",
   "tba-storage-operator",
   "tba-storage-presentation",
-  "tba-storage-release-governance"
+  "tba-storage-release-governance",
+  "tba-storage-replay-protection"
 ]
