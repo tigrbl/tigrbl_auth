@@ -12,5 +12,6 @@
   "tba-storage-delegation",
   "tba-storage-did",
   "tba-storage-digital-credential",
-  "tba-storage-gnap"
+  "tba-storage-gnap",
+  "tba-storage-key-material"
 ]
