@@ -1,4 +1,5 @@
 [
   "tba-storage-tenancy",
-  "tba-storage-workload-identity"
+  "tba-storage-workload-identity",
+  "tba-storage-access-governance"
 ]
