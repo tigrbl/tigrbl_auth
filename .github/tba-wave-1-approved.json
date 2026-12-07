@@ -7,5 +7,6 @@
   "tba-storage-authority-graph",
   "tba-storage-authorization-policy",
   "tba-storage-certificate",
-  "tba-storage-claims"
+  "tba-storage-claims",
+  "tba-storage-consent"
 ]
