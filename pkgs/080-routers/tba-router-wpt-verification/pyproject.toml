@@ -3,7 +3,7 @@ name = "tba-router-wpt-verification"
 version = "0.4.0.dev3"
 description = "Authenticated remote WIT/WPT verification for a configured recipient."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 dependencies = ["tigrbl==0.4.6.dev4", "pydantic>=2,<3", "tba-concrete-jwt==0.4.0.dev3", "tba-profile-workload-proof-wimse-wpt==0.4.0.dev5"]
 license-files = ["LICENSE", "NOTICE"]
@@ -13,7 +13,6 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Development Status :: 3 - Alpha",
     "Typing :: Typed",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

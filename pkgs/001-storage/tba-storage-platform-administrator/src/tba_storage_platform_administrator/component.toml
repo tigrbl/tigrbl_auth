@@ -1,0 +1,22 @@
+manifest_version = "1.0.0"
+
+[component]
+id = "tigrbl.identity.storage.platform-administrator"
+distribution = "tba-storage-platform-administrator"
+import_root = "tba_storage_platform_administrator"
+
+[schema]
+contract = "1.0.0"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda81"
+migrations_package = "tba_storage_platform_administrator.migrations.versions"
+
+[[schema.objects]]
+id = "tigrbl.identity.storage.platform-administrator:table:platform_administrator_identities"
+kind = "table"
+physical_name = "authn.platform_administrator_identities"
+model = "tba_storage_platform_administrator.tables:PlatformAdministratorEnrollment"
+
+[[schema.requires]]
+component = "tigrbl.identity.storage.principals"
+contract = "==1.0.0"
+minimum_revision = "44ff280d-bf80-54b1-9bb2-c796f258bd4d"

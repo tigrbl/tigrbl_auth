@@ -282,7 +282,7 @@ def main() -> int:
         lines.append('')
     lines.extend(['## Remaining non-RFC / package-level blockers', ''])
     lines.extend([
-        '- supported runner-profile certification evidence is still missing for the retained Python 3.10 / 3.11 / 3.12 / 3.13 / 3.14 matrix',
+        '- supported runner-profile certification evidence is still missing for the retained Python 3.11 / 3.12 / 3.13 / 3.14 matrix',
         '- supported certification-lane evidence is still incomplete across all required interpreters',
         '- PostgreSQL migration portability proof is still missing',
         '- Tier 3 rebuild-from-validated-runs and Tier 4 external peer bundles are still incomplete',

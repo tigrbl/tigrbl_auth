@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 
 from tba_primitives_identity.orm import (
+    Boolean,
     Bootstrappable,
     F,
     IO,
@@ -22,6 +23,8 @@ from tba_primitives_identity.orm import (
 
 class Tenant(TenantBase, Bootstrappable):
     __table_args__ = ({"extend_existing": True, "schema": "authn"},)
+
+    is_active: Mapped[bool] = acol(storage=S(Boolean, nullable=False, default=True))
 
     name: Mapped[str] = acol(
         spec=ColumnSpec(

@@ -9,12 +9,19 @@ from dataclasses import replace
 from sqlalchemy import inspect
 
 from tba_storage_core.components import load_full_composition
-from tigrbl_migrations import MigrationLedger
+from tigrbl_migrations import MigrationLedger, StorageComposition
 
 revision = "0038_adopt_component_ownership"
 down_revision = "0039_normalized_platform_iam"
 branch_labels = None
 depends_on = None
+
+_COMPONENTS_AFTER_ADOPTION = frozenset({
+    "tigrbl.identity.storage.agent-identity",
+    "tigrbl.identity.storage.platform-administrator",
+    "tigrbl.identity.storage.principal-directory",
+})
+_TENANCY_ADOPTION_REVISION = "69854e73-52d3-53ec-9542-6737159e42d6"
 
 
 def _verify_owned_tables(conn, composition) -> None:
@@ -33,6 +40,8 @@ def _verify_owned_tables(conn, composition) -> None:
             model = getattr(importlib.import_module(module_name), attribute)
             expected = {column.name for column in model.__table__.columns}
             actual = {column["name"] for column in inspector.get_columns(table_name, schema=schema)}
+            if owned.physical_name == "authn.tenants" and "is_active" not in actual:
+                expected.discard("is_active")
             if expected != actual:
                 raise RuntimeError(
                     f"cannot adopt structurally different table {owned.physical_name}: "
@@ -42,13 +51,17 @@ def _verify_owned_tables(conn, composition) -> None:
 
 def upgrade(conn) -> None:
     composition, migrations = load_full_composition()
-    _verify_owned_tables(conn, composition)
+    historical = StorageComposition.from_manifests(*(
+        manifest for manifest in composition.manifests
+        if manifest.component_id not in _COMPONENTS_AFTER_ADOPTION
+    ))
+    _verify_owned_tables(conn, historical)
     by_revision = {migration.revision: migration for migration in migrations}
     ledger = MigrationLedger(conn)
     ledger.bootstrap()
     execution_id = ledger.acquire_lock()
     try:
-        for manifest in composition.manifests:
+        for manifest in historical.manifests:
             artifact_version = importlib.metadata.version(manifest.distribution)
             if manifest.component_id == "tigrbl.identity.storage.authentication":
                 # Adoption stamps the schema that the monolith actually created.
@@ -56,6 +69,8 @@ def upgrade(conn) -> None:
                 manifest = replace(
                     manifest, migration_head="79c73e01-df92-5166-844d-b2e96bcae30b"
                 )
+            if manifest.component_id == "tigrbl.identity.storage.tenancy":
+                manifest = replace(manifest, migration_head=_TENANCY_ADOPTION_REVISION)
             migration = by_revision[manifest.migration_head]
             ledger.record_migration(
                 migration,

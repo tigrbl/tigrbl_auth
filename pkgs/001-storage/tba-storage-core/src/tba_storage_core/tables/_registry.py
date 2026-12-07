@@ -35,7 +35,17 @@ from tba_storage_operator.tables import OperatorMetadata, OperatorRecord, Operat
 from tba_storage_oauth.tables.client import _CLIENT_ID_RE
 from tba_storage_delegation.tables.delegation_grant import DelegationGrantRecord
 
+from tba_storage_platform_administrator.tables import PlatformAdministratorEnrollment
+from tba_storage_principal_directory.tables import PrincipalDirectoryRecord, DirectoryMembershipRecord, DirectoryClientBinding
+from tba_storage_agent_identity.tables import AgentIdentityRecord, AgentWorkloadBindingRecord
+
 _TABLE_MODELS = (
+    PlatformAdministratorEnrollment,
+    PrincipalDirectoryRecord,
+    DirectoryMembershipRecord,
+    DirectoryClientBinding,
+    AgentIdentityRecord,
+    AgentWorkloadBindingRecord,
     Realm,
     Tenant,
     User,

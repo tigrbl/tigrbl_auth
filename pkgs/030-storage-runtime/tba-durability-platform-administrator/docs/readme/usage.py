@@ -1,0 +1,3 @@
+from tba_durability_platform_administrator import PlatformAdministratorRepository
+
+assert PlatformAdministratorRepository is not None

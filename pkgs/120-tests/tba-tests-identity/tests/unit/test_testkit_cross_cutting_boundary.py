@@ -95,7 +95,7 @@ def test_testkit_t1_seeded_fixtures_vectors_and_package_matrix() -> None:
         "scope",
         "state",
     )
-    assert {cell.python_version for cell in cells} == {"3.10", "3.11", "3.12", "3.13", "3.14"}
+    assert {cell.python_version for cell in cells} == {"3.11", "3.12", "3.13", "3.14"}
     assert all(cell.cross_cutting for cell in cells)
     assert all(cell.status is MatrixCellStatus.PLANNED for cell in cells)
 

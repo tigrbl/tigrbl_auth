@@ -189,6 +189,10 @@ CAPABILITY_PURPOSES = {
     "tba-capability-service-key-authentication": (
         "coordinate service-key verification with durable credential operations"
     ),
+    "tba-capability-platform-administrator": "authorize scoped human administrator enrollment and revocation independently from product grants",
+    "tba-capability-agent-identity": "authorize agent lifecycle and coordinate principals, workspace scope and workload bindings",
+    "tba-capability-principal-directory": "authorize directory lifecycle, principal enrollment and client binding operations",
+    "tba-capability-workspace-administration": "authorize workspace lifecycle over the canonical tenant record",
     "tba-capability-tenant-administration": (
         "coordinate tenant lifecycle administration"
     ),

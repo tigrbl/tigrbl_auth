@@ -1,0 +1,3 @@
+from tba_router_agent_identity import build_agent_identity_router
+
+assert build_agent_identity_router is not None

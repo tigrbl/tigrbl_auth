@@ -76,7 +76,6 @@ def test_identity_testkit_package_matrix_cells_cover_supported_versions() -> Non
     )
 
     assert {cell.python_version for cell in cells} == {
-        "3.10",
         "3.11",
         "3.12",
         "3.13",

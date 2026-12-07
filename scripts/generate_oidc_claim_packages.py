@@ -80,7 +80,7 @@ def main() -> None:
         source = package / "src" / module
         source.mkdir(parents=True, exist_ok=True)
         (package / "pyproject.toml").write_text(
-            f'''[project]\nname="{distribution}"\nversion="0.4.0.dev2"\nrequires-python=">=3.10,<3.15"\ndependencies=["tba-primitives-identity==0.4.0.dev2","tba-bases-identity-claims==0.4.0.dev2"]\n[build-system]\nrequires=["poetry-core>=1.0.0"]\nbuild-backend="poetry.core.masonry.api"\n[tool.poetry]\npackages=[{{include="{module}",from="src"}}]\n''',
+            f'''[project]\nname="{distribution}"\nversion="0.4.0.dev2"\nrequires-python=">=3.11,<3.15"\ndependencies=["tba-primitives-identity==0.4.0.dev2","tba-bases-identity-claims==0.4.0.dev2"]\n[build-system]\nrequires=["poetry-core>=1.0.0"]\nbuild-backend="poetry.core.masonry.api"\n[tool.poetry]\npackages=[{{include="{module}",from="src"}}]\n''',
             encoding="utf-8",
         )
         (source / "__init__.py").write_text(

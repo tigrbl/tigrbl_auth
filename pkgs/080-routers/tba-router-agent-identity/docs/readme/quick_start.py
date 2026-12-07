@@ -1,0 +1,3 @@
+from tba_router_agent_identity import build_agent_identity_router
+
+print(build_agent_identity_router.__class__.__name__)

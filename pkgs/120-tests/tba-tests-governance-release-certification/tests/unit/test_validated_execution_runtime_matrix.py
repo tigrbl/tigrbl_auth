@@ -54,8 +54,8 @@ def test_runtime_matrix_requires_smoke_surface_and_serve_evidence_for_runner_pro
     (repo_root / "docs" / "compliance").mkdir(parents=True, exist_ok=True)
 
     _write_json(
-        validated_root / "runtime-base-py310.json",
-        _runtime_manifest("base", "3.10"),
+        validated_root / "runtime-base-py311.json",
+        _runtime_manifest("base", "3.11"),
     )
     _write_json(
         validated_root / "runtime-sqlite-uvicorn-py311.json",
@@ -65,7 +65,7 @@ def test_runtime_matrix_requires_smoke_surface_and_serve_evidence_for_runner_pro
     payload = load_validated_execution_status(repo_root)
 
     assert payload["validated_artifact_count"] == 2
-    assert "base@py3.10" in payload["runtime_matrix_passed"]
+    assert "base@py3.11" in payload["runtime_matrix_passed"]
     assert "sqlite-uvicorn@py3.11" in payload["runtime_matrix_missing"]
     assert payload["runtime_matrix_passed_count"] == 1
     assert (repo_root / "docs" / "compliance" / "validated_execution_report.json").exists()

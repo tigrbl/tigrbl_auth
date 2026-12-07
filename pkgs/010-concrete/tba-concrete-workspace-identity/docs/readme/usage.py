@@ -1,0 +1,3 @@
+from tba_concrete_workspace_identity import WorkspaceIdentity
+
+assert WorkspaceIdentity is not None

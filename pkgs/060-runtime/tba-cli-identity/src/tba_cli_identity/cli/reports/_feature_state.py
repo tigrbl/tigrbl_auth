@@ -376,7 +376,7 @@ def generate_state_reports(repo_root: Path) -> dict[str, Any]:
 
 
 
-EXPECTED_PYTHON_VERSIONS = ["3.10", "3.11", "3.12"]
+EXPECTED_PYTHON_VERSIONS = ["3.11", "3.12"]
 EXPECTED_TIGRCORN_PYTHON_VERSIONS = ["3.11", "3.12"]
 EXPECTED_RUNTIME_VALIDATION_MATRIX = {
     "base": EXPECTED_PYTHON_VERSIONS,

@@ -33,20 +33,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python-version: '3.10'
-            toxenv: py310-base
           - python-version: '3.11'
             toxenv: py311-base
           - python-version: '3.12'
             toxenv: py312-base
-          - python-version: '3.10'
-            toxenv: py310-sqlite-uvicorn
           - python-version: '3.11'
             toxenv: py311-sqlite-uvicorn
           - python-version: '3.12'
             toxenv: py312-sqlite-uvicorn
-          - python-version: '3.10'
-            toxenv: py310-postgres-hypercorn
           - python-version: '3.11'
             toxenv: py311-postgres-hypercorn
           - python-version: '3.12'
@@ -55,8 +49,6 @@ jobs:
             toxenv: py311-tigrcorn
           - python-version: '3.12'
             toxenv: py312-tigrcorn
-          - python-version: '3.10'
-            toxenv: py310-devtest
           - python-version: '3.11'
             toxenv: py311-devtest
           - python-version: '3.12'
@@ -129,32 +121,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python-version: '3.10'
-            toxenv: py310-test-core
           - python-version: '3.11'
             toxenv: py311-test-core
           - python-version: '3.12'
             toxenv: py312-test-core
-          - python-version: '3.10'
-            toxenv: py310-test-integration
           - python-version: '3.11'
             toxenv: py311-test-integration
           - python-version: '3.12'
             toxenv: py312-test-integration
-          - python-version: '3.10'
-            toxenv: py310-test-conformance
           - python-version: '3.11'
             toxenv: py311-test-conformance
           - python-version: '3.12'
             toxenv: py312-test-conformance
-          - python-version: '3.10'
-            toxenv: py310-test-security-negative
           - python-version: '3.11'
             toxenv: py311-test-security-negative
           - python-version: '3.12'
             toxenv: py312-test-security-negative
-          - python-version: '3.10'
-            toxenv: py310-test-interop
           - python-version: '3.11'
             toxenv: py311-test-interop
           - python-version: '3.12'

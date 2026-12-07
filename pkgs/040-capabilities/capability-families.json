@@ -103,6 +103,40 @@
       "compatibility_aggregator": false,
       "dependencies": {
         "capabilities": [],
+        "durability": [
+          "tba-durability-agent-identity"
+        ],
+        "providers": []
+      },
+      "families": [
+        "identity-admin"
+      ],
+      "implementations": [
+        {
+          "capability_id": "identity-admin.agent-identity",
+          "class": "AgentIdentityCapability",
+          "operations": [
+            "bind_workload",
+            "list_agents",
+            "read_agent",
+            "register",
+            "reinstate",
+            "revoke",
+            "suspend",
+            "unbind_workload"
+          ],
+          "source": "pkgs/040-capabilities/tba-capability-agent-identity/src/tba_capability_agent_identity/__init__.py",
+          "version": "1.0"
+        }
+      ],
+      "package": "tba-capability-agent-identity",
+      "protocol_packages": [],
+      "purpose": "authorize agent lifecycle and coordinate principals, workspace scope and workload bindings"
+    },
+    {
+      "compatibility_aggregator": false,
+      "dependencies": {
+        "capabilities": [],
         "durability": [],
         "providers": [
           "tba-provider-authenticator-api-key-local"
@@ -594,6 +628,38 @@
       "dependencies": {
         "capabilities": [],
         "durability": [
+          "tba-durability-platform-administrator"
+        ],
+        "providers": []
+      },
+      "families": [
+        "identity-admin"
+      ],
+      "implementations": [
+        {
+          "capability_id": "identity-admin.platform-administrator",
+          "class": "PlatformAdministratorCapability",
+          "operations": [
+            "enroll",
+            "list_administrators",
+            "read_administrator",
+            "reinstate",
+            "revoke",
+            "suspend"
+          ],
+          "source": "pkgs/040-capabilities/tba-capability-platform-administrator/src/tba_capability_platform_administrator/__init__.py",
+          "version": "1.0"
+        }
+      ],
+      "package": "tba-capability-platform-administrator",
+      "protocol_packages": [],
+      "purpose": "authorize scoped human administrator enrollment and revocation independently from product grants"
+    },
+    {
+      "compatibility_aggregator": false,
+      "dependencies": {
+        "capabilities": [],
+        "durability": [
           "tba-durability-authorization-policy",
           "tba-provider-policy-administration-memory"
         ],
@@ -703,6 +769,45 @@
       "package": "tba-capability-possession-proof",
       "protocol_packages": [],
       "purpose": "coordinate proof verification with replay acceptance and holder-binding evaluation"
+    },
+    {
+      "compatibility_aggregator": false,
+      "dependencies": {
+        "capabilities": [],
+        "durability": [
+          "tba-durability-principal-directory"
+        ],
+        "providers": []
+      },
+      "families": [
+        "identity-admin"
+      ],
+      "implementations": [
+        {
+          "capability_id": "identity-admin.principal-directory",
+          "class": "PrincipalDirectoryCapability",
+          "operations": [
+            "archive_directory",
+            "bind_client",
+            "create_directory",
+            "enroll",
+            "list_directories",
+            "list_memberships",
+            "read_directory",
+            "read_membership",
+            "reinstate_membership",
+            "rename_directory",
+            "revoke_membership",
+            "suspend_membership",
+            "unbind_client"
+          ],
+          "source": "pkgs/040-capabilities/tba-capability-principal-directory/src/tba_capability_principal_directory/__init__.py",
+          "version": "1.0"
+        }
+      ],
+      "package": "tba-capability-principal-directory",
+      "protocol_packages": [],
+      "purpose": "authorize directory lifecycle, principal enrollment and client binding operations"
     },
     {
       "compatibility_aggregator": false,
@@ -1134,6 +1239,37 @@
       "package": "tba-capability-workload-identity",
       "protocol_packages": [],
       "purpose": "coordinate workload credential retrieval and identity verification"
+    },
+    {
+      "compatibility_aggregator": false,
+      "dependencies": {
+        "capabilities": [],
+        "durability": [
+          "tba-durability-workspace-identity"
+        ],
+        "providers": []
+      },
+      "families": [
+        "identity-admin"
+      ],
+      "implementations": [
+        {
+          "capability_id": "identity-admin.workspaces",
+          "class": "WorkspaceAdministrationCapability",
+          "operations": [
+            "create_workspace",
+            "list_workspaces",
+            "read_workspace",
+            "retire_workspace",
+            "update_workspace"
+          ],
+          "source": "pkgs/040-capabilities/tba-capability-workspace-administration/src/tba_capability_workspace_administration/__init__.py",
+          "version": "1.0"
+        }
+      ],
+      "package": "tba-capability-workspace-administration",
+      "protocol_packages": [],
+      "purpose": "authorize workspace lifecycle over the canonical tenant record"
     }
   ],
   "schema_version": 1

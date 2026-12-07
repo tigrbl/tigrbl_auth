@@ -14,6 +14,7 @@ from tba_primitives_identity.credential_digests import credential_digest
 from tba_storage_authentication.tables import CredentialApiKey, CredentialServiceKey
 from tba_storage_core.components import COMPONENT_IMPORT_ROOTS, load_full_composition
 from tba_storage_core.tables import TABLE_MODELS as COMPATIBILITY_MODELS
+from tba_storage_tenancy.tables import Tenant
 from tigrbl_migrations import DeploymentLock, MigrationLedger, MigrationOrchestrator
 
 
@@ -58,13 +59,13 @@ def _schema_signature(connection):
 def test_all_tables_have_one_component_identity_and_one_object_identity() -> None:
     composition, migrations, models = _model_inventory()
     objects = [owned for manifest in composition.manifests for owned in manifest.objects]
-    assert len(composition.manifests) == 30
-    assert len(migrations) == 32
-    assert len(models) == 161
-    assert len(COMPATIBILITY_MODELS) == 161
+    assert len(composition.manifests) == 33
+    assert len(migrations) == 36
+    assert len(models) == 167
+    assert len(COMPATIBILITY_MODELS) == 167
     assert {id(model) for model in models} == {id(model) for model in COMPATIBILITY_MODELS}
-    assert len({owned.id for owned in objects}) == 161
-    assert len({owned.physical_name for owned in objects}) == 161
+    assert len({owned.id for owned in objects}) == 167
+    assert len({owned.physical_name for owned in objects}) == 167
     assert {owned.physical_name for owned in objects} == {
         model.__table__.fullname for model in models
     }
@@ -106,13 +107,13 @@ def test_fresh_component_install_is_repeatable_and_records_ownership() -> None:
         orchestrator = MigrationOrchestrator(composition, migrations, ledger, versions)
         first = orchestrator.apply(acknowledge_forward_only=True)
         second = orchestrator.apply()
-        assert len(first.ordered) == 32
+        assert len(first.ordered) == 36
         assert not second.ordered
-        assert len(_schema_signature(connection)) == 161
+        assert len(_schema_signature(connection)) == 167
         ownership = connection.exec_driver_sql(
             "SELECT COUNT(*) FROM tigrbl_schema_ownership WHERE ownership_state = 'active'"
         ).scalar_one()
-        assert ownership == 161
+        assert ownership == 167
     finally:
         connection.close()
         engine.dispose()
@@ -139,7 +140,16 @@ def test_frozen_monolith_upgrade_matches_fresh_component_schema() -> None:
         ]
         for module in sorted(modules, key=lambda value: value.revision):
             module.upgrade(legacy)
-        assert _schema_signature(legacy) == _schema_signature(fresh)
+        legacy_signature = _schema_signature(legacy)
+        fresh_signature = _schema_signature(fresh)
+        assert {
+            name: columns for name, columns in fresh_signature.items() if name in legacy_signature
+        } == legacy_signature
+        assert fresh_signature.keys() - legacy_signature.keys() == {
+            "authn.agent_identities", "authn.agent_workload_bindings",
+            "authn.directory_client_bindings", "authn.directory_memberships",
+            "authn.platform_administrator_identities", "authn.principal_directories",
+        }
     finally:
         fresh.close()
         legacy.close()
@@ -165,6 +175,11 @@ def test_legacy_adoption_preserves_data_and_claims_every_object(monkeypatch) -> 
             "INSERT INTO operator_metadata (key, value_json, updated_at) VALUES (?, ?, ?)",
             ("cutover-proof", '{"preserved":true}', "2026-08-05T00:00:00+00:00"),
         )
+        tenant_id = uuid4()
+        connection.execute(Tenant.__table__.insert().values(
+            id=tenant_id, slug="adopted", name="Adopted", email="owner@example.test",
+        ))
+        connection.exec_driver_sql("ALTER TABLE authn.tenants DROP COLUMN is_active")
         api_id, service_id = uuid4(), uuid4()
         api = CredentialApiKey.__table__
         service = CredentialServiceKey.__table__
@@ -192,6 +207,10 @@ def test_legacy_adoption_preserves_data_and_claims_every_object(monkeypatch) -> 
         orchestrator = MigrationOrchestrator(composition, migrations, MigrationLedger(connection), versions)
         assert len(orchestrator.plan().forward_only) == 1
         orchestrator.apply(acknowledge_forward_only=True)
+        tenants = Tenant.__table__
+        assert connection.execute(
+            tenants.select().with_only_columns(tenants.c.is_active).where(tenants.c.id == tenant_id)
+        ).scalar_one() is True
         for table, row_id in ((api, api_id), (service, service_id)):
             stored = connection.execute(
                 table.select().with_only_columns(table.c.digest).where(table.c.id == row_id)
@@ -220,7 +239,16 @@ def test_checked_in_deployment_lock_matches_every_manifest_digest() -> None:
         lock = DeploymentLock.from_toml(path)
     lock.verify(
         composition,
-        artifact_versions={manifest.component_id: "0.4.0.dev2" for manifest in composition.manifests},
+        artifact_versions={
+            manifest.component_id: (
+                "0.1.0.dev1" if manifest.component_id in {
+                    "tigrbl.identity.storage.agent-identity",
+                    "tigrbl.identity.storage.platform-administrator",
+                    "tigrbl.identity.storage.principal-directory",
+                } else "0.4.0.dev3" if manifest.component_id == "tigrbl.identity.storage.tenancy" else "0.4.0.dev2"
+            )
+            for manifest in composition.manifests
+        },
     )
 
 

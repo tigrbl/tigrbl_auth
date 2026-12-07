@@ -116,12 +116,12 @@ def test_runtime_profile_report_can_be_rebuilt_from_validated_run_manifests(tmp_
     validated_root = repo_root / "dist" / "validated-runs"
     _write_json(repo_root / "dist" / "validated-runs" / "collected-artifact-downloads.json", {"passed": True, "artifact_count": 2})
     _write_json(
-        validated_root / "runtime-base-py310.json",
-        _runtime_manifest("base", "3.10"),
+        validated_root / "runtime-base-py311.json",
+        _runtime_manifest("base", "3.11"),
     )
     _write_json(
-        validated_root / "runtime-sqlite-uvicorn-py310.json",
-        _runtime_manifest("sqlite-uvicorn", "3.10", runner="uvicorn"),
+        validated_root / "runtime-sqlite-uvicorn-py311.json",
+        _runtime_manifest("sqlite-uvicorn", "3.11", runner="uvicorn"),
     )
 
     payload = write_runtime_profile_report(
@@ -132,7 +132,7 @@ def test_runtime_profile_report_can_be_rebuilt_from_validated_run_manifests(tmp_
 
     assert payload["report_mode"] == "validated-runs"
     assert payload["summary"]["source_mode"] == "validated-runs"
-    assert payload["summary"]["required_runtime_cell_count"] == 14
+    assert payload["summary"]["required_runtime_cell_count"] == 10
     assert payload["summary"]["validated_runtime_cell_count"] == 2
     assert payload["summary"]["validated_runtime_cell_passed_count"] == 2
     assert payload["validated_artifact_source"] == "dist/validated-runs/collected-artifact-downloads.json"

@@ -1,0 +1,3 @@
+from tba_durability_principal_directory import PrincipalDirectoryRepository
+
+print(PrincipalDirectoryRepository.__class__.__name__)

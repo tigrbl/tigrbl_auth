@@ -1,0 +1,3 @@
+from tba_concrete_workspace_identity import WorkspaceIdentity
+
+print(WorkspaceIdentity.__class__.__name__)
