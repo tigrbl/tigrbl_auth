@@ -3,7 +3,7 @@ name = "tba-cli-identity"
 version = "0.4.0.dev3"
 description = "Dedicated command-line package for TBA identity operator workflows, governance checks, evidence, and release gates."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 keywords = [
     "tigrbl",
@@ -22,7 +22,6 @@ classifiers = [
     "Typing :: Typed",
     "Topic :: Security",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

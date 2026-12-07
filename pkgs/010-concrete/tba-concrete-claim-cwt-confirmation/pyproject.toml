@@ -4,9 +4,8 @@ version = "0.4.0.dev3"
 license = "Apache-2.0"
 readme = "README.md"
 description = "Standalone RFC 8747 CWT cnf claim implementation."
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

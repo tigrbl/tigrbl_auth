@@ -2,14 +2,13 @@ from __future__ import annotations
 
 from typing import Any
 
-SUPPORTED_PYTHON_VERSIONS = ("3.10", "3.11", "3.12")
+SUPPORTED_PYTHON_VERSIONS = ("3.11", "3.12")
 _SUPPORTED_PYTHON_TAGS = tuple(version.replace(".", "") for version in SUPPORTED_PYTHON_VERSIONS)
-_TIGRCORN_PYTHON_TAGS = tuple(version.replace(".", "") for version in SUPPORTED_PYTHON_VERSIONS if version != "3.10")
 RUNTIME_MATRIX_ENVS = (
     *(f"py{tag}-base" for tag in _SUPPORTED_PYTHON_TAGS),
     *(f"py{tag}-sqlite-uvicorn" for tag in _SUPPORTED_PYTHON_TAGS),
     *(f"py{tag}-postgres-hypercorn" for tag in _SUPPORTED_PYTHON_TAGS),
-    *(f"py{tag}-tigrcorn" for tag in _TIGRCORN_PYTHON_TAGS),
+    *(f"py{tag}-tigrcorn" for tag in _SUPPORTED_PYTHON_TAGS),
     *(f"py{tag}-devtest" for tag in _SUPPORTED_PYTHON_TAGS),
 )
 TEST_LANE_ENVS = tuple(
@@ -108,16 +107,16 @@ RELEASE_WORKFLOW_EXTRA_ENVS = {"py311-migration-portability", "py311-final-certi
 
 TOX_PROFILE_SECTION_EXPECTATIONS = {
     "[testenv]": "base",
-    "[testenv:py{310,311,312}-sqlite-uvicorn]": "sqlite-uvicorn",
-    "[testenv:py{310,311,312}-postgres-hypercorn]": "postgres-hypercorn",
+    "[testenv:py{311,312}-sqlite-uvicorn]": "sqlite-uvicorn",
+    "[testenv:py{311,312}-postgres-hypercorn]": "postgres-hypercorn",
     "[testenv:py{311,312}-tigrcorn]": "tigrcorn",
-    "[testenv:py{310,311,312}-devtest]": "devtest",
+    "[testenv:py{311,312}-devtest]": "devtest",
     "[testenv:py311-gates]": "release-gates",
-    "[testenv:py{310,311,312}-test-core]": "test-core",
-    "[testenv:py{310,311,312}-test-integration]": "test-integration",
-    "[testenv:py{310,311,312}-test-conformance]": "test-conformance",
-    "[testenv:py{310,311,312}-test-security-negative]": "test-security-negative",
-    "[testenv:py{310,311,312}-test-interop]": "test-interop",
+    "[testenv:py{311,312}-test-core]": "test-core",
+    "[testenv:py{311,312}-test-integration]": "test-integration",
+    "[testenv:py{311,312}-test-conformance]": "test-conformance",
+    "[testenv:py{311,312}-test-security-negative]": "test-security-negative",
+    "[testenv:py{311,312}-test-interop]": "test-interop",
     "[testenv:py311-test-extension]": "test-extension",
     "[testenv:py311-migration-portability]": "migration-portability",
     "[testenv:py311-final-certification]": "final-certification",

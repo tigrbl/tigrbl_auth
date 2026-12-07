@@ -183,10 +183,10 @@ def test_monorepo_release_builds_package_python_test_matrix() -> None:
         cell["python_version"]
         for cell in matrix
         if cell["name"] == "tba-provider-authorization-resource-server-verifier"
-    } == {"3.10", "3.11", "3.12", "3.13", "3.14"}
+    } == {"3.11", "3.12", "3.13", "3.14"}
     testkit_name = "tba-tests-identity"
     testkit_cells = [cell for cell in matrix if cell["name"] == testkit_name]
-    assert len(testkit_cells) == 3
+    assert len(testkit_cells) == 2
     assert all(cell["cross_cutting"] == "true" for cell in testkit_cells)
     assert all("pkgs/120-tests/tba-tests-identity/tests" in cell["package_test_paths"] for cell in testkit_cells)
     assert all("tests/integration" not in cell["package_test_paths"] for cell in testkit_cells)

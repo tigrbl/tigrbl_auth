@@ -3,9 +3,8 @@ name = "tba-provider-secret-hashing-pbkdf2"
 version = "0.1.0"
 description = "PBKDF2-SHA256 shared-secret hashing and verification for encoded legacy records."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

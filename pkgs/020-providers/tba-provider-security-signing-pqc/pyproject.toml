@@ -3,7 +3,7 @@ name = "tba-provider-security-signing-pqc"
 version = "0.1.1.dev1"
 description = "Concrete PQC signing provider for Tigrbl security trust domains."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 keywords = ["tigrbl", "security", "pqc", "signing", "provider", "trust-domain"]
@@ -12,7 +12,6 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Typing :: Typed",
     "Topic :: Security",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

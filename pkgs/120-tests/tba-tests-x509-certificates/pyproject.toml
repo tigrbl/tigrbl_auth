@@ -5,7 +5,7 @@ keywords = ["tigrbl", "tba", "pytest"]
 name = "tba-tests-x509-certificates"
 version = "0.4.0.dev2"
 description = "X.509 certificate parsing, trust anchors, revocation, and path validation."
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 
 [tool.uv]

@@ -3,7 +3,7 @@ name = "tba-router-principal-directory"
 version = "0.1.0.dev1"
 description = "Mountable Tigrbl directory and membership routes"
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = ["tba-capability-principal-directory==0.1.0.dev1", "tba-contracts-identity==0.4.0.dev3", "tba-router-administration-gate==0.4.0.dev3", "tigrbl==0.4.6.dev4"]

@@ -3,9 +3,8 @@ name = "tba-router-oauth-registration"
 version = "0.4.0.dev3"
 description = "HTTP carrier binding for OAuth dynamic client registration and management."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

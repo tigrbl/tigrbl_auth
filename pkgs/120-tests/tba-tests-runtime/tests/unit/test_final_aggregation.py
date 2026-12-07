@@ -36,11 +36,11 @@ def test_runtime_profile_report_auto_uses_validated_runs_when_validated_manifest
 
     validated_root = repo_root / "dist" / "validated-runs"
     _write_json(
-        validated_root / "runtime-base-py310.json",
+        validated_root / "runtime-base-py311.json",
         {
             "kind": "runtime-profile",
             "matrix_profile": "base",
-            "python_version": "3.10",
+            "python_version": "3.11",
             "passed": True,
             "runtime_smoke_passed": True,
             "application_probe_passed": True,

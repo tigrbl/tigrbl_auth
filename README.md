@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/tba-workspace/"><img alt="pypi: tba-workspace unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=tba-workspace%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pyproject.toml"><img alt="Source version: 0.4.0.dev2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.0.dev2&amp;labelColor=1E293B&amp;color=4338CA"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pyproject.toml"><img alt="Layer: workspace" src="https://img.shields.io/static/v1?label=Layer&amp;message=workspace&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=1E293B&amp;color=86198F"></a>
@@ -59,7 +59,7 @@ Choose `tba-workspace` when your integration needs workspace-only development ha
 
 ### Prerequisites
 
-Python `>=3.10,<3.16` is required. The [manifest](https://github.com/tigrbl/tigrbl_auth/blob/master/pyproject.toml) declares runtime dependencies including `tba-app-backend-wpt-verifier`, `tba-app-backend-wit-issuance`, `tba-router-wpt-verification`, `tba-provider-certificate-issuer-x509`, `tba-router-wic-ca`, `tba-router-wit-issuance`, `tba-app-backend-wic-ca`, `tba-concrete-certificate-x509`, `tba-concrete-wic`, `tba-protocol-workload-wimse-identifier`, `tba-profile-workload-credential-wimse-wic`, `tba-profile-workload-authentication-wimse-mtls`. Use the source-checkout workflow for this workspace or test harness.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/tigrbl/tigrbl_auth/blob/master/pyproject.toml) declares runtime dependencies including `tba-app-backend-wpt-verifier`, `tba-app-backend-wit-issuance`, `tba-router-wpt-verification`, `tba-provider-certificate-issuer-x509`, `tba-router-wic-ca`, `tba-router-wit-issuance`, `tba-app-backend-wic-ca`, `tba-concrete-certificate-x509`, `tba-concrete-wic`, `tba-protocol-workload-wimse-identifier`, `tba-profile-workload-credential-wimse-wic`, `tba-profile-workload-authentication-wimse-mtls`. Use the source-checkout workflow for this workspace or test harness.
 
 ### Installation
 
@@ -180,7 +180,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `tba-workspace` declares Python `>=3.10,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `tba-workspace` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -373,7 +373,6 @@ Use `tox.ini` for the same profile commands locally and in CI.
 
 Examples:
 
-- `tox -e py310-base`
 - `tox -e py311-sqlite-uvicorn`
 - `tox -e py312-postgres-hypercorn`
 - `tox -e py311-tigrcorn`
@@ -469,9 +468,9 @@ Use these boundaries:
 
 **Python support**
 
-- **Declared package range** — the root `pyproject.toml` declares Python `>=3.10,<3.16`. A checkout also needs an interpreter compatible with its pinned dependencies.
-- **Clean-room runtime profiles** — `tox.ini` defines CPython 3.10, 3.11, and 3.12 lanes for base, `sqlite-uvicorn`, and `postgres-hypercorn`. The `tigrcorn` profile has 3.11 and 3.12 lanes.
-- **Package CI** — the separate package matrix covers CPython 3.10 through 3.14 for eligible packages, subject to each package's Python metadata.
+- **Declared package range** — the root `pyproject.toml` declares Python `>=3.11,<3.16`. A checkout also needs an interpreter compatible with its pinned dependencies.
+- **Clean-room runtime profiles** — `tox.ini` defines CPython 3.11 and 3.12 lanes for base, `sqlite-uvicorn`, and `postgres-hypercorn`. The `tigrcorn` profile has 3.11 and 3.12 lanes.
+- **Package CI** — the separate package matrix covers CPython 3.11 through 3.14 for eligible packages, subject to each package's Python metadata.
 - **Certification evidence** — preserved runtime evidence is incomplete. The Tigrcorn lanes are pinned and included in the clean-room matrix, with independent validation artifacts still missing. See [CERTIFICATION_STATUS.md](CERTIFICATION_STATUS.md) and the [certification state report](docs/compliance/certification_state_report.md) for the evidence and remaining gaps.
 
 

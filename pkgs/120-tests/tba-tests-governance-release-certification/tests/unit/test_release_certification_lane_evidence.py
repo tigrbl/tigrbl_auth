@@ -44,9 +44,9 @@ def test_test_lane_requires_pytest_report_and_collected_tests(tmp_path: Path) ->
     (repo_root / "docs" / "compliance").mkdir(parents=True, exist_ok=True)
 
     _write_json(
-        validated_root / "test-core-py310.json",
+        validated_root / "test-core-py312.json",
         {
-            **_lane_manifest("core", "3.10"),
+            **_lane_manifest("core", "3.12"),
             "pytest_report_artifact": None,
             "pytest_report_sha256": None,
             "pytest_report_present": False,
@@ -63,7 +63,7 @@ def test_test_lane_requires_pytest_report_and_collected_tests(tmp_path: Path) ->
 
     payload = load_validated_execution_status(repo_root)
 
-    assert "core@py3.10" in payload["test_lane_missing"]
+    assert "core@py3.12" in payload["test_lane_missing"]
     assert "integration@py3.11" in payload["test_lane_missing"]
     assert "conformance@py3.12" in payload["test_lane_passed"]
     assert payload["test_lane_passed_count"] == 1
@@ -104,8 +104,8 @@ def test_validated_execution_excludes_out_of_scope_lane_manifests_from_certifica
         _lane_manifest("core", "3.15", tests_collected=8),
     )
     _write_json(
-        validated_root / "test-core-py310.json",
-        _lane_manifest("core", "3.10", tests_collected=4),
+        validated_root / "test-core-py312.json",
+        _lane_manifest("core", "3.12", tests_collected=4),
     )
 
     payload = load_validated_execution_status(repo_root)

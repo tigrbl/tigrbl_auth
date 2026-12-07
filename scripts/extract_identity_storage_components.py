@@ -250,7 +250,7 @@ name = "{distribution}"
 version = "0.4.0.dev2"
 description = "Owned {component} identity database tables and migrations."
 readme = "README.md"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.15"
 license = {{ text = "Apache-2.0" }}
 dependencies = [
 {chr(10).join(dependency_rows)}
