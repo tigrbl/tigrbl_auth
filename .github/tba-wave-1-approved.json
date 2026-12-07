@@ -4,5 +4,6 @@
   "tba-storage-access-governance",
   "tba-storage-attestation",
   "tba-storage-audit",
-  "tba-storage-authority-graph"
+  "tba-storage-authority-graph",
+  "tba-storage-authorization-policy"
 ]
