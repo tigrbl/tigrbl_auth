@@ -1,0 +1,242 @@
+[
+  {
+    "name": "tba-primitives-identity",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/000-primitives/tba-primitives-identity",
+    "environment": "pypi-tba-primitives-identity"
+  },
+  {
+    "name": "tba-contracts-digital-credential",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/002-contracts/tba-contracts-digital-credential",
+    "environment": "pypi-tba-contracts-digital-credential"
+  },
+  {
+    "name": "tba-contracts-identity-assurance",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/002-contracts/tba-contracts-identity-assurance",
+    "environment": "pypi-tba-contracts-identity-assurance"
+  },
+  {
+    "name": "tba-contracts-public-key-authentication",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/002-contracts/tba-contracts-public-key-authentication",
+    "environment": "pypi-tba-contracts-public-key-authentication"
+  },
+  {
+    "name": "tba-contracts-replay",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/002-contracts/tba-contracts-replay",
+    "environment": "pypi-tba-contracts-replay"
+  },
+  {
+    "name": "tba-contracts-security-event",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/002-contracts/tba-contracts-security-event",
+    "environment": "pypi-tba-contracts-security-event"
+  },
+  {
+    "name": "tba-storage-oauth",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-oauth",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-authentication",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-authentication",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-federation",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-federation",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-tenancy",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-tenancy",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-workload-identity",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-workload-identity",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-concrete-certificate-x509",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/010-concrete/tba-concrete-certificate-x509",
+    "environment": "pypi-tba-concrete-certificate-x509"
+  },
+  {
+    "name": "tba-concrete-cwt",
+    "version": "0.4.0.dev4",
+    "path": "pkgs/010-concrete/tba-concrete-cwt",
+    "environment": "pypi-tba-concrete-cwt"
+  },
+  {
+    "name": "tba-contracts-authorization",
+    "version": "0.4.0.dev4",
+    "path": "pkgs/002-contracts/tba-contracts-authorization",
+    "environment": "pypi-tba-contracts-authorization"
+  },
+  {
+    "name": "tba-contracts-security-key-rotation-policy",
+    "version": "0.1.1.dev1",
+    "path": "pkgs/002-contracts/tba-contracts-security-key-rotation-policy",
+    "environment": "pypi-tba-contracts-security-key-rotation-policy"
+  },
+  {
+    "name": "tba-protocol-workload-wimse-identifier",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/050-protocols/tba-protocol-workload-wimse-identifier",
+    "environment": "pypi-tba-protocol-workload-wimse-identifier"
+  },
+  {
+    "name": "tba-storage-access-governance",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-access-governance",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-attestation",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-attestation",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-audit",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-audit",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-authority-graph",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-authority-graph",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-authorization-policy",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-authorization-policy",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-certificate",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-certificate",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-claims",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-claims",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-consent",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-consent",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-delegation",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-delegation",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-did",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-did",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-digital-credential",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-digital-credential",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-gnap",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-gnap",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-key-material",
+    "version": "0.4.0.dev4",
+    "path": "pkgs/001-storage/tba-storage-key-material",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-oidc",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-oidc",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-operator",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-operator",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-presentation",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-presentation",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-release-governance",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-release-governance",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-replay-protection",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-replay-protection",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-residency",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-residency",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-scim",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-scim",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-security-event",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-security-event",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-token",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-token",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-trust-federation-graph",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-trust-federation-graph",
+    "environment": "pypi"
+  },
+  {
+    "name": "tba-storage-webauthn",
+    "version": "0.4.0.dev3",
+    "path": "pkgs/001-storage/tba-storage-webauthn",
+    "environment": "pypi"
+  }
+]
