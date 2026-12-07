@@ -80,7 +80,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install the shared README policy checker
@@ -92,7 +92,7 @@ jobs:
       - name: Verify complete README sections, branding, and badges
         run: python scripts/verify_readme_standards.py
       - name: Select the requested runtime test interpreter
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ inputs.python-version }}
       - name: Install toolchain
