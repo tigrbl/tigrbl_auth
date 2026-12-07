@@ -1,0 +1,46 @@
+{
+  "tba-primitives-identity": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-digital-credential": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-identity-assurance": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-public-key-authentication": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-replay": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-security-event": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-concrete-certificate-x509": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-concrete-cwt": {
+    "version": "0.4.0.dev4",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-authorization": {
+    "version": "0.4.0.dev4",
+    "run_id": "47929515158"
+  },
+  "tba-contracts-security-key-rotation-policy": {
+    "version": "0.1.1.dev1",
+    "run_id": "47929515158"
+  },
+  "tba-protocol-workload-wimse-identifier": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  }
+}
