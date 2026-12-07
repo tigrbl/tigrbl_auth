@@ -13,5 +13,6 @@
   "tba-storage-did",
   "tba-storage-digital-credential",
   "tba-storage-gnap",
-  "tba-storage-key-material"
+  "tba-storage-key-material",
+  "tba-storage-oidc"
 ]
