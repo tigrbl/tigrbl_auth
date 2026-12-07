@@ -35,11 +35,20 @@ The repository already includes:
 - tenant, platform, and service UIX audit placeholders or basic views;
 - a roadmap explicitly naming RISC, CAEP, SET, and SSE/SSF as later standards work.
 
-The missing product surface includes canonical event contracts, RFC 8417 validation, SSF transmitter/receiver configuration, stream management, push/poll delivery, replay protection, subject resolution, event taxonomy, response policy, incident workflows, metrics, retention, and operator UIX.
+The planned product surface builds on the existing RFC 8417 claim validation and
+SET providers. It includes canonical event contracts, end-to-end SET validation,
+SSF transmitter/receiver configuration, stream management, push/poll delivery,
+replay protection, subject resolution, event taxonomy, response policy,
+incident workflows, metrics, retention, and operator UIX.
 
-### Required standards correction
+### Current SET implementation
 
-The repository contains `tests/unit/test_rfc7952_security_event_token.py`, whose text labels Security Event Tokens as RFC 7952 and imports a removed `tba_auth.rfc.rfc7952` implementation. This is incorrect: Security Event Tokens are defined by **RFC 8417**. RFC 7952 concerns YANG metadata. The stale test must not be treated as conformance evidence or revived under its old namespace. A future implementation needs correctly named RFC 8417 contracts, negative tests, and migration/removal of the misleading test.
+The repository uses **RFC 8417** for Security Event Tokens. The
+[`tba-concrete-set` package](../../../pkgs/010-concrete/tba-concrete-set/README.md)
+provides claim construction and validation, and
+[`test_rfc8417.py`](../../../pkgs/010-concrete/tba-concrete-set/tests/test_rfc8417.py)
+covers valid and invalid claims. The earlier RFC 7952 attribution was incorrect.
+RFC 7952 defines YANG metadata annotations.
 
 OpenID Shared Signals Framework 1.0, CAEP 1.0, and RISC 1.0 reached final-specification status in 2025. The implementation should pin exact versions and profiles at delivery time and keep extension event types namespaced.
 
@@ -109,7 +118,7 @@ The signal service requests domain actions through typed owning-package commands
 
 ### Security Event Token baseline
 
-Implement RFC 8417 with:
+Apply the existing RFC 8417 implementation to the Security Signals API with:
 
 - explicitly typed signed JWTs and protected algorithm policy;
 - issuer, audience, issued-at, JWT ID, and `events` claim validation;
@@ -379,8 +388,7 @@ No UI label may collapse these into a single "verified" state.
 
 - publish correct RFC 8417 SET examples and SSF/CAEP/RISC quickstarts;
 - provide deterministic sign/validate, push/poll, duplicate, replay, expiry, wrong audience, unknown type, subject collision, and retry fixtures;
-- document event URIs, subject formats, keys, stream metadata, response codes, limits, retry, dedupe, and privacy expectations;
-- publish a migration note correcting/removing the legacy RFC 7952 naming.
+- document event URIs, subject formats, keys, stream metadata, response codes, limits, retry, dedupe, and privacy expectations.
 
 ### Sales and account management
 
@@ -436,10 +444,9 @@ No UI label may collapse these into a single "verified" state.
 
 ### Phase 1: Correct SET and internal signal core
 
-- RFC 8417 contracts/provider and correct naming;
+- integration with the existing RFC 8417 contracts and providers;
 - canonical signal, source, subject, dedupe, validation, storage, query, and audit;
-- internal domain-event ingestion and session/token response adapters;
-- migration/removal of stale RFC 7952 test naming.
+- internal domain-event ingestion and session/token response adapters.
 
 ### Phase 2: SSF receiver and operations
 
@@ -477,7 +484,7 @@ No UI label may collapse these into a single "verified" state.
 
 ### Evidence/business
 
-- DevRel can run positive and negative fixtures with no RFC 7952 mislabeling.
+- DevRel can run positive and negative RFC 8417 SET fixtures.
 - Technical marketing can demonstrate a deterministic continuous-access scenario using non-personal sample data.
 - Sales can produce a redacted readiness report and RACI.
 - Standards and partner interoperability claims link to pinned-version tests and certified release evidence.
@@ -507,7 +514,7 @@ Guardrails include false containment, cross-tenant correlation, replay side effe
 - `pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/revocation.py`
 - session/login/logout runtime services and resource-validation/JOSE packages;
 - `tests/security/test_authorization_observability.py`
-- `tests/unit/test_rfc7952_security_event_token.py` as stale/misnamed planning evidence only;
+- `pkgs/010-concrete/tba-concrete-set/tests/test_rfc8417.py`
 - `docs/security-certification-concern-plan.md` and opportunity-map research.
 
 ### Standards
