@@ -28,14 +28,17 @@ The repository does not yet have equivalent standards surfaces for:
 
 These technologies are not interchangeable. They occupy different layers: cryptographic envelopes, claims containers, credentials, event messages, attestation evidence, workload identities, authorization protocols, and trust documents. The repository should model those layers explicitly rather than treating every signed object as a JWT variation inside the OAuth/OIDC boundary.
 
-### Immediate correctness defect
+### Security Event Token standards attribution
 
-The repository currently labels the Security Event Token as **RFC 7952**. This is incorrect:
+The repository identifies Security Event Token (SET) as **RFC 8417**. The
+[extension target](../compliance/targets/extension-targets.yaml) registers it
+as `set.core`, the runtime uses `enable_rfc8417`, and the
+[SET claim tests](../pkgs/010-concrete/tba-concrete-set/tests/test_rfc8417.py)
+cover claim construction and validation. SET is outside the default OAuth 2.0 /
+OIDC auth-server certification boundary.
 
-- Security Event Token (SET) is **RFC 8417**.
-- RFC 7952 is **Defining and Using Metadata with YANG**.
-
-The incorrect association originates in `compliance/targets/extension-targets.yaml` and is propagated through certification scope, target mappings, feature flags, runtime product surfaces, and claims/evidence registries. It should be corrected as a dedicated change before SET coverage is expanded. A migration or compatibility alias may be necessary for stored feature/claim identifiers, but no compliance output should continue to claim that RFC 7952 defines SET.
+The earlier mislabeling used RFC 7952, which defines metadata annotations for
+YANG.
 
 ## 1. How the standards fit together
 
@@ -925,10 +928,8 @@ Draft targets must not be emitted as final/RFC compliance claims.
 
 ### Phase 0 — Correctness and inventory
 
-1. Replace the erroneous RFC 7952 SET mapping with RFC 8417.
-2. Audit generated claims, evidence mappings, feature flags, and persisted identifiers affected by the correction.
-3. Add a standards-version registry so draft/final revisions cannot be conflated.
-4. Inventory existing generic identity, federation, policy, credential, device, and trust-graph contracts before creating packages.
+1. Add a standards-version registry so draft/final revisions cannot be conflated.
+2. Inventory existing generic identity, federation, policy, credential, device, and trust-graph contracts before creating packages.
 
 ### Phase 1 — Vocabulary and contracts
 
