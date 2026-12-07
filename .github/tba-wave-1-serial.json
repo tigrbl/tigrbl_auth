@@ -1,0 +1,122 @@
+{
+  "tba-storage-principals": {
+    "version": "0.4.0.dev3",
+    "run_id": "47928980964"
+  },
+  "tba-storage-oauth": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-authentication": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-federation": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-tenancy": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-workload-identity": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-access-governance": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-attestation": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-audit": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-authority-graph": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-authorization-policy": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-certificate": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-claims": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-consent": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-delegation": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-did": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-digital-credential": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-gnap": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-key-material": {
+    "version": "0.4.0.dev4",
+    "run_id": "47929515158"
+  },
+  "tba-storage-oidc": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-operator": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-presentation": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-release-governance": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-replay-protection": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-residency": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-scim": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-security-event": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-token": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-trust-federation-graph": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  },
+  "tba-storage-webauthn": {
+    "version": "0.4.0.dev3",
+    "run_id": "47929515158"
+  }
+}
