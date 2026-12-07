@@ -16,5 +16,6 @@
   "tba-storage-key-material",
   "tba-storage-oidc",
   "tba-storage-operator",
-  "tba-storage-presentation"
+  "tba-storage-presentation",
+  "tba-storage-release-governance"
 ]
