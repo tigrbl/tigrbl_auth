@@ -9,5 +9,6 @@
   "tba-storage-certificate",
   "tba-storage-claims",
   "tba-storage-consent",
-  "tba-storage-delegation"
+  "tba-storage-delegation",
+  "tba-storage-did"
 ]
