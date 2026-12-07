@@ -3,5 +3,6 @@
   "tba-storage-workload-identity",
   "tba-storage-access-governance",
   "tba-storage-attestation",
-  "tba-storage-audit"
+  "tba-storage-audit",
+  "tba-storage-authority-graph"
 ]
