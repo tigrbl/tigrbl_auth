@@ -145,16 +145,29 @@ def pqc_signing_jwk(
 
 
 def public_key_from_pqc_jwk(jwk: Mapping[str, Any]) -> bytes:
-    if str(jwk.get("kty") or "") != PQC_JWK_KTY:
-        raise PQCError("PQC JWK requires PQC key type")
+    kty = jwk.get("kty")
+    if kty == "AKP":
+        if jwk.get("alg") != ML_DSA_65_ALG or "priv" in jwk:
+            raise PQCError("ML-DSA-65 AKP verification requires a public JWK")
+        encoded = jwk.get("pub")
+        if not isinstance(encoded, str) or not encoded:
+            raise PQCError("ML-DSA-65 AKP JWK requires pub")
+        raw = b64url_decode(encoded)
+        if len(raw) != 1952 or b64url(raw) != encoded:
+            raise PQCError("invalid ML-DSA-65 AKP public key encoding")
+        return raw
+    if kty != PQC_JWK_KTY:
+        raise PQCError("PQC JWK requires PQC or AKP key type")
     normalize_pqc_algorithm(str(jwk.get("alg") or jwk.get("crv") or ""))
-    x = jwk.get("x")
-    if not isinstance(x, str) or not x:
+    encoded = jwk.get("x")
+    if not isinstance(encoded, str) or not encoded:
         raise PQCError("PQC JWK requires public key material")
-    return b64url_decode(x)
+    return b64url_decode(encoded)
 
 
 def secret_key_from_pqc_jwk(jwk: Mapping[str, Any]) -> bytes:
+    if jwk.get("kty") != PQC_JWK_KTY:
+        raise PQCError("PQC signing requires a legacy stored private JWK")
     public_key_from_pqc_jwk(jwk)
     d = jwk.get("d")
     if not isinstance(d, str) or not d:
