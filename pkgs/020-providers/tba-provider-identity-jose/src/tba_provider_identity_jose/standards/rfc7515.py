@@ -130,6 +130,8 @@ def _fallback_verify(token: str, key: Mapping[str, Any]) -> str:
     elif alg == "EdDSA":
         _ed25519_public_key(key).verify(signature, signing_input)
     elif alg in PQC_SIGNATURE_ALGS:
+        if key.get("kid") and header.get("kid") != key.get("kid"):
+            raise RuntimeError("JWS key identifier mismatch")
         if not verify_pqc_signature(signing_input, signature, public_key_from_pqc_jwk(key), algorithm=alg):
             raise RuntimeError("invalid JWS signature")
     else:
