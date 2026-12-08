@@ -1,0 +1,3 @@
+from tba_contracts_agent_identity import AgentIdentityContract
+
+assert AgentIdentityContract is not None

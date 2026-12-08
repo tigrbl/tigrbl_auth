@@ -5,16 +5,16 @@
 <p align="center"><strong>tba-tests-interop-jose</strong></p>
 <p align="center">Bidirectional compact JWE interoperability tests for TbA and Swarmauri</p>
 <p align="center">
-<a href="https://pypi.org/project/tba-tests-interop-jose/"><img alt="pypi: tba-tests-interop-jose unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=tba-tests-interop-jose%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=1E293B&amp;color=4338CA"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
+<a href="https://pypi.org/project/tba-tests-interop-jose/"><img alt="pypi: tba-tests-interop-jose" src="https://img.shields.io/pypi/v/tba-tests-interop-jose?labelColor=1E293B&amp;color=1D4ED8"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml"><img alt="Source version: 0.1.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml"><img alt="Layer: 120-tests" src="https://img.shields.io/static/v1?label=Layer&amp;message=120-tests&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=1E293B&amp;color=86198F"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=1E293B&amp;color=86198F"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/tba-tests-interop-jose/"><img alt="pypi downloads: tba-tests-interop-jose: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=tba-tests-interop-jose%3A%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
+<a href="https://pypi.org/project/tba-tests-interop-jose/"><img alt="Monthly PyPI downloads: tba-tests-interop-jose" src="https://img.shields.io/pypi/dm/tba-tests-interop-jose?labelColor=1E293B&amp;color=0E7490"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/README.md"><img alt="README hits: tba-tests-interop-jose" src="https://hits.sh/github.com/tigrbl/tigrbl_auth/pkgs/120-tests/tba-tests-interop-jose/README.md.svg?label=README%20hits&amp;labelColor=1E293B&amp;color=0E7490"></a>
 </p>
 <p align="center">
@@ -67,7 +67,7 @@ Its exports and dependency declarations describe its integration surface; they d
 
 ### Prerequisites
 
-Python `>=3.10,<3.16` is required. The [manifest](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml) declares runtime dependencies including `cryptography`, `pytest`, `pytest-asyncio`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/120-tests/tba-tests-interop-jose/pyproject.toml) declares runtime dependencies including `cryptography`, `pytest`, `pytest-asyncio`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -86,30 +86,24 @@ uv pip install ./pkgs/120-tests/tba-tests-interop-jose
 #### uv
 
 <!-- readme-standards:begin installation.uv -->
-`tba-tests-interop-jose` is not declared published. From the source checkout:
-
 ```bash
-uv pip install .
+uv add tba-tests-interop-jose
 ```
 <!-- readme-standards:end installation.uv -->
 
 #### pip
 
 <!-- readme-standards:begin installation.pip -->
-`tba-tests-interop-jose` is not declared published. From the source checkout:
-
 ```bash
-python -m pip install .
+python -m pip install tba-tests-interop-jose
 ```
 <!-- readme-standards:end installation.pip -->
 
 #### Poetry
 
 <!-- readme-standards:begin installation.poetry -->
-`tba-tests-interop-jose` is not declared published. From a separate Poetry project, replace the path with your checkout:
-
 ```bash
-poetry add /path/to/tba-tests-interop-jose
+poetry add tba-tests-interop-jose
 ```
 <!-- readme-standards:end installation.poetry -->
 
@@ -224,7 +218,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `tba-tests-interop-jose` declares Python `>=3.10,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `tba-tests-interop-jose` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

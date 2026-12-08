@@ -1,11 +1,10 @@
 [project]
 name = "tba-provider-secret-hashing-pbkdf2"
-version = "0.1.0.dev1"
+version = "0.1.0"
 description = "PBKDF2-SHA256 shared-secret hashing and verification for encoded legacy records."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -54,7 +53,7 @@ notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-provider-secret-hashing-pbkdf2"
-published = false
+published = true
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"
@@ -89,4 +88,4 @@ label = "source and CI"
 url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.yml"
 
 [dependency-groups]
-dev = ["readme-standards==0.1.1; python_version >= \"3.11\""]
+dev = ["readme-standards==0.1.1; python_version >= \"3.11\"", "license-gate>=0.1.0; python_version < '3.15'"]

@@ -1,0 +1,3 @@
+from tba_router_workspace_administration import build_workspace_administration_router
+
+print(build_workspace_administration_router.__class__.__name__)

@@ -263,15 +263,6 @@ description = "Contains legacy packages retained for compatibility and migration
 category = "deprecated"
 
 [[packages]]
-id = "tba-primitives-dns-name"
-name = "tba-primitives-dns-name"
-path = "pkgs/000-primitives/tba-primitives-dns-name"
-layer = "000-primitives"
-order = 0
-ecosystem = "pypi"
-dependencies = []
-
-[[packages]]
 id = "tba-primitives-identity"
 name = "tba-primitives-identity"
 path = "pkgs/000-primitives/tba-primitives-identity"
@@ -488,6 +479,15 @@ ecosystem = "pypi"
 dependencies = ["tba-primitives-identity", "tba-storage-tenancy"]
 
 [[packages]]
+id = "tba-storage-agent-identity"
+name = "tba-storage-agent-identity"
+path = "pkgs/001-storage/tba-storage-agent-identity"
+layer = "001-storage"
+order = 2
+ecosystem = "pypi"
+dependencies = ["tba-primitives-identity", "tba-storage-principals", "tba-storage-tenancy", "tba-storage-workload-identity"]
+
+[[packages]]
 id = "tba-storage-authentication"
 name = "tba-storage-authentication"
 path = "pkgs/001-storage/tba-storage-authentication"
@@ -504,6 +504,15 @@ layer = "001-storage"
 order = 2
 ecosystem = "pypi"
 dependencies = ["tba-primitives-identity", "tba-storage-principals", "tba-storage-tenancy"]
+
+[[packages]]
+id = "tba-storage-platform-administrator"
+name = "tba-storage-platform-administrator"
+path = "pkgs/001-storage/tba-storage-platform-administrator"
+layer = "001-storage"
+order = 2
+ecosystem = "pypi"
+dependencies = ["tba-primitives-identity", "tba-storage-principals"]
 
 [[packages]]
 id = "tba-storage-audit"
@@ -542,6 +551,15 @@ ecosystem = "pypi"
 dependencies = ["tba-primitives-identity", "tba-storage-oauth"]
 
 [[packages]]
+id = "tba-storage-principal-directory"
+name = "tba-storage-principal-directory"
+path = "pkgs/001-storage/tba-storage-principal-directory"
+layer = "001-storage"
+order = 3
+ecosystem = "pypi"
+dependencies = ["tba-primitives-identity", "tba-storage-oauth", "tba-storage-principals", "tba-storage-tenancy"]
+
+[[packages]]
 id = "tba-storage-token"
 name = "tba-storage-token"
 path = "pkgs/001-storage/tba-storage-token"
@@ -557,7 +575,16 @@ path = "pkgs/001-storage/tba-storage-core"
 layer = "001-storage"
 order = 4
 ecosystem = "pypi"
-dependencies = ["tba-contracts-security-trust", "tba-primitives-identity", "tba-storage-access-governance", "tba-storage-attestation", "tba-storage-audit", "tba-storage-authentication", "tba-storage-authority-graph", "tba-storage-authorization-policy", "tba-storage-certificate", "tba-storage-claims", "tba-storage-consent", "tba-storage-delegation", "tba-storage-did", "tba-storage-digital-credential", "tba-storage-federation", "tba-storage-gnap", "tba-storage-key-material", "tba-storage-oauth", "tba-storage-oidc", "tba-storage-operator", "tba-storage-presentation", "tba-storage-principals", "tba-storage-release-governance", "tba-storage-replay-protection", "tba-storage-residency", "tba-storage-scim", "tba-storage-security-event", "tba-storage-tenancy", "tba-storage-token", "tba-storage-trust-federation-graph", "tba-storage-webauthn", "tba-storage-workload-identity"]
+dependencies = ["tba-contracts-security-trust", "tba-primitives-identity", "tba-storage-access-governance", "tba-storage-agent-identity", "tba-storage-attestation", "tba-storage-audit", "tba-storage-authentication", "tba-storage-authority-graph", "tba-storage-authorization-policy", "tba-storage-certificate", "tba-storage-claims", "tba-storage-consent", "tba-storage-delegation", "tba-storage-did", "tba-storage-digital-credential", "tba-storage-federation", "tba-storage-gnap", "tba-storage-key-material", "tba-storage-oauth", "tba-storage-oidc", "tba-storage-operator", "tba-storage-platform-administrator", "tba-storage-presentation", "tba-storage-principal-directory", "tba-storage-principals", "tba-storage-release-governance", "tba-storage-replay-protection", "tba-storage-residency", "tba-storage-scim", "tba-storage-security-event", "tba-storage-tenancy", "tba-storage-token", "tba-storage-trust-federation-graph", "tba-storage-webauthn", "tba-storage-workload-identity"]
+
+[[packages]]
+id = "tba-contracts-agent-identity"
+name = "tba-contracts-agent-identity"
+path = "pkgs/002-contracts/tba-contracts-agent-identity"
+layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
+dependencies = []
 
 [[packages]]
 id = "tba-contracts-authorization"
@@ -596,15 +623,6 @@ ecosystem = "pypi"
 dependencies = []
 
 [[packages]]
-id = "tba-contracts-dns"
-name = "tba-contracts-dns"
-path = "pkgs/002-contracts/tba-contracts-dns"
-layer = "002-contracts"
-order = 0
-ecosystem = "pypi"
-dependencies = ["tba-primitives-dns-name"]
-
-[[packages]]
 id = "tba-contracts-identity-assurance"
 name = "tba-contracts-identity-assurance"
 path = "pkgs/002-contracts/tba-contracts-identity-assurance"
@@ -621,6 +639,15 @@ layer = "002-contracts"
 order = 0
 ecosystem = "pypi"
 dependencies = ["tba-primitives-identity"]
+
+[[packages]]
+id = "tba-contracts-principal-directory"
+name = "tba-contracts-principal-directory"
+path = "pkgs/002-contracts/tba-contracts-principal-directory"
+layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
+dependencies = []
 
 [[packages]]
 id = "tba-contracts-proof-of-possession"
@@ -729,15 +756,6 @@ layer = "002-contracts"
 order = 2
 ecosystem = "pypi"
 dependencies = ["tba-contracts-attestation", "tba-contracts-claim", "tba-contracts-did", "tba-contracts-digital-credential", "tba-contracts-identity-assurance", "tba-contracts-public-key-authentication", "tba-contracts-replay", "tba-contracts-security-event", "tba-contracts-security-trust", "tba-contracts-token", "tba-contracts-workload-identity", "tba-primitives-identity"]
-
-[[packages]]
-id = "tba-codec-dns"
-name = "tba-codec-dns"
-path = "pkgs/003-codecs/tba-codec-dns"
-layer = "003-codecs"
-order = 0
-ecosystem = "pypi"
-dependencies = ["tba-primitives-dns-name"]
 
 [[packages]]
 id = "tba-codec-jcs"
@@ -1098,6 +1116,15 @@ layer = "010-concrete"
 order = 0
 ecosystem = "pypi"
 dependencies = ["tba-bases-identity", "tba-contracts-identity"]
+
+[[packages]]
+id = "tba-concrete-agent-identity"
+name = "tba-concrete-agent-identity"
+path = "pkgs/010-concrete/tba-concrete-agent-identity"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-contracts-agent-identity"]
 
 [[packages]]
 id = "tba-concrete-amr-evaluator-basic"
@@ -1982,15 +2009,6 @@ ecosystem = "pypi"
 dependencies = ["tba-contracts-identity-document"]
 
 [[packages]]
-id = "tba-concrete-dns-zone"
-name = "tba-concrete-dns-zone"
-path = "pkgs/010-concrete/tba-concrete-dns-zone"
-layer = "010-concrete"
-order = 0
-ecosystem = "pypi"
-dependencies = ["tba-codec-dns", "tba-primitives-dns-name"]
-
-[[packages]]
 id = "tba-concrete-dpop-confirmation-binding"
 name = "tba-concrete-dpop-confirmation-binding"
 path = "pkgs/010-concrete/tba-concrete-dpop-confirmation-binding"
@@ -2117,6 +2135,15 @@ ecosystem = "pypi"
 dependencies = ["tba-bases-proof-of-possession", "tba-contracts-security-trust"]
 
 [[packages]]
+id = "tba-concrete-principal-directory"
+name = "tba-concrete-principal-directory"
+path = "pkgs/010-concrete/tba-concrete-principal-directory"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-contracts-principal-directory"]
+
+[[packages]]
 id = "tba-concrete-public-subject-identifier"
 name = "tba-concrete-public-subject-identifier"
 path = "pkgs/010-concrete/tba-concrete-public-subject-identifier"
@@ -2223,6 +2250,15 @@ layer = "010-concrete"
 order = 0
 ecosystem = "pypi"
 dependencies = ["tba-bases-identity", "tba-contracts-identity"]
+
+[[packages]]
+id = "tba-concrete-workspace-identity"
+name = "tba-concrete-workspace-identity"
+path = "pkgs/010-concrete/tba-concrete-workspace-identity"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-contracts-identity"]
 
 [[packages]]
 id = "tba-concrete-capability-default"
@@ -2702,15 +2738,6 @@ ecosystem = "pypi"
 dependencies = ["tba-contracts-security-trust"]
 
 [[packages]]
-id = "tba-provider-dns-resolver"
-name = "tba-provider-dns-resolver"
-path = "pkgs/020-providers/tba-provider-dns-resolver"
-layer = "020-providers"
-order = 0
-ecosystem = "pypi"
-dependencies = ["tba-codec-dns", "tba-primitives-dns-name"]
-
-[[packages]]
 id = "tba-provider-eat-verifier"
 name = "tba-provider-eat-verifier"
 path = "pkgs/020-providers/tba-provider-eat-verifier"
@@ -3035,15 +3062,6 @@ ecosystem = "pypi"
 dependencies = ["tba-contracts-security-trust", "tba-provider-certificate-evidence"]
 
 [[packages]]
-id = "tba-provider-dns-txt"
-name = "tba-provider-dns-txt"
-path = "pkgs/020-providers/tba-provider-dns-txt"
-layer = "020-providers"
-order = 1
-ecosystem = "pypi"
-dependencies = ["tba-codec-dns", "tba-contracts-dns", "tba-primitives-dns-name", "tba-provider-dns-resolver"]
-
-[[packages]]
 id = "tba-provider-identity-jose"
 name = "tba-provider-identity-jose"
 path = "pkgs/020-providers/tba-provider-identity-jose"
@@ -3251,6 +3269,15 @@ ecosystem = "pypi"
 dependencies = ["tba-contracts-identity", "tba-provider-security-proof-pkce"]
 
 [[packages]]
+id = "tba-durability-agent-identity"
+name = "tba-durability-agent-identity"
+path = "pkgs/030-storage-runtime/tba-durability-agent-identity"
+layer = "030-storage-runtime"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-concrete-agent-identity", "tba-contracts-identity", "tba-durability-identity", "tba-storage-agent-identity", "tba-storage-principals", "tba-storage-tenancy", "tba-storage-workload-identity"]
+
+[[packages]]
 id = "tba-durability-authorization-policy-authority-derivation-graph"
 name = "tba-durability-authorization-policy-authority-derivation-graph"
 path = "pkgs/030-storage-runtime/tba-durability-authorization-policy-authority-derivation-graph"
@@ -3267,6 +3294,33 @@ layer = "030-storage-runtime"
 order = 1
 ecosystem = "pypi"
 dependencies = ["tba-concrete-trust-federation-graph", "tba-durability-trust-federation-graph", "tba-storage-trust-federation-graph"]
+
+[[packages]]
+id = "tba-durability-platform-administrator"
+name = "tba-durability-platform-administrator"
+path = "pkgs/030-storage-runtime/tba-durability-platform-administrator"
+layer = "030-storage-runtime"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-concrete-administrator-identity", "tba-contracts-identity", "tba-durability-identity", "tba-storage-platform-administrator", "tba-storage-principals"]
+
+[[packages]]
+id = "tba-durability-principal-directory"
+name = "tba-durability-principal-directory"
+path = "pkgs/030-storage-runtime/tba-durability-principal-directory"
+layer = "030-storage-runtime"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-concrete-principal-directory", "tba-contracts-identity", "tba-durability-identity", "tba-storage-oauth", "tba-storage-principal-directory", "tba-storage-principals", "tba-storage-tenancy"]
+
+[[packages]]
+id = "tba-durability-workspace-identity"
+name = "tba-durability-workspace-identity"
+path = "pkgs/030-storage-runtime/tba-durability-workspace-identity"
+layer = "030-storage-runtime"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-contracts-identity", "tba-durability-identity", "tba-storage-tenancy"]
 
 [[packages]]
 id = "tba-provider-policy-administration-memory"
@@ -3321,6 +3375,15 @@ layer = "040-capabilities"
 order = 0
 ecosystem = "pypi"
 dependencies = ["tba-concrete-capability", "tba-contracts-identity"]
+
+[[packages]]
+id = "tba-capability-agent-identity"
+name = "tba-capability-agent-identity"
+path = "pkgs/040-capabilities/tba-capability-agent-identity"
+layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-concrete-capability", "tba-contracts-identity", "tba-durability-agent-identity"]
 
 [[packages]]
 id = "tba-capability-api-key-authentication"
@@ -3485,6 +3548,15 @@ ecosystem = "pypi"
 dependencies = ["tba-concrete-capability", "tba-contracts-identity", "tba-provider-authenticator-password-local"]
 
 [[packages]]
+id = "tba-capability-platform-administrator"
+name = "tba-capability-platform-administrator"
+path = "pkgs/040-capabilities/tba-capability-platform-administrator"
+layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-concrete-capability", "tba-contracts-identity", "tba-durability-platform-administrator"]
+
+[[packages]]
 id = "tba-capability-policy-administration"
 name = "tba-capability-policy-administration"
 path = "pkgs/040-capabilities/tba-capability-policy-administration"
@@ -3519,6 +3591,15 @@ layer = "040-capabilities"
 order = 0
 ecosystem = "pypi"
 dependencies = ["tba-concrete-capability", "tba-contracts-identity", "tba-contracts-proof-of-possession"]
+
+[[packages]]
+id = "tba-capability-principal-directory"
+name = "tba-capability-principal-directory"
+path = "pkgs/040-capabilities/tba-capability-principal-directory"
+layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-concrete-capability", "tba-contracts-identity", "tba-durability-principal-directory"]
 
 [[packages]]
 id = "tba-capability-protected-envelope"
@@ -3656,6 +3737,15 @@ ecosystem = "pypi"
 dependencies = ["tba-concrete-capability", "tba-contracts-identity", "tba-contracts-workload-identity"]
 
 [[packages]]
+id = "tba-capability-workspace-administration"
+name = "tba-capability-workspace-administration"
+path = "pkgs/040-capabilities/tba-capability-workspace-administration"
+layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
+dependencies = ["tba-concrete-capability", "tba-concrete-workspace-identity", "tba-contracts-identity", "tba-durability-workspace-identity"]
+
+[[packages]]
 id = "tba-capability-service-key-authentication"
 name = "tba-capability-service-key-authentication"
 path = "pkgs/040-capabilities/tba-capability-service-key-authentication"
@@ -3698,7 +3788,7 @@ path = "pkgs/050-protocols/tba-protocol-bimi"
 layer = "050-protocols"
 order = 0
 ecosystem = "pypi"
-dependencies = ["tba-codec-x509-logotype", "tba-contracts-dns"]
+dependencies = ["tba-codec-x509-logotype"]
 
 [[packages]]
 id = "tba-protocol-credential-iso-mdoc"
@@ -3734,16 +3824,7 @@ path = "pkgs/050-protocols/tba-protocol-dmarc"
 layer = "050-protocols"
 order = 0
 ecosystem = "pypi"
-dependencies = ["tba-contracts-dns"]
-
-[[packages]]
-id = "tba-protocol-dns"
-name = "tba-protocol-dns"
-path = "pkgs/050-protocols/tba-protocol-dns"
-layer = "050-protocols"
-order = 0
-ecosystem = "pypi"
-dependencies = ["tba-codec-dns", "tba-concrete-dns-zone", "tba-primitives-dns-name", "tba-provider-dns-resolver"]
+dependencies = []
 
 [[packages]]
 id = "tba-protocol-gnap"
@@ -3941,7 +4022,7 @@ path = "pkgs/055-profiles/tba-profile-communications-identity-bimi"
 layer = "055-profiles"
 order = 0
 ecosystem = "pypi"
-dependencies = ["tba-contracts-dns", "tba-contracts-security-trust", "tba-protocol-bimi", "tba-protocol-dmarc"]
+dependencies = ["tba-contracts-security-trust", "tba-protocol-bimi", "tba-protocol-dmarc"]
 
 [[packages]]
 id = "tba-profile-credential-sd-jwt-vc"
@@ -4229,7 +4310,7 @@ path = "pkgs/080-routers/tba-router-administration-gate"
 layer = "080-routers"
 order = 0
 ecosystem = "pypi"
-dependencies = ["tba-primitives-identity", "tba-runtime-identity"]
+dependencies = ["tba-contracts-identity", "tba-primitives-identity", "tba-runtime-identity"]
 
 [[packages]]
 id = "tba-router-authorization-administration"
@@ -4428,6 +4509,42 @@ layer = "080-routers"
 order = 0
 ecosystem = "pypi"
 dependencies = ["tba-concrete-jwt", "tba-profile-workload-proof-wimse-wpt"]
+
+[[packages]]
+id = "tba-router-agent-identity"
+name = "tba-router-agent-identity"
+path = "pkgs/080-routers/tba-router-agent-identity"
+layer = "080-routers"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-capability-agent-identity", "tba-contracts-identity", "tba-router-administration-gate"]
+
+[[packages]]
+id = "tba-router-platform-administrator"
+name = "tba-router-platform-administrator"
+path = "pkgs/080-routers/tba-router-platform-administrator"
+layer = "080-routers"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-capability-platform-administrator", "tba-contracts-identity", "tba-router-administration-gate"]
+
+[[packages]]
+id = "tba-router-principal-directory"
+name = "tba-router-principal-directory"
+path = "pkgs/080-routers/tba-router-principal-directory"
+layer = "080-routers"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-capability-principal-directory", "tba-contracts-identity", "tba-router-administration-gate"]
+
+[[packages]]
+id = "tba-router-workspace-administration"
+name = "tba-router-workspace-administration"
+path = "pkgs/080-routers/tba-router-workspace-administration"
+layer = "080-routers"
+order = 1
+ecosystem = "pypi"
+dependencies = ["tba-capability-workspace-administration", "tba-contracts-identity", "tba-router-administration-gate"]
 
 [[packages]]
 id = "tba-middleware-policy-enforcement-asgi"
@@ -4709,15 +4826,6 @@ ecosystem = "pypi"
 dependencies = []
 
 [[packages]]
-id = "tba-tests-dns"
-name = "tba-tests-dns"
-path = "pkgs/120-tests/tba-tests-dns"
-layer = "120-tests"
-order = 0
-ecosystem = "pypi"
-dependencies = []
-
-[[packages]]
 id = "tba-tests-eat"
 name = "tba-tests-eat"
 path = "pkgs/120-tests/tba-tests-eat"
@@ -4775,15 +4883,6 @@ dependencies = []
 id = "tba-tests-identity"
 name = "tba-tests-identity"
 path = "pkgs/120-tests/tba-tests-identity"
-layer = "120-tests"
-order = 0
-ecosystem = "pypi"
-dependencies = []
-
-[[packages]]
-id = "tba-tests-interop-dns"
-name = "tba-tests-interop-dns"
-path = "pkgs/120-tests/tba-tests-interop-dns"
 layer = "120-tests"
 order = 0
 ecosystem = "pypi"

@@ -7,6 +7,13 @@ schema_contract = "1.0.0"
 migration_head = "851b516f-e2a5-533b-8a68-a9ac3f9c7cb5"
 manifest_digest = "sha256:94ab7a1f4d9d63bcae795985b1414f6fee33c971da4e903b8b732f3a26d2f771"
 
+[components."tigrbl.identity.storage.agent-identity"]
+distribution = "tba-storage-agent-identity"
+artifact = "0.1.0.dev1"
+schema_contract = "1.0.0"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda83"
+manifest_digest = "sha256:a480b7ee10e96233ff9af121cbb3d0a3afaf4c848dc3388cca6ff1e0bff48ecf"
+
 [components."tigrbl.identity.storage.attestation"]
 distribution = "tba-storage-attestation"
 artifact = "0.4.0.dev2"
@@ -126,12 +133,26 @@ schema_contract = "1.0.0"
 migration_head = "469839b2-d339-544a-b747-fd68b6a5f235"
 manifest_digest = "sha256:b8ad44b27f89d3e6c1fcecd91eeaa1756921521998db2692c40afd12fa867bcd"
 
+[components."tigrbl.identity.storage.platform-administrator"]
+distribution = "tba-storage-platform-administrator"
+artifact = "0.1.0.dev1"
+schema_contract = "1.0.0"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda81"
+manifest_digest = "sha256:df6ffa4a87446012db55032382621b33c5c494c3d0f4dce9e5705fb7a8cb7418"
+
 [components."tigrbl.identity.storage.presentation"]
 distribution = "tba-storage-presentation"
 artifact = "0.4.0.dev2"
 schema_contract = "1.0.0"
 migration_head = "45cfd21c-7eec-5db2-980a-e27b27cb8679"
 manifest_digest = "sha256:8a41f1fbcdac7e8ccf5729e87493767191a5a49114597f515326525561f13130"
+
+[components."tigrbl.identity.storage.principal-directory"]
+distribution = "tba-storage-principal-directory"
+artifact = "0.1.0.dev1"
+schema_contract = "1.0.0"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda82"
+manifest_digest = "sha256:cd44bf6cb6c8735397efa20ca6ae0b19c2ab05727ff23d13cb87755e9e53e094"
 
 [components."tigrbl.identity.storage.principals"]
 distribution = "tba-storage-principals"
@@ -177,10 +198,10 @@ manifest_digest = "sha256:beacb5f005a60c83ab9816a7a28ce4a2b83cc4c9d9f05cb98fbfb7
 
 [components."tigrbl.identity.storage.tenancy"]
 distribution = "tba-storage-tenancy"
-artifact = "0.4.0.dev2"
+artifact = "0.4.0.dev3"
 schema_contract = "1.0.0"
-migration_head = "69854e73-52d3-53ec-9542-6737159e42d6"
-manifest_digest = "sha256:f0019248d8cc6d695999ebfbf907fee925f5ec2d811ef074a78fc1af472a0662"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda84"
+manifest_digest = "sha256:663ef463dfc04a1e8f89aba78d9c00e1e3ffa7dd2285f64699e86dbc60bcf9e3"
 
 [components."tigrbl.identity.storage.token"]
 distribution = "tba-storage-token"

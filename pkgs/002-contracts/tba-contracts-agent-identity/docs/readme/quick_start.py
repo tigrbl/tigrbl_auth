@@ -1,0 +1,3 @@
+from tba_contracts_agent_identity import AgentIdentityContract
+
+print(AgentIdentityContract.__class__.__name__)

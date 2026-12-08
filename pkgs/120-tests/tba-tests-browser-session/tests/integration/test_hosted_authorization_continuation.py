@@ -53,11 +53,19 @@ class _SqliteContinuations:
 
     def consume(self, record, *, now):
         with sqlite3.connect(self.path) as db:
+            row = db.execute(
+                "SELECT payload FROM flow WHERE id = ? AND consumed = 0",
+                (record.flow_id,),
+            ).fetchone()
+            if row is None or pickle.loads(row[0]) != record:
+                return False
+
+            # Match the stored bytes: equal records can pickle frozensets differently.
             return (
                 db.execute(
                     "UPDATE flow SET consumed = 1 "
                     "WHERE id = ? AND payload = ? AND consumed = 0 AND expires > ?",
-                    (record.flow_id, pickle.dumps(record), now.timestamp()),
+                    (record.flow_id, row[0], now.timestamp()),
                 ).rowcount
                 == 1
             )

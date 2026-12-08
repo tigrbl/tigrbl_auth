@@ -1,0 +1,3 @@
+from tba_capability_agent_identity import AgentIdentityCapability
+
+assert AgentIdentityCapability is not None

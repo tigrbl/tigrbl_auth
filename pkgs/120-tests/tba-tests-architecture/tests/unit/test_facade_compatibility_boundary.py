@@ -115,7 +115,7 @@ def test_facade_cli_proxy_prefers_workspace_split_cli() -> None:
     with isolated_facade_import():
         install_substrate = importlib.import_module("tba_auth.cli.install_substrate")
 
-        assert install_substrate.SUPPORTED_PYTHON_VERSIONS == ("3.10", "3.11", "3.12")
+        assert install_substrate.SUPPORTED_PYTHON_VERSIONS == ("3.11", "3.12")
         loaded = sys.modules["tba_auth.cli.install_substrate"]
         assert Path(loaded.__file__).resolve().is_relative_to(
             ROOT / "pkgs" / "060-runtime" / "tba-cli-identity" / "src"

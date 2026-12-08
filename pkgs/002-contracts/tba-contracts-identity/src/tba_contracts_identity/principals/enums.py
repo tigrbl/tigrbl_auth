@@ -8,6 +8,7 @@ class PrincipalKind(str, Enum):
     SERVICE_IDENTITY = "service_identity"
     MACHINE_IDENTITY = "machine_identity"
     WORKLOAD_IDENTITY = "workload_identity"
+    AGENT_IDENTITY = "agent_identity"
     CLIENT_IDENTITY = "client_identity"
     EXTERNAL_SUBJECT = "external_subject"
     DEVICE_IDENTITY = "device_identity"
@@ -25,6 +26,7 @@ NONHUMAN_PRINCIPAL_KINDS = frozenset(
         PrincipalKind.SERVICE_IDENTITY,
         PrincipalKind.MACHINE_IDENTITY,
         PrincipalKind.WORKLOAD_IDENTITY,
+        PrincipalKind.AGENT_IDENTITY,
         PrincipalKind.CLIENT_IDENTITY,
         PrincipalKind.EXTERNAL_SUBJECT,
         PrincipalKind.DEVICE_IDENTITY,

@@ -31,4 +31,7 @@ components = [
   "tba_storage_trust_federation_graph",
   "tba_storage_webauthn",
   "tba_storage_workload_identity",
+  "tba_storage_platform_administrator",
+  "tba_storage_principal_directory",
+  "tba_storage_agent_identity",
 ]

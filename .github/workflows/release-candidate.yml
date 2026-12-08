@@ -20,6 +20,7 @@ jobs:
     permissions:
       actions: read
       contents: read
+      pull-requests: read
       security-events: write
     with:
       python-version: '3.11'
@@ -33,6 +34,7 @@ jobs:
       artifact-metadata: write
       contents: read
       id-token: write
+      pull-requests: read
     with:
       python-version: '3.11'
       artifact-name: generated-contracts

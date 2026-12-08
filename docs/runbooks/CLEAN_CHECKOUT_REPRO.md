@@ -16,7 +16,7 @@ Use `tox.ini` so local reproduction and CI call the same profile names.
 
 ### Examples
 
-- `tox -e py310-base`
+- `tox -e py311-base`
 - `tox -e py311-sqlite-uvicorn`
 - `tox -e py312-postgres-hypercorn`
 - `tox -e py311-tigrcorn`

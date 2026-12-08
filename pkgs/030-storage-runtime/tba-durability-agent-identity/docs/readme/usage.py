@@ -1,0 +1,3 @@
+from tba_durability_agent_identity import AgentIdentityRepository
+
+assert AgentIdentityRepository is not None

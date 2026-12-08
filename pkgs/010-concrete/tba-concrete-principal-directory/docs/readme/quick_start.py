@@ -1,0 +1,3 @@
+from tba_concrete_principal_directory import DirectoryIdentity
+
+print(DirectoryIdentity.__class__.__name__)

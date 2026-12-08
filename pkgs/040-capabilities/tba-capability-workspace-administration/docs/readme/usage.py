@@ -1,0 +1,3 @@
+from tba_capability_workspace_administration import WorkspaceAdministrationCapability
+
+assert callable(WorkspaceAdministrationCapability.retire_workspace)

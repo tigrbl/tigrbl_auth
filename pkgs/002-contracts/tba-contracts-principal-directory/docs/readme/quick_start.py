@@ -1,0 +1,3 @@
+from tba_contracts_principal_directory import DirectoryIdentityContract
+
+print(DirectoryIdentityContract.__class__.__name__)

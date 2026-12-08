@@ -185,7 +185,7 @@ def main() -> int:
     lines.extend(['', '## Global blockers outside the RFC mapping layer', ''])
     lines.extend([
         '- supported runtime-matrix execution is still incomplete',
-        '- supported certification-lane execution is still incomplete across Python 3.10 / 3.11 / 3.12 / 3.13 / 3.14',
+        '- supported certification-lane execution is still incomplete across Python 3.11 / 3.12 / 3.13 / 3.14',
         '- migration portability is still incomplete for PostgreSQL and unsupported for certification in this container',
         '- Tier 3 rebuild-from-validated-runs and Tier 4 external peer bundles are still incomplete',
         '',

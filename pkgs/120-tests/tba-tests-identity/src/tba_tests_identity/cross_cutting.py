@@ -306,7 +306,7 @@ class PackageMatrixCell:
 
 
 class PackageMatrixHarness:
-    def __init__(self, *, python_versions: Iterable[str] = ("3.10", "3.11", "3.12", "3.13", "3.14")) -> None:
+    def __init__(self, *, python_versions: Iterable[str] = ("3.11", "3.12", "3.13", "3.14")) -> None:
         self.python_versions = tuple(python_versions)
 
     def cells_for(self, package: str, *, test_paths: Iterable[str], cross_cutting: bool = False) -> tuple[PackageMatrixCell, ...]:

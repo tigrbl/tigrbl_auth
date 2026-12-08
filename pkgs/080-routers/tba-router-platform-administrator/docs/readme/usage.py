@@ -1,0 +1,3 @@
+from tba_router_platform_administrator import build_platform_administrator_router
+
+assert build_platform_administrator_router is not None

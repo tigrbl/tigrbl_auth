@@ -1,11 +1,10 @@
 [project]
 name = "tba-router-oidc-logout"
-version = "0.4.0.dev3"
+version = "0.4.0.dev5"
 description = "HTTP carrier binding for OpenID Connect RP-Initiated Logout."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -17,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tigrbl==0.4.6.dev4"]
+dependencies = ["tigrbl>=0.4.6.dev4,<0.4.7"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 
@@ -89,4 +88,4 @@ label = "source and CI"
 url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.yml"
 
 [dependency-groups]
-dev = ["readme-standards==0.1.3; python_version >= \"3.11\""]
+dev = ["readme-standards==0.1.3; python_version >= \"3.11\"", "license-gate>=0.1.0; python_version < '3.15'"]

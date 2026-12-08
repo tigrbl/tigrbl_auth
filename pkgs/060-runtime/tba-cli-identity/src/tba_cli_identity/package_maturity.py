@@ -13,7 +13,7 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
     import tomli as tomllib
 
 
-SUPPORTED_PYTHON_VERSIONS = ("3.10", "3.11", "3.12", "3.13", "3.14")
+SUPPORTED_PYTHON_VERSIONS = ("3.11", "3.12", "3.13", "3.14")
 PACKAGE_MATURITY_BOUNDARY_ID = "bnd:package-maturity-governance-slice"
 PACKAGE_MATURITY_FEATURE_PREFIX = "feat:package-maturity-"
 PACKAGE_MATURITY_REGISTRY_FEATURE_ID = "feat:package-maturity-registry-report"

@@ -5,16 +5,16 @@
 <p align="center"><strong>tba-runtime-hosted-authorization-continuation</strong></p>
 <p align="center">Issuer-bound authorization continuation through interactive account verification and enrollment.</p>
 <p align="center">
-<a href="https://pypi.org/project/tba-runtime-hosted-authorization-continuation/"><img alt="pypi: tba-runtime-hosted-authorization-continuation unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=tba-runtime-hosted-authorization-continuation%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/pyproject.toml"><img alt="Source version: 0.4.0.dev1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.0.dev1&amp;labelColor=1E293B&amp;color=4338CA"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
+<a href="https://pypi.org/project/tba-runtime-hosted-authorization-continuation/"><img alt="pypi: tba-runtime-hosted-authorization-continuation" src="https://img.shields.io/pypi/v/tba-runtime-hosted-authorization-continuation?labelColor=1E293B&amp;color=1D4ED8"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/pyproject.toml"><img alt="Source version: 0.4.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.0&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/pyproject.toml"><img alt="Layer: 060-runtime" src="https://img.shields.io/static/v1?label=Layer&amp;message=060-runtime&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=1E293B&amp;color=86198F"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=1E293B&amp;color=86198F"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/tba-runtime-hosted-authorization-continuation/"><img alt="pypi downloads: tba-runtime-hosted-authorization-continuation: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=tba-runtime-hosted-authorization-continuation%3A%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
+<a href="https://pypi.org/project/tba-runtime-hosted-authorization-continuation/"><img alt="Monthly PyPI downloads: tba-runtime-hosted-authorization-continuation" src="https://img.shields.io/pypi/dm/tba-runtime-hosted-authorization-continuation?labelColor=1E293B&amp;color=0E7490"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/README.md"><img alt="README hits: tba-runtime-hosted-authorization-continuation" src="https://hits.sh/github.com/tigrbl/tigrbl_auth/pkgs/060-runtime/tba-runtime-hosted-authorization-continuation/README.md.svg?label=README%20hits&amp;labelColor=1E293B&amp;color=0E7490"></a>
 </p>
 <p align="center">
@@ -68,30 +68,24 @@ Install the selected release after publication or use the local package director
 #### uv
 
 <!-- readme-standards:begin installation.uv -->
-`tba-runtime-hosted-authorization-continuation` is not declared published. From the source checkout:
-
 ```bash
-uv pip install .
+uv add tba-runtime-hosted-authorization-continuation
 ```
 <!-- readme-standards:end installation.uv -->
 
 #### pip
 
 <!-- readme-standards:begin installation.pip -->
-`tba-runtime-hosted-authorization-continuation` is not declared published. From the source checkout:
-
 ```bash
-python -m pip install .
+python -m pip install tba-runtime-hosted-authorization-continuation
 ```
 <!-- readme-standards:end installation.pip -->
 
 #### Poetry
 
 <!-- readme-standards:begin installation.poetry -->
-`tba-runtime-hosted-authorization-continuation` is not declared published. From a separate Poetry project, replace the path with your checkout:
-
 ```bash
-poetry add /path/to/tba-runtime-hosted-authorization-continuation
+poetry add tba-runtime-hosted-authorization-continuation
 ```
 <!-- readme-standards:end installation.poetry -->
 

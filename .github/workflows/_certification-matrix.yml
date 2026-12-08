@@ -9,12 +9,13 @@ permissions:
 jobs:
   clean-room-matrix:
     name: ${{ matrix.toxenv }}
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     permissions:
       contents: read
     services:
       postgres:
-        image: postgres:16
+        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -32,20 +33,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python-version: '3.10'
-            toxenv: py310-base
           - python-version: '3.11'
             toxenv: py311-base
           - python-version: '3.12'
             toxenv: py312-base
-          - python-version: '3.10'
-            toxenv: py310-sqlite-uvicorn
           - python-version: '3.11'
             toxenv: py311-sqlite-uvicorn
           - python-version: '3.12'
             toxenv: py312-sqlite-uvicorn
-          - python-version: '3.10'
-            toxenv: py310-postgres-hypercorn
           - python-version: '3.11'
             toxenv: py311-postgres-hypercorn
           - python-version: '3.12'
@@ -54,13 +49,19 @@ jobs:
             toxenv: py311-tigrcorn
           - python-version: '3.12'
             toxenv: py312-tigrcorn
-          - python-version: '3.10'
-            toxenv: py310-devtest
           - python-version: '3.11'
             toxenv: py311-devtest
           - python-version: '3.12'
             toxenv: py312-devtest
     steps:
+      - name: Start job-local PostgreSQL on Sad Lewin
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
+      - name: Set the job-local database URL
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         id: target-python
@@ -89,14 +90,20 @@ jobs:
             dist/install-substrate
             dist/runtime-smoke
 
+      - name: Stop job-local PostgreSQL
+        if: ${{ always() && runner.environment == 'self-hosted' }}
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
+
   certification-lanes:
     name: ${{ matrix.toxenv }}
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     permissions:
       contents: read
     services:
       postgres:
-        image: postgres:16
+        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -114,37 +121,35 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python-version: '3.10'
-            toxenv: py310-test-core
           - python-version: '3.11'
             toxenv: py311-test-core
           - python-version: '3.12'
             toxenv: py312-test-core
-          - python-version: '3.10'
-            toxenv: py310-test-integration
           - python-version: '3.11'
             toxenv: py311-test-integration
           - python-version: '3.12'
             toxenv: py312-test-integration
-          - python-version: '3.10'
-            toxenv: py310-test-conformance
           - python-version: '3.11'
             toxenv: py311-test-conformance
           - python-version: '3.12'
             toxenv: py312-test-conformance
-          - python-version: '3.10'
-            toxenv: py310-test-security-negative
           - python-version: '3.11'
             toxenv: py311-test-security-negative
           - python-version: '3.12'
             toxenv: py312-test-security-negative
-          - python-version: '3.10'
-            toxenv: py310-test-interop
           - python-version: '3.11'
             toxenv: py311-test-interop
           - python-version: '3.12'
             toxenv: py312-test-interop
     steps:
+      - name: Start job-local PostgreSQL on Sad Lewin
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
+      - name: Set the job-local database URL
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         id: target-python
@@ -172,13 +177,19 @@ jobs:
             dist/install-substrate
             dist/runtime-smoke
 
+      - name: Stop job-local PostgreSQL
+        if: ${{ always() && runner.environment == 'self-hosted' }}
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
+
   migration-portability:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     permissions:
       contents: read
     services:
       postgres:
-        image: postgres:16
+        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -193,6 +204,14 @@ jobs:
     env:
       POSTGRES_URL: postgresql://postgres:postgres@127.0.0.1:5432/tba_auth_ci
     steps:
+      - name: Start job-local PostgreSQL on Sad Lewin
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
+      - name: Set the job-local database URL
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
@@ -215,17 +234,23 @@ jobs:
             dist/migration-portability
             dist/test-reports
 
+      - name: Stop job-local PostgreSQL
+        if: ${{ always() && runner.environment == 'self-hosted' }}
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
+
   final-certification:
     needs:
       - clean-room-matrix
       - certification-lanes
       - migration-portability
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     permissions:
       contents: read
     services:
       postgres:
-        image: postgres:16
+        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -240,6 +265,14 @@ jobs:
     env:
       POSTGRES_URL: postgresql://postgres:postgres@127.0.0.1:5432/tba_auth_ci
     steps:
+      - name: Start job-local PostgreSQL on Sad Lewin
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
+      - name: Set the job-local database URL
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
@@ -279,3 +312,8 @@ jobs:
             dist/migration-portability
             dist/release-bundles
             tox.ini
+
+      - name: Stop job-local PostgreSQL
+        if: ${{ always() && runner.environment == 'self-hosted' }}
+        shell: bash
+        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop

@@ -1,0 +1,3 @@
+from tba_router_principal_directory import build_principal_directory_router
+
+assert build_principal_directory_router is not None

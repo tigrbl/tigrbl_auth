@@ -1,0 +1,3 @@
+from tba_durability_principal_directory import PrincipalDirectoryRepository
+
+assert PrincipalDirectoryRepository is not None

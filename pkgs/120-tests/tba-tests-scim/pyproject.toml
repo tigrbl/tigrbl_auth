@@ -3,7 +3,7 @@ license-files = ["LICENSE", "NOTICE"]
 name = "tba-tests-scim"
 version = "0.4.0.dev2"
 description = "Schema registration, PATCH operations, and group membership."
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 readme = "README.md"
 
@@ -66,4 +66,4 @@ name = "Jacob Stewart"
 email = "jacob@swarmauri.com"
 
 [dependency-groups]
-dev = ["readme-standards==0.1.3; python_version >= \"3.11\""]
+dev = ["readme-standards==0.1.3; python_version >= \"3.11\"", "license-gate>=0.1.0; python_version < '3.15'"]

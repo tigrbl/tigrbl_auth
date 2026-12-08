@@ -7,7 +7,7 @@ import_root = "tba_storage_tenancy"
 
 [schema]
 contract = "1.0.0"
-migration_head = "69854e73-52d3-53ec-9542-6737159e42d6"
+migration_head = "8aa5aeda-7744-499b-923e-eb31104fda84"
 migrations_package = "tba_storage_tenancy.migrations.versions"
 
 [[schema.objects]]

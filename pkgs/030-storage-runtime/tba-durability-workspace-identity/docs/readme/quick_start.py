@@ -1,0 +1,3 @@
+from tba_durability_workspace_identity import WorkspaceRepository
+
+print(WorkspaceRepository.__class__.__name__)

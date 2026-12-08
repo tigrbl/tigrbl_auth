@@ -4,9 +4,8 @@ version="0.4.0.dev3"
 description = "Owns the protocol-neutral AuthorizationCodeHashClaim value object."
 license = "Apache-2.0"
 readme = "README.md"
-requires-python=">=3.10,<3.16"
+requires-python=">=3.11,<3.16"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -88,4 +87,4 @@ label = "source and CI"
 url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.yml"
 
 [dependency-groups]
-dev = ["readme-standards==0.1.3; python_version >= \"3.11\""]
+dev = ["readme-standards==0.1.3; python_version >= \"3.11\"", "license-gate>=0.1.0; python_version < '3.15'"]

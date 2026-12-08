@@ -42,3 +42,9 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 packages = [{ include = "tba_testkit_workload_credential_conformance", from = "src" }]
+
+[dependency-groups]
+dev = [
+    'readme-standards==0.1.3; python_version >= "3.11"',
+    "license-gate>=0.1.0; python_version < '3.15'",
+]

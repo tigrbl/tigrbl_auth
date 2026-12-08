@@ -1,9 +1,9 @@
 [project]
 name = "tba-runtime-oidc-provider-logout"
-version = "0.4.0.dev0"
+version = "0.4.0"
 description = "Transport-neutral OpenID Provider end-session lifecycle."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "oidc", "end-session", "logout"]
@@ -16,7 +16,6 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Security",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -60,7 +59,7 @@ notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-runtime-oidc-provider-logout"
-published = false
+published = true
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"
@@ -95,4 +94,4 @@ label = "source and CI"
 url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.yml"
 
 [dependency-groups]
-dev = ["readme-standards==0.1.3; python_version >= \"3.11\""]
+dev = ["readme-standards==0.1.3; python_version >= \"3.11\"", "license-gate>=0.1.0; python_version < '3.15'"]
