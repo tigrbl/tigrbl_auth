@@ -21,7 +21,7 @@ dependencies = [
     "tba-primitives-identity==0.4.0.dev3",
     "tba-bases-jose==0.4.0.dev3",
     "tba-bases-encryption==0.4.0.dev3",
-    "tba-contracts-security-key-rotation-policy==0.1.1.dev1",
+    "tba-contracts-security-key-rotation-policy==0.1.1.dev2",
     "tba-contracts-security-trust==0.1.1.dev1",
 ]
 license-files = ["LICENSE", "NOTICE"]

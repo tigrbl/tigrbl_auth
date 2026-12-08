@@ -6,7 +6,7 @@
 <p align="center">Key rotation policy contract dataclasses.</p>
 <p align="center">
 <a href="https://pypi.org/project/tba-contracts-security-key-rotation-policy/"><img alt="pypi: tba-contracts-security-key-rotation-policy" src="https://img.shields.io/pypi/v/tba-contracts-security-key-rotation-policy?labelColor=1E293B&amp;color=1D4ED8"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/002-contracts/tba-contracts-security-key-rotation-policy/pyproject.toml"><img alt="Source version: 0.1.1.dev1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1.dev1&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/002-contracts/tba-contracts-security-key-rotation-policy/pyproject.toml"><img alt="Source version: 0.1.1.dev2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1.dev2&amp;labelColor=1E293B&amp;color=4338CA"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/002-contracts/tba-contracts-security-key-rotation-policy/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/002-contracts/tba-contracts-security-key-rotation-policy/pyproject.toml"><img alt="Layer: 002-contracts" src="https://img.shields.io/static/v1?label=Layer&amp;message=002-contracts&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/002-contracts/tba-contracts-security-key-rotation-policy/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
@@ -114,7 +114,7 @@ With [uv](https://docs.astral.sh/uv/) available, save the example as `quickstart
 
 
 ```bash
-uv run --isolated --no-project --python 3.12 --with "tba-contracts-security-key-rotation-policy==0.1.1.dev1" python quickstart.py
+uv run --isolated --no-project --python 3.12 --with "tba-contracts-security-key-rotation-policy==0.1.1.dev2" python quickstart.py
 ```
 
 The import and assertion succeed when the KeyRotationPolicyVersion entry point is available.
@@ -327,7 +327,7 @@ Changes must pass the [README standards gate](https://github.com/tigrbl/tigrbl_a
 
 ### Lifecycle and Migration
 
-The `tba-contracts-security-key-rotation-policy` source version is `0.1.1.dev1`. This change standardizes documentation and adds a development-only gate; it does not publish a new runtime version or declare a previously unpublished package released. Preserve explicit deprecation and replacement instructions where present.
+The `tba-contracts-security-key-rotation-policy` source version is `0.1.1.dev2`. This change standardizes documentation and adds a development-only gate; it does not publish a new runtime version or declare a previously unpublished package released. Preserve explicit deprecation and replacement instructions where present.
 
 ---
 
