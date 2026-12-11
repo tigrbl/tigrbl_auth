@@ -97,7 +97,7 @@ jobs:
             pkgs/105-ui/*
           ecosystem: node
       - name: Validate UIX package metadata
-        uses: cobycloud/actions/actions/package-metadata@42de69a4a51e76a35b9daff7428e5aeb93e95849
+        uses: cobycloud/actions/actions/package-metadata@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
         with:
           manifest-globs: |
             pkgs/100-uix-core/*/package.json
