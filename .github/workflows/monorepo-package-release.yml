@@ -172,7 +172,7 @@ jobs:
           PACKAGE_INDEX: ${{ matrix.package.index }}
         run: python scripts/monorepo_release.py resolve-release-index --index "$PACKAGE_INDEX" --package "$SELECTED_PACKAGE"
       - name: Build package distribution
-        uses: cobycloud/actions/actions/python-package-build@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
+        uses: cobycloud/actions/actions/python-package-build@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
         with:
           python-version: "3.12"
           project-path: ${{ steps.package.outputs.path }}
