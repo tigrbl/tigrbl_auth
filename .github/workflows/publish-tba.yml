@@ -33,7 +33,7 @@ jobs:
           name: python-dist-tba
           path: dist/tba
       - name: Publish tba to PyPI with Trusted Publishing
-        uses: cobycloud/actions/actions/pypi-trusted-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
+        uses: cobycloud/actions/actions/pypi-trusted-publish@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
         with:
           packages-dir: dist/tba
           skip-existing: "true"

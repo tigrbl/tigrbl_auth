@@ -209,7 +209,7 @@ jobs:
           name: python-dist-${{ steps.package.outputs.name }}
           path: dist/${{ steps.package.outputs.name }}
       - name: Publish package to PyPI with Trusted Publishing
-        uses: cobycloud/actions/actions/pypi-trusted-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
+        uses: cobycloud/actions/actions/pypi-trusted-publish@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
         with:
           packages-dir: dist/${{ steps.package.outputs.name }}
           skip-existing: "true"
@@ -292,7 +292,7 @@ jobs:
           uv run --no-project --with readme-standards==0.1.3 python scripts/verify_readme_standards.py
           uv run --no-project python scripts/release_one_standards_package.py --plan "$STANDARDS_PLAN" --dist standards-dist --package "$SELECTED_PACKAGE" --phase prepare
       - name: Publish the selected package with Trusted Publishing
-        uses: cobycloud/actions/actions/pypi-trusted-publish@aca75c25fa57e8c58ea9a333d0a4b5f25d9f8b0f
+        uses: cobycloud/actions/actions/pypi-trusted-publish@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
         with:
           packages-dir: prepared-dist
           skip-existing: "true"
