@@ -2,7 +2,18 @@
 
 from tba_contracts_identity.capabilities import ProtocolCapabilityRequirement
 
+CLIENT_ASSERTION_NAMESPACE = "oauth.client_assertion"
+
 CAPABILITY_REQUIREMENTS = (
+    ProtocolCapabilityRequirement(
+        "oauth-client-assertion",
+        "RFC7523",
+        "client-assertion-replay",
+        "jti",
+        "security.replay-protection",
+        "check_and_reserve",
+        CLIENT_ASSERTION_NAMESPACE,
+    ),
     ProtocolCapabilityRequirement(
         "oauth-token-endpoint",
         "RFC6749",

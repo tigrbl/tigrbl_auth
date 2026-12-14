@@ -20,6 +20,7 @@ from tba_protocol_oauth.standards.assertion_framework import (
     validate_temporal_claims,
 )
 
+CLIENT_ASSERTION_LEEWAY_SECONDS: Final = 30
 STATUS: Final[str] = "jwt-client-auth-runtime-integrated"
 RFC7523_SPEC_URL: Final[str] = "https://www.rfc-editor.org/rfc/rfc7523"
 REQUIRED_CLAIMS: Final[set[str]] = {"iss", "sub", "aud", "exp"}
@@ -63,7 +64,7 @@ def validate_client_jwt_bearer(
     audience: str | Iterable[str] | None = None,
     client_id: str | None = None,
     now: int | None = None,
-    leeway_seconds: int = 30,
+    leeway_seconds: int = CLIENT_ASSERTION_LEEWAY_SECONDS,
     require_strict_claims: bool = False,
     decoder=decode_jwt,
 ) -> dict[str, object]:

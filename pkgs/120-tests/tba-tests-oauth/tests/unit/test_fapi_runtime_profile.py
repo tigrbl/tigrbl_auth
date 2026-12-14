@@ -271,39 +271,87 @@ async def test_fapi_private_key_jwt_uses_issuer_as_assertion_audience(monkeypatc
     monkeypatch.setattr(token_ops, "_enforce_tls", lambda request, deployment: None)
     monkeypatch.setattr(token_ops, "_resolve_request_deployment", lambda request: _fapi_deployment())
     monkeypatch.setattr(token_ops, "assert_token_request_allowed", lambda data, deployment: None)
-    captured: dict[str, object] = {}
+    from tba_provider_replay_memory import MemoryReplayProvider
+    from tba_server_identity.security import client_assertions
 
-    def _authenticate(**kwargs):
-        captured["audience"] = kwargs["audience"]
-        return {"iss": kwargs["client_id"]}
+    provider = MemoryReplayProvider()
+    monkeypatch.setattr(client_assertions, "DatabaseReplayProvider", lambda db: provider)
+    captured: dict[str, object] = {}
 
     async def _issue_pair(db, **kwargs):
         captured["audience_claim"] = kwargs.get("audience")
         return ("access-token", "refresh-token")
 
-    monkeypatch.setattr(token_ops, "authenticate_client_assertion", _authenticate)
     monkeypatch.setattr(token_ops, "validate_sender_constraint_async", AsyncMock(return_value=_SenderConstraint(mechanism="dpop", jkt="jkt-1")))
     monkeypatch.setattr(token_ops, "issue_token_pair_records", _issue_pair)
 
     client = SimpleNamespace(id=uuid4(), tenant_id=uuid4())
     registration = SimpleNamespace(registration_metadata={"token_endpoint_auth_method": "private_key_jwt"})
     _patch_token_handler_records(monkeypatch, client=client, registration=registration)
-    request = _FakeRequest(
-        {
-            "grant_type": "client_credentials",
-            "client_id": str(client.id),
-            "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
-            "client_assertion": "jwt",
-        },
-        headers={"DPoP": "proof"},
-        url="https://issuer.example/token",
+    from tba_protocol_oauth.standards.jwt_client_auth import (
+        JWT_BEARER_ASSERTION_TYPE,
+        make_client_assertion_jwt,
     )
 
+    def assertion(audience):
+        return make_client_assertion_jwt(
+            str(client.id), audience, additional_claims={"jti": "shared"}
+        )
+
+    params = {
+        "grant_type": "client_credentials",
+        "client_id": str(client.id),
+        "client_assertion_type": JWT_BEARER_ASSERTION_TYPE,
+        "client_assertion": assertion("https://issuer.example/token"),
+    }
+    invalid = await token_ops.token_request(
+        request=_FakeRequest(params, headers={"DPoP": "proof"}),
+        db=_FakeDB(client, registration),
+    )
+    assert invalid.status_code == 401
+    params["client_assertion"] = assertion("https://issuer.example")
+    request = _FakeRequest(params, headers={"DPoP": "proof"})
     response = await token_ops.token_request(request=request, db=_FakeDB(client, registration))
-    assert captured["audience"] == "https://issuer.example"
     assert captured["audience_claim"] == "https://authn.example.com/resource"
     assert response["access_token"] == "access-token"
     assert response["token_type"] == "DPoP"
+
+    replay = await token_ops.token_request(request=request, db=_FakeDB(client, registration))
+    assert replay.status_code == 401
+    assert replay.content["error"] == "invalid_client"
+
+    monkeypatch.setattr(par_ops, "read_record", AsyncMock(return_value=client))
+    monkeypatch.setattr(par_ops, "first_record", AsyncMock(return_value=registration))
+    with pytest.raises(par_ops.HTTPException) as exc:
+        await par_ops._authenticate_fapi_par_client(
+            request=request, db=_FakeDB(client, registration),
+            params=params,
+            deployment=_fapi_deployment(),
+        )
+    assert exc.value.status_code == 401
+    assert exc.value.detail["error"] == "invalid_client"
+    assert exc.value.detail["error_description"] == "client assertion already used"
+
+    failed_db = _FakeDB(client, registration)
+    failed_db.commit = AsyncMock(side_effect=OSError)
+    params["client_assertion"] = make_client_assertion_jwt(
+        str(client.id), "https://issuer.example"
+    )
+    response = await token_ops.token_request(
+        request=_FakeRequest(params, headers={"DPoP": "proof"}), db=failed_db
+    )
+    assert response.status_code == 503
+
+    monkeypatch.setattr(provider, "check_and_reserve", AsyncMock(side_effect=OSError))
+    unavailable = await token_ops.token_request(request=request, db=_FakeDB(client, registration))
+    assert unavailable.status_code == 503
+    assert unavailable.content["error"] == "temporarily_unavailable"
+    with pytest.raises(par_ops.HTTPException) as failed:
+        await par_ops._authenticate_fapi_par_client(
+            request=request, db=_FakeDB(client, registration),
+            params=params, deployment=_fapi_deployment(),
+        )
+    assert failed.value.status_code == 503
 
 
 @pytest.mark.asyncio
@@ -315,6 +363,8 @@ async def test_fapi_authorization_code_requires_sender_key_continuity(monkeypatc
 
     async def _issue_pair(db, **kwargs):
         return ("access-token", "refresh-token")
+
+    monkeypatch.setattr(token_ops, "consume_client_assertion", AsyncMock())
 
     async def _mint_id_token(**kwargs):
         return "id-token"

@@ -1,7 +1,4 @@
-"""Tests for RFC 8523: JWT Profile for OAuth 2.0 Client Authentication and Authorization Grants.
-
-See RFC 8523: https://www.rfc-editor.org/rfc/rfc8523
-"""
+"""Compatibility tests for the legacy JWT assertion facade."""
 
 import time
 from unittest.mock import patch
@@ -13,7 +10,6 @@ from tba_auth.rfc.rfc8523 import (
     RFC8523_SPEC_URL,
     validate_enhanced_jwt_bearer,
     makeClientAssertionJwt,
-    is_jwt_replay,
 )
 from tba_auth.runtime_cfg import settings
 from tba_auth.rfc.rfc7519 import encode_jwt
@@ -41,29 +37,17 @@ def test_validate_enhanced_jwt_bearer_success():
 
 
 @pytest.mark.unit
-@pytest.mark.skip(
-    "encode_jwt always includes 'iat', so this case cannot be constructed"
-)
-def test_validate_enhanced_jwt_bearer_missing_iat():
-    """RFC 8523: Missing 'iat' claim should raise ValueError."""
-    ...
-
-
-@pytest.mark.unit
-def test_validate_enhanced_jwt_bearer_missing_jti():
-    """RFC 8523: Missing 'jti' claim should raise ValueError."""
-    with patch.object(settings, "enable_rfc8523", True):
-        with patch.object(settings, "enable_rfc7523", True):
-            token = encode_jwt(
-                iss="client",
-                sub="client",
-                aud="token-endpoint",
-                exp=int(time.time()) + 300,
-                iat=int(time.time()),
-                tid="tenant-1",
-            )
-            with pytest.raises(ValueError, match="missing required claims"):
-                validate_enhanced_jwt_bearer(token, audience="token-endpoint")
+@pytest.mark.parametrize("missing", ["iat", "jti"])
+def test_legacy_assertion_requires_freshness_claims(missing):
+    # The encoder automatically fills both claims, so supply the decoded payload.
+    claims = dict(iss="client", sub="client", aud="token", exp=123, iat=1, jti="id")
+    del claims[missing]
+    with patch.object(settings, "enable_rfc8523", True), patch(
+        "tba_protocol_oauth.standards.legacy_jwt_client_assertions.validate_client_jwt_bearer",
+        return_value=claims,
+    ):
+        with pytest.raises(ValueError, match=f"missing claims: {missing}"):
+            validate_enhanced_jwt_bearer("token")
 
 
 @pytest.mark.unit
@@ -172,7 +156,7 @@ def test_make_client_assertion_jwt_with_additional_claims():
 def test_make_client_assertion_jwt_disabled():
     """RFC 8523: Creating JWT when disabled should raise RuntimeError."""
     with patch.object(settings, "enable_rfc8523", False):
-        with pytest.raises(RuntimeError, match="RFC 8523 support disabled"):
+        with pytest.raises(RuntimeError, match="Legacy RFC 8523 path disabled"):
             makeClientAssertionJwt(
                 client_id="test-client",
                 audience="https://auth.example.com/token",
@@ -183,16 +167,8 @@ def test_make_client_assertion_jwt_disabled():
 def test_validate_enhanced_jwt_bearer_disabled():
     """RFC 8523: Validation when disabled should raise RuntimeError."""
     with patch.object(settings, "enable_rfc8523", False):
-        with pytest.raises(RuntimeError, match="RFC 8523 support disabled"):
+        with pytest.raises(RuntimeError, match="Legacy RFC 8523 path disabled"):
             validate_enhanced_jwt_bearer("dummy-token")
-
-
-@pytest.mark.unit
-def test_is_jwt_replay():
-    """RFC 8523: JWT replay detection placeholder."""
-    # This is a placeholder test for the replay detection function
-    result = is_jwt_replay("test-jti", int(time.time()), 300)
-    assert result is False  # Currently always returns False
 
 
 @pytest.mark.unit
