@@ -332,7 +332,7 @@
     },
     {
       "target": "RFC 7521",
-      "unit": 2,
+      "unit": 1,
       "integration": 0,
       "conformance": 0,
       "interop": 0,
@@ -340,10 +340,9 @@
       "security": 0,
       "negative": 0,
       "perf": 0,
-      "total": 2,
+      "total": 1,
       "tests": [
-        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc7521_assertion_framework.py",
-        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8523_jwt_client_auth.py"
+        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc7521_assertion_framework.py"
       ]
     },
     {
@@ -359,7 +358,7 @@
       "total": 2,
       "tests": [
         "pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc7523_jwt_profile.py",
-        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8523_jwt_client_auth.py"
+        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc7523_replay.py"
       ]
     },
     {
