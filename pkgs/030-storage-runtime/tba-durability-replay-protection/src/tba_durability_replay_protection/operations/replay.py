@@ -6,7 +6,8 @@ from collections.abc import Mapping
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.dialects.postgresql import insert as postgres_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from tba_contracts_identity.replay import (
     ReplayReservationRequest,
@@ -47,57 +48,41 @@ async def check_and_reserve(ctx: Mapping[str, Any]) -> ReplayReservationResult:
     db = database_from_context(ctx)
     digest = ReplayReservationBase.digest_key(request.key)
     now = datetime.now(timezone.utc)
-    rows = await maybe_await(
-        ReplayReservation.handlers.list.core(
-            ReplayReservation,
-            filters={"key_digest": digest},
-            db=db,
-            limit=1,
+    if request.expires_at <= now:
+        raise ValueError("reservation expiry must be in the future")
+
+    # Only replace an expired reservation. The conflict predicate runs under
+    # the database's write lock, including when two workers race at expiry.
+    table = ReplayReservation.__table__
+    dialect = db.get_bind().dialect.name
+    insert = {"postgresql": postgres_insert, "sqlite": sqlite_insert}.get(dialect)
+    if insert is None:
+        raise RuntimeError(f"unsupported replay database: {dialect}")
+    values = {
+        "namespace": request.key.namespace,
+        "key_digest": digest,
+        "tenant_id": request.key.tenant_id,
+        "issuer": request.key.issuer,
+        "expires_at": request.expires_at,
+        "reservation_context": dict(request.context),
+    }
+    statement = (
+        insert(table)
+        .values(**values)
+        .on_conflict_do_update(
+            index_elements=[table.c.key_digest],
+            set_=values,
+            where=table.c.expires_at <= now,
         )
+        .returning(table.c.key_digest)
     )
-    existing = next(iter(rows or ()), None)
-    if existing is not None:
-        expiry = getattr(existing, "expires_at", None)
-        if expiry is None or expiry > now:
-            return ReplayReservationResult(
-                False,
-                digest,
-                expiry or request.expires_at,
-                duplicate=True,
-                provider_id=DURABLE_REPLAY_DESCRIPTOR.provider_id,
-            )
-        await maybe_await(
-            ReplayReservation.handlers.delete.core(
-                ReplayReservation, getattr(existing, "id"), db
-            )
-        )
-    try:
-        await maybe_await(
-            ReplayReservation.handlers.create.core(
-                ReplayReservation,
-                {
-                    "namespace": request.key.namespace,
-                    "key_digest": digest,
-                    "tenant_id": request.key.tenant_id,
-                    "issuer": request.key.issuer,
-                    "expires_at": request.expires_at,
-                    "reservation_context": dict(request.context),
-                },
-                db,
-            )
-        )
-    except IntegrityError:
-        return ReplayReservationResult(
-            False,
-            digest,
-            request.expires_at,
-            duplicate=True,
-            provider_id=DURABLE_REPLAY_DESCRIPTOR.provider_id,
-        )
+    result = await maybe_await(db.execute(statement))
+    accepted = result.scalar_one_or_none() is not None
     return ReplayReservationResult(
-        True,
+        accepted,
         digest,
         request.expires_at,
+        duplicate=not accepted,
         provider_id=DURABLE_REPLAY_DESCRIPTOR.provider_id,
     )
 

@@ -90,7 +90,7 @@ DEFERRED_FACADE_COMPAT_UNIT_FILES = {
     "test_rfc7521_assertion_framework.py",
     "test_rfc7523_jwt_profile.py",
     "test_rfc7662_token_introspection.py",
-    "test_rfc8523_jwt_client_auth.py",
+    "test_rfc7523_replay.py",
     "test_rfc8705_compliance.py",
     "test_rfc8707_resource_indicators.py",
     "test_rfc8725_jwt_best_practices.py",

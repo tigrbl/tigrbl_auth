@@ -14,6 +14,8 @@ from tba_router_oauth_pushed_authorization_request import (
     include_pushed_authorization_endpoint as include_http_par_endpoint,
 )
 from tba_protocol_oauth.standards.dpop import verify_proof_async
+from tba_protocol_oauth.standards.jwt_assertion_replay import ReplayUnavailable
+from tba_server_identity.security.client_assertions import consume_client_assertion
 from tba_protocol_oauth.standards.jwt_client_auth import (
     PRIVATE_KEY_JWT_AUTH_METHOD,
     authenticate_client_assertion,
@@ -216,13 +218,16 @@ async def _authenticate_fapi_par_client(
                 },
             )
         try:
-            authenticate_client_assertion(
+            client_assertion_claims = authenticate_client_assertion(
                 client_assertion_type=client_assertion_type,
                 client_assertion=client_assertion,
                 audience=str(deployment.issuer or settings.issuer),
                 client_id=str(client.id),
                 token_endpoint_auth_method=auth_method,
             )
+            await consume_client_assertion(db, client, client_assertion_claims)
+        except ReplayUnavailable as exc:
+            raise HTTPException(503, {"error": "temporarily_unavailable"}) from exc
         except ValueError as exc:
             raise HTTPException(
                 status.HTTP_401_UNAUTHORIZED,

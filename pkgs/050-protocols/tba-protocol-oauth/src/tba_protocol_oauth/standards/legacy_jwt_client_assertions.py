@@ -99,15 +99,10 @@ def create_client_assertion_jwt(
     )
 
 
-def is_jwt_replay(jti: str, iat: int, max_age_seconds: int = 300) -> bool:
-    return False
-
-
 __all__ = [
     "validate_enhanced_jwt_bearer",
     "makeClientAssertionJwt",
     "create_client_assertion_jwt",
-    "is_jwt_replay",
     "RFC8523_SPEC_URL",
     "REQUIRED_CLAIMS",
 ]

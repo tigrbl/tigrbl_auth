@@ -86,7 +86,7 @@ def test_layer_50_maps_wire_requirements_to_replay_capability():
         if item.capability_id == "security.replay-protection"
     )
     assert {item.protocol for item in replay_requirements} == {
-        "set", "oauth-dpop", "oidc-backchannel-logout", "oid4vp"
+        "set", "oauth-client-assertion", "oauth-dpop", "oidc-backchannel-logout", "oid4vp"
     }
     assert all(item.operation == "check_and_reserve" for item in replay_requirements)
     assert all(item.normalized_namespace for item in replay_requirements)

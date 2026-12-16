@@ -1,4 +1,7 @@
 from __future__ import annotations
+
+from tba_protocol_oauth.standards.jwt_assertion_replay import ReplayUnavailable
+from tba_server_identity.security.client_assertions import consume_client_assertion
 from . import token_runtime as _runtime
 from .token_runtime import (
     DEVICE_CODE_GRANT_TYPE,
@@ -81,7 +84,13 @@ async def token_request(*, request, db):
     data, resources = await _parse_request_form(request)
     auth = _header(request, "Authorization")
     dpop_proof = dpop_proof_from_request(request)
+    policy = runtime_security_profile(deployment)
     token_endpoint_audiences = _token_endpoint_audiences(deployment)
+    assertion_audience = (
+        str(deployment.issuer or ISSUER)
+        if policy.fapi_mode
+        else token_endpoint_audiences
+    )
 
     client_assertion = str(data.get("client_assertion") or "").strip()
     client_assertion_type = str(data.get("client_assertion_type") or "").strip()
@@ -105,7 +114,7 @@ async def token_request(*, request, db):
             client_assertion_claims = authenticate_client_assertion(
                 client_assertion_type=client_assertion_type,
                 client_assertion=client_assertion,
-                audience=token_endpoint_audiences,
+                audience=assertion_audience,
                 client_id=provisional_client_id,
             )
         except ValueError as exc:
@@ -139,7 +148,6 @@ async def token_request(*, request, db):
         raw_registration_metadata = getattr(registration, "registration_metadata", None)
         if isinstance(raw_registration_metadata, dict):
             registration_metadata = dict(raw_registration_metadata)
-    policy = runtime_security_profile(deployment)
     if policy.fapi_mode and registered_auth_method not in set(
         policy.allowed_client_auth_methods
     ):
@@ -159,12 +167,13 @@ async def token_request(*, request, db):
             client_assertion_claims = authenticate_client_assertion(
                 client_assertion_type=client_assertion_type,
                 client_assertion=client_assertion,
-                audience=str(deployment.issuer or ISSUER)
-                if policy.fapi_mode
-                else token_endpoint_audiences,
+                audience=assertion_audience,
                 client_id=str(client.id),
                 token_endpoint_auth_method=registered_auth_method,
             )
+            await consume_client_assertion(db, client, client_assertion_claims)
+        except ReplayUnavailable:
+            return _json_error("temporarily_unavailable", status_code=503)
         except ValueError as exc:
             return _json_error(
                 "invalid_client",

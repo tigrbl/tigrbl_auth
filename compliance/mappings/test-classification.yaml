@@ -239,7 +239,7 @@ categories:
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_rfc8176_amr.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8252_native_app_redirects.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8414_authorization_server_metadata.py
-  - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8523_jwt_client_auth.py
+  - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc7523_replay.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8628_device_authorization.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8693_token_exchange.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8705_compliance.py
