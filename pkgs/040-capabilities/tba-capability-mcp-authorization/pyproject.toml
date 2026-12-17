@@ -1,6 +1,6 @@
 [project]
 name = "tba-capability-mcp-authorization"
-version = "0.4.0.dev1"
+version = "0.4.0.dev2"
 description = "MCP grant resolution, current scope authorization, and owned connection revocation."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -17,8 +17,8 @@ classifiers = [
 ]
 license = "Apache-2.0"
 dependencies = [
-    "tba-concrete-capability>=0.4.0.dev2,<=0.4.0.dev3",
-    "tba-contracts-identity>=0.4.0.dev2,<=0.4.0.dev3",
+    "tba-concrete-capability>=0.4.0.dev2,<=0.4.1",
+    "tba-contracts-identity>=0.4.0.dev2,<=0.4.1",
     "tba-concrete-mcp-delegation==0.4.0.dev1",
 ]
 license-files = ["LICENSE", "NOTICE"]

@@ -6,7 +6,7 @@
 <p align="center">OAuth 2.x and OAuth 2.1 profile protocol implementation package for the TBA package suite.</p>
 <p align="center">
 <a href="https://pypi.org/project/tba-protocol-oauth/"><img alt="pypi: tba-protocol-oauth" src="https://img.shields.io/pypi/v/tba-protocol-oauth?labelColor=1E293B&amp;color=1D4ED8"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/050-protocols/tba-protocol-oauth/pyproject.toml"><img alt="Source version: 0.4.0.dev3" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.0.dev3&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/050-protocols/tba-protocol-oauth/pyproject.toml"><img alt="Source version: 0.4.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.1&amp;labelColor=1E293B&amp;color=4338CA"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/050-protocols/tba-protocol-oauth/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/050-protocols/tba-protocol-oauth/pyproject.toml"><img alt="Layer: 050-protocols" src="https://img.shields.io/static/v1?label=Layer&amp;message=050-protocols&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/050-protocols/tba-protocol-oauth/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
@@ -119,7 +119,7 @@ With [uv](https://docs.astral.sh/uv/) available, save the example as `quickstart
 
 
 ```bash
-uv run --isolated --no-project --python 3.12 --with "tba-protocol-oauth==0.4.0.dev3" python quickstart.py
+uv run --isolated --no-project --python 3.12 --with "tba-protocol-oauth==0.4.1" python quickstart.py
 ```
 
 The command prints the keys in the package's capability report.
@@ -389,7 +389,7 @@ Changes must pass the [README standards gate](https://github.com/tigrbl/tigrbl_a
 
 ### Lifecycle and Migration
 
-The `tba-protocol-oauth` source version is `0.4.0.dev3`. This change standardizes documentation and adds a development-only gate; it does not publish a new runtime version or declare a previously unpublished package released. Preserve explicit deprecation and replacement instructions where present.
+The `tba-protocol-oauth` source version is `0.4.1`. Check PyPI for available releases before installing this version.
 
 ---
 

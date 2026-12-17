@@ -15,7 +15,8 @@ from tba_storage_authentication.tables import CredentialApiKey, CredentialServic
 from tba_storage_core.components import COMPONENT_IMPORT_ROOTS, load_full_composition
 from tba_storage_core.tables import TABLE_MODELS as COMPATIBILITY_MODELS
 from tba_storage_tenancy.tables import Tenant
-from tigrbl_migrations import DeploymentLock, MigrationLedger, MigrationOrchestrator
+from tigrbl_concrete.engine.sql_ledger import SQLMigrationLedger
+from tigrbl_migrations import DeploymentLock, MigrationOrchestrator
 
 
 def _model_inventory():
@@ -39,7 +40,7 @@ def _schema_signature(connection):
     signature = {}
     for schema in (None, "authn"):
         for table in sorted(inspector.get_table_names(schema=schema)):
-            if table == "schema_migrations" or table.startswith("tigrbl_schema_"):
+            if table in {"schema_migrations", "tigrbl_migration_executions"} or table.startswith("tigrbl_schema_"):
                 continue
             qualified = f"{schema}.{table}" if schema else table
             signature[qualified] = tuple(
@@ -102,7 +103,7 @@ def test_fresh_component_install_is_repeatable_and_records_ownership() -> None:
     composition, migrations, _models = _model_inventory()
     engine, connection = _sqlite_connection()
     try:
-        ledger = MigrationLedger(connection)
+        ledger = SQLMigrationLedger(connection)
         versions = {manifest.component_id: "0.4.0.dev2" for manifest in composition.manifests}
         orchestrator = MigrationOrchestrator(composition, migrations, ledger, versions)
         first = orchestrator.apply(acknowledge_forward_only=True)
@@ -126,7 +127,7 @@ def test_frozen_monolith_upgrade_matches_fresh_component_schema() -> None:
     try:
         versions = {manifest.component_id: "0.4.0.dev2" for manifest in composition.manifests}
         MigrationOrchestrator(
-            composition, migrations, MigrationLedger(fresh), versions
+            composition, migrations, SQLMigrationLedger(fresh), versions
         ).apply(acknowledge_forward_only=True)
         versions_package = importlib.import_module(
             "tba_storage_core.migrations.versions"
@@ -201,10 +202,20 @@ def test_legacy_adoption_preserves_data_and_claims_every_object(monkeypatch) -> 
         ).scalar_one() == 161
         assert connection.exec_driver_sql(
             "SELECT COUNT(*) FROM tigrbl_schema_migrations WHERE application_mode = 'adopted'"
-        ).scalar_one() == 30
+        ).scalar_one() == 31
         composition, migrations = load_full_composition()
+        # Older installations stamped only the adopted IAM head.
+        connection.exec_driver_sql(
+            "DELETE FROM tigrbl_schema_migrations "
+            "WHERE revision = '0ef0b038-e979-5ba7-b874-d36093292702'"
+        )
+        adoption.repair_adopted_iam_history(connection, migrations)
+        adoption.repair_adopted_iam_history(connection, migrations)
+        assert connection.exec_driver_sql(
+            "SELECT COUNT(*) FROM tigrbl_schema_migrations WHERE application_mode = 'adopted'"
+        ).scalar_one() == 31
         versions = {manifest.component_id: "0.4.0.dev2" for manifest in composition.manifests}
-        orchestrator = MigrationOrchestrator(composition, migrations, MigrationLedger(connection), versions)
+        orchestrator = MigrationOrchestrator(composition, migrations, SQLMigrationLedger(connection), versions)
         assert len(orchestrator.plan().forward_only) == 1
         orchestrator.apply(acknowledge_forward_only=True)
         tenants = Tenant.__table__

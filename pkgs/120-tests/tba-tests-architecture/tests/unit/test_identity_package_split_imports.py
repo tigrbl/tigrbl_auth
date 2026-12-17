@@ -243,8 +243,8 @@ def test_identity_server_declares_tigrbl_framework_dependency() -> None:
     )
 
     dependencies = set(metadata["project"].get("dependencies", []))
-    assert "tigrbl==0.4.4.dev1" in dependencies
-    assert "tigrbl-core==0.4.4.dev1" in dependencies
+    assert "tigrbl==0.4.10" in dependencies
+    assert "tigrbl-core==0.4.12" in dependencies
 
 
 def test_oauth_protocol_declares_security_proof_dependencies() -> None:
