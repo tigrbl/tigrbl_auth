@@ -1,6 +1,6 @@
 [project]
 name="tba-tests-workload-credential-conformance"
-version="0.4.0.dev3"
+version="0.4.0.dev4"
 description = "Reusable structural and negative vectors."
 license = "Apache-2.0"
 readme = "README.md"

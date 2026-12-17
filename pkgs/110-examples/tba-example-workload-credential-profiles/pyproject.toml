@@ -1,6 +1,6 @@
 [project]
 name="tba-example-workload-credential-profiles"
-version="0.4.0.dev3"
+version="0.4.0.dev4"
 description = "Runs structural WIT, WPT, and WIT-SVID validation."
 license = "Apache-2.0"
 readme = "README.md"

@@ -2364,7 +2364,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
     { name = "tba-router-wit-issuance", specifier = "==0.4.0.dev4" },
     { name = "tba-runtime-identity", specifier = "==0.4.0.dev5" },
     { name = "tigrbl", specifier = "==0.4.10" },
@@ -6662,7 +6662,7 @@ dev = [
 
 [[package]]
 name = "tba-concrete-jwe"
-version = "0.4.0.dev4"
+version = "0.4.0.dev5"
 source = { editable = "pkgs/010-concrete/tba-concrete-jwe" }
 dependencies = [
     { name = "tba-primitives-identity" },
@@ -8462,7 +8462,7 @@ dev = [
 
 [[package]]
 name = "tba-example-workload-credential-profiles"
-version = "0.4.0.dev3"
+version = "0.4.0.dev4"
 source = { editable = "pkgs/110-examples/tba-example-workload-credential-profiles" }
 dependencies = [
     { name = "tba-profile-workload-credential-spiffe-wit-svid" },
@@ -8798,7 +8798,7 @@ requires-dist = [
     { name = "tba-profile-workload-credential-wimse-wit", specifier = "==0.4.0.dev6" },
     { name = "tba-profile-workload-proof-wimse-wpt", specifier = "==0.4.0.dev6" },
     { name = "tba-protocol-workload-spiffe-svid", specifier = "==0.4.0.dev4" },
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
 ]
 
 [package.metadata.requires-dev]
@@ -8846,7 +8846,7 @@ requires-dist = [
     { name = "tba-concrete-jwt", specifier = "==0.4.0.dev4" },
     { name = "tba-concrete-wit", specifier = "==0.4.0.dev4" },
     { name = "tba-protocol-workload-wimse-identifier", specifier = "==0.4.0.dev4" },
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
 ]
 
 [package.metadata.requires-dev]
@@ -8869,7 +8869,7 @@ dependencies = [
 requires-dist = [
     { name = "cryptography", specifier = ">=45" },
     { name = "tba-profile-workload-credential-wimse-wit", specifier = "==0.4.0.dev6" },
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
 ]
 
 [package.metadata.requires-dev]
@@ -8898,7 +8898,7 @@ requires-dist = [
     { name = "tba-contracts-replay", specifier = "==0.4.0" },
     { name = "tba-primitives-identity", specifier = "==0.4.0" },
     { name = "tba-profile-workload-credential-wimse-wit", specifier = "==0.4.0.dev6" },
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
 ]
 
 [package.metadata.requires-dev]
@@ -9508,7 +9508,7 @@ requires-dist = [
     { name = "tba-concrete-jws", specifier = ">=0.4.0.dev2,<=0.4.0.dev4" },
     { name = "tba-contracts-identity", specifier = ">=0.4.0.dev2,<=0.4.1" },
     { name = "tba-protocol-oidc", specifier = ">=0.4.0.dev2,<=0.4.1" },
-    { name = "tba-provider-jose-cryptography", specifier = ">=0.4.0.dev3,<=0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = ">=0.4.0.dev3,<=0.4.0.dev6" },
     { name = "tba-provider-security-proof-pkce", specifier = ">=0.1.0,<=0.1.1" },
 ]
 
@@ -9734,7 +9734,7 @@ requires-dist = [
     { name = "tba-concrete-jwt-svid-credential", specifier = "==0.4.0.dev4" },
     { name = "tba-concrete-x509-svid-credential", specifier = "==0.4.0.dev4" },
     { name = "tba-contracts-security-trust", specifier = "==0.1.1" },
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
 ]
 
 [package.metadata.requires-dev]
@@ -10703,7 +10703,7 @@ dev = [
 
 [[package]]
 name = "tba-provider-jose-cryptography"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/020-providers/tba-provider-jose-cryptography" }
 dependencies = [
     { name = "cryptography" },
@@ -10719,7 +10719,7 @@ dependencies = [
 requires-dist = [
     { name = "cryptography", specifier = ">=45.0.0" },
     { name = "tba-bases-protected-envelope", specifier = "==0.4.0" },
-    { name = "tba-concrete-jwe", specifier = "==0.4.0.dev4" },
+    { name = "tba-concrete-jwe", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-jws", specifier = "==0.4.0.dev4" },
     { name = "tba-contracts-protected-envelope", specifier = "==0.4.0" },
     { name = "tba-contracts-security-trust", specifier = "==0.1.1" },
@@ -11653,7 +11653,7 @@ dependencies = [
 requires-dist = [
     { name = "tba-concrete-jws", specifier = ">=0.4.0.dev2,<=0.4.0.dev4" },
     { name = "tba-protocol-oidc-relying-party", specifier = "==0.4.0.dev7" },
-    { name = "tba-provider-jose-cryptography", specifier = ">=0.4.0.dev3,<=0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = ">=0.4.0.dev3,<=0.4.0.dev6" },
     { name = "tba-runtime-relying-party-session", specifier = "==0.4.0.dev6" },
 ]
 
@@ -11950,7 +11950,7 @@ requires-dist = [
     { name = "tba-protocol-webauthn", specifier = "==0.4.0.dev4" },
     { name = "tba-protocol-workload-wimse-identifier", specifier = "==0.4.0.dev4" },
     { name = "tba-provider-identity-jose", specifier = "==0.4.1" },
-    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev5" },
+    { name = "tba-provider-jose-cryptography", specifier = "==0.4.0.dev6" },
     { name = "tba-provider-secret-hashing-bcrypt", specifier = "==0.1.2" },
     { name = "tba-runtime-identity-storage", specifier = "==0.4.0.dev4" },
     { name = "tba-storage-core", specifier = "==0.4.0.dev6" },
@@ -13164,7 +13164,7 @@ dev = [
 
 [[package]]
 name = "tba-tests-identity"
-version = "0.4.0.dev3"
+version = "0.4.0.dev4"
 source = { editable = "pkgs/120-tests/tba-tests-identity" }
 
 [package.metadata]
@@ -13177,7 +13177,7 @@ dev = [
 
 [[package]]
 name = "tba-tests-workload-credential-conformance"
-version = "0.4.0.dev3"
+version = "0.4.0.dev4"
 source = { editable = "pkgs/120-tests/tba-tests-workload-credential-conformance" }
 
 [package.metadata]

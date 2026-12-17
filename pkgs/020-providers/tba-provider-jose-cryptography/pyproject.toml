@@ -1,6 +1,6 @@
 [project]
 name="tba-provider-jose-cryptography"
-version="0.4.0.dev5"
+version="0.4.0.dev6"
 description = "Neutral cryptography-backed JWS and JWE provider."
 license = "Apache-2.0"
 readme = "README.md"
@@ -22,7 +22,7 @@ dependencies = [
     "tba-contracts-protected-envelope==0.4.0",
     "tba-contracts-security-trust==0.1.1",
     "tba-concrete-jws==0.4.0.dev4",
-    "tba-concrete-jwe==0.4.0.dev4",
+    "tba-concrete-jwe==0.4.0.dev5",
     "tba-primitives-identity==0.4.0",
 ]
 license-files = ["LICENSE", "NOTICE"]

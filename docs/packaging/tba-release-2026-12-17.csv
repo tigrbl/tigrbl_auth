@@ -126,7 +126,7 @@ Wave,Package,Master,PyPI,Target,Reason,Prerequisites,Environment,Workflow
 1,tba-concrete-claim-updated-at-rfc3339,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-claim-updated-at-rfc3339,monorepo-package-release-trusted.yml
 1,tba-concrete-claim-workload-token-hash,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-claim-workload-token-hash,monorepo-package-release-trusted.yml
 1,tba-concrete-cose,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-cose,monorepo-package-release-trusted.yml
-1,tba-concrete-jwe,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-jwe,monorepo-package-release-trusted.yml
+1,tba-concrete-jwe,0.4.0.dev3,0.4.0.dev3,0.4.0.dev5,Dependency alignment (prior tag reserved),,pypi-tba-concrete-jwe,monorepo-package-release-trusted.yml
 1,tba-concrete-jws,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-jws,monorepo-package-release-trusted.yml
 1,tba-concrete-set,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-set,monorepo-package-release-trusted.yml
 1,tba-concrete-svid,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,,pypi-tba-concrete-svid,monorepo-package-release-trusted.yml
@@ -153,8 +153,8 @@ Wave,Package,Master,PyPI,Target,Reason,Prerequisites,Environment,Workflow
 1,tba-storage-agent-identity,0.1.0.dev1,0.1.0.dev1,0.1.0.dev2,Dependency alignment,,pypi-tba-storage-agent-identity,monorepo-package-release-trusted.yml
 1,tba-storage-platform-administrator,0.1.0.dev1,0.1.0.dev1,0.1.0.dev2,Dependency alignment,,pypi-tba-storage-platform-administrator,monorepo-package-release-trusted.yml
 1,tba-storage-principal-directory,0.1.0.dev1,0.1.0.dev1,0.1.0.dev2,Dependency alignment,,pypi-tba-storage-principal-directory,monorepo-package-release-trusted.yml
-1,tba-tests-identity,0.4.0.dev3,0.4.0.dev2,0.4.0.dev3,Update,,pypi-tba-tests-identity,monorepo-package-release-trusted.yml
-1,tba-tests-workload-credential-conformance,0.4.0.dev3,0.4.0.dev2,0.4.0.dev3,Update,,pypi-tba-tests-workload-credential-conformance,monorepo-package-release-trusted.yml
+1,tba-tests-identity,0.4.0.dev3,0.4.0.dev2,0.4.0.dev4,Update (prior tag reserved),,pypi-tba-tests-identity,monorepo-package-release-trusted.yml
+1,tba-tests-workload-credential-conformance,0.4.0.dev3,0.4.0.dev2,0.4.0.dev4,Update (prior tag reserved),,pypi-tba-tests-workload-credential-conformance,monorepo-package-release-trusted.yml
 2,tba-bases-authentication-assurance,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,"tba-bases-identity-assurance, tba-contracts-identity",pypi-tba-bases-authentication-assurance,monorepo-package-release-trusted.yml
 2,tba-bases-authentication-credential,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,tba-contracts-identity,pypi-tba-bases-authentication-credential,monorepo-package-release-trusted.yml
 2,tba-bases-authenticator,0.1.1.dev1,0.1.1,0.1.2,"Reconcile, Dependency alignment",tba-contracts-identity,pypi-tba-bases-authenticator,monorepo-package-release-trusted.yml
@@ -220,7 +220,7 @@ Wave,Package,Master,PyPI,Target,Reason,Prerequisites,Environment,Workflow
 2,tba-provider-digital-credential-status,0.4.0.dev4,0.4.0.dev4,0.4.0.dev5,Dependency alignment,"tba-bases-digital-credential, tba-contracts-identity",pypi-tba-provider-digital-credential-status,monorepo-package-release-trusted.yml
 2,tba-provider-fido-metadata-service,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,"tba-bases-public-key-authentication, tba-contracts-identity",pypi-tba-provider-fido-metadata-service,monorepo-package-release-trusted.yml
 2,tba-provider-identity-administration-relationship-graph,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,tba-contracts-identity,pypi-tba-provider-identity-administration-relationship-graph,monorepo-package-release-trusted.yml
-2,tba-provider-jose-cryptography,0.4.0.dev4,0.4.0.dev4,0.4.0.dev5,Dependency alignment,"tba-concrete-jwe, tba-concrete-jws",pypi-tba-provider-jose-cryptography,monorepo-package-release-trusted.yml
+2,tba-provider-jose-cryptography,0.4.0.dev4,0.4.0.dev4,0.4.0.dev6,Dependency alignment (prior tag reserved),"tba-concrete-jwe, tba-concrete-jws",pypi-tba-provider-jose-cryptography,monorepo-package-release-trusted.yml
 2,tba-provider-key-attestation-verifier,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,tba-contracts-identity,pypi-tba-provider-key-attestation-verifier,monorepo-package-release-trusted.yml
 2,tba-provider-platform-attestation,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Dependency alignment,tba-contracts-identity,pypi-tba-provider-platform-attestation,monorepo-package-release-trusted.yml
 2,tba-provider-replay-memory,0.4.0.dev4,0.4.0.dev4,0.4.0.dev5,Dependency alignment,"tba-bases-replay, tba-contracts-identity",pypi-tba-provider-replay-memory,monorepo-package-release-trusted.yml
@@ -416,7 +416,7 @@ Wave,Package,Master,PyPI,Target,Reason,Prerequisites,Environment,Workflow
 6,tba-runtime-mfa-lifecycle,0.4.0,0.4.0,0.4.1,Dependency alignment,"tba-contracts-identity, tba-protocol-webauthn",pypi-tba-runtime-mfa-lifecycle,monorepo-package-release-trusted.yml
 7,tba-app-backend-policy-decision,0.4.0.dev4,0.4.0.dev4,0.4.0.dev5,Dependency alignment,tba-router-policy-decision,pypi-tba-app-backend-policy-decision,monorepo-package-release-trusted.yml
 7,tba-app-backend-wpt-verifier,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Tigrbl pin,"tba-profile-workload-proof-wimse-wpt, tba-router-wpt-verification",pypi-tba-app-backend-wpt-verifier,monorepo-package-release-trusted.yml
-7,tba-example-workload-credential-profiles,0.4.0.dev3,0.4.0.dev2,0.4.0.dev3,Update,"tba-profile-workload-credential-spiffe-wit-svid, tba-profile-workload-credential-wimse-wit, tba-profile-workload-proof-wimse-wpt",pypi-tba-example-workload-credential-profiles,monorepo-package-release-trusted.yml
+7,tba-example-workload-credential-profiles,0.4.0.dev3,0.4.0.dev2,0.4.0.dev4,Update (prior tag reserved),"tba-profile-workload-credential-spiffe-wit-svid, tba-profile-workload-credential-wimse-wit, tba-profile-workload-proof-wimse-wpt",pypi-tba-example-workload-credential-profiles,monorepo-package-release-trusted.yml
 7,tba-protocol-oidc-relying-party,0.4.0.dev6,0.4.0.dev6,0.4.0.dev7,Dependency alignment,"tba-concrete-claim-audience, tba-concrete-claim-expiration, tba-concrete-claim-issuer, tba-concrete-claim-subject, tba-concrete-jws, tba-contracts-identity, tba-protocol-oidc, tba-provider-jose-cryptography",pypi-tba-protocol-oidc-relying-party,monorepo-package-release-trusted.yml
 7,tba-router-oidc-discovery,0.4.0.dev3,0.4.0.dev3,0.4.0.dev4,Tigrbl pin,"tba-protocol-oauth, tba-protocol-oidc",pypi-tba-router-oidc-discovery,monorepo-package-release-trusted.yml
 7,tba-runtime-authorization-policy,0.4.0.dev4,0.4.0.dev4,0.4.0.dev5,Tigrbl pin,"tba-capability-access-governance, tba-capability-policy-administration, tba-capability-policy-assurance, tba-concrete-authority-graph, tba-concrete-authorization-policy-rules, tba-concrete-policy-decision-engine-default, tba-contracts-identity, tba-provider-authorization-policy-decision-engine, tba-provider-security-authorization-provenance-builder",pypi-tba-runtime-authorization-policy,monorepo-package-release-trusted.yml
