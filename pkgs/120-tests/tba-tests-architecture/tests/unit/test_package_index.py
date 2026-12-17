@@ -23,9 +23,11 @@ def test_repo_wide_index_is_current_and_complete() -> None:
     packages = module.discover()
     index = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
     assert index["schema_version"] == "2.0.0"
-    assert all("dependencies" not in row for row in index["packages"])
+    for row in index["packages"]:
+        assert row["ecosystem"] == "pypi"
+        assert not {"name", "dependencies"}.intersection(row)
     assert {p.name: p.order for p in packages} == {
-        row["id"]: row.get("order", 0) for row in index["packages"]
+        row["id"]: row["order"] for row in index["packages"]
     }
     indexed_paths = {item["path"] for item in index["packages"]}
     physical_paths = {

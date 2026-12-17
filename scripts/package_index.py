@@ -93,7 +93,14 @@ def discover() -> tuple[Package, ...]:
     declared = {item["id"]: item for item in catalog["packages"]}
     if declared.keys() != raw.keys():
         raise ValueError(f"reconcile registered packages: {sorted(declared.keys() ^ raw.keys())}")
-    orders = {name: item.get("order", 0) for name, item in declared.items()}
+    for name, item in declared.items():
+        if item.get("ecosystem") != "pypi":
+            raise ValueError(f"{name}: expected PyPI ecosystem")
+        if type(item.get("order")) is not int or item["order"] < 0:
+            raise ValueError(f"{name}: expected explicit nonnegative package order")
+        if "name" in item or "dependencies" in item:
+            raise ValueError(f"{name}: declare name and dependencies in pyproject.toml")
+    orders = {name: item["order"] for name, item in declared.items()}
     policy = load_layer_policy()
     for name, (path, layer, _) in raw.items():
         if (declared[name]["path"], declared[name]["layer"]) != (path, layer):

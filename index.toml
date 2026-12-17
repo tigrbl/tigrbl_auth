@@ -206,3063 +206,4149 @@ allowed_target_layers = ["000-primitives", "001-storage", "002-contracts", "005-
 id = "tba-primitives-identity"
 path = "pkgs/000-primitives/tba-primitives-identity"
 layer = "000-primitives"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-access-governance"
 path = "pkgs/001-storage/tba-storage-access-governance"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-attestation"
 path = "pkgs/001-storage/tba-storage-attestation"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-authority-graph"
 path = "pkgs/001-storage/tba-storage-authority-graph"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-authorization-policy"
 path = "pkgs/001-storage/tba-storage-authorization-policy"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-certificate"
 path = "pkgs/001-storage/tba-storage-certificate"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-did"
 path = "pkgs/001-storage/tba-storage-did"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-digital-credential"
 path = "pkgs/001-storage/tba-storage-digital-credential"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-federation"
 path = "pkgs/001-storage/tba-storage-federation"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-gnap"
 path = "pkgs/001-storage/tba-storage-gnap"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-operator"
 path = "pkgs/001-storage/tba-storage-operator"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-presentation"
 path = "pkgs/001-storage/tba-storage-presentation"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-release-governance"
 path = "pkgs/001-storage/tba-storage-release-governance"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-replay-protection"
 path = "pkgs/001-storage/tba-storage-replay-protection"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-residency"
 path = "pkgs/001-storage/tba-storage-residency"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-scim"
 path = "pkgs/001-storage/tba-storage-scim"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-security-event"
 path = "pkgs/001-storage/tba-storage-security-event"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-tenancy"
 path = "pkgs/001-storage/tba-storage-tenancy"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-trust-federation-graph"
 path = "pkgs/001-storage/tba-storage-trust-federation-graph"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-webauthn"
 path = "pkgs/001-storage/tba-storage-webauthn"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-workload-identity"
 path = "pkgs/001-storage/tba-storage-workload-identity"
 layer = "001-storage"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-claims"
 path = "pkgs/001-storage/tba-storage-claims"
 layer = "001-storage"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-delegation"
 path = "pkgs/001-storage/tba-storage-delegation"
 layer = "001-storage"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-principals"
 path = "pkgs/001-storage/tba-storage-principals"
 layer = "001-storage"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-agent-identity"
 path = "pkgs/001-storage/tba-storage-agent-identity"
 layer = "001-storage"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-authentication"
 path = "pkgs/001-storage/tba-storage-authentication"
 layer = "001-storage"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-oauth"
 path = "pkgs/001-storage/tba-storage-oauth"
 layer = "001-storage"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-platform-administrator"
 path = "pkgs/001-storage/tba-storage-platform-administrator"
 layer = "001-storage"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-audit"
 path = "pkgs/001-storage/tba-storage-audit"
 layer = "001-storage"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-consent"
 path = "pkgs/001-storage/tba-storage-consent"
 layer = "001-storage"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-key-material"
 path = "pkgs/001-storage/tba-storage-key-material"
 layer = "001-storage"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-oidc"
 path = "pkgs/001-storage/tba-storage-oidc"
 layer = "001-storage"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-principal-directory"
 path = "pkgs/001-storage/tba-storage-principal-directory"
 layer = "001-storage"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-token"
 path = "pkgs/001-storage/tba-storage-token"
 layer = "001-storage"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-storage-core"
 path = "pkgs/001-storage/tba-storage-core"
 layer = "001-storage"
 order = 4
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-agent-identity"
 path = "pkgs/002-contracts/tba-contracts-agent-identity"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-authorization"
 path = "pkgs/002-contracts/tba-contracts-authorization"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-claim"
 path = "pkgs/002-contracts/tba-contracts-claim"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-did"
 path = "pkgs/002-contracts/tba-contracts-did"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-digital-credential"
 path = "pkgs/002-contracts/tba-contracts-digital-credential"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-identity-assurance"
 path = "pkgs/002-contracts/tba-contracts-identity-assurance"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-identity-document"
 path = "pkgs/002-contracts/tba-contracts-identity-document"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-principal-directory"
 path = "pkgs/002-contracts/tba-contracts-principal-directory"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-proof-of-possession"
 path = "pkgs/002-contracts/tba-contracts-proof-of-possession"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-protected-envelope"
 path = "pkgs/002-contracts/tba-contracts-protected-envelope"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-public-key-authentication"
 path = "pkgs/002-contracts/tba-contracts-public-key-authentication"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-release"
 path = "pkgs/002-contracts/tba-contracts-release"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-replay"
 path = "pkgs/002-contracts/tba-contracts-replay"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-security-event"
 path = "pkgs/002-contracts/tba-contracts-security-event"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-security-key-rotation-policy"
 path = "pkgs/002-contracts/tba-contracts-security-key-rotation-policy"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-security-trust"
 path = "pkgs/002-contracts/tba-contracts-security-trust"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-token"
 path = "pkgs/002-contracts/tba-contracts-token"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-workload-identity"
 path = "pkgs/002-contracts/tba-contracts-workload-identity"
 layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-attestation"
 path = "pkgs/002-contracts/tba-contracts-attestation"
 layer = "002-contracts"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-contracts-identity"
 path = "pkgs/002-contracts/tba-contracts-identity"
 layer = "002-contracts"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-codec-jcs"
 path = "pkgs/003-codecs/tba-codec-jcs"
 layer = "003-codecs"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-codec-multibase"
 path = "pkgs/003-codecs/tba-codec-multibase"
 layer = "003-codecs"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-codec-x509-logotype"
 path = "pkgs/003-codecs/tba-codec-x509-logotype"
 layer = "003-codecs"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-codec-cid"
 path = "pkgs/003-codecs/tba-codec-cid"
 layer = "003-codecs"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-codec-dag-cbor"
 path = "pkgs/003-codecs/tba-codec-dag-cbor"
 layer = "003-codecs"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-attestation"
 path = "pkgs/005-bases/tba-bases-attestation"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-authentication-context"
 path = "pkgs/005-bases/tba-bases-authentication-context"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-authentication-credential"
 path = "pkgs/005-bases/tba-bases-authentication-credential"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-authenticator"
 path = "pkgs/005-bases/tba-bases-authenticator"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-authorization-policy"
 path = "pkgs/005-bases/tba-bases-authorization-policy"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-capability"
 path = "pkgs/005-bases/tba-bases-capability"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-claim"
 path = "pkgs/005-bases/tba-bases-claim"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-did"
 path = "pkgs/005-bases/tba-bases-did"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-digital-credential"
 path = "pkgs/005-bases/tba-bases-digital-credential"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity"
 path = "pkgs/005-bases/tba-bases-identity"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-assurance"
 path = "pkgs/005-bases/tba-bases-identity-assurance"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-document"
 path = "pkgs/005-bases/tba-bases-identity-document"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-protected-artifact"
 path = "pkgs/005-bases/tba-bases-protected-artifact"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-protected-envelope"
 path = "pkgs/005-bases/tba-bases-protected-envelope"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-public-key-authentication"
 path = "pkgs/005-bases/tba-bases-public-key-authentication"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-replay"
 path = "pkgs/005-bases/tba-bases-replay"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-resource-server"
 path = "pkgs/005-bases/tba-bases-resource-server"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-security-event"
 path = "pkgs/005-bases/tba-bases-security-event"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-token"
 path = "pkgs/005-bases/tba-bases-token"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-token-introspection"
 path = "pkgs/005-bases/tba-bases-token-introspection"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-trust"
 path = "pkgs/005-bases/tba-bases-trust"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-workload-identity"
 path = "pkgs/005-bases/tba-bases-workload-identity"
 layer = "005-bases"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-authentication-assurance"
 path = "pkgs/005-bases/tba-bases-authentication-assurance"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-certificate"
 path = "pkgs/005-bases/tba-bases-certificate"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-cose"
 path = "pkgs/005-bases/tba-bases-cose"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-encryption"
 path = "pkgs/005-bases/tba-bases-encryption"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-model"
 path = "pkgs/005-bases/tba-bases-identity-model"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-jose"
 path = "pkgs/005-bases/tba-bases-jose"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-proof-of-possession"
 path = "pkgs/005-bases/tba-bases-proof-of-possession"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-security-provenance"
 path = "pkgs/005-bases/tba-bases-security-provenance"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-signing"
 path = "pkgs/005-bases/tba-bases-signing"
 layer = "005-bases"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-key"
 path = "pkgs/005-bases/tba-bases-key"
 layer = "005-bases"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-security-trust-domain"
 path = "pkgs/005-bases/tba-bases-security-trust-domain"
 layer = "005-bases"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-acr-evaluator-basic"
 path = "pkgs/010-concrete/tba-concrete-acr-evaluator-basic"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-administrator-identity"
 path = "pkgs/010-concrete/tba-concrete-administrator-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-agent-identity"
 path = "pkgs/010-concrete/tba-concrete-agent-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-amr-evaluator-basic"
 path = "pkgs/010-concrete/tba-concrete-amr-evaluator-basic"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authority-graph"
 path = "pkgs/010-concrete/tba-concrete-authority-graph"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-policy-attributes-mapping"
 path = "pkgs/010-concrete/tba-concrete-authorization-policy-attributes-mapping"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-policy-combiner-default"
 path = "pkgs/010-concrete/tba-concrete-authorization-policy-combiner-default"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-policy-evaluators-default"
 path = "pkgs/010-concrete/tba-concrete-authorization-policy-evaluators-default"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-policy-obligations"
 path = "pkgs/010-concrete/tba-concrete-authorization-policy-obligations"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-policy-rules"
 path = "pkgs/010-concrete/tba-concrete-authorization-policy-rules"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-provenance"
 path = "pkgs/010-concrete/tba-concrete-authorization-provenance"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-authorization-scope-set-matcher"
 path = "pkgs/010-concrete/tba-concrete-authorization-scope-set-matcher"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-capability"
 path = "pkgs/010-concrete/tba-concrete-capability"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-certificate-x509"
 path = "pkgs/010-concrete/tba-concrete-certificate-x509"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-access-token-digest"
 path = "pkgs/010-concrete/tba-concrete-claim-access-token-digest"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-access-token-hash"
 path = "pkgs/010-concrete/tba-concrete-claim-access-token-hash"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-actor"
 path = "pkgs/010-concrete/tba-concrete-claim-actor"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-address"
 path = "pkgs/010-concrete/tba-concrete-claim-address"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-address-country-code"
 path = "pkgs/010-concrete/tba-concrete-claim-address-country-code"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-also-known-as"
 path = "pkgs/010-concrete/tba-concrete-claim-also-known-as"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-assertions"
 path = "pkgs/010-concrete/tba-concrete-claim-assertions"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-audience"
 path = "pkgs/010-concrete/tba-concrete-claim-audience"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-authentication-context"
 path = "pkgs/010-concrete/tba-concrete-claim-authentication-context"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-authentication-methods"
 path = "pkgs/010-concrete/tba-concrete-claim-authentication-methods"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-authentication-time"
 path = "pkgs/010-concrete/tba-concrete-claim-authentication-time"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-authorization-code-hash"
 path = "pkgs/010-concrete/tba-concrete-claim-authorization-code-hash"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-authorization-context"
 path = "pkgs/010-concrete/tba-concrete-claim-authorization-context"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-authorized-party"
 path = "pkgs/010-concrete/tba-concrete-claim-authorized-party"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-birth-family-name"
 path = "pkgs/010-concrete/tba-concrete-claim-birth-family-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-birth-given-name"
 path = "pkgs/010-concrete/tba-concrete-claim-birth-given-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-birth-middle-name"
 path = "pkgs/010-concrete/tba-concrete-claim-birth-middle-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-birthdate"
 path = "pkgs/010-concrete/tba-concrete-claim-birthdate"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-client-id"
 path = "pkgs/010-concrete/tba-concrete-claim-client-id"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-confirmation"
 path = "pkgs/010-concrete/tba-concrete-claim-confirmation"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-credential-status"
 path = "pkgs/010-concrete/tba-concrete-claim-credential-status"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-credential-type"
 path = "pkgs/010-concrete/tba-concrete-claim-credential-type"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-confirmation"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-confirmation"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-eat-nonce"
 path = "pkgs/010-concrete/tba-concrete-claim-eat-nonce"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-eat-profile"
 path = "pkgs/010-concrete/tba-concrete-claim-eat-profile"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-eat-submodules"
 path = "pkgs/010-concrete/tba-concrete-claim-eat-submodules"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-email"
 path = "pkgs/010-concrete/tba-concrete-claim-email"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-email-verified"
 path = "pkgs/010-concrete/tba-concrete-claim-email-verified"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-expiration"
 path = "pkgs/010-concrete/tba-concrete-claim-expiration"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-family-name"
 path = "pkgs/010-concrete/tba-concrete-claim-family-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-gender"
 path = "pkgs/010-concrete/tba-concrete-claim-gender"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-given-name"
 path = "pkgs/010-concrete/tba-concrete-claim-given-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-http-method"
 path = "pkgs/010-concrete/tba-concrete-claim-http-method"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-http-uri"
 path = "pkgs/010-concrete/tba-concrete-claim-http-uri"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-issued-at"
 path = "pkgs/010-concrete/tba-concrete-claim-issued-at"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-issuer"
 path = "pkgs/010-concrete/tba-concrete-claim-issuer"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-jwt-id"
 path = "pkgs/010-concrete/tba-concrete-claim-jwt-id"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-locale"
 path = "pkgs/010-concrete/tba-concrete-claim-locale"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-may-act"
 path = "pkgs/010-concrete/tba-concrete-claim-may-act"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-middle-name"
 path = "pkgs/010-concrete/tba-concrete-claim-middle-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-msisdn"
 path = "pkgs/010-concrete/tba-concrete-claim-msisdn"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-name"
 path = "pkgs/010-concrete/tba-concrete-claim-name"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-nationalities"
 path = "pkgs/010-concrete/tba-concrete-claim-nationalities"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-nickname"
 path = "pkgs/010-concrete/tba-concrete-claim-nickname"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-nonce"
 path = "pkgs/010-concrete/tba-concrete-claim-nonce"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-not-before"
 path = "pkgs/010-concrete/tba-concrete-claim-not-before"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-other-token-hashes"
 path = "pkgs/010-concrete/tba-concrete-claim-other-token-hashes"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-phone-number"
 path = "pkgs/010-concrete/tba-concrete-claim-phone-number"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-phone-number-verified"
 path = "pkgs/010-concrete/tba-concrete-claim-phone-number-verified"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-picture-uri"
 path = "pkgs/010-concrete/tba-concrete-claim-picture-uri"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-place-of-birth"
 path = "pkgs/010-concrete/tba-concrete-claim-place-of-birth"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-preferred-username"
 path = "pkgs/010-concrete/tba-concrete-claim-preferred-username"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-profile-uri"
 path = "pkgs/010-concrete/tba-concrete-claim-profile-uri"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-salutation"
 path = "pkgs/010-concrete/tba-concrete-claim-salutation"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-scope"
 path = "pkgs/010-concrete/tba-concrete-claim-scope"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-sd-hash"
 path = "pkgs/010-concrete/tba-concrete-claim-sd-hash"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-security-events"
 path = "pkgs/010-concrete/tba-concrete-claim-security-events"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-session-id"
 path = "pkgs/010-concrete/tba-concrete-claim-session-id"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-state-hash"
 path = "pkgs/010-concrete/tba-concrete-claim-state-hash"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-subject"
 path = "pkgs/010-concrete/tba-concrete-claim-subject"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-subject-identifiers"
 path = "pkgs/010-concrete/tba-concrete-claim-subject-identifiers"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-title"
 path = "pkgs/010-concrete/tba-concrete-claim-title"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-transaction-id"
 path = "pkgs/010-concrete/tba-concrete-claim-transaction-id"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-transaction-token-hash"
 path = "pkgs/010-concrete/tba-concrete-claim-transaction-token-hash"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-ueid"
 path = "pkgs/010-concrete/tba-concrete-claim-ueid"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-updated-at"
 path = "pkgs/010-concrete/tba-concrete-claim-updated-at"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-updated-at-rfc3339"
 path = "pkgs/010-concrete/tba-concrete-claim-updated-at-rfc3339"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-verified-claims"
 path = "pkgs/010-concrete/tba-concrete-claim-verified-claims"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-website-uri"
 path = "pkgs/010-concrete/tba-concrete-claim-website-uri"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-workload-token-hash"
 path = "pkgs/010-concrete/tba-concrete-claim-workload-token-hash"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-zoneinfo"
 path = "pkgs/010-concrete/tba-concrete-claim-zoneinfo"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-client-identity"
 path = "pkgs/010-concrete/tba-concrete-client-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-corim"
 path = "pkgs/010-concrete/tba-concrete-corim"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-cose"
 path = "pkgs/010-concrete/tba-concrete-cose"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-api-key"
 path = "pkgs/010-concrete/tba-concrete-credential-api-key"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-client-secret"
 path = "pkgs/010-concrete/tba-concrete-credential-client-secret"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-dpop-key"
 path = "pkgs/010-concrete/tba-concrete-credential-dpop-key"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-mfa"
 path = "pkgs/010-concrete/tba-concrete-credential-mfa"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-mtls-certificate"
 path = "pkgs/010-concrete/tba-concrete-credential-mtls-certificate"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-passkey"
 path = "pkgs/010-concrete/tba-concrete-credential-passkey"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-password"
 path = "pkgs/010-concrete/tba-concrete-credential-password"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-password-reset"
 path = "pkgs/010-concrete/tba-concrete-credential-password-reset"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-credential-service-key"
 path = "pkgs/010-concrete/tba-concrete-credential-service-key"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-cwt"
 path = "pkgs/010-concrete/tba-concrete-cwt"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-device-identity"
 path = "pkgs/010-concrete/tba-concrete-device-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-did"
 path = "pkgs/010-concrete/tba-concrete-did"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-did-document"
 path = "pkgs/010-concrete/tba-concrete-did-document"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-dpop-confirmation-binding"
 path = "pkgs/010-concrete/tba-concrete-dpop-confirmation-binding"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-eat-evidence"
 path = "pkgs/010-concrete/tba-concrete-eat-evidence"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-identity-assurance"
 path = "pkgs/010-concrete/tba-concrete-identity-assurance"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-jose"
 path = "pkgs/010-concrete/tba-concrete-jose"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-jwe"
 path = "pkgs/010-concrete/tba-concrete-jwe"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-jws"
 path = "pkgs/010-concrete/tba-concrete-jws"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-machine-identity"
 path = "pkgs/010-concrete/tba-concrete-machine-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-mcp-delegation"
 path = "pkgs/010-concrete/tba-concrete-mcp-delegation"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-mdoc-credential"
 path = "pkgs/010-concrete/tba-concrete-mdoc-credential"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-mfa-factor"
 path = "pkgs/010-concrete/tba-concrete-mfa-factor"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-mtls-confirmation-binding"
 path = "pkgs/010-concrete/tba-concrete-mtls-confirmation-binding"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-pairwise-subject-identifier"
 path = "pkgs/010-concrete/tba-concrete-pairwise-subject-identifier"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-passwordless-credential"
 path = "pkgs/010-concrete/tba-concrete-passwordless-credential"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-pkce"
 path = "pkgs/010-concrete/tba-concrete-pkce"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-principal-directory"
 path = "pkgs/010-concrete/tba-concrete-principal-directory"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-public-subject-identifier"
 path = "pkgs/010-concrete/tba-concrete-public-subject-identifier"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-service-credential"
 path = "pkgs/010-concrete/tba-concrete-service-credential"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-service-identity"
 path = "pkgs/010-concrete/tba-concrete-service-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-set"
 path = "pkgs/010-concrete/tba-concrete-set"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-svid"
 path = "pkgs/010-concrete/tba-concrete-svid"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-totp"
 path = "pkgs/010-concrete/tba-concrete-totp"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-trust-federation-graph"
 path = "pkgs/010-concrete/tba-concrete-trust-federation-graph"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-user-identity"
 path = "pkgs/010-concrete/tba-concrete-user-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-verifiable-credential"
 path = "pkgs/010-concrete/tba-concrete-verifiable-credential"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-verifiable-presentation"
 path = "pkgs/010-concrete/tba-concrete-verifiable-presentation"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-webauthn-credential"
 path = "pkgs/010-concrete/tba-concrete-webauthn-credential"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-workload-identity"
 path = "pkgs/010-concrete/tba-concrete-workload-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-workspace-identity"
 path = "pkgs/010-concrete/tba-concrete-workspace-identity"
 layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-capability-default"
 path = "pkgs/010-concrete/tba-concrete-capability-default"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-audience"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-audience"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-expiration"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-expiration"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-id"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-id"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-issued-at"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-issued-at"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-issuer"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-issuer"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-not-before"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-not-before"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-claim-cwt-subject"
 path = "pkgs/010-concrete/tba-concrete-claim-cwt-subject"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-cwt-svid-extension-credential"
 path = "pkgs/010-concrete/tba-concrete-cwt-svid-extension-credential"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-eat"
 path = "pkgs/010-concrete/tba-concrete-eat"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-identity-principals"
 path = "pkgs/010-concrete/tba-concrete-identity-principals"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-jwt"
 path = "pkgs/010-concrete/tba-concrete-jwt"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-mdoc"
 path = "pkgs/010-concrete/tba-concrete-mdoc"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-policy-decision-engine-default"
 path = "pkgs/010-concrete/tba-concrete-policy-decision-engine-default"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-sd-jwt"
 path = "pkgs/010-concrete/tba-concrete-sd-jwt"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-vc-cose-credential"
 path = "pkgs/010-concrete/tba-concrete-vc-cose-credential"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-vc-jose-credential"
 path = "pkgs/010-concrete/tba-concrete-vc-jose-credential"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-wic"
 path = "pkgs/010-concrete/tba-concrete-wic"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-x509-svid-credential"
 path = "pkgs/010-concrete/tba-concrete-x509-svid-credential"
 layer = "010-concrete"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-jwt-svid-credential"
 path = "pkgs/010-concrete/tba-concrete-jwt-svid-credential"
 layer = "010-concrete"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-oidc-id-token"
 path = "pkgs/010-concrete/tba-concrete-oidc-id-token"
 layer = "010-concrete"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-sd-jwt-vc-credential"
 path = "pkgs/010-concrete/tba-concrete-sd-jwt-vc-credential"
 layer = "010-concrete"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-wit"
 path = "pkgs/010-concrete/tba-concrete-wit"
 layer = "010-concrete"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-wpt"
 path = "pkgs/010-concrete/tba-concrete-wpt"
 layer = "010-concrete"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-concrete-wit-svid-credential"
 path = "pkgs/010-concrete/tba-concrete-wit-svid-credential"
 layer = "010-concrete"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-access-governance-memory"
 path = "pkgs/020-providers/tba-provider-access-governance-memory"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-attestation-appraiser"
 path = "pkgs/020-providers/tba-provider-attestation-appraiser"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-attestation-reference"
 path = "pkgs/020-providers/tba-provider-attestation-reference"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authentication-anomaly-detector"
 path = "pkgs/020-providers/tba-provider-authentication-anomaly-detector"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authentication-context-acr-basic"
 path = "pkgs/020-providers/tba-provider-authentication-context-acr-basic"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authentication-context-amr-basic"
 path = "pkgs/020-providers/tba-provider-authentication-context-amr-basic"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-api-key-local"
 path = "pkgs/020-providers/tba-provider-authenticator-api-key-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-dpop-proof"
 path = "pkgs/020-providers/tba-provider-authenticator-dpop-proof"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-federated-oidc"
 path = "pkgs/020-providers/tba-provider-authenticator-federated-oidc"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-mtls-client-cert"
 path = "pkgs/020-providers/tba-provider-authenticator-mtls-client-cert"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-otp-local"
 path = "pkgs/020-providers/tba-provider-authenticator-otp-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-recovery-code-local"
 path = "pkgs/020-providers/tba-provider-authenticator-recovery-code-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-remote-introspection"
 path = "pkgs/020-providers/tba-provider-authenticator-remote-introspection"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-service-key-local"
 path = "pkgs/020-providers/tba-provider-authenticator-service-key-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-session-local"
 path = "pkgs/020-providers/tba-provider-authenticator-session-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-totp-local"
 path = "pkgs/020-providers/tba-provider-authenticator-totp-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authorization-policy-decision-engine"
 path = "pkgs/020-providers/tba-provider-authorization-policy-decision-engine"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-certificate-evidence"
 path = "pkgs/020-providers/tba-provider-certificate-evidence"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-certificate-issuer-x509"
 path = "pkgs/020-providers/tba-provider-certificate-issuer-x509"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-certificate-path-validator"
 path = "pkgs/020-providers/tba-provider-certificate-path-validator"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-certificate-status"
 path = "pkgs/020-providers/tba-provider-certificate-status"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-claims-local"
 path = "pkgs/020-providers/tba-provider-claims-local"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-corim-reference-memory"
 path = "pkgs/020-providers/tba-provider-corim-reference-memory"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-cose-cryptography"
 path = "pkgs/020-providers/tba-provider-cose-cryptography"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-did-controller"
 path = "pkgs/020-providers/tba-provider-did-controller"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-did-resolver"
 path = "pkgs/020-providers/tba-provider-did-resolver"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-digital-credential-status"
 path = "pkgs/020-providers/tba-provider-digital-credential-status"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-digital-credential-trust"
 path = "pkgs/020-providers/tba-provider-digital-credential-trust"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-eat-verifier"
 path = "pkgs/020-providers/tba-provider-eat-verifier"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-fido-metadata-service"
 path = "pkgs/020-providers/tba-provider-fido-metadata-service"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-identity-administration-relationship-graph"
 path = "pkgs/020-providers/tba-provider-identity-administration-relationship-graph"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-jose-cryptography"
 path = "pkgs/020-providers/tba-provider-jose-cryptography"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-key-attestation-verifier"
 path = "pkgs/020-providers/tba-provider-key-attestation-verifier"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-mdoc-issuer"
 path = "pkgs/020-providers/tba-provider-mdoc-issuer"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-mdoc-verifier"
 path = "pkgs/020-providers/tba-provider-mdoc-verifier"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-platform-attestation"
 path = "pkgs/020-providers/tba-provider-platform-attestation"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-secret-hashing-bcrypt"
 path = "pkgs/020-providers/tba-provider-secret-hashing-bcrypt"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-secret-hashing-pbkdf2"
 path = "pkgs/020-providers/tba-provider-secret-hashing-pbkdf2"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-authorization-provenance-builder"
 path = "pkgs/020-providers/tba-provider-security-authorization-provenance-builder"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-certificate-mtls"
 path = "pkgs/020-providers/tba-provider-security-certificate-mtls"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-dpop-cnf-binding-validator"
 path = "pkgs/020-providers/tba-provider-security-dpop-cnf-binding-validator"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-mtls-cnf-binding-validator"
 path = "pkgs/020-providers/tba-provider-security-mtls-cnf-binding-validator"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-oidc-federation"
 path = "pkgs/020-providers/tba-provider-security-oidc-federation"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-proof-dns-domain"
 path = "pkgs/020-providers/tba-provider-security-proof-dns-domain"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-proof-dpop"
 path = "pkgs/020-providers/tba-provider-security-proof-dpop"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-proof-pkce"
 path = "pkgs/020-providers/tba-provider-security-proof-pkce"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-signing-pqc"
 path = "pkgs/020-providers/tba-provider-security-signing-pqc"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-subject-pairwise"
 path = "pkgs/020-providers/tba-provider-security-subject-pairwise"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-token-jwks-cache"
 path = "pkgs/020-providers/tba-provider-security-token-jwks-cache"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-webfinger"
 path = "pkgs/020-providers/tba-provider-security-webfinger"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-set-receiver"
 path = "pkgs/020-providers/tba-provider-set-receiver"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-set-transmitter"
 path = "pkgs/020-providers/tba-provider-set-transmitter"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-spiffe-bundle"
 path = "pkgs/020-providers/tba-provider-spiffe-bundle"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-spiffe-workload-api"
 path = "pkgs/020-providers/tba-provider-spiffe-workload-api"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-token-introspection"
 path = "pkgs/020-providers/tba-provider-token-introspection"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-trust-anchor"
 path = "pkgs/020-providers/tba-provider-trust-anchor"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-wallet-attestation-verifier"
 path = "pkgs/020-providers/tba-provider-wallet-attestation-verifier"
 layer = "020-providers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-attestation-packed"
 path = "pkgs/020-providers/tba-provider-attestation-packed"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-attestation-tpm"
 path = "pkgs/020-providers/tba-provider-attestation-tpm"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-attestation-u2f"
 path = "pkgs/020-providers/tba-provider-attestation-u2f"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-client-secret-local"
 path = "pkgs/020-providers/tba-provider-authenticator-client-secret-local"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authenticator-password-local"
 path = "pkgs/020-providers/tba-provider-authenticator-password-local"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-authorization-resource-server-verifier"
 path = "pkgs/020-providers/tba-provider-authorization-resource-server-verifier"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-bimi-mark-certificate"
 path = "pkgs/020-providers/tba-provider-bimi-mark-certificate"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-identity-jose"
 path = "pkgs/020-providers/tba-provider-identity-jose"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-replay-memory"
 path = "pkgs/020-providers/tba-provider-replay-memory"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-attestation"
 path = "pkgs/030-storage-runtime/tba-durability-attestation"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-audit"
 path = "pkgs/030-storage-runtime/tba-durability-audit"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-authority-graph"
 path = "pkgs/030-storage-runtime/tba-durability-authority-graph"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-authorization-policy"
 path = "pkgs/030-storage-runtime/tba-durability-authorization-policy"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-consent"
 path = "pkgs/030-storage-runtime/tba-durability-consent"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-delegation"
 path = "pkgs/030-storage-runtime/tba-durability-delegation"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-digital-credential"
 path = "pkgs/030-storage-runtime/tba-durability-digital-credential"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-gnap-state"
 path = "pkgs/030-storage-runtime/tba-durability-gnap-state"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-identity"
 path = "pkgs/030-storage-runtime/tba-durability-identity"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-key-material"
 path = "pkgs/030-storage-runtime/tba-durability-key-material"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-oauth-state"
 path = "pkgs/030-storage-runtime/tba-durability-oauth-state"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-oidc-state"
 path = "pkgs/030-storage-runtime/tba-durability-oidc-state"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-presentation"
 path = "pkgs/030-storage-runtime/tba-durability-presentation"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-replay-protection"
 path = "pkgs/030-storage-runtime/tba-durability-replay-protection"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-security-event"
 path = "pkgs/030-storage-runtime/tba-durability-security-event"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-session"
 path = "pkgs/030-storage-runtime/tba-durability-session"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-token"
 path = "pkgs/030-storage-runtime/tba-durability-token"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-trust-federation-graph"
 path = "pkgs/030-storage-runtime/tba-durability-trust-federation-graph"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-webauthn"
 path = "pkgs/030-storage-runtime/tba-durability-webauthn"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-workload-identity"
 path = "pkgs/030-storage-runtime/tba-durability-workload-identity"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-relying-party-session"
 path = "pkgs/030-storage-runtime/tba-runtime-relying-party-session"
 layer = "030-storage-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-agent-identity"
 path = "pkgs/030-storage-runtime/tba-durability-agent-identity"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-authorization-policy-authority-derivation-graph"
 path = "pkgs/030-storage-runtime/tba-durability-authorization-policy-authority-derivation-graph"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-identity-administration-trust-federation-graph"
 path = "pkgs/030-storage-runtime/tba-durability-identity-administration-trust-federation-graph"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-platform-administrator"
 path = "pkgs/030-storage-runtime/tba-durability-platform-administrator"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-principal-directory"
 path = "pkgs/030-storage-runtime/tba-durability-principal-directory"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-durability-workspace-identity"
 path = "pkgs/030-storage-runtime/tba-durability-workspace-identity"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-policy-administration-memory"
 path = "pkgs/030-storage-runtime/tba-provider-policy-administration-memory"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-identity-storage"
 path = "pkgs/030-storage-runtime/tba-runtime-identity-storage"
 layer = "030-storage-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-access-governance"
 path = "pkgs/040-capabilities/tba-capability-access-governance"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-account-self-service"
 path = "pkgs/040-capabilities/tba-capability-account-self-service"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-adaptive-authentication"
 path = "pkgs/040-capabilities/tba-capability-adaptive-authentication"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-administrative-resource"
 path = "pkgs/040-capabilities/tba-capability-administrative-resource"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-agent-identity"
 path = "pkgs/040-capabilities/tba-capability-agent-identity"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-api-key-authentication"
 path = "pkgs/040-capabilities/tba-capability-api-key-authentication"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-artifact-processing"
 path = "pkgs/040-capabilities/tba-capability-artifact-processing"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-attestation-appraisal"
 path = "pkgs/040-capabilities/tba-capability-attestation-appraisal"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-authenticator-attestation"
 path = "pkgs/040-capabilities/tba-capability-authenticator-attestation"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-authorization-request-staging"
 path = "pkgs/040-capabilities/tba-capability-authorization-request-staging"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-client-registration"
 path = "pkgs/040-capabilities/tba-capability-client-registration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-client-secret-authentication"
 path = "pkgs/040-capabilities/tba-capability-client-secret-authentication"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-communications-identity"
 path = "pkgs/040-capabilities/tba-capability-communications-identity"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-delegated-access-negotiation"
 path = "pkgs/040-capabilities/tba-capability-delegated-access-negotiation"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-digital-credential-issuance"
 path = "pkgs/040-capabilities/tba-capability-digital-credential-issuance"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-digital-credential-presentation"
 path = "pkgs/040-capabilities/tba-capability-digital-credential-presentation"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-identity-administration"
 path = "pkgs/040-capabilities/tba-capability-identity-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-identity-document"
 path = "pkgs/040-capabilities/tba-capability-identity-document"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-key-administration"
 path = "pkgs/040-capabilities/tba-capability-key-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-mcp-authorization"
 path = "pkgs/040-capabilities/tba-capability-mcp-authorization"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-mfa-challenge"
 path = "pkgs/040-capabilities/tba-capability-mfa-challenge"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-operator-administration"
 path = "pkgs/040-capabilities/tba-capability-operator-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-password-authentication"
 path = "pkgs/040-capabilities/tba-capability-password-authentication"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-platform-administrator"
 path = "pkgs/040-capabilities/tba-capability-platform-administrator"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-policy-administration"
 path = "pkgs/040-capabilities/tba-capability-policy-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-policy-assurance"
 path = "pkgs/040-capabilities/tba-capability-policy-assurance"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-policy-evaluation"
 path = "pkgs/040-capabilities/tba-capability-policy-evaluation"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-possession-proof"
 path = "pkgs/040-capabilities/tba-capability-possession-proof"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-principal-directory"
 path = "pkgs/040-capabilities/tba-capability-principal-directory"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-protected-envelope"
 path = "pkgs/040-capabilities/tba-capability-protected-envelope"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-protected-resource-authorization"
 path = "pkgs/040-capabilities/tba-capability-protected-resource-authorization"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-public-key-authentication"
 path = "pkgs/040-capabilities/tba-capability-public-key-authentication"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-public-key-credential-management"
 path = "pkgs/040-capabilities/tba-capability-public-key-credential-management"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-public-key-registration"
 path = "pkgs/040-capabilities/tba-capability-public-key-registration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-realm-administration"
 path = "pkgs/040-capabilities/tba-capability-realm-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-replay-protection"
 path = "pkgs/040-capabilities/tba-capability-replay-protection"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-security-event-delivery"
 path = "pkgs/040-capabilities/tba-capability-security-event-delivery"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-tenant-administration"
 path = "pkgs/040-capabilities/tba-capability-tenant-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-token-exchange"
 path = "pkgs/040-capabilities/tba-capability-token-exchange"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-token-introspection"
 path = "pkgs/040-capabilities/tba-capability-token-introspection"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-token-issuance"
 path = "pkgs/040-capabilities/tba-capability-token-issuance"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-token-revocation"
 path = "pkgs/040-capabilities/tba-capability-token-revocation"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-workload-credential-brokering"
 path = "pkgs/040-capabilities/tba-capability-workload-credential-brokering"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-workload-identity"
 path = "pkgs/040-capabilities/tba-capability-workload-identity"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-workspace-administration"
 path = "pkgs/040-capabilities/tba-capability-workspace-administration"
 layer = "040-capabilities"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-capability-service-key-authentication"
 path = "pkgs/040-capabilities/tba-capability-service-key-authentication"
 layer = "040-capabilities"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-attestation-corim"
 path = "pkgs/050-protocols/tba-protocol-attestation-corim"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-attestation-eat"
 path = "pkgs/050-protocols/tba-protocol-attestation-eat"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-authzen"
 path = "pkgs/050-protocols/tba-protocol-authzen"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-bimi"
 path = "pkgs/050-protocols/tba-protocol-bimi"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-credential-iso-mdoc"
 path = "pkgs/050-protocols/tba-protocol-credential-iso-mdoc"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-credential-w3c-vcdm"
 path = "pkgs/050-protocols/tba-protocol-credential-w3c-vcdm"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-cwt"
 path = "pkgs/050-protocols/tba-protocol-cwt"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-dmarc"
 path = "pkgs/050-protocols/tba-protocol-dmarc"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-gnap"
 path = "pkgs/050-protocols/tba-protocol-gnap"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-identity-did-core"
 path = "pkgs/050-protocols/tba-protocol-identity-did-core"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-jwt"
 path = "pkgs/050-protocols/tba-protocol-jwt"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-oauth"
 path = "pkgs/050-protocols/tba-protocol-oauth"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-oid4vci"
 path = "pkgs/050-protocols/tba-protocol-oid4vci"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-oid4vp"
 path = "pkgs/050-protocols/tba-protocol-oid4vp"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-security-cose"
 path = "pkgs/050-protocols/tba-protocol-security-cose"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-security-event-set"
 path = "pkgs/050-protocols/tba-protocol-security-event-set"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-security-jose"
 path = "pkgs/050-protocols/tba-protocol-security-jose"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-security-jwe"
 path = "pkgs/050-protocols/tba-protocol-security-jwe"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-security-jws"
 path = "pkgs/050-protocols/tba-protocol-security-jws"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-ucan"
 path = "pkgs/050-protocols/tba-protocol-ucan"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-webauthn"
 path = "pkgs/050-protocols/tba-protocol-webauthn"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-workload-spiffe-broker-api"
 path = "pkgs/050-protocols/tba-protocol-workload-spiffe-broker-api"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-workload-spiffe-svid"
 path = "pkgs/050-protocols/tba-protocol-workload-spiffe-svid"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-workload-spiffe-workload-api"
 path = "pkgs/050-protocols/tba-protocol-workload-spiffe-workload-api"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-workload-wimse-identifier"
 path = "pkgs/050-protocols/tba-protocol-workload-wimse-identifier"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-zcap"
 path = "pkgs/050-protocols/tba-protocol-zcap"
 layer = "050-protocols"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-oauth-protected-resource"
 path = "pkgs/050-protocols/tba-protocol-oauth-protected-resource"
 layer = "050-protocols"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-oidc"
 path = "pkgs/050-protocols/tba-protocol-oidc"
 layer = "050-protocols"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-protocol-oidc-relying-party"
 path = "pkgs/050-protocols/tba-protocol-oidc-relying-party"
 layer = "050-protocols"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-communications-identity-bimi"
 path = "pkgs/055-profiles/tba-profile-communications-identity-bimi"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-credential-sd-jwt-vc"
 path = "pkgs/055-profiles/tba-profile-credential-sd-jwt-vc"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-credential-vc-jose-cose"
 path = "pkgs/055-profiles/tba-profile-credential-vc-jose-cose"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-fido2-server"
 path = "pkgs/055-profiles/tba-profile-fido2-server"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-haip"
 path = "pkgs/055-profiles/tba-profile-haip"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-oauth-jwt-access-token"
 path = "pkgs/055-profiles/tba-profile-oauth-jwt-access-token"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-credential-cwt-svid-extension"
 path = "pkgs/055-profiles/tba-profile-workload-credential-cwt-svid-extension"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-credential-wimse-wic"
 path = "pkgs/055-profiles/tba-profile-workload-credential-wimse-wic"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-credential-wimse-wit"
 path = "pkgs/055-profiles/tba-profile-workload-credential-wimse-wit"
 layer = "055-profiles"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-authentication-wimse-mtls"
 path = "pkgs/055-profiles/tba-profile-workload-authentication-wimse-mtls"
 layer = "055-profiles"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-proof-wimse-http-signature"
 path = "pkgs/055-profiles/tba-profile-workload-proof-wimse-http-signature"
 layer = "055-profiles"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-proof-wimse-wpt"
 path = "pkgs/055-profiles/tba-profile-workload-proof-wimse-wpt"
 layer = "055-profiles"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-profile-workload-credential-spiffe-wit-svid"
 path = "pkgs/055-profiles/tba-profile-workload-credential-spiffe-wit-svid"
 layer = "055-profiles"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-authorization-policy"
 path = "pkgs/060-runtime/tba-runtime-authorization-policy"
 layer = "060-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-hosted-authorization-continuation"
 path = "pkgs/060-runtime/tba-runtime-hosted-authorization-continuation"
 layer = "060-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-identity"
 path = "pkgs/060-runtime/tba-runtime-identity"
 layer = "060-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-identity-authoring"
 path = "pkgs/060-runtime/tba-runtime-identity-authoring"
 layer = "060-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-mfa-lifecycle"
 path = "pkgs/060-runtime/tba-runtime-mfa-lifecycle"
 layer = "060-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-oidc-provider-logout"
 path = "pkgs/060-runtime/tba-runtime-oidc-provider-logout"
 layer = "060-runtime"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-certification-release"
 path = "pkgs/060-runtime/tba-certification-release"
 layer = "060-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-cli-identity"
 path = "pkgs/060-runtime/tba-cli-identity"
 layer = "060-runtime"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-operator-identity"
 path = "pkgs/060-runtime/tba-operator-identity"
 layer = "060-runtime"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-server-identity"
 path = "pkgs/060-runtime/tba-server-identity"
 layer = "060-runtime"
 order = 2
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-plugin-tigrbl"
 path = "pkgs/060-runtime/tba-plugin-tigrbl"
 layer = "060-runtime"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-identity-administration"
 path = "pkgs/060-runtime/tba-runtime-identity-administration"
 layer = "060-runtime"
 order = 3
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba"
 path = "pkgs/070-facade/tba"
 layer = "070-facade"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-credentials"
 path = "pkgs/070-facade/tba-credentials"
 layer = "070-facade"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tbauth"
 path = "pkgs/070-facade/tbauth"
 layer = "070-facade"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-auth"
 path = "pkgs/070-facade/tba-auth"
 layer = "070-facade"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-client-authorization-administration"
 path = "pkgs/075-clients/tba-client-authorization-administration"
 layer = "075-clients"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-client-policy-decision"
 path = "pkgs/075-clients/tba-client-policy-decision"
 layer = "075-clients"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-client-relying-party-session"
 path = "pkgs/075-clients/tba-client-relying-party-session"
 layer = "075-clients"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-administration-gate"
 path = "pkgs/080-routers/tba-router-administration-gate"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-authorization-administration"
 path = "pkgs/080-routers/tba-router-authorization-administration"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-authorization"
 path = "pkgs/080-routers/tba-router-oauth-authorization"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-authorization-server-metadata"
 path = "pkgs/080-routers/tba-router-oauth-authorization-server-metadata"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-device-authorization"
 path = "pkgs/080-routers/tba-router-oauth-device-authorization"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-introspection"
 path = "pkgs/080-routers/tba-router-oauth-introspection"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-protected-resource-metadata"
 path = "pkgs/080-routers/tba-router-oauth-protected-resource-metadata"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-pushed-authorization-request"
 path = "pkgs/080-routers/tba-router-oauth-pushed-authorization-request"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-registration"
 path = "pkgs/080-routers/tba-router-oauth-registration"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-revocation"
 path = "pkgs/080-routers/tba-router-oauth-revocation"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-token"
 path = "pkgs/080-routers/tba-router-oauth-token"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oauth-token-exchange"
 path = "pkgs/080-routers/tba-router-oauth-token-exchange"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oidc-discovery"
 path = "pkgs/080-routers/tba-router-oidc-discovery"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oidc-logout"
 path = "pkgs/080-routers/tba-router-oidc-logout"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-oidc-userinfo"
 path = "pkgs/080-routers/tba-router-oidc-userinfo"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-policy-decision"
 path = "pkgs/080-routers/tba-router-policy-decision"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-relying-party-session"
 path = "pkgs/080-routers/tba-router-relying-party-session"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-resource-validation-metadata"
 path = "pkgs/080-routers/tba-router-resource-validation-metadata"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-session-login"
 path = "pkgs/080-routers/tba-router-session-login"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-webauthn"
 path = "pkgs/080-routers/tba-router-webauthn"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-wic-ca"
 path = "pkgs/080-routers/tba-router-wic-ca"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-wit-issuance"
 path = "pkgs/080-routers/tba-router-wit-issuance"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-wpt-verification"
 path = "pkgs/080-routers/tba-router-wpt-verification"
 layer = "080-routers"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-agent-identity"
 path = "pkgs/080-routers/tba-router-agent-identity"
 layer = "080-routers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-platform-administrator"
 path = "pkgs/080-routers/tba-router-platform-administrator"
 layer = "080-routers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-principal-directory"
 path = "pkgs/080-routers/tba-router-principal-directory"
 layer = "080-routers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-router-workspace-administration"
 path = "pkgs/080-routers/tba-router-workspace-administration"
 layer = "080-routers"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-middleware-policy-enforcement-asgi"
 path = "pkgs/085-middleware/tba-middleware-policy-enforcement-asgi"
 layer = "085-middleware"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-core"
 path = "pkgs/090-backend-apps/tba-app-backend-core"
 layer = "090-backend-apps"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-policy-decision"
 path = "pkgs/090-backend-apps/tba-app-backend-policy-decision"
 layer = "090-backend-apps"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-relying-party"
 path = "pkgs/090-backend-apps/tba-app-backend-relying-party"
 layer = "090-backend-apps"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-wic-ca"
 path = "pkgs/090-backend-apps/tba-app-backend-wic-ca"
 layer = "090-backend-apps"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-wit-issuance"
 path = "pkgs/090-backend-apps/tba-app-backend-wit-issuance"
 layer = "090-backend-apps"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-wpt-verifier"
 path = "pkgs/090-backend-apps/tba-app-backend-wpt-verifier"
 layer = "090-backend-apps"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-developer"
 path = "pkgs/090-backend-apps/tba-app-backend-developer"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-my-account"
 path = "pkgs/090-backend-apps/tba-app-backend-my-account"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-platform-administration"
 path = "pkgs/090-backend-apps/tba-app-backend-platform-administration"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-public"
 path = "pkgs/090-backend-apps/tba-app-backend-public"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-resource-validation"
 path = "pkgs/090-backend-apps/tba-app-backend-resource-validation"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-service-administration"
 path = "pkgs/090-backend-apps/tba-app-backend-service-administration"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-app-backend-tenant-administration"
 path = "pkgs/090-backend-apps/tba-app-backend-tenant-administration"
 layer = "090-backend-apps"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-example-oauth-device-authorization-cli"
 path = "pkgs/110-examples/tba-example-oauth-device-authorization-cli"
 layer = "110-examples"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-example-workload-credential-profiles"
 path = "pkgs/110-examples/tba-example-workload-credential-profiles"
 layer = "110-examples"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-admin-uix"
 path = "pkgs/120-tests/tba-tests-admin-uix"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-administration"
 path = "pkgs/120-tests/tba-tests-administration"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-api-contracts"
 path = "pkgs/120-tests/tba-tests-api-contracts"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-architecture"
 path = "pkgs/120-tests/tba-tests-architecture"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-attestation-composition"
 path = "pkgs/120-tests/tba-tests-attestation-composition"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-authentication"
 path = "pkgs/120-tests/tba-tests-authentication"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-authorization"
 path = "pkgs/120-tests/tba-tests-authorization"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-authzen"
 path = "pkgs/120-tests/tba-tests-authzen"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-backend-apps"
 path = "pkgs/120-tests/tba-tests-backend-apps"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-bimi"
 path = "pkgs/120-tests/tba-tests-bimi"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-browser-session"
 path = "pkgs/120-tests/tba-tests-browser-session"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-communications-identity"
 path = "pkgs/120-tests/tba-tests-communications-identity"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-corim"
 path = "pkgs/120-tests/tba-tests-corim"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-credential-composition"
 path = "pkgs/120-tests/tba-tests-credential-composition"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-did"
 path = "pkgs/120-tests/tba-tests-did"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-eat"
 path = "pkgs/120-tests/tba-tests-eat"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-examples"
 path = "pkgs/120-tests/tba-tests-examples"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-gnap"
 path = "pkgs/120-tests/tba-tests-gnap"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-governance-composition"
 path = "pkgs/120-tests/tba-tests-governance-composition"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-governance-release-certification"
 path = "pkgs/120-tests/tba-tests-governance-release-certification"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-haip"
 path = "pkgs/120-tests/tba-tests-haip"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-identity"
 path = "pkgs/120-tests/tba-tests-identity"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-interop-jose"
 path = "pkgs/120-tests/tba-tests-interop-jose"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-interop-wimse-matrix"
 path = "pkgs/120-tests/tba-tests-interop-wimse-matrix"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-jose"
 path = "pkgs/120-tests/tba-tests-jose"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-mdoc"
 path = "pkgs/120-tests/tba-tests-mdoc"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-oauth"
 path = "pkgs/120-tests/tba-tests-oauth"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-oid4vci"
 path = "pkgs/120-tests/tba-tests-oid4vci"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-oid4vp"
 path = "pkgs/120-tests/tba-tests-oid4vp"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-oidc"
 path = "pkgs/120-tests/tba-tests-oidc"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-operator-cli"
 path = "pkgs/120-tests/tba-tests-operator-cli"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-platform-iam"
 path = "pkgs/120-tests/tba-tests-platform-iam"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-release"
 path = "pkgs/120-tests/tba-tests-release"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-runtime"
 path = "pkgs/120-tests/tba-tests-runtime"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-scim"
 path = "pkgs/120-tests/tba-tests-scim"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-sd-jwt-vc"
 path = "pkgs/120-tests/tba-tests-sd-jwt-vc"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-set"
 path = "pkgs/120-tests/tba-tests-set"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-spiffe"
 path = "pkgs/120-tests/tba-tests-spiffe"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-storage"
 path = "pkgs/120-tests/tba-tests-storage"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-totp"
 path = "pkgs/120-tests/tba-tests-totp"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-ucan"
 path = "pkgs/120-tests/tba-tests-ucan"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-vc-jose-cose"
 path = "pkgs/120-tests/tba-tests-vc-jose-cose"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-vcdm"
 path = "pkgs/120-tests/tba-tests-vcdm"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-webauthn"
 path = "pkgs/120-tests/tba-tests-webauthn"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-wimse"
 path = "pkgs/120-tests/tba-tests-wimse"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-wire-codecs"
 path = "pkgs/120-tests/tba-tests-wire-codecs"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-workload-composition"
 path = "pkgs/120-tests/tba-tests-workload-composition"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-workload-credential-conformance"
 path = "pkgs/120-tests/tba-tests-workload-credential-conformance"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-x509-certificates"
 path = "pkgs/120-tests/tba-tests-x509-certificates"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-tests-zcap"
 path = "pkgs/120-tests/tba-tests-zcap"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-authenticator"
 path = "pkgs/999-deprecated/tba-bases-identity-authenticator"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-claims"
 path = "pkgs/999-deprecated/tba-bases-identity-claims"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-public-key-authenticator"
 path = "pkgs/999-deprecated/tba-bases-public-key-authenticator"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-security-artifact"
 path = "pkgs/999-deprecated/tba-bases-security-artifact"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-jose-swarmauri"
 path = "pkgs/999-deprecated/tba-provider-jose-swarmauri"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-cose"
 path = "pkgs/999-deprecated/tba-provider-security-cose"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-testkit-identity"
 path = "pkgs/999-deprecated/tba-testkit-identity"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tba-testkit-workload-credential-conformance"
 path = "pkgs/999-deprecated/tba-testkit-workload-credential-conformance"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-account-self-service"
 path = "pkgs/999-deprecated/tigrbl-account-self-service"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-attestation-appraisal"
 path = "pkgs/999-deprecated/tigrbl-attestation-appraisal"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-auth-protocol-oidc-backchannel-replay-store"
 path = "pkgs/999-deprecated/tigrbl-auth-protocol-oidc-backchannel-replay-store"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authenticator-webauthn-local"
 path = "pkgs/999-deprecated/tigrbl-authenticator-webauthn-local"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authn-credentials"
 path = "pkgs/999-deprecated/tigrbl-authn-credentials"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authz-policy-admin-gate"
 path = "pkgs/999-deprecated/tigrbl-authz-policy-admin-gate"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authz-policy-invariant-registry"
 path = "pkgs/999-deprecated/tigrbl-authz-policy-invariant-registry"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-claim-access-token-hash-oidc-concrete"
 path = "pkgs/999-deprecated/tigrbl-claim-access-token-hash-oidc-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-corim-store-provider"
 path = "pkgs/999-deprecated/tigrbl-corim-store-provider"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-credential-issuance"
 path = "pkgs/999-deprecated/tigrbl-digital-credential-issuance"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-credential-issuer-local"
 path = "pkgs/999-deprecated/tigrbl-digital-credential-issuer-local"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-credential-presentation"
 path = "pkgs/999-deprecated/tigrbl-digital-credential-presentation"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-presentation-verifier"
 path = "pkgs/999-deprecated/tigrbl-digital-presentation-verifier"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-eap-acr-concrete"
 path = "pkgs/999-deprecated/tigrbl-eap-acr-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-grant-negotiation-capability"
 path = "pkgs/999-deprecated/tigrbl-grant-negotiation-capability"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-advanced-authenticator-registry"
 path = "pkgs/999-deprecated/tigrbl-identity-admin-advanced-authenticator-registry"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-control-plane"
 path = "pkgs/999-deprecated/tigrbl-identity-admin-control-plane"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-federation-registry"
 path = "pkgs/999-deprecated/tigrbl-identity-admin-federation-registry"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-policy-registry"
 path = "pkgs/999-deprecated/tigrbl-identity-admin-policy-registry"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-credentials"
 path = "pkgs/999-deprecated/tigrbl-identity-credentials"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-credentials-concrete"
 path = "pkgs/999-deprecated/tigrbl-identity-credentials-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-identities-concrete"
 path = "pkgs/999-deprecated/tigrbl-identity-identities-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-oauth"
 path = "pkgs/999-deprecated/tigrbl-identity-oauth"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-oidc"
 path = "pkgs/999-deprecated/tigrbl-identity-oidc"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-resource-server"
 path = "pkgs/999-deprecated/tigrbl-identity-resource-server"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-rp"
 path = "pkgs/999-deprecated/tigrbl-identity-rp"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oauth-bases"
 path = "pkgs/999-deprecated/tigrbl-oauth-bases"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oauth-scope-matcher"
 path = "pkgs/999-deprecated/tigrbl-oauth-scope-matcher"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oidc-bases"
 path = "pkgs/999-deprecated/tigrbl-oidc-bases"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oidc-claims-concrete"
 path = "pkgs/999-deprecated/tigrbl-oidc-claims-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oidc-subject-strategy"
 path = "pkgs/999-deprecated/tigrbl-oidc-subject-strategy"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-protocol-artifact-processing"
 path = "pkgs/999-deprecated/tigrbl-protocol-artifact-processing"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-pushed-authorization-capability"
 path = "pkgs/999-deprecated/tigrbl-pushed-authorization-capability"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-sd-jwt-vc-concrete"
 path = "pkgs/999-deprecated/tigrbl-sd-jwt-vc-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-security-event-replay-store"
 path = "pkgs/999-deprecated/tigrbl-security-event-replay-store"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-security-events"
 path = "pkgs/999-deprecated/tigrbl-security-events"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-security-sender-constraint-validator"
 path = "pkgs/999-deprecated/tigrbl-security-sender-constraint-validator"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-svid-verifier-provider"
 path = "pkgs/999-deprecated/tigrbl-svid-verifier-provider"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-vcdm-concrete"
 path = "pkgs/999-deprecated/tigrbl-vcdm-concrete"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-workload-identity"
 path = "pkgs/999-deprecated/tigrbl-workload-identity"
 layer = "999-deprecated"
+order = 0
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-advanced-authentication-capability"
 path = "pkgs/999-deprecated/tigrbl-advanced-authentication-capability"
 layer = "999-deprecated"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-policy"
 path = "pkgs/999-deprecated/tigrbl-identity-policy"
 layer = "999-deprecated"
 order = 1
+ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-principal-authentication"
 path = "pkgs/999-deprecated/tigrbl-principal-authentication"
 layer = "999-deprecated"
 order = 1
+ecosystem = "pypi"
