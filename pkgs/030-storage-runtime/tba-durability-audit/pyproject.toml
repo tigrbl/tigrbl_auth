@@ -1,6 +1,6 @@
 [project]
 name = "tba-durability-audit"
-version = "0.4.0.dev3"
+version = "0.4.0.dev4"
 description = "Carrier-neutral layer-30 durable table operations."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tigrbl==0.4.6.dev4", "tba-primitives-identity==0.4.0.dev3", "tba-contracts-identity==0.4.0.dev3", "tba-bases-replay==0.4.0.dev3", "tba-contracts-security-trust==0.1.1.dev1", "tba-storage-audit==0.4.0.dev3", "tba-storage-tenancy==0.4.0.dev3"]
+dependencies = ["tigrbl==0.4.10", "tba-primitives-identity==0.4.0", "tba-contracts-identity==0.4.1", "tba-bases-replay==0.4.0.dev4", "tba-contracts-security-trust==0.1.1", "tba-storage-audit==0.4.0.dev3", "tba-storage-tenancy==0.4.0.dev3"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

@@ -1,6 +1,6 @@
 [project]
 name = "tba-provider-secret-hashing-pbkdf2"
-version = "0.1.0"
+version = "0.1.1"
 description = "PBKDF2-SHA256 shared-secret hashing and verification for encoded legacy records."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-contracts-identity>=0.4.0.dev2,<=0.4.0.dev3"]
+dependencies = ["tba-contracts-identity>=0.4.0.dev2,<=0.4.1"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

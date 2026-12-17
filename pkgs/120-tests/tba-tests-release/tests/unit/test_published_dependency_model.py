@@ -48,8 +48,8 @@ def test_pyproject_uses_published_pins_and_extras():
         "tba-protocol-oauth-protected-resource-sender-constraint-validator==0.4.0.dev2",
     }
 
-    assert "tigrbl==0.4.4.dev1" in dependencies
-    assert "tigrbl-core==0.4.4.dev1" in dependencies
+    assert "tigrbl==0.4.10" in dependencies
+    assert "tigrbl-core==0.4.12" in dependencies
     assert "swarmauri_core==0.10.0" not in dependencies
     assert not any(dependency.startswith("swarmauri_") for dependency in dependencies)
     assert "swarmauri_tokens_jwt==0.3.0.dev31" not in dependencies

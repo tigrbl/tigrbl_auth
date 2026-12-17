@@ -1,12 +1,12 @@
 [project]
 name = "tba-router-platform-administrator"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "Mountable Tigrbl platform administrator routes"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["tba-capability-platform-administrator==0.1.0.dev1", "tba-contracts-identity==0.4.0.dev3", "tba-router-administration-gate==0.4.0.dev3", "tigrbl==0.4.6.dev4"]
+dependencies = ["tba-capability-platform-administrator==0.1.0.dev2", "tba-contracts-identity==0.4.1", "tba-router-administration-gate==0.4.0.dev4", "tigrbl==0.4.10"]
 
 [[project.authors]]
 name = "Jacob Stewart"

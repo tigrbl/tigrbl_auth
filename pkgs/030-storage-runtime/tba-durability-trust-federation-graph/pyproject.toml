@@ -1,6 +1,6 @@
 [project]
 name = "tba-durability-trust-federation-graph"
-version = "0.4.0.dev3"
+version = "0.4.0.dev4"
 description = "Durable trust-federation graph table operations and specifications."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tigrbl==0.4.6.dev4", "tba-storage-trust-federation-graph==0.4.0.dev3"]
+dependencies = ["tigrbl==0.4.10", "tba-storage-trust-federation-graph==0.4.0.dev3"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

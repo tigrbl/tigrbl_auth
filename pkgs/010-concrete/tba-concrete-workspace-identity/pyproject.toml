@@ -1,12 +1,12 @@
 [project]
 name = "tba-concrete-workspace-identity"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "Concrete workspace identity backed by a tenant record"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["tba-contracts-identity==0.4.0.dev3"]
+dependencies = ["tba-contracts-identity==0.4.1"]
 
 [[project.authors]]
 name = "Jacob Stewart"
