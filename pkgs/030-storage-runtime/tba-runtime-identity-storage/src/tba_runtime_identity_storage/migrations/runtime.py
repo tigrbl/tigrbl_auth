@@ -20,7 +20,8 @@ from tba_storage_core.migrations.helpers import (
 from tba_storage_core.migrations.helpers import AUTHN_SCHEMA
 from tba_primitives_identity.orm import RestOltpTable
 from tba_storage_core.components import load_full_composition
-from tigrbl_migrations import MigrationLedger, MigrationOrchestrator
+from tigrbl_concrete.engine.sql_ledger import SQLMigrationLedger
+from tigrbl_migrations import MigrationOrchestrator
 from ..engine import ENGINE
 
 
@@ -183,6 +184,9 @@ async def apply_all_async() -> MigrationResult:
                 applied_now.append(module.revision)
 
         composition, migrations = load_full_composition()
+        if "0038_adopt_component_ownership" in current:
+            adoption = next(m for m in modules if m.revision == "0038_adopt_component_ownership")
+            adoption.repair_adopted_iam_history(sync_conn, migrations)
         artifact_versions = {
             manifest.component_id: importlib.metadata.version(manifest.distribution)
             for manifest in composition.manifests
@@ -190,7 +194,7 @@ async def apply_all_async() -> MigrationResult:
         orchestrator = MigrationOrchestrator(
             composition=composition,
             migrations=migrations,
-            ledger=MigrationLedger(sync_conn),
+            ledger=SQLMigrationLedger(sync_conn),
             artifact_versions=artifact_versions,
         )
         component_plan = orchestrator.plan()

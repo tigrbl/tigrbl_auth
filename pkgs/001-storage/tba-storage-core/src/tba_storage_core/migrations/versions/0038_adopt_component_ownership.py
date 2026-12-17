@@ -6,10 +6,11 @@ import importlib
 import importlib.metadata
 from dataclasses import replace
 
-from sqlalchemy import inspect
+from sqlalchemy import inspect, text
 
 from tba_storage_core.components import load_full_composition
-from tigrbl_migrations import MigrationLedger, StorageComposition
+from tigrbl_concrete.engine.sql_ledger import SQLMigrationLedger
+from tigrbl_migrations import StorageComposition
 
 revision = "0038_adopt_component_ownership"
 down_revision = "0039_normalized_platform_iam"
@@ -49,6 +50,40 @@ def _verify_owned_tables(conn, composition) -> None:
                 )
 
 
+_IAM_HEAD = "5b573a6c-8268-5af3-a505-ea2c8a7c9dcc"
+_IAM_INITIAL = "0ef0b038-e979-5ba7-b874-d36093292702"
+
+
+def repair_adopted_iam_history(conn, migrations) -> None:
+    """Complete the original head-only adoption without replaying IAM DDL."""
+    ledger = SQLMigrationLedger(conn)
+    applied = ledger.applied_revisions()
+    if _IAM_HEAD not in applied or _IAM_INITIAL in applied:
+        return
+    by_revision = {migration.revision: migration for migration in migrations}
+    head = by_revision[_IAM_HEAD]
+    row = conn.execute(
+        text(
+            "SELECT artifact_version FROM tigrbl_schema_migrations "
+            "WHERE component_id = :component AND revision = :revision "
+            "AND application_mode = 'adopted' AND migration_checksum = :checksum"
+        ),
+        dict(component=head.component, revision=_IAM_HEAD, checksum=head.checksum()),
+    ).one_or_none()
+    if row is None:
+        return  # Leave unexpected history to the orchestrator's integrity checks.
+    execution_id = ledger.acquire_lock()
+    try:
+        ledger.record_migration(
+            by_revision[_IAM_INITIAL],
+            artifact_version=row[0],
+            execution_id=execution_id,
+            application_mode="adopted",
+        )
+    finally:
+        ledger.release_lock(execution_id)
+
+
 def upgrade(conn) -> None:
     composition, migrations = load_full_composition()
     historical = StorageComposition.from_manifests(*(
@@ -57,7 +92,7 @@ def upgrade(conn) -> None:
     ))
     _verify_owned_tables(conn, historical)
     by_revision = {migration.revision: migration for migration in migrations}
-    ledger = MigrationLedger(conn)
+    ledger = SQLMigrationLedger(conn)
     ledger.bootstrap()
     execution_id = ledger.acquire_lock()
     try:
@@ -72,6 +107,14 @@ def upgrade(conn) -> None:
             if manifest.component_id == "tigrbl.identity.storage.tenancy":
                 manifest = replace(manifest, migration_head=_TENANCY_ADOPTION_REVISION)
             migration = by_revision[manifest.migration_head]
+            # Legacy 0039 already installed both the initial schema and IAM tables.
+            if migration.revision == _IAM_HEAD:
+                ledger.record_migration(
+                    by_revision[_IAM_INITIAL],
+                    artifact_version=artifact_version,
+                    execution_id=execution_id,
+                    application_mode="adopted",
+                )
             ledger.record_migration(
                 migration,
                 artifact_version=artifact_version,
