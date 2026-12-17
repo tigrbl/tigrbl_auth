@@ -30,7 +30,7 @@ def test_deprecated_release_requires_explicit_package_selection(monkeypatch, cap
 
     name = "tba-provider-jose-swarmauri"
     assert name not in {p.name for p in release.discover_packages()}
-    assert release._find_package(name).path.parts[1] == "deprecated"
+    assert release._find_package(name).path.parts[1] == "999-deprecated"
     monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
     release.cmd_release_matrix(Namespace(package=name))
     output = json.loads(capsys.readouterr().out)
@@ -39,7 +39,7 @@ def test_deprecated_release_requires_explicit_package_selection(monkeypatch, cap
     release.cmd_resolve_release_index(Namespace(package=name, index=cells[0]["index"]))
     resolved = json.loads(capsys.readouterr().out)
     assert resolved["name"] == name
-    assert resolved["path"] == "pkgs/deprecated/" + name
+    assert resolved["path"] == "pkgs/999-deprecated/" + name
     release.cmd_release_matrix(Namespace(package="all"))
     all_cells = json.loads(json.loads(capsys.readouterr().out)["matrix"])
     assert len(all_cells) == len(release.discover_packages())
@@ -109,7 +109,7 @@ def test_monorepo_release_discovers_split_packages() -> None:
     assert packages["tba-concrete-authorization-policy-rules"].path.as_posix() == (
         "pkgs/010-concrete/tba-concrete-authorization-policy-rules"
     )
-    assert all("deprecated" not in package.path.parts for package in packages.values())
+    assert all("999-deprecated" not in package.path.parts for package in packages.values())
     assert all(not name.startswith("tigrbl-") for name in packages)
     assert packages["tba-provider-authorization-resource-server-verifier"].path.as_posix() == (
         "pkgs/020-providers/tba-provider-authorization-resource-server-verifier"
@@ -249,7 +249,7 @@ def test_monorepo_release_filters_package_python_test_matrix() -> None:
             "python_version": "3.12",
             "python_tag": "py312",
             "cell_id": "tba-protocol-oauth-py312",
-            "workspace_source_globs": "pkgs/*/*/src\npkgs/deprecated/*/src",
+            "workspace_source_globs": "pkgs/*/*/src\npkgs/999-deprecated/*/src",
             "package_test_paths": "",
             "pre_test_command": "",
             "pytest_args": "",

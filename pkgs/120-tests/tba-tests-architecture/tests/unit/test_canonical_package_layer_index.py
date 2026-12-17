@@ -38,11 +38,12 @@ EXPECTED_LAYER_ORDER = (
     "085-middleware",
     "090-backend-apps",
     "100-uix-core",
+    "104-authenticator-uis",
     "105-ui",
     "106-ui",
     "110-examples",
     "120-tests",
-    "deprecated",
+    "999-deprecated",
 )
 
 
@@ -79,6 +80,8 @@ def test_dependency_rules_cover_every_layer_and_reject_upward_edges() -> None:
 
     assert all(isinstance(rule, DependencyRule) for rule in policy.dependency_rules)
     assert set(policy.rules_by_consumer) == set(EXPECTED_LAYER_ORDER)
+    assert dependency_allowed("002-contracts", "001-storage", policy)
+    assert not dependency_allowed("001-storage", "002-contracts", policy)
     assert dependency_allowed("050-protocols", "040-capabilities", policy)
     assert dependency_allowed("010-concrete", "003-codecs", policy)
     assert dependency_allowed("020-providers", "003-codecs", policy)

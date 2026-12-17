@@ -253,8 +253,8 @@ def _runtime_surface_source_roots(repo_root: Path) -> list[Path]:
     roots = [repo_root]
     roots.extend(sorted((repo_root / "pkgs").glob("*/src")))
     roots.extend(sorted((repo_root / "pkgs").glob("*/*/src")))
-    roots.extend(sorted((repo_root / "pkgs" / "deprecated").glob("*/src")))
-    roots.extend(sorted((repo_root / "pkgs" / "deprecated").glob("*/*/src")))
+    roots.extend(sorted((repo_root / "pkgs" / "999-deprecated").glob("*/src")))
+    roots.extend(sorted((repo_root / "pkgs" / "999-deprecated").glob("*/*/src")))
     return list(dict.fromkeys(roots))
 
 

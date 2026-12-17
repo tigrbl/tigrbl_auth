@@ -40,7 +40,7 @@ tba-protocol-oauth is the protocol-facing package name for OAuth 2.x, OAuth 2.1 
 - Component kind: Auth protocol package
 - Use it for OAuth wire behavior, RFC helpers, grant flows, PAR, RAR, dynamic client registration, token exchange, DPoP, and mTLS protocol logic.
 - Do not use it to own identity records, credential proof truth, or authorization policy truth.
-- Canonical implementation lives in this package; `tigrbl-identity-oauth` re-exports this package from `pkgs/deprecated` for compatibility.
+- Canonical implementation lives in this package; `tigrbl-identity-oauth` re-exports this package from `pkgs/999-deprecated` for compatibility.
 
 ### Why This Package
 

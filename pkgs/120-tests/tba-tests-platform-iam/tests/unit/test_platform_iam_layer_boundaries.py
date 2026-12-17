@@ -12,7 +12,7 @@ def test_client_layer_is_canonical_and_not_a_facade_or_uix_layer() -> None:
     policy = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
     layers = {row["id"]: row for row in policy["layers"]}
     assert layers["075-clients"]["metadata"]["tba"]["category"] == "client"
-    assert layers["075-clients"]["order"] == 75
+    assert layers["075-clients"]["path"] == "pkgs/075-clients"
 
 
 def test_required_python_and_typescript_clients_live_in_layer_75() -> None:
