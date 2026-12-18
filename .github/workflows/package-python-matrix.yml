@@ -159,7 +159,7 @@ jobs:
           package-globs: pkgs/*
           ecosystem: python
       - name: Validate split package metadata
-        uses: cobycloud/actions/actions/package-metadata@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
+        uses: cobycloud/actions/actions/package-metadata@015241121574571751a79fbade11437a8c031e34
         with:
           manifest-globs: |
             pkgs/*/*/pyproject.toml
