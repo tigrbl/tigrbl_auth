@@ -82,3 +82,61 @@ def test_authority(profile, fault):
         assert before == storage.records
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("profile", ["personal", "global", "collaborative", "hybrid"])
+def test_operator_and_workspace(profile):
+    class Directory(Storage):
+        def __init__(self):
+            super().__init__()
+            self.row = dict(revision=1, value=dict(active=True, workspaces={}))
+
+        async def membership(self, audience, field, identity):
+            if identity != "other":
+                raise PermissionError
+            return self.row
+
+        async def update_member(self, actor, audience, row, data):
+            self.row = dict(revision=row["revision"] + 1, value=data)
+            return self.row["revision"]
+
+    async def run():
+        db = Directory()
+        port = AccessAuthority(storage=db, profile=profile, platform="p")
+        actor = Obj(
+            platform_id="p",
+            principal_id="admin",
+            account_id="staff",
+            audience="platform",
+            revision=1,
+            permissions={
+                "platform.operators.suspend",
+                "platform.operators.restore",
+                "platform.workspaces.create",
+            },
+        )
+        target = Obj(platform="p", scope="platform", kind="operators", subject="admin")
+        with pytest.raises(PermissionError):
+            await port.execute(actor, target, "suspend")
+        target.subject = "other"
+        await port.execute(actor, target, "suspend")
+        assert not db.row["value"]["active"]
+        with pytest.raises(PermissionError):
+            await port.execute(actor, target, "suspend")
+        await port.execute(actor, target, "restore")
+        target.kind, target.subject = "workspaces", ""
+        with pytest.raises(PermissionError):
+            await port.execute(
+                actor, target, "create", dict(name="One", account="unknown")
+            )
+        for label in ("One", "Two"):
+            result = await port.execute(
+                actor, target, "create", dict(name=label, account="other")
+            )
+            assert db.row["value"]["workspaces"][result["id"]] == [
+                label,
+                ["workspace.overview.read"],
+            ]
+        assert len(db.row["value"]["workspaces"]) == 2
+
+    asyncio.run(run())

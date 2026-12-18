@@ -74,6 +74,37 @@ class AccessAuthority:
         area = areas[0]
         db = self.storage
         await db.require_current(actor)
+        if kind in ("operators", "members") and operation in (
+            "suspend",
+            "restore",
+            "remove",
+        ):
+            if (
+                not subject
+                or (kind == "operators" and operation == "remove")
+                or subject == actor.principal_id
+            ):
+                raise PermissionError
+            return await self.change_membership(actor, area, owner, subject, operation)
+        if kind == "workspaces" and operation == "create" and not subject:
+            if (
+                not isinstance(payload, dict)
+                or set(payload) != {"name", "account"}
+                or not payload["account"]
+            ):
+                raise ValueError
+            name = self.name({"name": payload["name"]})
+            member = await db.membership("customers", "account", payload["account"])
+            if not member["value"]["active"]:
+                raise PermissionError
+            workspace = uuid4().hex
+            value = dict(member["value"])
+            value["workspaces"] = {
+                **value["workspaces"],
+                workspace: [name, ["workspace.overview.read"]],
+            }
+            await db.update_member(actor, "customers", member, value)
+            return {"id": workspace, "revision": 1}
         if kind == "sessions":
             if operation not in (
                 "list",
@@ -197,3 +228,27 @@ class AccessAuthority:
         ):
             raise ValueError
         return payload["name"].strip()
+
+    async def change_membership(self, actor, area, owner, subject, operation):
+        audience = "platform" if area == "platform" else "customers"
+        row = await self.storage.membership(audience, "actor", subject)
+        data = dict(row["value"])
+        if area == "platform":
+            if data["active"] != (operation == "suspend"):
+                raise PermissionError
+            data["active"] = operation == "restore"
+        else:
+            active = dict(data["workspaces"])
+            suspended = dict(data.get("suspended", {}))
+            if operation == "restore" and owner in suspended and owner not in active:
+                active[owner] = suspended.pop(owner)
+            elif operation == "suspend" and owner in active and owner not in suspended:
+                suspended[owner] = active.pop(owner)
+            elif operation == "remove" and (owner in active or owner in suspended):
+                active.pop(owner, None)
+                suspended.pop(owner, None)
+            else:
+                raise PermissionError
+            data.update(workspaces=active, suspended=suspended)
+        revision = await self.storage.update_member(actor, audience, row, data)
+        return {"id": subject, "revision": revision}
