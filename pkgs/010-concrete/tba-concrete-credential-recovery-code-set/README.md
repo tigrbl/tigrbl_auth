@@ -268,6 +268,8 @@ See [dependency declarations](pyproject.toml).
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
+- [PyPI](https://pypi.org/project/tba-concrete-credential-recovery-code-set/)
+- [Source](https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/010-concrete/tba-concrete-credential-recovery-code-set)
 - [pypi: tba-concrete-credential-recovery-code-set](https://pypi.org/project/tba-concrete-credential-recovery-code-set/)
 <!-- readme-standards:end project-links -->
 

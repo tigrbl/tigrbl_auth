@@ -282,6 +282,8 @@ See [dependency declarations](pyproject.toml).
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
+- [PyPI](https://pypi.org/project/tba-concrete-credential-ssh-certificate/)
+- [Source](https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/010-concrete/tba-concrete-credential-ssh-certificate)
 - [pypi: tba-concrete-credential-ssh-certificate](https://pypi.org/project/tba-concrete-credential-ssh-certificate/)
 <!-- readme-standards:end project-links -->
 

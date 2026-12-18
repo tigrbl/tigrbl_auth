@@ -272,6 +272,8 @@ See [dependency declarations](pyproject.toml).
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
+- [PyPI](https://pypi.org/project/tba-concrete-credential-bundle/)
+- [Source](https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/010-concrete/tba-concrete-credential-bundle)
 - [pypi: tba-concrete-credential-bundle](https://pypi.org/project/tba-concrete-credential-bundle/)
 <!-- readme-standards:end project-links -->
 

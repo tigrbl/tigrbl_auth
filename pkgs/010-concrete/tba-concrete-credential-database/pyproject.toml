@@ -69,3 +69,8 @@ url = "https://github.com/tigrbl/tigrbl_auth/blob/master/tools/readme/POLICY.md"
 [tool.readme_standards.statuses.evidence]
 label = "source and CI"
 url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.yml"
+
+
+[project.urls]
+Source = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/010-concrete/tba-concrete-credential-database"
+PyPI = "https://pypi.org/project/tba-concrete-credential-database/"

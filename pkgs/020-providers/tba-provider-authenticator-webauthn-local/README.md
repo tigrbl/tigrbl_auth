@@ -248,6 +248,8 @@ See [dependency declarations](pyproject.toml).
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
+- [PyPI](https://pypi.org/project/tba-provider-authenticator-webauthn-local/)
+- [Source](https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/020-providers/tba-provider-authenticator-webauthn-local)
 - [pypi: tba-provider-authenticator-webauthn-local](https://pypi.org/project/tba-provider-authenticator-webauthn-local/)
 <!-- readme-standards:end project-links -->
 

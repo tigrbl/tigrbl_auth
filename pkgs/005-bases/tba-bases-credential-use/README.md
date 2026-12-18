@@ -266,6 +266,8 @@ See [dependency declarations](pyproject.toml).
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
+- [PyPI](https://pypi.org/project/tba-bases-credential-use/)
+- [Source](https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/005-bases/tba-bases-credential-use)
 - [pypi: tba-bases-credential-use](https://pypi.org/project/tba-bases-credential-use/)
 <!-- readme-standards:end project-links -->
 

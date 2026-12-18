@@ -242,6 +242,8 @@ See [dependency declarations](pyproject.toml).
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
+- [PyPI](https://pypi.org/project/tba-codec-otpauth/)
+- [Source](https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/003-codecs/tba-codec-otpauth)
 - [pypi: tba-codec-otpauth](https://pypi.org/project/tba-codec-otpauth/)
 <!-- readme-standards:end project-links -->
 
