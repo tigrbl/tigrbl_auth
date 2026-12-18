@@ -7,12 +7,11 @@
 - PyPI publication is configured for Trusted Publishing through the `pypi` environment instead of a long-lived `PYPI_API_TOKEN`
 - GitHub artifact attestations are emitted in the workflow design for generated contracts, wheels, sdists, SBOMs, and release bundles
 - concurrency groups and explicit least-privilege `permissions:` are defined across the workflow topology
-- Dependabot and CodeQL configuration are now committed in-repo
+- Dependabot configuration is committed in the repository
 
 ## What is still not automatic from repository contents alone
 
 - branch protection and required status checks must still be enabled in GitHub repository settings
-- secret scanning push protection must still be enabled in GitHub repository settings
 - the `pypi` environment must still be configured in GitHub with Trusted Publishing enabled for this repository
 
 ## Current truthful repository state

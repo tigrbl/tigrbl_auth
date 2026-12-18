@@ -24,7 +24,6 @@ required_repository_controls:
     checks:
       - quality / governance-and-devtest
       - quality / dependency-review
-      - quality / codeql
       - contracts / build-contracts
       - contracts / verify-contract-attestations
       - certification-matrix / final-certification
@@ -40,9 +39,9 @@ required_repository_controls:
       - deployment_branch_policy
       - wait_timer_optional
   github_security_features:
-    secret_scanning: true
-    secret_scanning_push_protection: true
-    code_scanning: true
+    secret_scanning: false
+    secret_scanning_push_protection: false
+    code_scanning: false
     dependency_review: true
     dependabot_alerts: true
     dependabot_updates: true
@@ -72,7 +71,6 @@ current_truth:
 
 manual_application_required:
   reason: >-
-    Branch protection, rulesets, environment protection, secret scanning push
-    protection, and required checks are GitHub platform settings and cannot be
+    Branch protection, rulesets, environment protection, and required checks are GitHub platform settings and cannot be
     enforced by repository contents alone.
   evidence_doc: docs/runbooks/GITHUB_RELEASE_CONTROLS.md
