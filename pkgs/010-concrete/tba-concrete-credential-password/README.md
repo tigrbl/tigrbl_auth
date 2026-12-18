@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-password` for this responsibility: Concrete cred
 
 ### Features
 
+Add an account binding helper for exact origins and HTTP Basic realm. Keep hash verification unchanged.
+
 - `PasswordCredential`: declared in src/tba_concrete_credential_password/__init__.py
 
 ### Non-Goals

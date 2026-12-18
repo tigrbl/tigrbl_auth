@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-api-key` for this responsibility: Concrete crede
 
 ### Features
 
+Bind authority, permitted placement and scope. Keep material inside the executor.
+
 - `ApiKeyCredential`: declared in src/tba_concrete_credential_api_key/__init__.py
 
 ### Non-Goals

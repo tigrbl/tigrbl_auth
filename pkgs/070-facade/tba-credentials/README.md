@@ -55,6 +55,8 @@ Choose `tba-credentials` for this responsibility: Credential facade for authenti
 
 ### Features
 
+Expose new models and binding helpers through the existing facade. Retain existing factories. Keep lightweight clients importing leaves to avoid bcrypt and JOSE.
+
 - `AuthError`: declared in src/tba_credentials/backends.py
 - `PasswordBackend`: declared in src/tba_credentials/backends.py
 - `ApiKeyBackend`: declared in src/tba_credentials/backends.py

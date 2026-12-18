@@ -508,6 +508,18 @@ wheels = [
 ]
 
 [[package]]
+name = "fido2"
+version = "2.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cryptography" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c8/1e/e6e7aaa9845e1353e529b415a63728f905554d4b2a63bd2ce1e8d2403f6a/fido2-2.3.0.tar.gz", hash = "sha256:59e49df81d8f471966648e694be02f21a7ca2e4eb2fac3a03da6db8c54aa56d8", size = 348657, upload-time = "2026-12-08T10:31:09.904Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5d/3e/98772a7e5f38bf7047997d12709e308d42d492b284b66f922827505122bf/fido2-2.3.0-py3-none-any.whl", hash = "sha256:5fccd1751dcee50a27c2d437c5469b92eaaabc85611a7b63eb51e605247014ad", size = 242288, upload-time = "2026-12-08T10:31:08.465Z" },
+]
+
+[[package]]
 name = "filelock"
 version = "4.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2670,6 +2682,23 @@ dev = [
 ]
 
 [[package]]
+name = "tba-bases-credential-use"
+version = "0.1.0"
+source = { editable = "pkgs/005-bases/tba-bases-credential-use" }
+dependencies = [
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "tba-contracts-credential-use", specifier = "==0.1.0" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
 name = "tba-bases-did"
 version = "0.4.0.dev4"
 source = { editable = "pkgs/005-bases/tba-bases-did" }
@@ -4277,6 +4306,19 @@ source = { editable = "pkgs/003-codecs/tba-codec-multibase" }
 [package.metadata.requires-dev]
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-codec-otpauth"
+version = "0.1.0"
+source = { editable = "pkgs/003-codecs/tba-codec-otpauth" }
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
 
@@ -6249,6 +6291,27 @@ dev = [
 ]
 
 [[package]]
+name = "tba-concrete-credential-bundle"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-bundle" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
 name = "tba-concrete-credential-client-secret"
 version = "0.4.0.dev4"
 source = { editable = "pkgs/010-concrete/tba-concrete-credential-client-secret" }
@@ -6266,6 +6329,27 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-concrete-credential-database"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-database" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
 
@@ -6333,6 +6417,48 @@ dev = [
 ]
 
 [[package]]
+name = "tba-concrete-credential-oauth-access-token"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-oauth-access-token" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-concrete-credential-oauth-refresh-token"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-oauth-refresh-token" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
 name = "tba-concrete-credential-passkey"
 version = "0.4.0.dev4"
 source = { editable = "pkgs/010-concrete/tba-concrete-credential-passkey" }
@@ -6396,6 +6522,27 @@ dev = [
 ]
 
 [[package]]
+name = "tba-concrete-credential-recovery-code-set"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
 name = "tba-concrete-credential-service-key"
 version = "0.4.0.dev4"
 source = { editable = "pkgs/010-concrete/tba-concrete-credential-service-key" }
@@ -6413,6 +6560,48 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-concrete-credential-ssh"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-ssh" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-concrete-credential-ssh-certificate"
+version = "0.1.0"
+source = { editable = "pkgs/010-concrete/tba-concrete-credential-ssh-certificate" }
+dependencies = [
+    { name = "tba-bases-credential-use" },
+    { name = "tba-contracts-credential-use" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
 
@@ -7421,6 +7610,19 @@ dev = [
 ]
 
 [[package]]
+name = "tba-contracts-credential-use"
+version = "0.1.0"
+source = { editable = "pkgs/002-contracts/tba-contracts-credential-use" }
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
 name = "tba-contracts-did"
 version = "0.4.0"
 source = { editable = "pkgs/002-contracts/tba-contracts-did" }
@@ -7468,6 +7670,7 @@ source = { editable = "pkgs/002-contracts/tba-contracts-identity" }
 dependencies = [
     { name = "tba-contracts-attestation" },
     { name = "tba-contracts-claim" },
+    { name = "tba-contracts-credential-use" },
     { name = "tba-contracts-did" },
     { name = "tba-contracts-digital-credential" },
     { name = "tba-contracts-identity-assurance" },
@@ -7484,6 +7687,7 @@ dependencies = [
 requires-dist = [
     { name = "tba-contracts-attestation", specifier = "==0.4.0" },
     { name = "tba-contracts-claim", specifier = "==0.4.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
     { name = "tba-contracts-did", specifier = "==0.4.0" },
     { name = "tba-contracts-digital-credential", specifier = "==0.4.0" },
     { name = "tba-contracts-identity-assurance", specifier = "==0.4.0" },
@@ -7692,15 +7896,24 @@ name = "tba-credentials"
 version = "0.4.0.dev4"
 source = { editable = "pkgs/070-facade/tba-credentials" }
 dependencies = [
+    { name = "tba-bases-credential-use" },
     { name = "tba-concrete-credential-api-key" },
+    { name = "tba-concrete-credential-bundle" },
     { name = "tba-concrete-credential-client-secret" },
+    { name = "tba-concrete-credential-database" },
     { name = "tba-concrete-credential-dpop-key" },
     { name = "tba-concrete-credential-mfa" },
     { name = "tba-concrete-credential-mtls-certificate" },
+    { name = "tba-concrete-credential-oauth-access-token" },
+    { name = "tba-concrete-credential-oauth-refresh-token" },
     { name = "tba-concrete-credential-passkey" },
     { name = "tba-concrete-credential-password" },
     { name = "tba-concrete-credential-password-reset" },
+    { name = "tba-concrete-credential-recovery-code-set" },
     { name = "tba-concrete-credential-service-key" },
+    { name = "tba-concrete-credential-ssh" },
+    { name = "tba-concrete-credential-ssh-certificate" },
+    { name = "tba-contracts-credential-use" },
     { name = "tba-contracts-digital-credential" },
     { name = "tba-contracts-identity" },
     { name = "tba-contracts-workload-identity" },
@@ -7710,15 +7923,24 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "tba-bases-credential-use", specifier = "==0.1.0" },
     { name = "tba-concrete-credential-api-key", specifier = "==0.4.0.dev4" },
+    { name = "tba-concrete-credential-bundle", specifier = "==0.1.0" },
     { name = "tba-concrete-credential-client-secret", specifier = "==0.4.0.dev4" },
+    { name = "tba-concrete-credential-database", specifier = "==0.1.0" },
     { name = "tba-concrete-credential-dpop-key", specifier = "==0.4.0.dev4" },
     { name = "tba-concrete-credential-mfa", specifier = "==0.4.0.dev4" },
     { name = "tba-concrete-credential-mtls-certificate", specifier = "==0.4.0.dev4" },
+    { name = "tba-concrete-credential-oauth-access-token", specifier = "==0.1.0" },
+    { name = "tba-concrete-credential-oauth-refresh-token", specifier = "==0.1.0" },
     { name = "tba-concrete-credential-passkey", specifier = "==0.4.0.dev4" },
     { name = "tba-concrete-credential-password", specifier = "==0.4.0.dev4" },
     { name = "tba-concrete-credential-password-reset", specifier = "==0.4.0.dev4" },
+    { name = "tba-concrete-credential-recovery-code-set", specifier = "==0.1.0" },
     { name = "tba-concrete-credential-service-key", specifier = "==0.4.0.dev4" },
+    { name = "tba-concrete-credential-ssh", specifier = "==0.1.0" },
+    { name = "tba-concrete-credential-ssh-certificate", specifier = "==0.1.0" },
+    { name = "tba-contracts-credential-use", specifier = "==0.1.0" },
     { name = "tba-contracts-digital-credential", specifier = "==0.4.0" },
     { name = "tba-contracts-identity", specifier = "==0.4.1" },
     { name = "tba-contracts-workload-identity", specifier = "==0.4.0" },
@@ -9229,6 +9451,8 @@ dependencies = [
     { name = "tba-concrete-claim-may-act" },
     { name = "tba-concrete-claim-nonce" },
     { name = "tba-concrete-claim-scope" },
+    { name = "tba-concrete-credential-oauth-access-token" },
+    { name = "tba-concrete-credential-oauth-refresh-token" },
     { name = "tba-contracts-identity" },
     { name = "tba-contracts-security-trust" },
     { name = "tba-primitives-identity" },
@@ -9257,6 +9481,8 @@ requires-dist = [
     { name = "tba-concrete-claim-may-act", specifier = "==0.4.0" },
     { name = "tba-concrete-claim-nonce", specifier = "==0.4.0" },
     { name = "tba-concrete-claim-scope", specifier = "==0.4.0" },
+    { name = "tba-concrete-credential-oauth-access-token", specifier = "==0.1.0" },
+    { name = "tba-concrete-credential-oauth-refresh-token", specifier = "==0.1.0" },
     { name = "tba-contracts-identity", specifier = "==0.4.1" },
     { name = "tba-contracts-security-trust", specifier = "==0.1.1" },
     { name = "tba-primitives-identity", specifier = "==0.4.0" },
@@ -10119,12 +10345,16 @@ version = "0.1.1.dev2"
 source = { editable = "pkgs/020-providers/tba-provider-authenticator-otp-local" }
 dependencies = [
     { name = "tba-bases-authenticator" },
+    { name = "tba-codec-otpauth" },
+    { name = "tba-concrete-totp" },
     { name = "tba-contracts-identity" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "tba-bases-authenticator", specifier = "==0.1.2" },
+    { name = "tba-codec-otpauth", specifier = "==0.1.0" },
+    { name = "tba-concrete-totp", specifier = "==0.1.1" },
     { name = "tba-contracts-identity", specifier = "==0.4.1" },
 ]
 
@@ -10249,6 +10479,7 @@ version = "0.1.2"
 source = { editable = "pkgs/020-providers/tba-provider-authenticator-totp-local" }
 dependencies = [
     { name = "tba-bases-authenticator" },
+    { name = "tba-codec-otpauth" },
     { name = "tba-concrete-totp" },
     { name = "tba-contracts-identity" },
 ]
@@ -10256,6 +10487,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tba-bases-authenticator", specifier = "==0.1.2" },
+    { name = "tba-codec-otpauth", specifier = "==0.1.0" },
     { name = "tba-concrete-totp", specifier = "==0.1.1" },
     { name = "tba-contracts-identity", specifier = "==0.4.1" },
 ]
@@ -10263,6 +10495,29 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "license-gate", marker = "python_full_version < '3.15'", specifier = ">=0.1.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
+]
+
+[[package]]
+name = "tba-provider-authenticator-webauthn-local"
+version = "0.1.0"
+source = { editable = "pkgs/020-providers/tba-provider-authenticator-webauthn-local" }
+dependencies = [
+    { name = "cbor2" },
+    { name = "tba-bases-public-key-authentication" },
+    { name = "tba-contracts-public-key-authentication" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cbor2", specifier = "==6.1.3" },
+    { name = "tba-bases-public-key-authentication", specifier = "==0.4.0.dev4" },
+    { name = "tba-contracts-public-key-authentication", specifier = "==0.4.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.3" },
 ]
 
@@ -13233,6 +13488,7 @@ dependencies = [
     { name = "tba-bases-certificate" },
     { name = "tba-bases-claim" },
     { name = "tba-bases-cose" },
+    { name = "tba-bases-credential-use" },
     { name = "tba-bases-did" },
     { name = "tba-bases-digital-credential" },
     { name = "tba-bases-encryption" },
@@ -13309,6 +13565,7 @@ dependencies = [
     { name = "tba-codec-dag-cbor" },
     { name = "tba-codec-jcs" },
     { name = "tba-codec-multibase" },
+    { name = "tba-codec-otpauth" },
     { name = "tba-concrete-acr-evaluator-basic" },
     { name = "tba-concrete-administrator-identity" },
     { name = "tba-concrete-agent-identity" },
@@ -13406,14 +13663,21 @@ dependencies = [
     { name = "tba-concrete-corim" },
     { name = "tba-concrete-cose" },
     { name = "tba-concrete-credential-api-key" },
+    { name = "tba-concrete-credential-bundle" },
     { name = "tba-concrete-credential-client-secret" },
+    { name = "tba-concrete-credential-database" },
     { name = "tba-concrete-credential-dpop-key" },
     { name = "tba-concrete-credential-mfa" },
     { name = "tba-concrete-credential-mtls-certificate" },
+    { name = "tba-concrete-credential-oauth-access-token" },
+    { name = "tba-concrete-credential-oauth-refresh-token" },
     { name = "tba-concrete-credential-passkey" },
     { name = "tba-concrete-credential-password" },
     { name = "tba-concrete-credential-password-reset" },
+    { name = "tba-concrete-credential-recovery-code-set" },
     { name = "tba-concrete-credential-service-key" },
+    { name = "tba-concrete-credential-ssh" },
+    { name = "tba-concrete-credential-ssh-certificate" },
     { name = "tba-concrete-cwt" },
     { name = "tba-concrete-cwt-svid-extension-credential" },
     { name = "tba-concrete-device-identity" },
@@ -13466,6 +13730,7 @@ dependencies = [
     { name = "tba-contracts-attestation" },
     { name = "tba-contracts-authorization" },
     { name = "tba-contracts-claim" },
+    { name = "tba-contracts-credential-use" },
     { name = "tba-contracts-did" },
     { name = "tba-contracts-digital-credential" },
     { name = "tba-contracts-identity" },
@@ -13574,6 +13839,7 @@ dependencies = [
     { name = "tba-provider-authenticator-service-key-local" },
     { name = "tba-provider-authenticator-session-local" },
     { name = "tba-provider-authenticator-totp-local" },
+    { name = "tba-provider-authenticator-webauthn-local" },
     { name = "tba-provider-authorization-policy-decision-engine" },
     { name = "tba-provider-authorization-resource-server-verifier" },
     { name = "tba-provider-certificate-issuer-x509" },
@@ -13758,6 +14024,7 @@ uvicorn = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "fido2" },
     { name = "filelock" },
     { name = "flake8" },
     { name = "index-toml" },
@@ -13826,6 +14093,7 @@ requires-dist = [
     { name = "tba-bases-certificate", editable = "pkgs/005-bases/tba-bases-certificate" },
     { name = "tba-bases-claim", editable = "pkgs/005-bases/tba-bases-claim" },
     { name = "tba-bases-cose", editable = "pkgs/005-bases/tba-bases-cose" },
+    { name = "tba-bases-credential-use", editable = "pkgs/005-bases/tba-bases-credential-use" },
     { name = "tba-bases-did", editable = "pkgs/005-bases/tba-bases-did" },
     { name = "tba-bases-digital-credential", editable = "pkgs/005-bases/tba-bases-digital-credential" },
     { name = "tba-bases-encryption", editable = "pkgs/005-bases/tba-bases-encryption" },
@@ -13904,6 +14172,7 @@ requires-dist = [
     { name = "tba-codec-dag-cbor", editable = "pkgs/003-codecs/tba-codec-dag-cbor" },
     { name = "tba-codec-jcs", editable = "pkgs/003-codecs/tba-codec-jcs" },
     { name = "tba-codec-multibase", editable = "pkgs/003-codecs/tba-codec-multibase" },
+    { name = "tba-codec-otpauth", editable = "pkgs/003-codecs/tba-codec-otpauth" },
     { name = "tba-codec-x509-logotype", marker = "extra == 'bimi'", editable = "pkgs/003-codecs/tba-codec-x509-logotype" },
     { name = "tba-codec-x509-logotype", marker = "extra == 'test'", editable = "pkgs/003-codecs/tba-codec-x509-logotype" },
     { name = "tba-concrete-acr-evaluator-basic", editable = "pkgs/010-concrete/tba-concrete-acr-evaluator-basic" },
@@ -14003,14 +14272,21 @@ requires-dist = [
     { name = "tba-concrete-corim", editable = "pkgs/010-concrete/tba-concrete-corim" },
     { name = "tba-concrete-cose", editable = "pkgs/010-concrete/tba-concrete-cose" },
     { name = "tba-concrete-credential-api-key", editable = "pkgs/010-concrete/tba-concrete-credential-api-key" },
+    { name = "tba-concrete-credential-bundle", editable = "pkgs/010-concrete/tba-concrete-credential-bundle" },
     { name = "tba-concrete-credential-client-secret", editable = "pkgs/010-concrete/tba-concrete-credential-client-secret" },
+    { name = "tba-concrete-credential-database", editable = "pkgs/010-concrete/tba-concrete-credential-database" },
     { name = "tba-concrete-credential-dpop-key", editable = "pkgs/010-concrete/tba-concrete-credential-dpop-key" },
     { name = "tba-concrete-credential-mfa", editable = "pkgs/010-concrete/tba-concrete-credential-mfa" },
     { name = "tba-concrete-credential-mtls-certificate", editable = "pkgs/010-concrete/tba-concrete-credential-mtls-certificate" },
+    { name = "tba-concrete-credential-oauth-access-token", editable = "pkgs/010-concrete/tba-concrete-credential-oauth-access-token" },
+    { name = "tba-concrete-credential-oauth-refresh-token", editable = "pkgs/010-concrete/tba-concrete-credential-oauth-refresh-token" },
     { name = "tba-concrete-credential-passkey", editable = "pkgs/010-concrete/tba-concrete-credential-passkey" },
     { name = "tba-concrete-credential-password", editable = "pkgs/010-concrete/tba-concrete-credential-password" },
     { name = "tba-concrete-credential-password-reset", editable = "pkgs/010-concrete/tba-concrete-credential-password-reset" },
+    { name = "tba-concrete-credential-recovery-code-set", editable = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set" },
     { name = "tba-concrete-credential-service-key", editable = "pkgs/010-concrete/tba-concrete-credential-service-key" },
+    { name = "tba-concrete-credential-ssh", editable = "pkgs/010-concrete/tba-concrete-credential-ssh" },
+    { name = "tba-concrete-credential-ssh-certificate", editable = "pkgs/010-concrete/tba-concrete-credential-ssh-certificate" },
     { name = "tba-concrete-cwt", editable = "pkgs/010-concrete/tba-concrete-cwt" },
     { name = "tba-concrete-cwt-svid-extension-credential", editable = "pkgs/010-concrete/tba-concrete-cwt-svid-extension-credential" },
     { name = "tba-concrete-device-identity", editable = "pkgs/010-concrete/tba-concrete-device-identity" },
@@ -14063,6 +14339,7 @@ requires-dist = [
     { name = "tba-contracts-attestation", editable = "pkgs/002-contracts/tba-contracts-attestation" },
     { name = "tba-contracts-authorization", editable = "pkgs/002-contracts/tba-contracts-authorization" },
     { name = "tba-contracts-claim", editable = "pkgs/002-contracts/tba-contracts-claim" },
+    { name = "tba-contracts-credential-use", editable = "pkgs/002-contracts/tba-contracts-credential-use" },
     { name = "tba-contracts-did", editable = "pkgs/002-contracts/tba-contracts-did" },
     { name = "tba-contracts-digital-credential", editable = "pkgs/002-contracts/tba-contracts-digital-credential" },
     { name = "tba-contracts-dns", marker = "extra == 'bimi'", specifier = "==0.4.0.dev5" },
@@ -14180,6 +14457,7 @@ requires-dist = [
     { name = "tba-provider-authenticator-service-key-local", editable = "pkgs/020-providers/tba-provider-authenticator-service-key-local" },
     { name = "tba-provider-authenticator-session-local", editable = "pkgs/020-providers/tba-provider-authenticator-session-local" },
     { name = "tba-provider-authenticator-totp-local", editable = "pkgs/020-providers/tba-provider-authenticator-totp-local" },
+    { name = "tba-provider-authenticator-webauthn-local", editable = "pkgs/020-providers/tba-provider-authenticator-webauthn-local" },
     { name = "tba-provider-authorization-policy-decision-engine", editable = "pkgs/020-providers/tba-provider-authorization-policy-decision-engine" },
     { name = "tba-provider-authorization-resource-server-verifier", editable = "pkgs/020-providers/tba-provider-authorization-resource-server-verifier" },
     { name = "tba-provider-bimi-mark-certificate", marker = "extra == 'bimi'", editable = "pkgs/020-providers/tba-provider-bimi-mark-certificate" },
@@ -14322,6 +14600,7 @@ provides-extras = ["bimi", "test", "examples", "postgres", "sqlite", "uvicorn", 
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "fido2", specifier = "==2.3.0" },
     { name = "filelock", marker = "python_full_version >= '3.11'", specifier = ">=4.2.1,<5" },
     { name = "flake8", specifier = ">=7.0" },
     { name = "index-toml", specifier = "==0.4.0" },

@@ -51,6 +51,8 @@ Choose `tba-capability-mfa-challenge` for this responsibility: Multi-factor chal
 
 ### Features
 
+Keep begin and complete callbacks. Add ordered factor plan, independent evidence, expiry, cancellation, attempt limit and final consumption via injected state.
+
 - `MfaChallengeCapability`: declared in src/tba_capability_mfa_challenge/capability.py
 
 ### Non-Goals

@@ -53,6 +53,8 @@ Choose `tba-bases-public-key-authentication` for this responsibility: Protocol-n
 
 ### Features
 
+Add authenticator-side base for RP binding, consent, verification, flags, counter rules and cancellation. Preserve verifier bases.
+
 - `AttestationStatementVerifierBase`: declared in src/tba_bases_public_key_authentication/attestation.py
 - `AuthenticatorMetadataProviderBase`: declared in src/tba_bases_public_key_authentication/attestation.py
 - `PublicKeyAssertionVerificationBase`: declared in src/tba_bases_public_key_authentication/authentication.py

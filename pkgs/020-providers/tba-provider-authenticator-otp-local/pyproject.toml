@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-contracts-identity==0.4.1", "tba-bases-authenticator==0.1.2"]
+dependencies = ["tba-contracts-identity==0.4.1", "tba-bases-authenticator==0.1.2", "tba-concrete-totp==0.1.1", "tba-codec-otpauth==0.1.0"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

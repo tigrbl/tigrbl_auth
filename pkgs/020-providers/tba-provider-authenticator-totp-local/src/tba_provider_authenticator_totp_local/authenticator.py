@@ -12,7 +12,10 @@ from tba_bases_authenticator import (
     OtpVerifierMixin,
 )
 from tba_concrete_totp import match_step
-from tba_contracts_identity.authenticators import AuthenticationFactorClass, AuthenticatorKind
+from tba_contracts_identity.authenticators import (
+    AuthenticationFactorClass,
+    AuthenticatorKind,
+)
 from tba_contracts_identity.credentials import CredentialKind
 
 from .provisioning import decode_secret
@@ -52,14 +55,24 @@ class TotpLocalAuthenticator(
             after_step=after_step,
         )
 
+    def accept(self, code, secret, *, reserve_attempt, consume, **context):
+        """Both callbacks must commit atomically in the factor owner's store."""
+        if not callable(consume) or reserve_attempt() is not True:
+            return False
+        step = self.verify_step(code, secret, **context)
+        return step is not None and consume(step) is True
+
     def verify_otp(
         self, code: str, secret: str, *, context: Mapping[str, Any] | None = None
     ) -> bool:
         context = context or {}
-        return self.verify_step(
-            code,
-            secret,
-            timestamp=context.get("timestamp"),
-            window=context.get("window", 0),
-            after_step=context.get("after_step", -1),
-        ) is not None
+        return (
+            self.verify_step(
+                code,
+                secret,
+                timestamp=context.get("timestamp"),
+                window=context.get("window", 0),
+                after_step=context.get("after_step", -1),
+            )
+            is not None
+        )

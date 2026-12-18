@@ -58,6 +58,8 @@ Choose `tba-contracts-identity` for this responsibility: Dependency-light identi
 
 ### Features
 
+Reference the new binding types at the integration boundary. Keep Credential, CredentialKind, secret_digest and existing verifier inputs stable. No secret-bearing client fields.
+
 - `AccountSelfServiceError`: declared in src/tba_contracts_identity/account_self_service.py
 - `AccountAuthenticationError`: declared in src/tba_contracts_identity/account_self_service.py
 - `AccountNotFoundError`: declared in src/tba_contracts_identity/account_self_service.py

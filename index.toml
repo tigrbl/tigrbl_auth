@@ -4359,3 +4359,80 @@ path = "pkgs/999-deprecated/tigrbl-principal-authentication"
 layer = "999-deprecated"
 order = 1
 ecosystem = "pypi"
+
+[[packages]]
+id = "tba-contracts-credential-use"
+path = "pkgs/002-contracts/tba-contracts-credential-use"
+layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-bases-credential-use"
+path = "pkgs/005-bases/tba-bases-credential-use"
+layer = "005-bases"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-bundle"
+path = "pkgs/010-concrete/tba-concrete-credential-bundle"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-database"
+path = "pkgs/010-concrete/tba-concrete-credential-database"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-ssh"
+path = "pkgs/010-concrete/tba-concrete-credential-ssh"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-ssh-certificate"
+path = "pkgs/010-concrete/tba-concrete-credential-ssh-certificate"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-oauth-access-token"
+path = "pkgs/010-concrete/tba-concrete-credential-oauth-access-token"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-oauth-refresh-token"
+path = "pkgs/010-concrete/tba-concrete-credential-oauth-refresh-token"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-codec-otpauth"
+path = "pkgs/003-codecs/tba-codec-otpauth"
+layer = "003-codecs"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-recovery-code-set"
+path = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-provider-authenticator-webauthn-local"
+path = "pkgs/020-providers/tba-provider-authenticator-webauthn-local"
+layer = "020-providers"
+order = 0
+ecosystem = "pypi"

@@ -53,6 +53,8 @@ Choose `tba-concrete-totp` for this responsibility: Stateless HOTP and TOTP algo
 
 ### Features
 
+Consolidate OTPProfile and deterministic computations here. Preserve hotp, time_step and match_step call signatures. Support legacy settings and explicit stronger profiles.
+
 - Public source surface: `hotp`, `match_step`, `time_step`.
 - Declared responsibility: Stateless HOTP and TOTP algorithms for TBA.
 - Versioned package metadata and maintained checkout examples.

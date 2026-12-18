@@ -52,6 +52,8 @@ Choose `tba-protocol-oauth` for this responsibility: OAuth 2.x and OAuth 2.1 pro
 
 ### Features
 
+Map client registration, access, refresh, sender constraints and revocation to descriptors. Keep endpoint and token semantics here.
+
 - `OAuthCompatibility`: declared in src/tba_protocol_oauth/compatibility.py
 - `OAuthProtocolError`: Base error for an OAuth wire or profile failure.
 - `UnsupportedOAuthRevisionError`: Raised when an OAuth profile revision has no supported path.

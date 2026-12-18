@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-mfa` for this responsibility: Concrete credentia
 
 ### Features
 
+Link a factor with profile fields and seed reference. Represent HOTP and TOTP as methods. Keep mutable counters in the owner store.
+
 - `MfaCredential`: declared in src/tba_concrete_credential_mfa/__init__.py
 
 ### Non-Goals

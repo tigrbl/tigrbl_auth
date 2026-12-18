@@ -11,6 +11,7 @@ rules:
   network_and_storage_io: forbidden
 families:
   foundational:
+    credential_use: tba-bases-credential-use
     capability: tba-bases-capability
     claim: tba-bases-claim
     identity: tba-bases-identity

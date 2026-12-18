@@ -51,6 +51,8 @@ Choose `tba-provider-authenticator-otp-local` for this responsibility: Local OTP
 
 ### Features
 
+Re-export existing OTPProfile and parse_otpauth paths. Delegate parsing and computation. Enforce bounded attempts and an atomic consume callback at the authorization boundary.
+
 - `OtpLocalAuthenticator`: declared in src/tba_provider_authenticator_otp_local/__init__.py
 
 ### Non-Goals

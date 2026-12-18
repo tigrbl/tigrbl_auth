@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-dpop-key` for this responsibility: Concrete cred
 
 ### Features
 
+Connect existing public thumbprint to a protected signer reference and client binding.
+
 - `DpopKeyCredential`: declared in src/tba_concrete_credential_dpop_key/__init__.py
 
 ### Non-Goals

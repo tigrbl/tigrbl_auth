@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
-from tba_contracts_identity.credentials import CredentialKind
+
 from tba_bases_authentication_credential import CredentialBase
+from tba_contracts_identity.credentials import CredentialKind
 from tba_primitives_identity import new_model_id, required_text
 
 
@@ -11,6 +12,12 @@ class PasskeyCredential(CredentialBase):
     credential_id: str
     public_key: str
     sign_count: int = 0
+
+    def authenticator_ref(self, *, target, lookup):
+        ref = lookup(target, self.credential_id, self.public_key)
+        if ref.namespace != target.tenant or self.status.value != "active":
+            raise PermissionError()
+        return ref
 
     def __post_init__(self):
         cid = required_text(self.credential_id, "credential id")

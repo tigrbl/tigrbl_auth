@@ -30,7 +30,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["tba-primitives-identity==0.4.0", "tba-contracts-identity-assurance==0.4.0", "tba-contracts-attestation==0.4.0", "tba-contracts-claim==0.4.0", "tba-contracts-did==0.4.0", "tba-contracts-digital-credential==0.4.0", "tba-contracts-public-key-authentication==0.4.0", "tba-contracts-replay==0.4.0", "tba-contracts-security-event==0.4.0", "tba-contracts-security-trust==0.1.1", "tba-contracts-token==0.4.0", "tba-contracts-workload-identity==0.4.0"]
+dependencies = ["tba-primitives-identity==0.4.0", "tba-contracts-identity-assurance==0.4.0", "tba-contracts-attestation==0.4.0", "tba-contracts-claim==0.4.0", "tba-contracts-did==0.4.0", "tba-contracts-digital-credential==0.4.0", "tba-contracts-public-key-authentication==0.4.0", "tba-contracts-replay==0.4.0", "tba-contracts-security-event==0.4.0", "tba-contracts-security-trust==0.1.1", "tba-contracts-token==0.4.0", "tba-contracts-workload-identity==0.4.0", "tba-contracts-credential-use==0.1.0"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

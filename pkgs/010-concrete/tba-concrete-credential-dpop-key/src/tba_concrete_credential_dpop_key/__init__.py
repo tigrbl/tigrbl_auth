@@ -1,12 +1,23 @@
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any, Mapping
-from tba_contracts_identity.credentials import Credential, CredentialKind
+from typing import Any
+
 from tba_bases_authentication_credential import CredentialBase
+from tba_contracts_identity.credentials import Credential, CredentialKind
 from tba_primitives_identity import clean_mapping, new_model_id, required_text
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DpopKeyCredential(CredentialBase):
+    def bind(self, *, reference, target, constraints, client_id, signer, thumbprint):
+        if not target.origin.startswith("https://") or not (
+            client_id == self.principal_id
+            and signer.namespace == target.tenant
+            and thumbprint(signer) == self.jwk_thumbprint
+        ):
+            raise PermissionError("credential policy mismatch")
+        return self.project(reference=reference, target=target, constraints=constraints)
+
     id: str = field(default_factory=new_model_id)
     kind: CredentialKind = field(default=CredentialKind.DPOP_KEY, init=False)
     jwk_thumbprint: str
