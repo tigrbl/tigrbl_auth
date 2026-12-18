@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
-from tba_contracts_identity.credentials import CredentialKind, CredentialStatus
+
 from tba_bases_authentication_credential import CredentialBase
+from tba_contracts_identity.credentials import CredentialKind, CredentialStatus
 from tba_primitives_identity import required_text
 
 
@@ -15,6 +16,17 @@ class MfaFactor(CredentialBase):
     method: str
     bound_credential_id: str | None = None
     revoked: bool = False
+
+    def check_link(self, *, tenant, subject, credential, method):
+        if (
+            self.revoked
+            or self.status != CredentialStatus.ACTIVE
+            or not credential
+            or not method
+            or (tenant, subject, credential, method)
+            != (self.tenant_id, self.subject_id, self.bound_credential_id, self.method)
+        ):
+            raise PermissionError("invalid factor link")
 
     def __post_init__(self):
         fid = required_text(self.factor_id, "factor id")

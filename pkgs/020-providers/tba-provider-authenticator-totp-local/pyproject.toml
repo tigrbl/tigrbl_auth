@@ -5,7 +5,7 @@ description = "Local time-based OTP authenticator provider for TBA."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
-dependencies = ["tba-bases-authenticator==0.1.2", "tba-contracts-identity==0.4.1", "tba-concrete-totp==0.1.1"]
+dependencies = ["tba-bases-authenticator==0.1.2", "tba-contracts-identity==0.4.1", "tba-concrete-totp==0.1.1", "tba-codec-otpauth==0.1.0"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 classifiers = [

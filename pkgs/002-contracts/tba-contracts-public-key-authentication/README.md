@@ -51,6 +51,8 @@ Choose `tba-contracts-public-key-authentication` for this responsibility: Protoc
 
 ### Features
 
+Add creation and assertion requests, selection, trusted user interaction, key handle and store ports alongside existing relying-party ports.
+
 - `AttestationType`: declared in src/tba_contracts_public_key_authentication/attestation.py
 - `AttestationFormat`: declared in src/tba_contracts_public_key_authentication/attestation.py
 - `AuthenticatorAttestation`: declared in src/tba_contracts_public_key_authentication/attestation.py

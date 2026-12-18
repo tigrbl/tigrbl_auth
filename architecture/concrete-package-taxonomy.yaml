@@ -37,6 +37,17 @@ families:
       - tba-concrete-workload-identity
     base: tba-bases-identity
     cardinality: one-identity-class
+  credential_use:
+    base: tba-bases-credential-use
+    cardinality: one-credential-class
+    packages:
+      - tba-concrete-credential-bundle
+      - tba-concrete-credential-database
+      - tba-concrete-credential-oauth-access-token
+      - tba-concrete-credential-oauth-refresh-token
+      - tba-concrete-credential-ssh
+      - tba-concrete-credential-ssh-certificate
+      - tba-concrete-credential-recovery-code-set
   authentication_credential:
     package_pattern: tba-*-credential-concrete
     base: tba-bases-authentication-credential

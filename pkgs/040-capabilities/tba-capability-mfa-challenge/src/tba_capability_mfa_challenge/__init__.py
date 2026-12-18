@@ -1,2 +1,4 @@
-from .capability import *
-from .capability import __all__
+from .capability import MfaChallengeCapability
+from .transaction import FactorPlan
+
+__all__ = ["FactorPlan", "MfaChallengeCapability"]

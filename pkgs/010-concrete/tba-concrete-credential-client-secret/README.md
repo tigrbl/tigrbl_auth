@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-client-secret` for this responsibility: Concrete
 
 ### Features
 
+Bind issuer, client identifier and secret revision. Support public clients through registration metadata without a fabricated secret.
+
 - `ClientSecretCredential`: declared in src/tba_concrete_credential_client_secret/__init__.py
 
 ### Non-Goals

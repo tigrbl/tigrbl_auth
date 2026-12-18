@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-passkey` for this responsibility: Concrete crede
 
 ### Features
 
+Map public descriptor to separate authenticator-side reference. Preserve existing public key and counter schema.
+
 - `PasskeyCredential`: declared in src/tba_concrete_credential_passkey/__init__.py
 
 ### Non-Goals

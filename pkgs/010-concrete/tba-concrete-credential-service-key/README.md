@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-service-key` for this responsibility: Concrete c
 
 ### Features
 
+Bind workload, audience and purpose. Reference existing service identity for service-account grants.
+
 - `ServiceKeyCredential`: declared in src/tba_concrete_credential_service_key/__init__.py
 
 ### Non-Goals

@@ -53,6 +53,8 @@ Choose `tba-provider-authenticator-totp-local` for this responsibility: Local ti
 
 ### Features
 
+Use shared calculation and codec. Preserve existing after_step, window and provisioning behavior. Separate matching from committed acceptance.
+
 - `TotpLocalAuthenticator`: declared in src/tba_provider_authenticator_totp_local/authenticator.py
 
 ### Non-Goals

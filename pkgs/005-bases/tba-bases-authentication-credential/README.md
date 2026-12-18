@@ -51,6 +51,8 @@ Choose `tba-bases-authentication-credential` for this responsibility: Protocol-n
 
 ### Features
 
+Provide an explicit projection from verifier identity to a client binding using caller-supplied reference and policy. Never infer a handle from a digest.
+
 - `CredentialBase`: Base for concrete authentication credential variants.
 
 ### Non-Goals

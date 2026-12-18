@@ -51,6 +51,8 @@ Choose `tba-provider-authenticator-recovery-code-local` for this responsibility:
 
 ### Features
 
+Implement verification and authenticated consumption through an injected verifier and atomic store. Existing mixin raises NotImplementedError.
+
 - `RecoveryCodeLocalAuthenticator`: declared in src/tba_provider_authenticator_recovery_code_local/__init__.py
 
 ### Non-Goals

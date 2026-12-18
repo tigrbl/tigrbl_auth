@@ -8,6 +8,7 @@ rules:
   implementations: 05-bases-10-concrete-020-providers
 families:
   foundational:
+    credential_use: tba-contracts-credential-use
     claim: tba-contracts-claim
     replay: tba-contracts-replay
     token: tba-contracts-token

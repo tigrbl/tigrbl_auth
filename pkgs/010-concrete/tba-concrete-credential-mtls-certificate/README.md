@@ -51,6 +51,8 @@ Choose `tba-concrete-credential-mtls-certificate` for this responsibility: Concr
 
 ### Features
 
+Project certificate identity, chain reference and key handle. Generic X.509 trust remains certificate metadata.
+
 - `MtlsCertificateCredential`: declared in src/tba_concrete_credential_mtls_certificate/__init__.py
 
 ### Non-Goals

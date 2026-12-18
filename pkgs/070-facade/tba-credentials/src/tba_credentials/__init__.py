@@ -5,6 +5,23 @@ from __future__ import annotations
 from tba_contracts_identity.audit.credentials import CredentialAuditEvent
 from tba_contracts_identity.credentials import CredentialAuditAction, CredentialError
 
+from . import digital, workload
+from .bindings import (
+    BoundCredentialBase,
+    CredentialBinding,
+    CredentialBundle,
+    CredentialConstraints,
+    CredentialRef,
+    CredentialTarget,
+    CredentialUseRequest,
+    CredentialUseResult,
+    DatabaseCredential,
+    OAuthAccessTokenCredential,
+    OAuthRefreshTokenCredential,
+    RecoveryCodeSetCredential,
+    SSHCertificateCredential,
+    SSHCredential,
+)
 from .lifecycle import (
     Credential,
     CredentialKind,
@@ -36,21 +53,34 @@ from .proof_bindings import (
     create_dpop_key_credential,
     create_mtls_certificate_credential,
 )
-from . import digital, workload
 
 __all__ = [
+    "BoundCredentialBase",
     "Credential",
     "CredentialAuditAction",
     "CredentialAuditEvent",
+    "CredentialBinding",
+    "CredentialBundle",
+    "CredentialConstraints",
     "CredentialError",
     "CredentialKind",
+    "CredentialRef",
     "CredentialStateError",
     "CredentialStatus",
+    "CredentialTarget",
+    "CredentialUseRequest",
+    "CredentialUseResult",
     "CredentialVerificationError",
+    "DatabaseCredential",
     "DpopKeyCredential",
     "IssuedCredential",
     "MtlsCertificateCredential",
+    "OAuthAccessTokenCredential",
+    "OAuthRefreshTokenCredential",
     "ProofBinding",
+    "RecoveryCodeSetCredential",
+    "SSHCertificateCredential",
+    "SSHCredential",
     "consume_one_time_credential",
     "create_api_key_credential",
     "create_client_secret_credential",
@@ -61,6 +91,7 @@ __all__ = [
     "create_password_credential",
     "create_password_reset_credential",
     "create_service_key_credential",
+    "digital",
     "hash_secret",
     "issue_shared_secret",
     "new_credential_id",
@@ -69,6 +100,5 @@ __all__ = [
     "utc_now",
     "verify_credential",
     "verify_secret",
-    "digital",
     "workload",
 ]

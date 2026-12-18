@@ -51,6 +51,8 @@ Choose `tba-concrete-mfa-factor` for this responsibility: Concrete mfa factor va
 
 ### Features
 
+Validate method, tenant, subject and bound credential linkage. Keep existing factor identifiers.
+
 - `MfaFactor`: declared in src/tba_concrete_mfa_factor/__init__.py
 
 ### Non-Goals

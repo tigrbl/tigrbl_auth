@@ -26,6 +26,7 @@ rules:
   http_surfaces: 080-routers
 canonical_providers:
   authenticators:
+  - tba-provider-authenticator-webauthn-local
   - tba-provider-authenticator-api-key-local
   - tba-provider-authenticator-client-secret-local
   - tba-provider-authenticator-dpop-proof

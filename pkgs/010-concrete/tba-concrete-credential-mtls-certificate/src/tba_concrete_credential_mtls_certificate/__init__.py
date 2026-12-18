@@ -1,11 +1,20 @@
 from dataclasses import dataclass, field
-from tba_contracts_identity.credentials import Credential, CredentialKind
+
 from tba_bases_authentication_credential import CredentialBase
+from tba_contracts_identity.credentials import Credential, CredentialKind
 from tba_primitives_identity import clean_tuple, new_model_id, required_text
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class MtlsCertificateCredential(CredentialBase):
+    def bind(self, *, reference, target, constraints, chain, signer, verify_pair):
+        if not target.origin.startswith("https://") or not (
+            chain.namespace == signer.namespace == target.tenant
+            and verify_pair(self.certificate_thumbprint, chain, signer) is True
+        ):
+            raise PermissionError("credential policy mismatch")
+        return self.project(reference=reference, target=target, constraints=constraints)
+
     id: str = field(default_factory=new_model_id)
     kind: CredentialKind = field(default=CredentialKind.MTLS_CERTIFICATE, init=False)
     certificate_thumbprint: str
