@@ -114,7 +114,7 @@ LAYER_SCOPE = {
         "test fixtures and executable verification",
         "production identity services or deployable policy defaults",
     ),
-    "deprecated": (
+    "999-deprecated": (
         "maintained compatibility imports",
         "new implementation ownership or silently reversing deprecation",
     ),
@@ -372,7 +372,7 @@ def section_content(
     if package.publishable:
         project_links += f"\n- [PyPI project](https://pypi.org/project/{name}/)"
     governance = f"`{name}` follows the [canonical SSOT registry]({BLOB}.ssot/registry.json) and [package index]({BLOB}index.toml). Keep its `{layer}` ownership, public imports, declared dependencies, examples, and release metadata aligned.\n\nChanges must pass the [README standards gate]({BLOB}.github/workflows/readme-standards.yml), package checks, and the evidence requirements relevant to the changed behavior. Update SSOT through the repository's CLI workflow when changing governed claims or boundaries."
-    if layer == "deprecated":
+    if layer == "999-deprecated":
         governance += "\n\nThis maintained alias retains its deprecation policy and compatibility imports; new implementation work belongs to its active replacement."
     summary = (
         f"- Package: `{name}`\n- Layer: `{layer}`\n- Responsibility: {description}.\n- Public surface: {entry_link}.\n- Distribution: "
@@ -415,7 +415,7 @@ def main() -> None:
     inventory = packages(ROOT)
     by_name = {p.name: p for p in inventory}
     known_names = set(by_name) | {
-        p.parent.name for p in ROOT.glob("pkgs/deprecated/*/pyproject.toml")
+        p.parent.name for p in ROOT.glob("pkgs/999-deprecated/*/pyproject.toml")
     }
     reverse = defaultdict(list)
     for package in inventory:

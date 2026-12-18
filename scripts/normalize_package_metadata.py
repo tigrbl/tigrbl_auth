@@ -91,16 +91,21 @@ def main() -> None:
     notice_text = (ROOT / "NOTICE").read_text(encoding="utf-8")
     normalize_python(ROOT / "pyproject.toml", authors)
     package_roots = set()
-    manifests = sorted((ROOT / "pkgs").glob("[0-9]*/*/pyproject.toml"))
+    manifests = sorted(
+        p for p in (ROOT / "pkgs").glob("[0-9]*/*/pyproject.toml")
+        if p.parent.parent.name != "999-deprecated"
+    )
     manifests.extend(
-        ROOT / "pkgs/deprecated" / name / "pyproject.toml"
+        ROOT / "pkgs/999-deprecated" / name / "pyproject.toml"
         for name in MAINTAINED_COMPATIBILITY
-        if (ROOT / "pkgs/deprecated" / name / "pyproject.toml").is_file()
+        if (ROOT / "pkgs/999-deprecated" / name / "pyproject.toml").is_file()
     )
     for manifest in manifests:
         normalize_python(manifest, authors)
         package_roots.add(manifest.parent)
     for manifest in sorted((ROOT / "pkgs").glob("[0-9]*/*/package.json")):
+        if manifest.parent.parent.name == "999-deprecated":
+            continue
         data = json.loads(manifest.read_text(encoding="utf-8"))
         relative = manifest.parent.relative_to(ROOT).as_posix()
         data["license"] = "Apache-2.0"

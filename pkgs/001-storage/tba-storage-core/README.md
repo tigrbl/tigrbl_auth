@@ -68,7 +68,7 @@ Its exports and dependency declarations describe its integration surface; they d
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/001-storage/tba-storage-core/pyproject.toml) declares runtime dependencies including `tigrbl`, `tigrbl-core`, `tba-primitives-identity`, `tba-contracts-security-trust`, `tigrbl-migrations`, `tba-storage-access-governance`, `tba-storage-attestation`, `tba-storage-audit`, `tba-storage-authentication`, `tba-storage-authority-graph`, `tba-storage-authorization-policy`, `tba-storage-certificate`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/001-storage/tba-storage-core/pyproject.toml) declares runtime dependencies including `tigrbl`, `tigrbl-core`, `tba-primitives-identity`, `tigrbl-migrations`, `tba-storage-access-governance`, `tba-storage-attestation`, `tba-storage-audit`, `tba-storage-authentication`, `tba-storage-authority-graph`, `tba-storage-authorization-policy`, `tba-storage-certificate`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 

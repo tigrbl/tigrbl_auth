@@ -118,7 +118,7 @@ jobs:
         run: |
           set -euo pipefail
           # The pinned WIMSE fixture imports this legacy testkit.
-          export PYTHONPATH="$GITHUB_WORKSPACE/pkgs/deprecated/tba-testkit-workload-credential-conformance/src${PYTHONPATH:+:$PYTHONPATH}"
+          export PYTHONPATH="$GITHUB_WORKSPACE/pkgs/999-deprecated/tba-testkit-workload-credential-conformance/src${PYTHONPATH:+:$PYTHONPATH}"
           uv run --locked --extra test --with grpcio --with protobuf pytest \
             --jose-interop-mode source \
             pkgs/120-tests/tba-tests-wimse/tests \

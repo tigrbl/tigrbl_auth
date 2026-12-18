@@ -56,17 +56,19 @@ def verify(root: Path = ROOT) -> dict:
         failures.append("shared brand asset is not a PNG")
     manifests = sorted(
         {
-            *root.glob("pkgs/[0-9]*/*/pyproject.toml"),
-            *root.glob("pkgs/[0-9]*/*/package.json"),
+            p
+            for pattern in ("pkgs/[0-9]*/*/pyproject.toml", "pkgs/[0-9]*/*/package.json")
+            for p in root.glob(pattern)
+            if p.parent.parent.name != "999-deprecated"
         }
     )
     manifests.extend(
-        root / "pkgs/deprecated" / name / "pyproject.toml"
+        root / "pkgs/999-deprecated" / name / "pyproject.toml"
         for name in (
             "tba-testkit-identity",
             "tba-testkit-workload-credential-conformance",
         )
-        if (root / "pkgs/deprecated" / name / "pyproject.toml").is_file()
+        if (root / "pkgs/999-deprecated" / name / "pyproject.toml").is_file()
     )
     for path in manifests:
         folder = path.parent

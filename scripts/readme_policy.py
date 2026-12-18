@@ -62,11 +62,12 @@ def packages(root: Path) -> list[Package]:
         p.parent
         for pattern in ("pkgs/[0-9]*/*/pyproject.toml", "pkgs/[0-9]*/*/package.json")
         for p in root.glob(pattern)
+        if p.parent.parent.name != "999-deprecated"
     }
     folders.update(
-        root / "pkgs/deprecated" / name
+        root / "pkgs/999-deprecated" / name
         for name in COMPATIBILITY
-        if (root / "pkgs/deprecated" / name / "pyproject.toml").is_file()
+        if (root / "pkgs/999-deprecated" / name / "pyproject.toml").is_file()
     )
     result = []
     for folder in sorted(folders):
