@@ -29,11 +29,14 @@ def main() -> None:
             "Release plan already exists; resume it instead of bumping again"
         )
     published = {r["name"]: r for r in json.loads(args.published_versions.read_text())}
-    manifests = sorted((ROOT / "pkgs").glob("[0-9]*/*/pyproject.toml"))
+    manifests = sorted(
+        p for p in (ROOT / "pkgs").glob("[0-9]*/*/pyproject.toml")
+        if p.parent.parent.name != "999-deprecated"
+    )
     manifests.extend(
-        ROOT / "pkgs/deprecated" / n / "pyproject.toml"
+        ROOT / "pkgs/999-deprecated" / n / "pyproject.toml"
         for n in COMPATIBILITY
-        if (ROOT / "pkgs/deprecated" / n / "pyproject.toml").exists()
+        if (ROOT / "pkgs/999-deprecated" / n / "pyproject.toml").exists()
     )
     documents = {p: tomlkit.parse(p.read_text(encoding="utf-8")) for p in manifests}
     rows = []
@@ -100,8 +103,8 @@ def main() -> None:
         path.write_text(tomlkit.dumps(data), encoding="utf-8")
     for readme in [
         ROOT / "README.md",
-        *ROOT.glob("pkgs/[0-9]*/*/README.md"),
-        *(ROOT / "pkgs/deprecated" / n / "README.md" for n in COMPATIBILITY),
+        *(p for p in ROOT.glob("pkgs/[0-9]*/*/README.md") if p.parent.parent.name != "999-deprecated"),
+        *(ROOT / "pkgs/999-deprecated" / n / "README.md" for n in COMPATIBILITY),
     ]:
         if not readme.is_file():
             continue

@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[5]
-DEPRECATED = ROOT / "pkgs" / "deprecated"
+DEPRECATED = ROOT / "pkgs" / "999-deprecated"
 
 
 def _deprecated_import_roots() -> set[str]:
@@ -36,7 +36,7 @@ def test_canonical_packages_do_not_depend_on_compatibility_import_roots() -> Non
     violations: list[str] = []
 
     for source in (ROOT / "pkgs").rglob("*.py"):
-        if "deprecated" in source.parts:
+        if "999-deprecated" in source.parts:
             continue
         used = sorted(_imports(source) & deprecated_roots)
         if used:

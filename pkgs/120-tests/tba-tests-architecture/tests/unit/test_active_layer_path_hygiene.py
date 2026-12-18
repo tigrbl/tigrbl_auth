@@ -28,10 +28,12 @@ def test_numbered_layers_sort_in_numeric_order() -> None:
     )
     assert all(re.fullmatch(r"[0-9]{3}-[a-z][a-z0-9-]*", layer) for layer in layers)
     index = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
+    declared = {layer["path"] for layer in index["layers"]}
+    assert declared == {f"pkgs/{layer}" for layer in layers}
     indexed = [
         record["layer"]
         for record in index["packages"]
-        if record["layer"] != "deprecated"
+        if record["layer"] != "999-deprecated"
     ]
     assert indexed == sorted(indexed)
     assert set(indexed) <= set(layers)

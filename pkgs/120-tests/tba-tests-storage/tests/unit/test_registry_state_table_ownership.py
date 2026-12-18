@@ -147,7 +147,7 @@ def test_deprecated_state_registries_are_marked_for_compatibility_only() -> None
         "tigrbl-authz-policy-invariant-registry": "InvariantRegistry",
     }
     for distribution, class_name in compatibility_modules.items():
-        package = ROOT / "pkgs/deprecated" / distribution
+        package = ROOT / "pkgs/999-deprecated" / distribution
         assert (package / "pyproject.toml").is_file()
         source = package / "src" / distribution.replace("-", "_") / "__init__.py"
         assert f"class {class_name}:" in source.read_text(encoding="utf-8")

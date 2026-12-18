@@ -73,7 +73,31 @@ def _normalize_distribution(value: str) -> str:
 def load_layer_policy(path: Path = DEFAULT_POLICY_PATH) -> LayerPolicy:
     payload = tomllib.loads(path.read_text(encoding="utf-8"))
     schema_version = payload.get("schema_version")
-    if schema_version == "1.1.0":
+    if schema_version == "2.0.0":
+        indexed_layers = payload["layers"]
+        payload = {
+            "schema_version": 1,
+            "layers": [
+                {
+                    **layer["metadata"]["tba"],
+                    "id": layer["id"],
+                    "order": int(layer["id"].split("-", 1)[0]),
+                    "description": layer.get("description"),
+                }
+                for layer in indexed_layers
+            ],
+            "dependency_rules": [
+                {
+                    "consumer_layer": layer["id"],
+                    "allowed_target_layers": [
+                        *layer["metadata"]["tba"]["allowed_target_layers"], layer["id"]
+                    ],
+                }
+                for layer in indexed_layers
+            ],
+        }
+        schema_version = 1
+    elif schema_version == "1.1.0":
         indexed_layers = payload["layers"]
         payload = {
             "schema_version": 1,
@@ -141,6 +165,11 @@ def load_layer_policy(path: Path = DEFAULT_POLICY_PATH) -> LayerPolicy:
     if set(consumers) != set(ids):
         raise ValueError("dependency rules must cover every package layer exactly once")
     unknown_targets = set().union(*(rule.allowed_target_layers for rule in rules)) - set(ids)
+    precedence = {layer.id: layer.order for layer in layers}
+    for rule in rules:
+        for target in rule.allowed_target_layers - unknown_targets:
+            if precedence[target] > precedence[rule.consumer_layer]:
+                raise ValueError(f"upward dependency policy: {rule.consumer_layer} -> {target}")
     if unknown_targets:
         raise ValueError(f"dependency rules name unknown target layers: {sorted(unknown_targets)}")
 
