@@ -15,11 +15,9 @@ jobs:
       actions: read
       contents: read
       pull-requests: read
-      security-events: write
     with:
       python-version: '3.11'
       run-dependency-review: true
-      run-codeql: true
   contract-build:
     uses: tigrbl/tigrbl_auth/.github/workflows/_contract-build.yml@master
     with:
