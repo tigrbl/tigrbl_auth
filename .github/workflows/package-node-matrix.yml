@@ -90,14 +90,14 @@ jobs:
         with:
           node-version: '24'
       - name: Discover UIX packages
-        uses: cobycloud/actions/actions/monorepo-discover@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
+        uses: cobycloud/actions/actions/monorepo-discover@015241121574571751a79fbade11437a8c031e34
         with:
           package-globs: |
             pkgs/100-uix-core/*
             pkgs/105-ui/*
           ecosystem: node
       - name: Validate UIX package metadata
-        uses: cobycloud/actions/actions/package-metadata@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
+        uses: cobycloud/actions/actions/package-metadata@015241121574571751a79fbade11437a8c031e34
         with:
           manifest-globs: |
             pkgs/100-uix-core/*/package.json
@@ -131,7 +131,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run isolated UIX package checks
-        uses: cobycloud/actions/actions/js-framework-ci@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
+        uses: cobycloud/actions/actions/js-framework-ci@015241121574571751a79fbade11437a8c031e34
         env:
           TBA_WORKSPACE: ${{ matrix.package.name }}
         with:
