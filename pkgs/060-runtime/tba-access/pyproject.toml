@@ -1,0 +1,10 @@
+[project]
+name = "tba-access"
+version = "0.1.0.dev1"
+description = "Embedded scoped application access authority for Tigrbl Auth"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
