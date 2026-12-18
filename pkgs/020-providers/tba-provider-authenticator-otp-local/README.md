@@ -135,6 +135,9 @@ The example demonstrates the documented `tba-provider-authenticator-otp-local` s
 ---
 
 ## Usage
+Use `parse_otpauth(uri)` in a trusted enrollment process. Treat both the URI and the returned seed as credentials. Do not serialize the enrollment object or log input. The verifier takes a server-selected profile and position (Unix seconds for TOTP, expected counter for HOTP). Pass `context={"profile": profile, "position": position, "consume": consume}` to `verify_otp(code, seed, context=context)`.
+
+The caller must bind the callback to the authenticated credential and atomically reject replay before returning True. For HOTP, increment the expected counter only on a match. For TOTP, accept a strictly newer time step and persist it. Enforce rate limits separately. A missing callback denies authentication.
 
 ### Common Workflows
 
