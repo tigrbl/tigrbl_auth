@@ -41,7 +41,7 @@ tba-protocol-oidc-relying-party is the protocol-facing package name for OpenID C
 - Use it for discovery consumption, login URL generation, PKCE, callback handling, token exchange, ID-token validation, UserInfo, logout, and RP session helpers.
 - PKCE primitive generation and challenge verification are delegated to `tba-provider-security-proof-pkce`; this package keeps the RP/OAuth authorization-parameter wrapper.
 - Do not use it to own identity records, credential proof truth, or authorization policy truth.
-- Canonical implementation lives in this package; `tigrbl-identity-rp` re-exports this package from `pkgs/deprecated` for compatibility.
+- Canonical implementation lives in this package; `tigrbl-identity-rp` re-exports this package from `pkgs/999-deprecated` for compatibility.
 
 ### Why This Package
 

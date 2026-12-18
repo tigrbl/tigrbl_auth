@@ -1,9 +1,8 @@
-"""Generate and validate the repository-wide package and layer-order index."""
+"""Reconcile manifest dependencies with the authored TBA layout and domain rules."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import tomllib
 from dataclasses import dataclass
@@ -16,17 +15,12 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.toml"
-FORMAT_VERSION = "1.1.0"
 _DEPENDENCY_NAME = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
 _NUMBERED_LAYER = re.compile(r"^[0-9]{3}-[a-z][a-z0-9-]*$")
 
 
 def _normalize(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
-
-
-def _quote(value: str) -> str:
-    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 @dataclass(frozen=True)
@@ -86,26 +80,37 @@ def discover() -> tuple[Package, ...]:
         for name, (_, layer, _) in raw.items()
     }
 
-    visiting: list[str] = []
-    orders: dict[str, int] = {}
-
-    def order_for(name: str) -> int:
-        if name in orders:
-            return orders[name]
-        if name in visiting:
-            cycle = visiting[visiting.index(name) :] + [name]
-            raise ValueError("same-layer dependency cycle: " + " -> ".join(cycle))
-        visiting.append(name)
-        dependencies = same_layer_dependencies[name]
-        order = (
-            0 if not dependencies else 1 + max(order_for(item) for item in dependencies)
-        )
-        visiting.pop()
-        orders[name] = order
-        return order
-
-    for name in sorted(raw):
-        order_for(name)
+    catalog = tomllib.loads(INDEX.read_text(encoding="utf-8"))
+    if catalog["schema_version"] != "2.0.0":
+        raise ValueError("expected Index TOML layout 2.0.0")
+    declared_layers = {item["path"] for item in catalog["layers"]}
+    physical_layers = {
+        folder.relative_to(ROOT).as_posix() for folder in (ROOT / "pkgs").iterdir()
+        if folder.is_dir() and _NUMBERED_LAYER.fullmatch(folder.name)
+    }
+    if declared_layers != physical_layers:
+        raise ValueError(f"reconcile package layers: {sorted(declared_layers ^ physical_layers)}")
+    declared = {item["id"]: item for item in catalog["packages"]}
+    if declared.keys() != raw.keys():
+        raise ValueError(f"reconcile registered packages: {sorted(declared.keys() ^ raw.keys())}")
+    for name, item in declared.items():
+        if item.get("ecosystem") != "pypi":
+            raise ValueError(f"{name}: expected PyPI ecosystem")
+        if type(item.get("order")) is not int or item["order"] < 0:
+            raise ValueError(f"{name}: expected explicit nonnegative package order")
+        if "name" in item or "dependencies" in item:
+            raise ValueError(f"{name}: declare name and dependencies in pyproject.toml")
+    orders = {name: item["order"] for name, item in declared.items()}
+    policy = load_layer_policy()
+    for name, (path, layer, _) in raw.items():
+        if (declared[name]["path"], declared[name]["layer"]) != (path, layer):
+            raise ValueError(f"{name}: expected {declared[name]['path']}, discovered {path}")
+        for dependency in local_dependencies[name]:
+            target_layer = raw[dependency][1]
+            if target_layer not in policy.rules_by_consumer[layer].allowed_target_layers:
+                raise ValueError(f"{name} -> {dependency}: forbidden layer dependency")
+            if target_layer == layer and orders[dependency] >= orders[name]:
+                raise ValueError(f"{name} -> {dependency}: expected strictly lower order")
 
     return tuple(
         Package(
@@ -120,77 +125,12 @@ def discover() -> tuple[Package, ...]:
     )
 
 
-def render(packages: tuple[Package, ...]) -> str:
-    policy = load_layer_policy()
-    lines = [f"schema_version = {_quote(FORMAT_VERSION)}", ""]
-    for item in policy.dependency_exceptions:
-        lines.extend([
-            "[[metadata.tba.dependency_exceptions]]",
-            f"consumer = {_quote(item.consumer)}",
-            f"target = {_quote(item.target)}",
-            f"reason = {_quote(item.reason)}",
-            "",
-        ])
-    for layer in policy.layers:
-        targets = policy.rules_by_consumer[layer.id].allowed_target_layers
-        same_layer = "ordered" if layer.id in targets else "forbidden"
-        lines.extend([
-            "[[layers]]",
-            f"id = {_quote(layer.id)}",
-            f"order = {layer.order}",
-            f"path = {_quote('pkgs/' + layer.id)}",
-            'order_strategy = "dependency_depth"',
-            f"same_layer_dependencies = {_quote(same_layer)}",
-            f"allowed_dependency_layers = {json.dumps(sorted(targets - {layer.id}))}",
-        ])
-        if layer.description is not None:
-            lines.append(f"description = {json.dumps(layer.description, ensure_ascii=False)}")
-        lines.extend([
-            "[layers.metadata.tba]",
-            f"category = {_quote(layer.category)}",
-        ])
-        if layer.terminal:
-            lines.append("terminal = true")
-        if layer.javascript:
-            lines.append("javascript = true")
-        if layer.distribution_prefix is not None:
-            lines.append(f"distribution_prefix = {_quote(layer.distribution_prefix)}")
-        lines.append("")
-    for package in packages:
-        exceptions = [
-            target for target in package.local_dependencies if (package.name, target) in policy.exception_pairs
-        ]
-        lines.extend(
-            [
-                "[[packages]]",
-                f"id = {_quote(package.name)}",
-                f"name = {_quote(package.name)}",
-                f"path = {_quote(package.path)}",
-                f"layer = {_quote(package.layer)}",
-                f"order = {package.order}",
-                'ecosystem = "pypi"',
-                f"dependencies = {json.dumps(package.local_dependencies)}",
-            ]
-        )
-        if exceptions:
-            lines.append(f"dependency_exceptions = {json.dumps(exceptions)}")
-        lines.append("")
-    return "\n".join(lines)
-
-
 def main() -> int:
-    from index_toml import loads
-
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail if index.toml is stale")
-    args = parser.parse_args()
-    expected = render(discover())
-    loads(expected)
-    if args.check:
-        if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != expected:
-            raise SystemExit("index.toml is stale; run uv run python scripts/package_index.py")
-        return 0
-    INDEX.write_text(expected, encoding="utf-8", newline="\n")
+    parser.add_argument("--check", action="store_true", help="validate declared placement and order")
+    parser.parse_args()
+    packages = discover()
+    print(f"Validated {len(packages)} package placements and TBA dependency rules")
     return 0
 
 

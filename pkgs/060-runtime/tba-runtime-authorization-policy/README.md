@@ -42,7 +42,7 @@ tba-runtime-authorization-policy is the authorization-facing package name for au
 - It owns authority roles, RBAC, ABAC, delegation, policy replay, and decision audit concepts.
 - Administrator objects, `PolicyEngine`, `ServiceIdentityRegistry`, and `AdminGate` are implemented in this package as storage-backed programmatic surfaces.
 - Deterministic rule objects live in `tba-concrete-authorization-policy-rules`; the decision engine, authority derivation graph, and invariant registry each live in their own 10-layer concrete package.
-- Canonical authz-policy surfaces live in this package; `tigrbl-identity-policy` re-exports this package from `pkgs/deprecated` for compatibility.
+- Canonical authz-policy surfaces live in this package; `tigrbl-identity-policy` re-exports this package from `pkgs/999-deprecated` for compatibility.
 
 ### Why This Package
 

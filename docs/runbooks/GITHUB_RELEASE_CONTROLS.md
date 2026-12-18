@@ -27,7 +27,6 @@ Require these checks before merge on protected branches:
 
 - `quality / governance-and-devtest`
 - `quality / dependency-review`
-- `quality / codeql`
 - `contracts / build-contracts`
 - `contracts / verify-contract-attestations`
 - `certification-matrix / final-certification`
@@ -53,9 +52,6 @@ Recommended environment rules:
 
 Enable these repository features in GitHub:
 
-- secret scanning
-- secret scanning push protection
-- code scanning
 - dependency review
 - Dependabot alerts
 - Dependabot updates
@@ -63,7 +59,6 @@ Enable these repository features in GitHub:
 ## Repository-owned governance files
 
 - `/.github/dependabot.yml`
-- `/.github/codeql/codeql-config.yml`
 - `/.github/workflows/*.yml`
 - `/compliance/governance/github-release-controls.yaml`
 

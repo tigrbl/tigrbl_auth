@@ -33,7 +33,6 @@ These controls cannot be enforced from the repository contents alone and must be
 
 - branch protection for `main` and `master`
 - required status checks for `pr`, `main`, `release-candidate`, `release`, and `recertify`
-- secret scanning and secret scanning push protection
 - the `pypi` environment with Trusted Publishing configured for this repository
 
 ## Current checkpoint truth

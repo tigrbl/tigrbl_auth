@@ -13,8 +13,6 @@ The following controls still require direct GitHub repository configuration:
 - branch protection or rulesets for `main` and `release/*`
 - required status checks for the reusable certification pipeline
 - environment protection for `pypi` and `production-release`
-- secret scanning and push protection
-- code scanning enablement
 - dependency review enablement
 - Dependabot alerts enablement
 
