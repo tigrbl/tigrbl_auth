@@ -28,11 +28,11 @@ test = ["pytest==9.0.3", "pytest-xdist==3.9.0", "pytest-json-report==1.5.0", "py
 examples = ["tba-example-oauth-device-authorization-cli==0.1.1.dev3"]
 postgres = ["asyncpg==0.32.0", "psycopg2-binary==2.9.13"]
 sqlite = ["aiosqlite==0.22.1"]
-uvicorn = ["tba-runtime-identity[uvicorn]==0.4.0.dev5"]
-hypercorn = ["tba-runtime-identity[hypercorn]==0.4.0.dev5"]
-tigrcorn = ["tba-runtime-identity[tigrcorn]==0.4.0.dev5"]
+uvicorn = ["tba-runtime-identity[uvicorn]==0.4.0.dev6"]
+hypercorn = ["tba-runtime-identity[hypercorn]==0.4.0.dev6"]
+tigrcorn = ["tba-runtime-identity[tigrcorn]==0.4.0.dev6"]
 # Aggregate runner extra delegates concrete runner pins to tba-runtime-identity.
-servers = ["tba-runtime-identity[servers]==0.4.0.dev5"]
+servers = ["tba-runtime-identity[servers]==0.4.0.dev6"]
 
 [project.urls]
 Repository = "https://github.com/tigrbl/tigrbl_auth"
