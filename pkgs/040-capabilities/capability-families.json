@@ -673,8 +673,20 @@
           "capability_id": "policy.administration",
           "class": "PolicyAdministrationCapability",
           "operations": [
+            "add_group_member",
             "administer",
-            "simulate"
+            "create_group",
+            "create_role",
+            "grant_permission",
+            "grant_role",
+            "remove_group_member",
+            "retire_group",
+            "retire_role",
+            "revoke_permission",
+            "revoke_role",
+            "simulate",
+            "update_group",
+            "update_role"
           ],
           "source": "pkgs/040-capabilities/tba-capability-policy-administration/src/tba_capability_policy_administration/capability.py",
           "version": "1.0"
@@ -1258,9 +1270,15 @@
           "class": "WorkspaceAdministrationCapability",
           "operations": [
             "create_workspace",
+            "grant_membership",
+            "list_memberships",
             "list_workspaces",
+            "read_membership",
             "read_workspace",
+            "reinstate_membership",
             "retire_workspace",
+            "revoke_membership",
+            "suspend_membership",
             "update_workspace"
           ],
           "source": "pkgs/040-capabilities/tba-capability-workspace-administration/src/tba_capability_workspace_administration/__init__.py",
