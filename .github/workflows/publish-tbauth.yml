@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build tbauth distributions
-        uses: cobycloud/actions/actions/python-package-build@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
+        uses: cobycloud/actions/actions/python-package-build@015241121574571751a79fbade11437a8c031e34
         with:
           python-version: "3.12"
           project-path: pkgs/070-facade/tbauth
@@ -33,7 +33,7 @@ jobs:
           name: python-dist-tbauth
           path: dist/tbauth
       - name: Publish tbauth to PyPI with Trusted Publishing
-        uses: cobycloud/actions/actions/pypi-trusted-publish@ead3d95a0e3bf06391e62ba70947e84a5f01bdaf
+        uses: cobycloud/actions/actions/pypi-trusted-publish@015241121574571751a79fbade11437a8c031e34
         with:
           packages-dir: dist/tbauth
           skip-existing: "true"
