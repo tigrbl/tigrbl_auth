@@ -154,6 +154,8 @@ packages = []
 package = false
 
 [tool.uv.sources]
+# Use the reviewed Core source for workspace CI until 0.4.13 is on PyPI.
+tigrbl-core = { git = "https://github.com/tigrbl/tigrbl.git", rev = "a65ba374a6e972bf04c62df363b40fa55cfc9b74", subdirectory = "pkgs/010_core/tigrbl_core" }
 tba-provider-authenticator-webauthn-local = { path = "pkgs/020-providers/tba-provider-authenticator-webauthn-local", editable = true }
 tba-concrete-credential-recovery-code-set = { path = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set", editable = true }
 tba-codec-otpauth = { path = "pkgs/003-codecs/tba-codec-otpauth", editable = true }
