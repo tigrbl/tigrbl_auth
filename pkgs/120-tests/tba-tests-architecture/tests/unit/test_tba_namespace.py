@@ -7,7 +7,6 @@ try:
 except ModuleNotFoundError:
     import tomli as tomllib
 import subprocess
-import io
 
 RETIRED_LAYERS = set(("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead"))
 ROOT = Path(__file__).resolve().parents[5]
@@ -56,17 +55,12 @@ def test_local_python_imports_do_not_use_the_old_suite_namespace():
 
 
 def test_deprecated_packages_remain_byte_for_byte_legacy():
-    paths = subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", "HEAD", ":(glob)pkgs/9??-deprecated-*/**"], cwd=ROOT
-    ).decode().splitlines()
-    refs = "".join(f"HEAD:{path}\n" for path in paths).encode()
-    stream = io.BytesIO(subprocess.run(
-        ["git", "cat-file", "--batch"], input=refs, stdout=subprocess.PIPE, check=True, cwd=ROOT
-    ).stdout)
-    for path in paths:
-        size = int(stream.readline().split()[2])
-        assert (ROOT / path).read_bytes() == stream.read(size), path
-        assert stream.read(1) == b"\n"
+    # Compare Git content so checkout-specific line endings do not look like edits.
+    subprocess.run(
+        ["git", "diff", "--exit-code", "HEAD", "--", *sorted(f"pkgs/{name}" for name in RETIRED_LAYERS)],
+        cwd=ROOT,
+        check=True,
+    )
 
 
 def test_active_package_directories_have_suite_prefixes():

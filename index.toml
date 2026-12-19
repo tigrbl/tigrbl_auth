@@ -604,6 +604,13 @@ order = 2
 ecosystem = "pypi"
 
 [[packages]]
+id = "tba-contracts-credential-use"
+path = "pkgs/002-contracts/tba-contracts-credential-use"
+layer = "002-contracts"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
 id = "tba-codec-jcs"
 path = "pkgs/003-codecs/tba-codec-jcs"
 layer = "003-codecs"
@@ -636,6 +643,13 @@ id = "tba-codec-dag-cbor"
 path = "pkgs/003-codecs/tba-codec-dag-cbor"
 layer = "003-codecs"
 order = 2
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-codec-otpauth"
+path = "pkgs/003-codecs/tba-codec-otpauth"
+layer = "003-codecs"
+order = 0
 ecosystem = "pypi"
 
 [[packages]]
@@ -867,6 +881,13 @@ id = "tba-bases-security-trust-domain"
 path = "pkgs/005-bases/tba-bases-security-trust-domain"
 layer = "005-bases"
 order = 3
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-bases-credential-use"
+path = "pkgs/005-bases/tba-bases-credential-use"
+layer = "005-bases"
+order = 0
 ecosystem = "pypi"
 
 [[packages]]
@@ -1948,6 +1969,55 @@ order = 3
 ecosystem = "pypi"
 
 [[packages]]
+id = "tba-concrete-credential-bundle"
+path = "pkgs/010-concrete/tba-concrete-credential-bundle"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-database"
+path = "pkgs/010-concrete/tba-concrete-credential-database"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-ssh"
+path = "pkgs/010-concrete/tba-concrete-credential-ssh"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-ssh-certificate"
+path = "pkgs/010-concrete/tba-concrete-credential-ssh-certificate"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-oauth-access-token"
+path = "pkgs/010-concrete/tba-concrete-credential-oauth-access-token"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-oauth-refresh-token"
+path = "pkgs/010-concrete/tba-concrete-credential-oauth-refresh-token"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-concrete-credential-recovery-code-set"
+path = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set"
+layer = "010-concrete"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
 id = "tba-provider-access-governance-memory"
 path = "pkgs/020-providers/tba-provider-access-governance-memory"
 layer = "020-providers"
@@ -2407,6 +2477,13 @@ id = "tba-provider-replay-memory"
 path = "pkgs/020-providers/tba-provider-replay-memory"
 layer = "020-providers"
 order = 1
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-provider-authenticator-webauthn-local"
+path = "pkgs/020-providers/tba-provider-authenticator-webauthn-local"
+layer = "020-providers"
+order = 0
 ecosystem = "pypi"
 
 [[packages]]
@@ -4020,58 +4097,9 @@ order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-bases-identity-authenticator"
-path = "pkgs/997-deprecated-pending-migration/tba-bases-identity-authenticator"
-layer = "997-deprecated-pending-migration"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tba-bases-identity-claims"
-path = "pkgs/999-deprecated-dead/tba-bases-identity-claims"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tba-bases-public-key-authenticator"
-path = "pkgs/999-deprecated-dead/tba-bases-public-key-authenticator"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tba-bases-security-artifact"
-path = "pkgs/999-deprecated-dead/tba-bases-security-artifact"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tba-provider-jose-swarmauri"
-path = "pkgs/999-deprecated-dead/tba-provider-jose-swarmauri"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
 id = "tba-provider-security-cose"
 path = "pkgs/990-deprecated-unpublished/tba-provider-security-cose"
 layer = "990-deprecated-unpublished"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tba-testkit-identity"
-path = "pkgs/999-deprecated-dead/tba-testkit-identity"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tba-testkit-workload-credential-conformance"
-path = "pkgs/999-deprecated-dead/tba-testkit-workload-credential-conformance"
-layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
@@ -4209,13 +4237,6 @@ order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tigrbl-identity-credentials"
-path = "pkgs/999-deprecated-dead/tigrbl-identity-credentials"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
 id = "tigrbl-identity-credentials-concrete"
 path = "pkgs/990-deprecated-unpublished/tigrbl-identity-credentials-concrete"
 layer = "990-deprecated-unpublished"
@@ -4226,34 +4247,6 @@ ecosystem = "pypi"
 id = "tigrbl-identity-identities-concrete"
 path = "pkgs/990-deprecated-unpublished/tigrbl-identity-identities-concrete"
 layer = "990-deprecated-unpublished"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tigrbl-identity-oauth"
-path = "pkgs/999-deprecated-dead/tigrbl-identity-oauth"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tigrbl-identity-oidc"
-path = "pkgs/999-deprecated-dead/tigrbl-identity-oidc"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tigrbl-identity-resource-server"
-path = "pkgs/999-deprecated-dead/tigrbl-identity-resource-server"
-layer = "999-deprecated-dead"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
-id = "tigrbl-identity-rp"
-path = "pkgs/999-deprecated-dead/tigrbl-identity-rp"
-layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
@@ -4363,13 +4356,6 @@ order = 1
 ecosystem = "pypi"
 
 [[packages]]
-id = "tigrbl-identity-policy"
-path = "pkgs/999-deprecated-dead/tigrbl-identity-policy"
-layer = "999-deprecated-dead"
-order = 1
-ecosystem = "pypi"
-
-[[packages]]
 id = "tigrbl-principal-authentication"
 path = "pkgs/990-deprecated-unpublished/tigrbl-principal-authentication"
 layer = "990-deprecated-unpublished"
@@ -4377,78 +4363,92 @@ order = 1
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-contracts-credential-use"
-path = "pkgs/002-contracts/tba-contracts-credential-use"
-layer = "002-contracts"
+id = "tba-bases-identity-authenticator"
+path = "pkgs/997-deprecated-pending-migration/tba-bases-identity-authenticator"
+layer = "997-deprecated-pending-migration"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-bases-credential-use"
-path = "pkgs/005-bases/tba-bases-credential-use"
-layer = "005-bases"
+id = "tba-bases-identity-claims"
+path = "pkgs/999-deprecated-dead/tba-bases-identity-claims"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-bundle"
-path = "pkgs/010-concrete/tba-concrete-credential-bundle"
-layer = "010-concrete"
+id = "tba-bases-public-key-authenticator"
+path = "pkgs/999-deprecated-dead/tba-bases-public-key-authenticator"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-database"
-path = "pkgs/010-concrete/tba-concrete-credential-database"
-layer = "010-concrete"
+id = "tba-bases-security-artifact"
+path = "pkgs/999-deprecated-dead/tba-bases-security-artifact"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-ssh"
-path = "pkgs/010-concrete/tba-concrete-credential-ssh"
-layer = "010-concrete"
+id = "tba-provider-jose-swarmauri"
+path = "pkgs/999-deprecated-dead/tba-provider-jose-swarmauri"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-ssh-certificate"
-path = "pkgs/010-concrete/tba-concrete-credential-ssh-certificate"
-layer = "010-concrete"
+id = "tba-testkit-identity"
+path = "pkgs/999-deprecated-dead/tba-testkit-identity"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-oauth-access-token"
-path = "pkgs/010-concrete/tba-concrete-credential-oauth-access-token"
-layer = "010-concrete"
+id = "tba-testkit-workload-credential-conformance"
+path = "pkgs/999-deprecated-dead/tba-testkit-workload-credential-conformance"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-oauth-refresh-token"
-path = "pkgs/010-concrete/tba-concrete-credential-oauth-refresh-token"
-layer = "010-concrete"
+id = "tigrbl-identity-credentials"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-credentials"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-codec-otpauth"
-path = "pkgs/003-codecs/tba-codec-otpauth"
-layer = "003-codecs"
+id = "tigrbl-identity-oauth"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-oauth"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-concrete-credential-recovery-code-set"
-path = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set"
-layer = "010-concrete"
+id = "tigrbl-identity-oidc"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-oidc"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-provider-authenticator-webauthn-local"
-path = "pkgs/020-providers/tba-provider-authenticator-webauthn-local"
-layer = "020-providers"
+id = "tigrbl-identity-resource-server"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-resource-server"
+layer = "999-deprecated-dead"
 order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tigrbl-identity-rp"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-rp"
+layer = "999-deprecated-dead"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tigrbl-identity-policy"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-policy"
+layer = "999-deprecated-dead"
+order = 1
 ecosystem = "pypi"
