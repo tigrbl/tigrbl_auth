@@ -1,0 +1,8 @@
+# actionlint 1.7.12 lacks GitHub concurrency.queue support (rhysd/actionlint#657).
+paths:
+  .github/workflows/master.yml:
+    ignore:
+      - '^unexpected key "queue" for "concurrency" section\. expected one of "cancel-in-progress", "group"$'
+  .github/workflows/release-candidate.yml:
+    ignore:
+      - '^unexpected key "queue" for "concurrency" section\. expected one of "cancel-in-progress", "group"$'
