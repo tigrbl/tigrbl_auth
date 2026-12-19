@@ -170,7 +170,7 @@ def _install_package_src_paths() -> None:
 
 def _package_path(dist_name: str) -> Path:
     if dist_name in DEPRECATED_DIST_NAMES:
-        return PKGS / "999-deprecated" / dist_name
+        return next(PKGS.glob(f"9??-deprecated-*/{dist_name}"))
     matches = sorted(PKGS.glob(f"**/{dist_name}/pyproject.toml"))
     assert matches, dist_name
     return matches[0].parent
@@ -182,7 +182,7 @@ def test_identity_split_uses_independent_import_roots() -> None:
 
     _install_package_src_paths()
 
-    legacy_roots = {path.name for path in (PKGS / "999-deprecated").glob("*/src/*") if path.is_dir()}
+    legacy_roots = {path.name for path in PKGS.glob("9??-deprecated-*/*/src/*") if path.is_dir()}
     legacy_roots.update("tba" + name[6:] for name in tuple(legacy_roots) if name.startswith("tigrbl_"))
     for package_root in PACKAGE_ROOTS:
         if package_root in legacy_roots:
@@ -201,7 +201,7 @@ def test_tba_auth_facade_import_root_exists() -> None:
 def test_split_package_metadata_declares_independent_import_roots() -> None:
     for dist_name, import_root in DIST_TO_IMPORT_ROOT.items():
         package_path = _package_path(dist_name)
-        if "999-deprecated" in package_path.parts:
+        if "-deprecated-" in package_path.parent.name:
             continue
         pyproject = package_path / "pyproject.toml"
         package_root = package_path / "src" / import_root

@@ -33,7 +33,7 @@ def test_numbered_layers_sort_in_numeric_order() -> None:
     indexed = [
         record["layer"]
         for record in index["packages"]
-        if record["layer"] != "999-deprecated"
+        if record["layer"] not in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead")
     ]
     assert indexed == sorted(indexed)
     assert set(indexed) <= set(layers)

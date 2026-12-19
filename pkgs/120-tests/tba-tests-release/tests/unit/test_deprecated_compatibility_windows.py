@@ -5,13 +5,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[5]
-DEPRECATED = ROOT / "pkgs" / "999-deprecated"
+DEPRECATED = tuple((ROOT / "pkgs").glob("9??-deprecated-*"))
 
 
 def _deprecated_import_roots() -> set[str]:
     return {
         child.name
-        for package in DEPRECATED.iterdir()
+        for layer in DEPRECATED
+        for package in layer.iterdir()
         if package.is_dir()
         for source in (package / "src",)
         if source.is_dir()
@@ -36,7 +37,7 @@ def test_canonical_packages_do_not_depend_on_compatibility_import_roots() -> Non
     violations: list[str] = []
 
     for source in (ROOT / "pkgs").rglob("*.py"):
-        if "999-deprecated" in source.parts:
+        if any(layer in source.parents for layer in DEPRECATED):
             continue
         used = sorted(_imports(source) & deprecated_roots)
         if used:
@@ -46,12 +47,10 @@ def test_canonical_packages_do_not_depend_on_compatibility_import_roots() -> Non
 
 
 def test_compatibility_packages_remain_isolated_until_a_release_boundary() -> None:
-    packages = tuple(
-        sorted(path.name for path in DEPRECATED.iterdir() if path.is_dir())
-    )
-
-    assert packages
-    assert all(
-        (DEPRECATED / package / "pyproject.toml").is_file() for package in packages
-    )
-    assert all((DEPRECATED / package / "src").is_dir() for package in packages)
+    assert len(DEPRECATED) == 3
+    for layer in DEPRECATED:
+        packages = [p for p in layer.iterdir() if p.is_dir()]
+        assert packages
+        for package in packages:
+            assert (package / "pyproject.toml").is_file()
+            assert (package / "src").is_dir()

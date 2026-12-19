@@ -64,7 +64,10 @@ def _package_import_root(package_path: Path, name: str) -> str:
 def _discover_packages(*, include_deprecated: bool) -> tuple[Package, ...]:
     packages: list[Package] = []
     for pyproject in sorted((ROOT / "pkgs").glob("*/*/pyproject.toml")):
-        if not include_deprecated and pyproject.relative_to(ROOT / "pkgs").parts[0] == "999-deprecated":
+        layer = pyproject.parent.parent.name
+        if layer in {"990-deprecated-unpublished", "999-deprecated-dead"}:
+            continue
+        if layer == "997-deprecated-pending-migration" and not include_deprecated:
             continue
         data = _load_pyproject(pyproject)
         if data.get("tool", {}).get("uv", {}).get("package") is False:
@@ -317,7 +320,7 @@ def cmd_test_matrix(args: argparse.Namespace) -> int:
                     "python_version": version,
                     "python_tag": _python_tag(version),
                     "cell_id": f"{package.name}-{_python_tag(version)}",
-                    "workspace_source_globs": "pkgs/*/*/src\npkgs/999-deprecated/*/src",
+                    "workspace_source_globs": "pkgs/*/*/src",
                     "package_test_paths": "\n".join(package_test_paths),
                     "pre_test_command": pre_test_command,
                     "pytest_args": pytest_args,

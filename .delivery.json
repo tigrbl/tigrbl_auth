@@ -17,6 +17,8 @@
     "verify_artifacts": true
   },
   "exclude_layers": [
-    "999-deprecated"
+    "990-deprecated-unpublished",
+    "997-deprecated-pending-migration",
+    "999-deprecated-dead"
   ]
 }

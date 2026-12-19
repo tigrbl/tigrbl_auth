@@ -114,7 +114,7 @@ LAYER_SCOPE = {
         "test fixtures and executable verification",
         "production identity services or deployable policy defaults",
     ),
-    "999-deprecated": (
+    "999-deprecated-dead": (
         "maintained compatibility imports",
         "new implementation ownership or silently reversing deprecation",
     ),
@@ -307,7 +307,7 @@ def section_content(
     else:
         injection = f"The {entry_link} for `{name}` does not declare an explicit service-constructor or keyword-only factory hook in the inspected source. Follow the public types and examples rather than assuming a provider is selected for you.\n\nManifest dependencies are installation requirements; they do not by themselves establish a runtime dependency-injection contract."
     ops = [
-        f"- `{operation}` — [source]({BLOB}{path.relative_to(ROOT).as_posix()})."
+        f"- `{operation}` â€” [source]({BLOB}{path.relative_to(ROOT).as_posix()})."
         for operation, path in facts["operations"][:12]
     ]
     operations = f"`{name}` exposes {scope}. " + (
@@ -372,7 +372,7 @@ def section_content(
     if package.publishable:
         project_links += f"\n- [PyPI project](https://pypi.org/project/{name}/)"
     governance = f"`{name}` follows the [canonical SSOT registry]({BLOB}.ssot/registry.json) and [package index]({BLOB}index.toml). Keep its `{layer}` ownership, public imports, declared dependencies, examples, and release metadata aligned.\n\nChanges must pass the [README standards gate]({BLOB}.github/workflows/readme-standards.yml), package checks, and the evidence requirements relevant to the changed behavior. Update SSOT through the repository's CLI workflow when changing governed claims or boundaries."
-    if layer == "999-deprecated":
+    if layer in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead"):
         governance += "\n\nThis maintained alias retains its deprecation policy and compatibility imports; new implementation work belongs to its active replacement."
     summary = (
         f"- Package: `{name}`\n- Layer: `{layer}`\n- Responsibility: {description}.\n- Public surface: {entry_link}.\n- Distribution: "
@@ -415,7 +415,7 @@ def main() -> None:
     inventory = packages(ROOT)
     by_name = {p.name: p for p in inventory}
     known_names = set(by_name) | {
-        p.parent.name for p in ROOT.glob("pkgs/999-deprecated/*/pyproject.toml")
+        p.parent.name for p in ROOT.glob("pkgs/9??-deprecated-*/*/pyproject.toml")
     }
     reverse = defaultdict(list)
     for package in inventory:
