@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[5]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.tox_pip_install import LocalProject, rewrite_install_args
+from scripts.tox_pip_install import LocalProject, discover_local_projects, rewrite_install_args
 
 
 def test_tox_pip_install_rewrites_first_party_pins_to_local_paths() -> None:
@@ -63,3 +63,16 @@ def test_tox_pip_install_leaves_external_and_marker_requirements_unchanged() -> 
         "httpx==0.28.1",
         "colorama==0.4.6; platform_system == 'Windows'",
     ]
+
+
+def test_workspace_runner_extras_resolve_to_current_local_runtime() -> None:
+    import tomllib
+
+    projects = discover_local_projects()
+    root = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    extras = root["project"]["optional-dependencies"]
+    runtime = projects["tba-runtime-identity"]
+    assert not runtime.path.is_absolute()
+    assert (ROOT / runtime.path / "pyproject.toml").is_file()
+    for name in ("uvicorn", "hypercorn", "tigrcorn", "servers"):
+        assert rewrite_install_args(extras[name], projects) == [f"{runtime.path}[{name}]"]

@@ -1,6 +1,6 @@
 [project]
 name = "tba-router-relying-party-session"
-version = "0.4.0.dev6"
+version = "0.4.0.dev7"
 description = "Reusable RP/BFF login and session routes."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -17,9 +17,9 @@ classifiers = [
 license = "Apache-2.0"
 dependencies = [
     "tba-concrete-jws>=0.4.0.dev2,<=0.4.0.dev4",
-    "tba-protocol-oidc-relying-party==0.4.0.dev7",
+    "tba-protocol-oidc-relying-party==0.4.0.dev8",
     "tba-provider-jose-cryptography>=0.4.0.dev3,<=0.4.0.dev6",
-    "tba-runtime-relying-party-session==0.4.0.dev6",
+    "tba-runtime-relying-party-session==0.4.0.dev7",
 ]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]

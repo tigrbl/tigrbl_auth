@@ -1,6 +1,6 @@
 [project]
 name = "tba-runtime-identity"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 description = "Runtime assembly, profile loading, feature flags, deployment resolution, runner adapters, and diagnostics for TBA identity apps."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -32,7 +32,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["cryptography>=45", "tba-bases-certificate==0.4.0.dev4", "tba-concrete-certificate-x509==0.4.0.dev4", "tba-contracts-security-trust==0.1.1", "tba-profile-workload-credential-wimse-wic==0.4.0.dev4", "tba-profile-workload-credential-wimse-wit==0.4.0.dev6", "tba-profile-workload-proof-wimse-wpt==0.4.0.dev6", "tba-protocol-workload-wimse-identifier==0.4.0.dev4", "tba-provider-jose-cryptography==0.4.0.dev6", "tba-profile-workload-authentication-wimse-mtls==0.4.0.dev4", "tba-provider-secret-hashing-bcrypt==0.1.2", "tigrbl==0.4.10", "tba-contracts-identity==0.4.1", "tba-provider-identity-jose==0.4.1", "tba-storage-core==0.4.0.dev6", "tba-runtime-identity-storage==0.4.0.dev4", "tba-protocol-webauthn==0.4.0.dev4", "tba-protocol-cwt==0.4.0.dev5", "tba-profile-credential-vc-jose-cose==0.4.0.dev4", "tba-protocol-identity-did-core==0.4.0.dev4", "tba-capability-protected-envelope==0.4.0.dev4", "tba-protocol-security-cose==0.4.0.dev4", "tba-protocol-security-jws==0.4.0.dev4", "tba-profile-workload-credential-cwt-svid-extension==0.4.0.dev4", "tba-capability-public-key-registration==0.4.0.dev4", "tba-capability-public-key-authentication==0.4.0.dev4", "tba-capability-public-key-credential-management==0.4.0.dev4"]
+dependencies = ["cryptography>=45", "tba-bases-certificate==0.4.0.dev4", "tba-concrete-certificate-x509==0.4.0.dev4", "tba-contracts-security-trust==0.1.1", "tba-profile-workload-credential-wimse-wic==0.4.0.dev4", "tba-profile-workload-credential-wimse-wit==0.4.0.dev6", "tba-profile-workload-proof-wimse-wpt==0.4.0.dev6", "tba-protocol-workload-wimse-identifier==0.4.0.dev4", "tba-provider-jose-cryptography==0.4.0.dev6", "tba-profile-workload-authentication-wimse-mtls==0.4.0.dev4", "tba-provider-secret-hashing-bcrypt==0.1.3", "tigrbl==0.4.10", "tba-contracts-identity==0.4.2", "tba-provider-identity-jose==0.4.2", "tba-storage-core==0.4.0.dev7", "tba-runtime-identity-storage==0.4.0.dev5", "tba-protocol-webauthn==0.4.0.dev5", "tba-protocol-cwt==0.4.0.dev6", "tba-profile-credential-vc-jose-cose==0.4.0.dev4", "tba-protocol-identity-did-core==0.4.0.dev4", "tba-capability-protected-envelope==0.4.0.dev5", "tba-protocol-security-cose==0.4.0.dev4", "tba-protocol-security-jws==0.4.0.dev4", "tba-profile-workload-credential-cwt-svid-extension==0.4.0.dev5", "tba-capability-public-key-registration==0.4.0.dev5", "tba-capability-public-key-authentication==0.4.0.dev5", "tba-capability-public-key-credential-management==0.4.0.dev5"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]

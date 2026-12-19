@@ -1,6 +1,6 @@
 [project]
 name = "tba-concrete-policy-decision-engine-default"
-version = "0.4.1"
+version = "0.4.2"
 readme = "README.md"
 description = "Deterministic default authorization policy decision engine."
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-concrete-authorization-policy-rules==0.4.1", "tba-contracts-identity==0.4.1", "tba-primitives-identity==0.4.0"]
+dependencies = ["tba-concrete-authorization-policy-rules==0.4.2", "tba-contracts-identity==0.4.2", "tba-primitives-identity==0.4.0"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

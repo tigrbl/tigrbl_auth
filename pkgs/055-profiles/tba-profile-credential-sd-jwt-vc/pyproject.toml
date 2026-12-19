@@ -1,6 +1,6 @@
 [project]
 name="tba-profile-credential-sd-jwt-vc"
-version="0.4.0.dev4"
+version="0.4.0.dev5"
 description = "Selective Disclosure JWT Verifiable Credential profile."
 license = "Apache-2.0"
 readme = "README.md"
@@ -16,7 +16,7 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Typing :: Typed",
 ]
-dependencies=["tba-contracts-identity==0.4.1", "tba-concrete-claim-credential-type==0.4.0.dev4", "tba-concrete-claim-credential-status==0.4.0.dev4", "tba-concrete-sd-jwt==0.4.0.dev4", "tba-concrete-sd-jwt-vc-credential==0.4.0.dev4"]
+dependencies=["tba-contracts-identity==0.4.2", "tba-concrete-claim-credential-type==0.4.0.dev4", "tba-concrete-claim-credential-status==0.4.0.dev4", "tba-concrete-sd-jwt==0.4.0.dev5", "tba-concrete-sd-jwt-vc-credential==0.4.0.dev5"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

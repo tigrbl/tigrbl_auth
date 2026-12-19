@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-workflow = ["tba-capability-communications-identity==0.4.0.dev4"]
+workflow = ["tba-capability-communications-identity==0.4.0.dev5"]
 
 [[project.authors]]
 name = "Jacob Stewart"

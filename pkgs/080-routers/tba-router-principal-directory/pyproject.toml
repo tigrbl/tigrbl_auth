@@ -1,12 +1,12 @@
 [project]
 name = "tba-router-principal-directory"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 description = "Mountable Tigrbl directory and membership routes"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["tba-capability-principal-directory==0.1.0.dev2", "tba-contracts-identity==0.4.1", "tba-router-administration-gate==0.4.0.dev4", "tigrbl==0.4.10"]
+dependencies = ["tba-capability-principal-directory==0.1.0.dev3", "tba-contracts-identity==0.4.2", "tba-router-administration-gate==0.4.0.dev5", "tigrbl==0.4.10"]
 
 [[project.authors]]
 name = "Jacob Stewart"

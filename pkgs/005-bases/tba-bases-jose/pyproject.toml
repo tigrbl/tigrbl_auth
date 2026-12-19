@@ -1,6 +1,6 @@
 [project]
 name = "tba-bases-jose"
-version = "0.4.1"
+version = "0.4.2"
 description = "Base classes for Tigrbl JOSE providers."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-contracts-identity==0.4.1", "tba-bases-protected-envelope==0.4.0", "tba-bases-token==0.4.0"]
+dependencies = ["tba-contracts-identity==0.4.2", "tba-bases-protected-envelope==0.4.0", "tba-bases-token==0.4.0"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

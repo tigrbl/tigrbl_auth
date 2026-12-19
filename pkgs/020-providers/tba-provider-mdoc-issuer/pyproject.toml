@@ -1,6 +1,6 @@
 [project]
 name = "tba-provider-mdoc-issuer"
-version = "0.4.0.dev4"
+version = "0.4.0.dev5"
 readme = "README.md"
 description = "ISO mdoc credential issuer provider."
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-bases-digital-credential==0.4.0.dev4", "tba-contracts-identity==0.4.1", "tba-concrete-mdoc==0.4.0.dev4"]
+dependencies = ["tba-bases-digital-credential==0.4.0.dev4", "tba-contracts-identity==0.4.2", "tba-concrete-mdoc==0.4.0.dev4"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 
