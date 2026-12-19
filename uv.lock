@@ -12426,7 +12426,7 @@ requires-dist = [
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-token", specifier = "==0.4.0.dev3" },
     { name = "tigrbl-concrete", specifier = "==0.4.12" },
-    { name = "tigrbl-core", specifier = "==0.4.13" },
+    { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
     { name = "tigrbl-migrations", specifier = ">=0.4.10" },
 ]
 
@@ -12570,7 +12570,7 @@ requires-dist = [
     { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tigrbl", specifier = "==0.4.10" },
-    { name = "tigrbl-core", specifier = "==0.4.13" },
+    { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
 ]
 
 [package.metadata.requires-dev]
@@ -12908,7 +12908,7 @@ requires-dist = [
     { name = "tba-storage-workload-identity", specifier = "==0.4.0.dev3" },
     { name = "tigrbl", specifier = "==0.4.10" },
     { name = "tigrbl-concrete", specifier = "==0.4.12" },
-    { name = "tigrbl-core", specifier = "==0.4.13" },
+    { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
     { name = "tigrbl-migrations", specifier = ">=0.4.10" },
 ]
 
@@ -14632,7 +14632,7 @@ requires-dist = [
     { name = "tigrbl-base", specifier = "==0.4.10" },
     { name = "tigrbl-canon", specifier = "==0.4.5" },
     { name = "tigrbl-concrete", specifier = "==0.4.12" },
-    { name = "tigrbl-core", git = "https://github.com/tigrbl/tigrbl.git?subdirectory=pkgs%2F010_core%2Ftigrbl_core&rev=a65ba374a6e972bf04c62df363b40fa55cfc9b74" },
+    { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
     { name = "tigrbl-kernel", specifier = "==0.4.12" },
     { name = "tigrbl-migrations", specifier = "==0.4.10" },
     { name = "tigrbl-ops-olap", specifier = "==0.4.9" },
@@ -15001,14 +15001,18 @@ wheels = [
 
 [[package]]
 name = "tigrbl-core"
-version = "0.4.13"
-source = { git = "https://github.com/tigrbl/tigrbl.git?subdirectory=pkgs%2F010_core%2Ftigrbl_core&rev=a65ba374a6e972bf04c62df363b40fa55cfc9b74#a65ba374a6e972bf04c62df363b40fa55cfc9b74" }
+version = "0.4.12"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "tigrbl-spec" },
     { name = "tigrbl-typing" },
     { name = "tomli-w" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6f/bb/dfcfc83ee0ab431a82295f490c3ca2e745e74a4de9382c335e3208199d16/tigrbl_core-0.4.12.tar.gz", hash = "sha256:4893153618f34c98d8ca89e4391aaa47a3257cf6b57dcd3417eefc6c04fe98ca", size = 124437, upload-time = "2026-12-16T20:51:02.467Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a8/da/e7b601108172da942f8a041e9047caf9afc4dad9c316fb0e84f3af5dc846/tigrbl_core-0.4.12-py3-none-any.whl", hash = "sha256:d6406a4c05b0fb40262265f496acecc00ab21033498775e6fa8a63cb29058c50", size = 173865, upload-time = "2026-12-16T20:51:01.215Z" },
 ]
 
 [[package]]
@@ -15387,19 +15391,27 @@ wheels = [
 
 [[package]]
 name = "tigrbl-spec"
-version = "0.4.11"
-source = { git = "https://github.com/tigrbl/tigrbl.git?subdirectory=pkgs%2F001_spec%2Ftigrbl_spec&rev=a65ba374a6e972bf04c62df363b40fa55cfc9b74#a65ba374a6e972bf04c62df363b40fa55cfc9b74" }
+version = "0.4.10"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
     { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f5/f3/f03c0ea3429d02036d8cd1af4818ce1ae64942e40e42b48471bb05222464/tigrbl_spec-0.4.10.tar.gz", hash = "sha256:6fd5bb00a8220bdf5048151ccc8f3273da3745c5f00764ff3364ea507a118c30", size = 40955, upload-time = "2026-12-16T18:48:02.352Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/2a/4bdae0402496b5fa4702a9b67e40d1b7aec68566eebb1ad8ad484262d1f5/tigrbl_spec-0.4.10-py3-none-any.whl", hash = "sha256:df188328d9b00bd84f7ac512d70f5b579929a407e270e95502b6a6d196edcbcd", size = 78873, upload-time = "2026-12-16T18:48:01.188Z" },
 ]
 
 [[package]]
 name = "tigrbl-typing"
 version = "0.4.10"
-source = { git = "https://github.com/tigrbl/tigrbl.git?subdirectory=pkgs%2F000_typing%2Ftigrbl_typing&rev=a65ba374a6e972bf04c62df363b40fa55cfc9b74#a65ba374a6e972bf04c62df363b40fa55cfc9b74" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5d/b1/e4eb4156fb2815632e7ba5524ac1acba63443c279a6551f759a7df8e1c52/tigrbl_typing-0.4.10.tar.gz", hash = "sha256:e68a4ae6dfa25346952ee9c0032b5420596ee878ee6f46d79f860bf8aac57c76", size = 28848, upload-time = "2026-12-16T18:48:01.576Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9e/97/17c114a3804e062c69679f034545c9a55107ae72d6b4ff3d71945a6d7db6/tigrbl_typing-0.4.10-py3-none-any.whl", hash = "sha256:77122e7879a1d888891b4b6557079f0a343aaa539ffefcef29f6955bbe0ee17f", size = 30723, upload-time = "2026-12-16T18:48:00.662Z" },
 ]
 
 [[package]]
