@@ -1,6 +1,6 @@
 [project]
 name = "tba-concrete-dpop-confirmation-binding"
-version = "0.4.0.dev4"
+version = "0.4.0.dev5"
 readme = "README.md"
 description = "Deterministic DPoP confirmation binding validation."
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-contracts-identity==0.4.1", "tba-bases-proof-of-possession==0.4.0", "tba-contracts-security-trust==0.1.1"]
+dependencies = ["tba-contracts-identity==0.4.2", "tba-bases-proof-of-possession==0.4.0", "tba-contracts-security-trust==0.1.1"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 
