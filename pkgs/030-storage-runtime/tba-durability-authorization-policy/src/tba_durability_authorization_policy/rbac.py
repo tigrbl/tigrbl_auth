@@ -246,3 +246,72 @@ class TenantPolicyOperations:
             ):
                 (allowed if row.effect == "allow" else denied).add(row.action_key)
         return frozenset(allowed - denied)
+
+    async def replace_direct_actions(self, principal_id: str, actions: frozenset[str]):
+        """Replace only the principal's provisioning role, preserving other grants."""
+        from uuid import uuid5, NAMESPACE_URL
+        import json
+
+        await self._member(principal_id)
+        key = uuid5(
+            NAMESPACE_URL, json.dumps(["tba:direct", self.tenant, principal_id])
+        )
+        role = (
+            await self.db.execute(select(roles).where(roles.c.id == key))
+        ).one_or_none()
+        if role is None:
+            await self.create_role("direct-" + key.hex, identifier=key.hex)
+            await self.grant_role(key.hex, principal_id)
+        else:
+            await self._active(roles, key.hex)
+            await self._one(
+                select(grants).where(
+                    self._scope(grants),
+                    grants.c.role_id == key.hex,
+                    grants.c.principal_id == principal_id,
+                    grants.c.revoked_at.is_(None),
+                )
+            )
+            await self.db.execute(
+                delete(permissions).where(
+                    self._scope(permissions), permissions.c.role_id == key.hex
+                )
+            )
+        if actions:
+            if any(not a.strip() or len(a) > 255 or "*" in a for a in actions):
+                raise ValueError("explicit actions required")
+            await self.db.execute(
+                insert(permissions),
+                [
+                    dict(
+                        tenant_id=self.tenant,
+                        role_id=key.hex,
+                        action_key=a,
+                        effect="allow",
+                    )
+                    for a in sorted(actions)
+                ],
+            )
+
+    async def list_groups(self):
+        return (
+            await self.db.execute(
+                select(groups).where(self._scope(groups)).order_by(groups.c.id)
+            )
+        ).all()
+
+    async def group_members(self, group_id: str):
+        group = await self._active(groups, group_id)
+        return tuple(
+            (
+                await self.db.execute(
+                    select(members.c.principal_id)
+                    .where(
+                        self._scope(members),
+                        members.c.group_id == group.id.hex,
+                        members.c.status == "active",
+                    )
+                    .order_by(members.c.principal_id)
+                )
+            ).scalars()
+        )

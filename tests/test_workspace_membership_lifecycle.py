@@ -160,3 +160,33 @@ def test_normalized_policy_and_rollback():
         await engine.dispose()
 
     asyncio.run(run())
+
+
+def test_personal_agent_ownership():
+    from tba_durability_agent_identity.personal import (
+        PersonalAgents,
+        table as principals,
+    )
+
+    async def run():
+        engine = create_async_engine(
+            "sqlite+aiosqlite://",
+            execution_options={"schema_translate_map": {"authn": None}},
+        )
+        async with engine.begin() as db:
+            await db.run_sync(principals.create)
+            owner = PersonalAgents(db, "owner")
+            other = PersonalAgents(db, "other")
+            key = await owner.register("Agent")
+            assert not await other.list_agents()
+            with pytest.raises(PermissionError):
+                await other.suspend(key)
+            await owner.suspend(key)
+            await owner.reinstate(key)
+            await owner.revoke(key)
+            with pytest.raises(PermissionError):
+                await owner.reinstate(key)
+            assert (await owner.list_agents())[0].status == "revoked"
+        await engine.dispose()
+
+    asyncio.run(run())
