@@ -11,6 +11,7 @@ __all__ = [
     "PrincipalLike",
     "PrincipalKind",
     "PrincipalStatus",
+    "TenantMembershipStatus",
     "Realm",
     "SubjectAlias",
     "TenantBoundary",
