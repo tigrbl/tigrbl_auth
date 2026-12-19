@@ -175,7 +175,7 @@ def header(readme: Path, original: str, root_path: Path | None = None) -> str:
         [
             START,
             '<p align="center">',
-            f'<a href="{REPO}#readme"><img src="{brand_url}" alt="TBA · Tigrbl Auth" width="{width}"></a>',
+            f'<a href="{REPO}#readme"><img src="{brand_url}" alt="TBA Â· Tigrbl Auth" width="{width}"></a>',
             "</p>",
             '<p align="center">',
             *metadata,
@@ -203,15 +203,15 @@ def main() -> int:
         path.with_name("README.md")
         for manifest in ("pyproject.toml", "package.json")
         for path in packages.glob(f"[0-9]*/*/{manifest}")
-        if path.parent.parent.name != "999-deprecated"
+        if path.parent.parent.name not in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead")
     }
     package_readmes.update(
-        ROOT / "pkgs/999-deprecated" / name / "README.md"
+        ROOT / "pkgs/999-deprecated-dead" / name / "README.md"
         for name in (
             "tba-testkit-identity",
             "tba-testkit-workload-credential-conformance",
         )
-        if (ROOT / "pkgs/999-deprecated" / name / "pyproject.toml").is_file()
+        if (ROOT / "pkgs/999-deprecated-dead" / name / "pyproject.toml").is_file()
     )
     stale = []
     readmes = [ROOT / "README.md", *sorted(package_readmes)]

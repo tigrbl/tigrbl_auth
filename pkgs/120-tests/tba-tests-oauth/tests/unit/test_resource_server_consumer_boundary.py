@@ -254,7 +254,7 @@ def test_resource_server_t2_public_boundary_has_no_provider_imports() -> None:
         Path("pkgs/020-providers/tba-provider-token-introspection/src/tba_provider_token_introspection/__init__.py"),
         Path("pkgs/020-providers/tba-provider-security-dpop-cnf-binding-validator/src/tba_provider_security_dpop_cnf_binding_validator/__init__.py"),
         Path("pkgs/020-providers/tba-provider-security-mtls-cnf-binding-validator/src/tba_provider_security_mtls_cnf_binding_validator/__init__.py"),
-        Path("pkgs/999-deprecated/tigrbl-security-sender-constraint-validator/src/tigrbl_security_sender_constraint_validator/__init__.py"),
+        Path("pkgs/990-deprecated-unpublished/tigrbl-security-sender-constraint-validator/src/tigrbl_security_sender_constraint_validator/__init__.py"),
     ]
     forbidden = {
         "tba_auth",

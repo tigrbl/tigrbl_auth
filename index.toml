@@ -195,12 +195,28 @@ terminal = true
 allowed_target_layers = ["000-primitives", "001-storage", "002-contracts", "003-codecs", "005-bases", "010-concrete", "020-providers", "030-storage-runtime", "040-capabilities", "050-protocols", "055-profiles", "060-runtime", "070-facade", "075-clients", "080-routers", "085-middleware", "090-backend-apps", "100-uix-core", "105-ui", "106-ui", "110-examples"]
 
 [[layers]]
-id = "999-deprecated"
-path = "pkgs/999-deprecated"
-description = "Contains legacy packages retained for compatibility and migration."
+id = "990-deprecated-unpublished"
+path = "pkgs/990-deprecated-unpublished"
+description = "Retired before publication. Do not publish these packages."
 [layers.metadata.tba]
 category = "deprecated"
 allowed_target_layers = ["000-primitives", "001-storage", "002-contracts", "005-bases", "010-concrete", "020-providers", "030-storage-runtime", "040-capabilities", "050-protocols", "055-profiles", "060-runtime", "070-facade", "075-clients", "080-routers", "085-middleware", "090-backend-apps", "100-uix-core", "105-ui", "106-ui", "110-examples", "120-tests"]
+
+[[layers]]
+id = "997-deprecated-pending-migration"
+path = "pkgs/997-deprecated-pending-migration"
+description = "Published packages awaiting a final deprecation release with migration instructions."
+[layers.metadata.tba]
+category = "deprecated"
+allowed_target_layers = ["000-primitives", "001-storage", "002-contracts", "005-bases", "010-concrete", "020-providers", "030-storage-runtime", "040-capabilities", "050-protocols", "055-profiles", "060-runtime", "070-facade", "075-clients", "080-routers", "085-middleware", "090-backend-apps", "100-uix-core", "105-ui", "106-ui", "110-examples", "120-tests"]
+
+[[layers]]
+id = "999-deprecated-dead"
+path = "pkgs/999-deprecated-dead"
+description = "Retired packages with a published deprecation notice. Retain for historical reference."
+[layers.metadata.tba]
+category = "deprecated"
+allowed_target_layers = ["000-primitives", "001-storage", "002-contracts", "005-bases", "010-concrete", "020-providers", "030-storage-runtime", "040-capabilities", "050-protocols", "055-profiles", "060-runtime", "070-facade", "075-clients", "080-routers", "085-middleware", "090-backend-apps", "100-uix-core", "105-ui", "106-ui", "110-examples", "120-tests", "990-deprecated-unpublished"]
 
 [[packages]]
 id = "tba-primitives-identity"
@@ -4005,358 +4021,358 @@ ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-authenticator"
-path = "pkgs/999-deprecated/tba-bases-identity-authenticator"
-layer = "999-deprecated"
+path = "pkgs/997-deprecated-pending-migration/tba-bases-identity-authenticator"
+layer = "997-deprecated-pending-migration"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-identity-claims"
-path = "pkgs/999-deprecated/tba-bases-identity-claims"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tba-bases-identity-claims"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-public-key-authenticator"
-path = "pkgs/999-deprecated/tba-bases-public-key-authenticator"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tba-bases-public-key-authenticator"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-bases-security-artifact"
-path = "pkgs/999-deprecated/tba-bases-security-artifact"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tba-bases-security-artifact"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-jose-swarmauri"
-path = "pkgs/999-deprecated/tba-provider-jose-swarmauri"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tba-provider-jose-swarmauri"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-provider-security-cose"
-path = "pkgs/999-deprecated/tba-provider-security-cose"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tba-provider-security-cose"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-testkit-identity"
-path = "pkgs/999-deprecated/tba-testkit-identity"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tba-testkit-identity"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-testkit-workload-credential-conformance"
-path = "pkgs/999-deprecated/tba-testkit-workload-credential-conformance"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tba-testkit-workload-credential-conformance"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-account-self-service"
-path = "pkgs/999-deprecated/tigrbl-account-self-service"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-account-self-service"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-attestation-appraisal"
-path = "pkgs/999-deprecated/tigrbl-attestation-appraisal"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-attestation-appraisal"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-auth-protocol-oidc-backchannel-replay-store"
-path = "pkgs/999-deprecated/tigrbl-auth-protocol-oidc-backchannel-replay-store"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-auth-protocol-oidc-backchannel-replay-store"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authenticator-webauthn-local"
-path = "pkgs/999-deprecated/tigrbl-authenticator-webauthn-local"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-authenticator-webauthn-local"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authn-credentials"
-path = "pkgs/999-deprecated/tigrbl-authn-credentials"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-authn-credentials"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authz-policy-admin-gate"
-path = "pkgs/999-deprecated/tigrbl-authz-policy-admin-gate"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-authz-policy-admin-gate"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-authz-policy-invariant-registry"
-path = "pkgs/999-deprecated/tigrbl-authz-policy-invariant-registry"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-authz-policy-invariant-registry"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-claim-access-token-hash-oidc-concrete"
-path = "pkgs/999-deprecated/tigrbl-claim-access-token-hash-oidc-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-claim-access-token-hash-oidc-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-corim-store-provider"
-path = "pkgs/999-deprecated/tigrbl-corim-store-provider"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-corim-store-provider"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-credential-issuance"
-path = "pkgs/999-deprecated/tigrbl-digital-credential-issuance"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-digital-credential-issuance"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-credential-issuer-local"
-path = "pkgs/999-deprecated/tigrbl-digital-credential-issuer-local"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-digital-credential-issuer-local"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-credential-presentation"
-path = "pkgs/999-deprecated/tigrbl-digital-credential-presentation"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-digital-credential-presentation"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-digital-presentation-verifier"
-path = "pkgs/999-deprecated/tigrbl-digital-presentation-verifier"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-digital-presentation-verifier"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-eap-acr-concrete"
-path = "pkgs/999-deprecated/tigrbl-eap-acr-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-eap-acr-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-grant-negotiation-capability"
-path = "pkgs/999-deprecated/tigrbl-grant-negotiation-capability"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-grant-negotiation-capability"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-advanced-authenticator-registry"
-path = "pkgs/999-deprecated/tigrbl-identity-admin-advanced-authenticator-registry"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-identity-admin-advanced-authenticator-registry"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-control-plane"
-path = "pkgs/999-deprecated/tigrbl-identity-admin-control-plane"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-identity-admin-control-plane"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-federation-registry"
-path = "pkgs/999-deprecated/tigrbl-identity-admin-federation-registry"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-identity-admin-federation-registry"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-admin-policy-registry"
-path = "pkgs/999-deprecated/tigrbl-identity-admin-policy-registry"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-identity-admin-policy-registry"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-credentials"
-path = "pkgs/999-deprecated/tigrbl-identity-credentials"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-credentials"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-credentials-concrete"
-path = "pkgs/999-deprecated/tigrbl-identity-credentials-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-identity-credentials-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-identities-concrete"
-path = "pkgs/999-deprecated/tigrbl-identity-identities-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-identity-identities-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-oauth"
-path = "pkgs/999-deprecated/tigrbl-identity-oauth"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-oauth"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-oidc"
-path = "pkgs/999-deprecated/tigrbl-identity-oidc"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-oidc"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-resource-server"
-path = "pkgs/999-deprecated/tigrbl-identity-resource-server"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-resource-server"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-rp"
-path = "pkgs/999-deprecated/tigrbl-identity-rp"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-rp"
+layer = "999-deprecated-dead"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oauth-bases"
-path = "pkgs/999-deprecated/tigrbl-oauth-bases"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-oauth-bases"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oauth-scope-matcher"
-path = "pkgs/999-deprecated/tigrbl-oauth-scope-matcher"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-oauth-scope-matcher"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oidc-bases"
-path = "pkgs/999-deprecated/tigrbl-oidc-bases"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-oidc-bases"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oidc-claims-concrete"
-path = "pkgs/999-deprecated/tigrbl-oidc-claims-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-oidc-claims-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-oidc-subject-strategy"
-path = "pkgs/999-deprecated/tigrbl-oidc-subject-strategy"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-oidc-subject-strategy"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-protocol-artifact-processing"
-path = "pkgs/999-deprecated/tigrbl-protocol-artifact-processing"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-protocol-artifact-processing"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-pushed-authorization-capability"
-path = "pkgs/999-deprecated/tigrbl-pushed-authorization-capability"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-pushed-authorization-capability"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-sd-jwt-vc-concrete"
-path = "pkgs/999-deprecated/tigrbl-sd-jwt-vc-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-sd-jwt-vc-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-security-event-replay-store"
-path = "pkgs/999-deprecated/tigrbl-security-event-replay-store"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-security-event-replay-store"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-security-events"
-path = "pkgs/999-deprecated/tigrbl-security-events"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-security-events"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-security-sender-constraint-validator"
-path = "pkgs/999-deprecated/tigrbl-security-sender-constraint-validator"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-security-sender-constraint-validator"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-svid-verifier-provider"
-path = "pkgs/999-deprecated/tigrbl-svid-verifier-provider"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-svid-verifier-provider"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-vcdm-concrete"
-path = "pkgs/999-deprecated/tigrbl-vcdm-concrete"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-vcdm-concrete"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-workload-identity"
-path = "pkgs/999-deprecated/tigrbl-workload-identity"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-workload-identity"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-advanced-authentication-capability"
-path = "pkgs/999-deprecated/tigrbl-advanced-authentication-capability"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-advanced-authentication-capability"
+layer = "990-deprecated-unpublished"
 order = 1
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-identity-policy"
-path = "pkgs/999-deprecated/tigrbl-identity-policy"
-layer = "999-deprecated"
+path = "pkgs/999-deprecated-dead/tigrbl-identity-policy"
+layer = "999-deprecated-dead"
 order = 1
 ecosystem = "pypi"
 
 [[packages]]
 id = "tigrbl-principal-authentication"
-path = "pkgs/999-deprecated/tigrbl-principal-authentication"
-layer = "999-deprecated"
+path = "pkgs/990-deprecated-unpublished/tigrbl-principal-authentication"
+layer = "990-deprecated-unpublished"
 order = 1
 ecosystem = "pypi"
 

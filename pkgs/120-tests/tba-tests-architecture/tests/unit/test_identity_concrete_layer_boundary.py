@@ -16,13 +16,13 @@ CONTRACTS_ROOT = (
 CONCRETE_ROOTS = (
     ROOT
     / "pkgs"
-    / "999-deprecated"
+    / "990-deprecated-unpublished"
     / "tigrbl-identity-identities-concrete"
     / "src"
     / "tigrbl_identity_identities_concrete",
     ROOT
     / "pkgs"
-    / "999-deprecated"
+    / "990-deprecated-unpublished"
     / "tigrbl-identity-credentials-concrete"
     / "src"
     / "tigrbl_identity_credentials_concrete",
