@@ -2,9 +2,6 @@ name: package-python-matrix
 
 on:
   workflow_call:
-  push:
-    branches:
-      - master
   workflow_dispatch:
     inputs:
       package:
@@ -23,9 +20,7 @@ on:
           - "3.13"
           - "3.14"
 
-permissions:
-  contents: read
-  pull-requests: read
+# Inherit the caller's permissions. Only the trusted master caller grants OIDC.
 
 concurrency:
   group: package-python-matrix-${{ github.ref }}
@@ -93,8 +88,13 @@ jobs:
           ref: e44091135947f859dd60d249cf20fbffc104effc
           path: .tmp/swarmauri-sdk
           persist-credentials: false
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - uses: astral-sh/setup-uv@v7
         with:
+          enable-cache: ${{ steps.sad-lewin-cache.outputs.active == 'true' && 'false' || 'auto' }}
           python-version: '3.12'
       - name: Build the pinned WIMSE test fixture
         shell: bash
@@ -142,8 +142,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - uses: astral-sh/setup-uv@v7
         with:
+          enable-cache: ${{ steps.sad-lewin-cache.outputs.active == 'true' && 'false' || 'auto' }}
           python-version: "3.12"
       - name: Install Python for the shared metadata action
         uses: actions/setup-python@v7
@@ -213,6 +218,10 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - name: Install package test toolchain
         shell: bash
         run: python -m pip install --upgrade pip uv tomli
