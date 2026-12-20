@@ -85,7 +85,10 @@ async def test_rbac_assignment_helpers_are_runtime_owned(administrator_storage) 
         role_names_for_principal,
         administrator_storage,
         principal_id="alice",
-    ) == ("editor", "other-tenant", "reader")
+        tenant_id="tenant-b",
+    ) == ("other-tenant",)
+    with pytest.raises(ValueError, match="tenant and principal required"):
+        await _runtime_op(role_names_for_principal, administrator_storage, principal_id="alice")
     assert (
         await _runtime_op(
             role_names_for_principal,
