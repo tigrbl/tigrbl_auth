@@ -1,0 +1,13 @@
+name: Trusted Python package validation
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pull-requests: read
+  id-token: write
+
+jobs:
+  package-python-matrix:
+    uses: ./.github/workflows/package-python-matrix.yml

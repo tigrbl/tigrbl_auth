@@ -3,16 +3,13 @@ name: reusable certification matrix
 on:
   workflow_call:
 
-permissions:
-  contents: read
+# Callers bound permissions. Only master validation adds OIDC for cache leases.
 
 jobs:
   clean-room-matrix:
     name: ${{ matrix.toxenv }}
     runs-on: >-
       ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    permissions:
-      contents: read
     services:
       postgres:
         image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
@@ -67,6 +64,10 @@ jobs:
         id: target-python
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - name: Install toolchain
         shell: bash
         run: python -m pip install --upgrade pip uv
@@ -99,8 +100,6 @@ jobs:
     name: ${{ matrix.toxenv }}
     runs-on: >-
       ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    permissions:
-      contents: read
     services:
       postgres:
         image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
@@ -155,6 +154,10 @@ jobs:
         id: target-python
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - name: Install toolchain
         shell: bash
         run: python -m pip install --upgrade pip uv
@@ -185,8 +188,6 @@ jobs:
   migration-portability:
     runs-on: >-
       ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    permissions:
-      contents: read
     services:
       postgres:
         image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
@@ -216,6 +217,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - name: Install toolchain
         shell: bash
         run: python -m pip install --upgrade pip uv
@@ -246,8 +251,6 @@ jobs:
       - migration-portability
     runs-on: >-
       ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    permissions:
-      contents: read
     services:
       postgres:
         image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
@@ -282,6 +285,10 @@ jobs:
         with:
           pattern: validated-*
           path: .artifacts/validated-downloads
+      - name: Lease Sad Lewin uv cache
+        id: sad-lewin-cache
+        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: ./.github/actions/sad-lewin-cache
       - name: Install toolchain
         shell: bash
         run: python -m pip install --upgrade pip uv

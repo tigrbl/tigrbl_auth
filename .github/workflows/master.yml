@@ -43,6 +43,7 @@ jobs:
     uses: ./.github/workflows/_certification-matrix.yml
     permissions:
       contents: read
+      id-token: write
 
   evidence:
     needs: certification-matrix
