@@ -172,9 +172,8 @@ async def list_active_attribute_policies(
 ) -> tuple[tuple[object, list[object]], ...]:
     values = dict(payload_from_context(ctx))
     filters: dict[str, Any] = {"status": "active"}
-    if not values.get("tenant_id") or not values.get("principal_id"):
-        raise ValueError("tenant and principal required")
-    filters["tenant_id"] = values["tenant_id"]
+    if values.get("tenant_id") is not None:
+        filters["tenant_id"] = values["tenant_id"]
     db = database_from_context(ctx)
     rows = await list_table_records(AttributePolicy, db, filters)
     collected = []
