@@ -44,7 +44,7 @@ providers rather than acting as a compatibility facade. The legacy
 - Component kind: Versioned OAuth protected-resource protocol composition
 - Use it for protected API validation of issuer, audience, scopes, permissions, and proof bindings.
 - Do not use it to own credential proof, identity records, or OAuth/OIDC provider truth.
-- Canonical protected-resource exports live in this package. The verifier and reusable sender-constraint, JWKS, introspection, mTLS, and DPoP helpers are supplied by standalone layer-20 providers. Legacy packages under `pkgs/999-deprecated` retain their original names and imports.
+- Canonical protected-resource exports live in this package. The verifier and reusable sender-constraint, JWKS, introspection, mTLS, and DPoP helpers are supplied by standalone layer-20 providers. Legacy packages under `pkgs/999-deprecated-dead` retain their original names and imports.
 
 ### Why This Package
 

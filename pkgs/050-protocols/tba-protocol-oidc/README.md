@@ -40,7 +40,7 @@ tba-protocol-oidc is the protocol-facing package name for OpenID Connect provide
 - Component kind: Auth protocol package
 - Use it for OIDC discovery, ID Token, UserInfo, session, logout, and claim protocol behavior.
 - Do not use it to own identity records, credential proof truth, or authorization policy truth.
-- Canonical OIDC protocol behavior lives in this package; deterministic Back-Channel Logout replay tracking is table-owned by `tba-storage-core` through `BackchannelLogoutReplay`, and `tigrbl-identity-oidc` re-exports this package from `pkgs/999-deprecated` for compatibility.
+- Canonical OIDC protocol behavior lives in this package; deterministic Back-Channel Logout replay tracking is table-owned by `tba-storage-core` through `BackchannelLogoutReplay`, and `tigrbl-identity-oidc` re-exports this package from `pkgs/999-deprecated-dead` for compatibility.
 
 ### Why This Package
 

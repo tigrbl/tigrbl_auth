@@ -43,7 +43,9 @@ EXPECTED_LAYER_ORDER = (
     "106-ui",
     "110-examples",
     "120-tests",
-    "999-deprecated",
+    "990-deprecated-unpublished",
+    "997-deprecated-pending-migration",
+    "999-deprecated-dead",
 )
 
 

@@ -189,7 +189,11 @@ This source version of `tba-workspace` declares Python `>=3.11,<3.16`. Consult i
 [`index.toml`](index.toml) declares the expected layout and intra-layer order.
 Runtime dependency declarations live in each `pyproject.toml`. Layer `002-contracts`
 may use `001-storage`. Storage cannot import or depend on contracts.
-The `999-deprecated` layer stays outside routine publication.
+Routine publication skips all three retirement layers.
+
+- 990-deprecated-unpublished retains packages retired before publication.
+- 997-deprecated-pending-migration holds published packages awaiting a final migration notice.
+- 999-deprecated-dead preserves packages after the deprecation release.
 
 Run `uv run --locked --only-group dev index-toml validate` to reconcile the layout,
 then `uv run --locked --only-group dev python scripts/package_index.py --check`

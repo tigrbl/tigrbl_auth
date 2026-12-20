@@ -7,15 +7,15 @@ try:
 except ModuleNotFoundError:
     import tomli as tomllib
 import subprocess
-import io
 
+RETIRED_LAYERS = set(("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead"))
 ROOT = Path(__file__).resolve().parents[5]
 
 
 def test_workspace_package_names_and_sources_use_tba():
     root = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     manifests = list((ROOT / "pkgs").rglob("pyproject.toml"))
-    names = [tomllib.loads(p.read_text(encoding="utf-8"))["project"]["name"] for p in manifests if "999-deprecated" not in p.parts]
+    names = [tomllib.loads(p.read_text(encoding="utf-8"))["project"]["name"] for p in manifests if RETIRED_LAYERS.isdisjoint(p.parts)]
     assert len(names) == len(set(names))
     assert all(name.startswith("tba-") or name in {"tba", "tbauth"} for name in names)
     assert root["project"]["name"] == "tba-workspace"
@@ -46,7 +46,7 @@ def test_npm_manifests_and_local_dependencies_use_tba():
 def test_local_python_imports_do_not_use_the_old_suite_namespace():
     old_prefixes = tuple("tigrbl" + suffix for suffix in ("_auth", "_identity", "_claim", "_security", "_workload"))
     for path in (ROOT / "pkgs").rglob("*.py"):
-        if any(part in {"node_modules", "build", "dist", "__pycache__", "999-deprecated"} for part in path.parts):
+        if any(part in {"node_modules", "build", "dist", "__pycache__", *RETIRED_LAYERS} for part in path.parts):
             continue
         tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
         for node in ast.walk(tree):
@@ -55,23 +55,18 @@ def test_local_python_imports_do_not_use_the_old_suite_namespace():
 
 
 def test_deprecated_packages_remain_byte_for_byte_legacy():
-    paths = subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", "HEAD", "pkgs/999-deprecated"], cwd=ROOT
-    ).decode().splitlines()
-    refs = "".join(f"HEAD:{path}\n" for path in paths).encode()
-    stream = io.BytesIO(subprocess.run(
-        ["git", "cat-file", "--batch"], input=refs, stdout=subprocess.PIPE, check=True, cwd=ROOT
-    ).stdout)
-    for path in paths:
-        size = int(stream.readline().split()[2])
-        assert (ROOT / path).read_bytes() == stream.read(size), path
-        assert stream.read(1) == b"\n"
+    # Compare Git content so checkout-specific line endings do not look like edits.
+    subprocess.run(
+        ["git", "diff", "--exit-code", "HEAD", "--", *sorted(f"pkgs/{name}" for name in RETIRED_LAYERS)],
+        cwd=ROOT,
+        check=True,
+    )
 
 
 def test_active_package_directories_have_suite_prefixes():
     for filename in ("pyproject.toml", "package.json"):
         for path in (ROOT / "pkgs").glob(f"*/*/{filename}"):
-            if "999-deprecated" not in path.parts:
+            if RETIRED_LAYERS.isdisjoint(path.parts):
                 assert path.parent.name.startswith("tba-") or path.parent.name in {"tba", "tbauth"}, path
 
 
@@ -128,7 +123,7 @@ def test_approved_role_first_matrix_matches_live_packages():
     live = set()
     for registry, filename in (("Python", "pyproject.toml"), ("npm", "package.json")):
         for path in (ROOT / "pkgs").glob(f"*/*/{filename}"):
-            if "999-deprecated" in path.parts:
+            if RETIRED_LAYERS.intersection(path.parts):
                 continue
             name = tomllib.loads(path.read_text())["project"]["name"] if registry == "Python" else json.loads(path.read_text())["name"]
             live.add((registry, name))
@@ -140,7 +135,7 @@ def test_implementation_names_use_unambiguous_vocabulary():
     seen = set()
     for registry, filename in (("Python", "pyproject.toml"), ("npm", "package.json")):
         for path in (ROOT / "pkgs").glob(f"*/*/{filename}"):
-            if "999-deprecated" in path.parts:
+            if RETIRED_LAYERS.intersection(path.parts):
                 continue
             name = tomllib.loads(path.read_text())["project"]["name"] if registry == "Python" else json.loads(path.read_text())["name"]
             assert (registry, name) not in seen, name

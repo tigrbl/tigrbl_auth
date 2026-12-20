@@ -31,12 +31,12 @@ def main() -> None:
     published = {r["name"]: r for r in json.loads(args.published_versions.read_text())}
     manifests = sorted(
         p for p in (ROOT / "pkgs").glob("[0-9]*/*/pyproject.toml")
-        if p.parent.parent.name != "999-deprecated"
+        if p.parent.parent.name not in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead")
     )
     manifests.extend(
-        ROOT / "pkgs/999-deprecated" / n / "pyproject.toml"
+        ROOT / "pkgs/999-deprecated-dead" / n / "pyproject.toml"
         for n in COMPATIBILITY
-        if (ROOT / "pkgs/999-deprecated" / n / "pyproject.toml").exists()
+        if (ROOT / "pkgs/999-deprecated-dead" / n / "pyproject.toml").exists()
     )
     documents = {p: tomlkit.parse(p.read_text(encoding="utf-8")) for p in manifests}
     rows = []
@@ -103,8 +103,8 @@ def main() -> None:
         path.write_text(tomlkit.dumps(data), encoding="utf-8")
     for readme in [
         ROOT / "README.md",
-        *(p for p in ROOT.glob("pkgs/[0-9]*/*/README.md") if p.parent.parent.name != "999-deprecated"),
-        *(ROOT / "pkgs/999-deprecated" / n / "README.md" for n in COMPATIBILITY),
+        *(p for p in ROOT.glob("pkgs/[0-9]*/*/README.md") if p.parent.parent.name not in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead")),
+        *(ROOT / "pkgs/999-deprecated-dead" / n / "README.md" for n in COMPATIBILITY),
     ]:
         if not readme.is_file():
             continue

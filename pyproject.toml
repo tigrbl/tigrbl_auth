@@ -106,7 +106,7 @@ layer = "workspace"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
-exclude = ["pkgs/999-deprecated", "pkgs/99_deprecated", "docs/notes/archive", "docs/examples/package-maintenance/src"]
+exclude = ["pkgs/990-deprecated-unpublished", "pkgs/997-deprecated-pending-migration", "pkgs/999-deprecated-dead", "pkgs/99_deprecated", "docs/notes/archive", "docs/examples/package-maintenance/src"]
 
 [tool.readme_standards.distributions.pypi]
 name = "tba-workspace"
