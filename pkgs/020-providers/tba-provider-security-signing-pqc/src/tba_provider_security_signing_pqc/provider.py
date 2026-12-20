@@ -4,6 +4,7 @@ import base64
 import hashlib
 from typing import Any, Final, Mapping
 
+from . import composite
 from tba_bases_signing import SigningDomainBase, SigningProviderBase
 from tba_contracts_security_trust import (
     Artifact,
@@ -24,7 +25,8 @@ from tba_contracts_security_trust import (
 PQC_LIBRARY_NAME: Final[str] = "pqcrypto"
 PQC_REQUIRED_DEPENDENCY: Final[str] = "pqcrypto==0.4.0"
 ML_DSA_65_ALG: Final[str] = "ML-DSA-65"
-PQC_SIGNATURE_ALGS: Final[frozenset[str]] = frozenset({ML_DSA_65_ALG})
+PQC_SIGNATURE_ALGS: Final[frozenset[str]] = frozenset({"ML-DSA-44", ML_DSA_65_ALG, "ML-DSA-87"})
+_PROVIDER_ALGS = (*sorted(PQC_SIGNATURE_ALGS), composite.SSH_SIGNATURE)
 PQC_JWK_KTY: Final[str] = "PQC"
 
 
@@ -33,7 +35,8 @@ class PQCError(RuntimeError):
 
 
 try:  # pragma: no cover - import success is exercised by runtime tests
-    from pqcrypto.sign import ml_dsa_65 as _ml_dsa_65
+    from pqcrypto.sign import ml_dsa_44, ml_dsa_65 as _ml_dsa_65, ml_dsa_87
+    _BACKENDS = {"ML-DSA-44": ml_dsa_44, ML_DSA_65_ALG: _ml_dsa_65, "ML-DSA-87": ml_dsa_87}
 except Exception as exc:  # pragma: no cover - dependency failure path
     _ml_dsa_65 = None  # type: ignore[assignment]
     _IMPORT_ERROR: BaseException | None = exc
@@ -51,8 +54,9 @@ def b64url_decode(value: str) -> bytes:
 
 def normalize_pqc_algorithm(algorithm: str) -> str:
     normalized = str(algorithm or "").replace("_", "-").upper()
-    if normalized in {"ML-DSA-65", "MLDSA65"}:
-        return ML_DSA_65_ALG
+    for alg in PQC_SIGNATURE_ALGS:
+        if normalized in {alg, alg.replace("-", "")}:
+            return alg
     raise PQCError("unsupported post-quantum signature algorithm")
 
 
@@ -87,17 +91,27 @@ def pqc_backend_report() -> dict[str, Any]:
     }
 
 
+def _provider_algorithm(algorithm: str) -> str:
+    # SSH composites are deliberately outside the JOSE algorithm registry.
+    return composite.SSH_SIGNATURE if algorithm in composite.ALIASES else normalize_pqc_algorithm(algorithm)
+
+
 def generate_pqc_signature_keypair(*, algorithm: str = ML_DSA_65_ALG) -> PQCSignatureKeyPair:
-    alg = normalize_pqc_algorithm(algorithm)
-    assert_pqc_backend_available()
-    public_key, secret_key = _ml_dsa_65.generate_keypair()
+    alg = _provider_algorithm(algorithm)
+    if alg == composite.SSH_SIGNATURE:
+        public_key, secret_key = composite.generate()
+    else:
+        assert_pqc_backend_available()
+        public_key, secret_key = _BACKENDS[alg].generate_keypair()
     return PQCSignatureKeyPair(algorithm=alg, public_key=public_key, secret_key=secret_key)
 
 
 def sign_pqc_payload(payload: bytes, secret_key: bytes, *, algorithm: str = ML_DSA_65_ALG) -> bytes:
-    normalize_pqc_algorithm(algorithm)
+    if algorithm in composite.ALIASES:
+        return composite.sign(secret_key, payload)
+    alg = normalize_pqc_algorithm(algorithm)
     assert_pqc_backend_available()
-    return _ml_dsa_65.sign(secret_key, bytes(payload))
+    return _BACKENDS[alg].sign(secret_key, bytes(payload))
 
 
 def verify_pqc_signature(
@@ -107,10 +121,12 @@ def verify_pqc_signature(
     *,
     algorithm: str = ML_DSA_65_ALG,
 ) -> bool:
-    normalize_pqc_algorithm(algorithm)
+    if algorithm in composite.ALIASES:
+        return composite.verify(public_key, payload, signature)
+    alg = normalize_pqc_algorithm(algorithm)
     assert_pqc_backend_available()
     try:
-        return bool(_ml_dsa_65.verify(public_key, bytes(payload), bytes(signature)))
+        return bool(_BACKENDS[alg].verify(public_key, bytes(payload), bytes(signature)))
     except Exception:
         return False
 
@@ -176,14 +192,14 @@ def secret_key_from_pqc_jwk(jwk: Mapping[str, Any]) -> bytes:
 
 
 class PQCSigningProvider(SigningProviderBase, SigningDomainBase):
-    """Concrete ML-DSA-65 signing provider implementing the signing trust-domain base."""
+    """ML-DSA and SSH composite signing provider implementing the signing trust-domain base."""
 
     def supports(self) -> CapabilityMap:
         return CapabilityMap(
-            ops={"sign": (ML_DSA_65_ALG,), "verify": (ML_DSA_65_ALG,)},
+            ops={"sign": _PROVIDER_ALGS, "verify": _PROVIDER_ALGS},
             formats=("raw-signature", "pqc-jwk"),
-            algs=(ML_DSA_65_ALG,),
-            features=("post-quantum", "ml-dsa-65"),
+            algs=_PROVIDER_ALGS,
+            features=("post-quantum", "ml-dsa-44", "ml-dsa-65", "ml-dsa-87", "ssh-mldsa44-ed25519"),
         )
 
     async def canonicalize(self, request: CanonicalizeRequest) -> bytes:
@@ -209,7 +225,7 @@ class PQCSigningProvider(SigningProviderBase, SigningDomainBase):
             secret = key
         else:
             raise PQCError("PQC signing key must be bytes or signing JWK")
-        alg = normalize_pqc_algorithm(request.alg or ML_DSA_65_ALG)
+        alg = _provider_algorithm(request.alg or ML_DSA_65_ALG)
         signature = sign_pqc_payload(payload, secret, algorithm=alg)
         return Artifact(
             kind="signature",
@@ -250,7 +266,7 @@ class PQCSigningProvider(SigningProviderBase, SigningDomainBase):
             public = key
         else:
             return VerificationResult(valid=False, reason="PQC verification key must be bytes or public JWK")
-        alg = normalize_pqc_algorithm(str(artifact.meta.get("alg") or ML_DSA_65_ALG))
+        alg = _provider_algorithm(str(artifact.meta.get("alg") or ML_DSA_65_ALG))
         valid = verify_pqc_signature(payload, artifact.bytes_value, public, algorithm=alg)
         return VerificationResult(valid=valid, reason=None if valid else "invalid PQC signature")
 
@@ -260,6 +276,8 @@ class PQCSigningProvider(SigningProviderBase, SigningDomainBase):
     ) -> VerifySignatureResult:
         signature = request.signature
         if isinstance(signature, Artifact):
+            if request.alg and _provider_algorithm(request.alg) != signature.meta.get("alg", ML_DSA_65_ALG):
+                return VerifySignatureResult(valid=False, reason="algorithm mismatch")
             artifact = signature
         else:
             artifact = Artifact(
