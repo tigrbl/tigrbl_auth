@@ -5,7 +5,13 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from tba_storage_authorization_policy.tables import AttributePolicy, DelegatedAdminScope, PolicyCondition, Role, TenantMembership
+from tba_storage_authorization_policy.tables import (
+    AttributePolicy,
+    DelegatedAdminScope,
+    PolicyCondition,
+    Role,
+    TenantMembership,
+)
 
 from tigrbl import (
     create_table_record,
@@ -31,6 +37,8 @@ def _strings(values: Any) -> tuple[str, ...]:
 async def grant_membership(ctx: Mapping[str, Any]) -> object:
     values = dict(payload_from_context(ctx))
     db = database_from_context(ctx)
+    if not values.get("tenant_id") or not values.get("principal_id"):
+        raise ValueError("tenant and principal required")
     tenant_id = str(values["tenant_id"])
     principal_id = str(values["principal_id"])
     payload = {
@@ -46,8 +54,13 @@ async def grant_membership(ctx: Mapping[str, Any]) -> object:
     )
     if existing is None:
         return await create_table_record(TenantMembership, db, payload)
+    if (
+        field_value(existing, "status", None) != "active"
+        or payload["status"] != "active"
+    ):
+        raise PermissionError("membership lifecycle operation required")
     return await update_table_record(
-        TenantMembership, db, record_identifier(existing), payload
+        TenantMembership, db, record_identifier(existing), {"roles": payload["roles"]}
     )
 
 
@@ -59,7 +72,9 @@ async def assign_role(ctx: Mapping[str, Any]) -> object:
         "principal_id": values["principal_id"],
     }
     existing = await first_table_record(TenantMembership, db, filters)
-    roles = set(_strings(field_value(existing, "roles", ()))) if existing else set()
+    if existing is None or field_value(existing, "status", None) != "active":
+        raise PermissionError("active membership required")
+    roles = set(_strings(field_value(existing, "roles", ())))
     roles.add(str(values["role_name"]))
     return await grant_membership(
         {
@@ -72,14 +87,15 @@ async def assign_role(ctx: Mapping[str, Any]) -> object:
 async def role_names_for_principal(ctx: Mapping[str, Any]) -> tuple[str, ...]:
     values = dict(payload_from_context(ctx))
     filters = {"principal_id": values["principal_id"]}
-    if values.get("tenant_id") is not None:
-        filters["tenant_id"] = values["tenant_id"]
+    if not values.get("tenant_id") or not values.get("principal_id"):
+        raise ValueError("tenant and principal required")
+    filters["tenant_id"] = values["tenant_id"]
     rows = await list_table_records(
         TenantMembership, database_from_context(ctx), filters
     )
     roles: set[str] = set()
     for row in rows:
-        if field_value(row, "status", "active") == "active":
+        if field_value(row, "status", None) == "active":
             roles.update(_strings(field_value(row, "roles", ())))
     return tuple(sorted(roles))
 

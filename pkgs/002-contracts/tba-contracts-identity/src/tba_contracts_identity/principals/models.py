@@ -4,11 +4,19 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Iterable, Mapping
 
 from ..authority import AuthorityRole
-from .enums import NONHUMAN_PRINCIPAL_KINDS, PrincipalKind, PrincipalStatus
+from .enums import (
+    NONHUMAN_PRINCIPAL_KINDS,
+    PrincipalKind,
+    PrincipalStatus,
+    TenantMembershipStatus,
+)
 
 
 def _normalize_roles(values: Iterable[str | AuthorityRole] = ()) -> tuple[str, ...]:
-    normalized = {str(value.value if isinstance(value, AuthorityRole) else value).strip() for value in values}
+    normalized = {
+        str(value.value if isinstance(value, AuthorityRole) else value).strip()
+        for value in values
+    }
     normalized.discard("")
     return tuple(sorted(normalized))
 
@@ -94,8 +102,13 @@ class Identity:
         return replace(self, roles=_normalize_roles((*self.roles, *roles)))
 
     def without_roles(self, *roles: str | AuthorityRole) -> "Identity":
-        removed = {str(role.value if isinstance(role, AuthorityRole) else role) for role in roles}
-        return replace(self, roles=tuple(role for role in self.roles if role not in removed))
+        removed = {
+            str(role.value if isinstance(role, AuthorityRole) else role)
+            for role in roles
+        }
+        return replace(
+            self, roles=tuple(role for role in self.roles if role not in removed)
+        )
 
     def with_status(self, status: PrincipalStatus | str) -> "Identity":
         return replace(self, status=PrincipalStatus(status))
@@ -121,7 +134,7 @@ class TenantMembership:
     tenant_id: str
     principal_id: str
     roles: tuple[str, ...] = ()
-    status: PrincipalStatus = PrincipalStatus.ACTIVE
+    status: TenantMembershipStatus = TenantMembershipStatus.ACTIVE
 
     def __post_init__(self) -> None:
         if not self.tenant_id:
@@ -129,7 +142,7 @@ class TenantMembership:
         if not self.principal_id:
             raise ValueError("principal id is required")
         object.__setattr__(self, "roles", _normalize_roles(self.roles))
-        object.__setattr__(self, "status", PrincipalStatus(self.status))
+        object.__setattr__(self, "status", TenantMembershipStatus(self.status))
 
 
 @dataclass(frozen=True, slots=True)

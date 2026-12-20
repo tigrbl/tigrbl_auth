@@ -14,6 +14,21 @@ class PrincipalKind(str, Enum):
     DEVICE_IDENTITY = "device_identity"
 
 
+class TenantMembershipStatus(str, Enum):
+    ACTIVE = "active"
+    SUSPENDED = "suspended"
+    REVOKED = "revoked"
+
+    @classmethod
+    def _missing_(cls, value):
+        # Read the previous PrincipalStatus representation without granting access.
+        return {
+            "disabled": cls.SUSPENDED,
+            "locked": cls.SUSPENDED,
+            "deleted": cls.REVOKED,
+        }.get(value)
+
+
 class PrincipalStatus(str, Enum):
     ACTIVE = "active"
     DISABLED = "disabled"
@@ -38,4 +53,5 @@ __all__ = [
     "NONHUMAN_PRINCIPAL_KINDS",
     "PrincipalKind",
     "PrincipalStatus",
+    "TenantMembershipStatus",
 ]
