@@ -4,7 +4,6 @@ import asyncio
 from pathlib import Path
 
 import pytest
-
 from tba_capability_identity_administration import IdentityAdministrationCapability
 from tba_contracts_identity.admin_identities import (
     AdminIdentity,
@@ -15,14 +14,14 @@ from tba_contracts_identity.admin_identities import (
 )
 from tba_contracts_identity.admin_tenants import PlatformAdministrator
 
-
 ROOT = Path(__file__).resolve().parents[5]
 IDENTITY_API = (
     ROOT
     / "pkgs/090-backend-apps/tba-app-backend-platform-administration/src/tba_app_backend_platform_administration/identities.py"
 )
 PLATFORM_ADMIN_PROJECT = (
-    ROOT / "pkgs/090-backend-apps/tba-app-backend-platform-administration/pyproject.toml"
+    ROOT
+    / "pkgs/090-backend-apps/tba-app-backend-platform-administration/pyproject.toml"
 )
 
 
@@ -81,14 +80,26 @@ def test_identity_capability_reports_complete_operation_set() -> None:
     report = _capability([]).capability_report()
 
     assert report["capability_id"] == "identity-admin.identities"
-    assert set(report["operations"]) == {
+    membership_ops = {
+        "list_memberships",
+        "read_membership",
+        "grant_membership",
+        "suspend_membership",
+        "reinstate_membership",
+        "revoke_membership",
+    }
+    assert not membership_ops.intersection(_capability([]).callables())
+    assert set(report["operations"]) == membership_ops | {
         "create_identity",
         "delete_identity",
         "list_identities",
         "read_identity",
         "update_identity",
     }
-    assert set(report["delegated_operations"]) == set(report["operations"])
+    assert (
+        set(report["delegated_operations"])
+        == set(report["operations"]) - membership_ops
+    )
 
 
 def test_identity_capability_rejects_cross_tenant_non_superuser_access() -> None:

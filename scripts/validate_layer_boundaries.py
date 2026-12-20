@@ -77,7 +77,7 @@ CAPABILITY_COMPATIBILITY_AGGREGATORS = frozenset({})
 # use case that would disappear if the orchestration package were removed.
 CAPABILITY_PURPOSES = {
     "tba-capability-communications-identity": (
-        "Compose domain assessment and recheck with injected protocol checks and audit writing."
+        "coordinate domain assessment and recheck with injected protocol checks and audit writing"
     ),
     "tba-capability-adaptive-authentication": (
         "coordinate a normalized adaptive-authentication decision"
@@ -189,10 +189,10 @@ CAPABILITY_PURPOSES = {
     "tba-capability-service-key-authentication": (
         "coordinate service-key verification with durable credential operations"
     ),
-    "tba-capability-platform-administrator": "authorize scoped human administrator enrollment and revocation independently from product grants",
-    "tba-capability-agent-identity": "authorize agent lifecycle and coordinate principals, workspace scope and workload bindings",
-    "tba-capability-principal-directory": "authorize directory lifecycle, principal enrollment and client binding operations",
-    "tba-capability-workspace-administration": "authorize workspace lifecycle over the canonical tenant record",
+    "tba-capability-platform-administrator": "coordinate authorization for scoped human administrator enrollment and revocation independently from product grants",
+    "tba-capability-agent-identity": "coordinate authorization for agent lifecycle and coordinate principals, workspace scope and workload bindings",
+    "tba-capability-principal-directory": "coordinate authorization for directory lifecycle, principal enrollment and client binding operations",
+    "tba-capability-workspace-administration": "coordinate authorization for workspace lifecycle over the canonical tenant record",
     "tba-capability-tenant-administration": (
         "coordinate tenant lifecycle administration"
     ),

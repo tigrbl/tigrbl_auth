@@ -1,3 +1,3 @@
-from tba_durability_principal_directory import PrincipalDirectoryRepository
+from tba_durability_principal_directory import bind_operations_for_session
 
-print(PrincipalDirectoryRepository.__class__.__name__)
+print(bind_operations_for_session.__class__.__name__)

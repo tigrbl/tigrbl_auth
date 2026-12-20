@@ -1,3 +1,3 @@
-from tba_durability_agent_identity import AgentIdentityRepository
+from tba_durability_agent_identity import bind_operations_for_session
 
-print(AgentIdentityRepository.__class__.__name__)
+print(bind_operations_for_session.__class__.__name__)

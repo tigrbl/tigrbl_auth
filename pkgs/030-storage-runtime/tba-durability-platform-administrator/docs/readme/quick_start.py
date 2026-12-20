@@ -1,3 +1,3 @@
-from tba_durability_platform_administrator import PlatformAdministratorRepository
+from tba_durability_platform_administrator import bind_operations_for_session
 
-print(PlatformAdministratorRepository.__class__.__name__)
+print(bind_operations_for_session.__class__.__name__)

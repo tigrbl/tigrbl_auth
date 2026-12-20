@@ -60,6 +60,8 @@ async def _policy_stack(administrator_storage) -> tuple[ServiceIdentityRegistry,
 
     rbac = RBACAdministrator(administrator_storage)
     await rbac.upsert_role("tenant-admin", ("client.*", "tenant.read", "invoice.read"), tenant_id="tenant-a")
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"user:admin"}})
     await rbac.assign_role("user:admin", "tenant-admin", tenant_id="tenant-a")
 
     abac = ABACAdministrator(administrator_storage)

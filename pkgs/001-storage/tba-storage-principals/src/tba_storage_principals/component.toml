@@ -11,6 +11,12 @@ migration_head = "44ff280d-bf80-54b1-9bb2-c796f258bd4d"
 migrations_package = "tba_storage_principals.migrations.versions"
 
 [[schema.objects]]
+id = "tigrbl.identity.storage.principals:table:tenant_memberships"
+kind = "table"
+physical_name = "authn.tenant_memberships"
+model = "tba_storage_principals.tables:TenantMembership"
+
+[[schema.objects]]
 id = "tigrbl.identity.storage.principals:table:users"
 kind = "table"
 physical_name = "authn.users"

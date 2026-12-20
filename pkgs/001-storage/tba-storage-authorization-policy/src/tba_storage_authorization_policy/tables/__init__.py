@@ -12,11 +12,9 @@ from .policy_set_member import PolicySetMember
 from .policy_target import PolicyTarget
 from .policy_version import PolicyVersion
 from .role import Role
-from .tenant_membership import TenantMembership
 from .normalized import AuthorizationAction, AuthorizationGroup, AuthorizationGroupMembership, AuthorizationResourceType, PolicyApproval, PolicyPublication, RoleGrant, RolePermission
 
 TABLE_MODELS = (
-    TenantMembership,
     Role,
     AttributePolicy,
     PolicyCondition,

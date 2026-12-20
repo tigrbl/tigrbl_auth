@@ -3299,14 +3299,12 @@ source = { editable = "pkgs/040-capabilities/tba-capability-agent-identity" }
 dependencies = [
     { name = "tba-concrete-capability" },
     { name = "tba-contracts-identity" },
-    { name = "tba-durability-agent-identity" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "tba-concrete-capability", specifier = "==0.4.2" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
-    { name = "tba-durability-agent-identity", specifier = "==0.1.0.dev3" },
 ]
 
 [[package]]
@@ -3677,14 +3675,12 @@ source = { editable = "pkgs/040-capabilities/tba-capability-platform-administrat
 dependencies = [
     { name = "tba-concrete-capability" },
     { name = "tba-contracts-identity" },
-    { name = "tba-durability-platform-administrator" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "tba-concrete-capability", specifier = "==0.4.2" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
-    { name = "tba-durability-platform-administrator", specifier = "==0.1.0.dev3" },
 ]
 
 [[package]]
@@ -3794,14 +3790,12 @@ source = { editable = "pkgs/040-capabilities/tba-capability-principal-directory"
 dependencies = [
     { name = "tba-concrete-capability" },
     { name = "tba-contracts-identity" },
-    { name = "tba-durability-principal-directory" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "tba-concrete-capability", specifier = "==0.4.2" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
-    { name = "tba-durability-principal-directory", specifier = "==0.1.0.dev3" },
 ]
 
 [[package]]
@@ -4157,18 +4151,20 @@ name = "tba-capability-workspace-administration"
 version = "0.1.0.dev3"
 source = { editable = "pkgs/040-capabilities/tba-capability-workspace-administration" }
 dependencies = [
+    { name = "tba-capability-identity-administration" },
+    { name = "tba-capability-tenant-administration" },
     { name = "tba-concrete-capability" },
     { name = "tba-concrete-workspace-identity" },
     { name = "tba-contracts-identity" },
-    { name = "tba-durability-workspace-identity" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "tba-capability-identity-administration", specifier = "==0.4.0.dev5" },
+    { name = "tba-capability-tenant-administration", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-capability", specifier = "==0.4.2" },
     { name = "tba-concrete-workspace-identity", specifier = "==0.1.0.dev3" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
-    { name = "tba-durability-workspace-identity", specifier = "==0.1.0.dev3" },
 ]
 
 [package.metadata.requires-dev]
@@ -8014,6 +8010,7 @@ dependencies = [
     { name = "tba-storage-principals" },
     { name = "tba-storage-tenancy" },
     { name = "tba-storage-workload-identity" },
+    { name = "tigrbl" },
 ]
 
 [package.metadata]
@@ -8026,6 +8023,7 @@ requires-dist = [
     { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-workload-identity", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.10" },
 ]
 
 [[package]]
@@ -8118,8 +8116,10 @@ dependencies = [
     { name = "tba-contracts-authorization" },
     { name = "tba-contracts-identity" },
     { name = "tba-contracts-security-trust" },
+    { name = "tba-durability-identity" },
     { name = "tba-primitives-identity" },
     { name = "tba-storage-authorization-policy" },
+    { name = "tba-storage-principals" },
     { name = "tigrbl" },
 ]
 
@@ -8129,8 +8129,10 @@ requires-dist = [
     { name = "tba-contracts-authorization", specifier = "==0.4.0" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-contracts-security-trust", specifier = "==0.1.1" },
+    { name = "tba-durability-identity", specifier = "==0.4.0.dev5" },
     { name = "tba-primitives-identity", specifier = "==0.4.0" },
     { name = "tba-storage-authorization-policy", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
     { name = "tigrbl", specifier = "==0.4.10" },
 ]
 
@@ -8293,6 +8295,7 @@ dependencies = [
     { name = "tba-storage-federation" },
     { name = "tba-storage-oauth" },
     { name = "tba-storage-principals" },
+    { name = "tba-storage-tenancy" },
     { name = "tigrbl" },
 ]
 
@@ -8307,6 +8310,7 @@ requires-dist = [
     { name = "tba-storage-federation", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tigrbl", specifier = "==0.4.10" },
 ]
 
@@ -8431,6 +8435,7 @@ dependencies = [
     { name = "tba-durability-identity" },
     { name = "tba-storage-platform-administrator" },
     { name = "tba-storage-principals" },
+    { name = "tigrbl" },
 ]
 
 [package.metadata]
@@ -8441,6 +8446,7 @@ requires-dist = [
     { name = "tba-durability-identity", specifier = "==0.4.0.dev5" },
     { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev2" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.10" },
 ]
 
 [[package]]
@@ -8485,6 +8491,7 @@ dependencies = [
     { name = "tba-storage-principal-directory" },
     { name = "tba-storage-principals" },
     { name = "tba-storage-tenancy" },
+    { name = "tigrbl" },
 ]
 
 [package.metadata]
@@ -8497,6 +8504,7 @@ requires-dist = [
     { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev2" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
+    { name = "tigrbl", specifier = "==0.4.10" },
 ]
 
 [[package]]
@@ -8699,16 +8707,12 @@ name = "tba-durability-workspace-identity"
 version = "0.1.0.dev3"
 source = { editable = "pkgs/030-storage-runtime/tba-durability-workspace-identity" }
 dependencies = [
-    { name = "sqlalchemy" },
-    { name = "tba-contracts-identity" },
     { name = "tba-durability-identity" },
     { name = "tba-storage-tenancy" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "sqlalchemy", specifier = ">=2,<3" },
-    { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-durability-identity", specifier = "==0.4.0.dev5" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
 ]
@@ -12133,11 +12137,14 @@ dependencies = [
     { name = "tba-capability-access-governance" },
     { name = "tba-capability-policy-administration" },
     { name = "tba-capability-policy-assurance" },
+    { name = "tba-capability-policy-evaluation" },
     { name = "tba-concrete-authority-graph" },
+    { name = "tba-concrete-authorization-policy-evaluators-default" },
     { name = "tba-concrete-authorization-policy-rules" },
     { name = "tba-concrete-policy-decision-engine-default" },
     { name = "tba-contracts-identity" },
     { name = "tba-contracts-release" },
+    { name = "tba-durability-authorization-policy" },
     { name = "tba-primitives-identity" },
     { name = "tba-provider-authorization-policy-decision-engine" },
     { name = "tba-provider-security-authorization-provenance-builder" },
@@ -12149,11 +12156,14 @@ requires-dist = [
     { name = "tba-capability-access-governance", specifier = "==0.4.0.dev5" },
     { name = "tba-capability-policy-administration", specifier = "==0.4.0.dev5" },
     { name = "tba-capability-policy-assurance", specifier = "==0.4.0.dev5" },
+    { name = "tba-capability-policy-evaluation", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-authority-graph", specifier = "==0.4.0.dev5" },
+    { name = "tba-concrete-authorization-policy-evaluators-default", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-authorization-policy-rules", specifier = "==0.4.2" },
     { name = "tba-concrete-policy-decision-engine-default", specifier = "==0.4.2" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-contracts-release", specifier = "==0.1.1.dev2" },
+    { name = "tba-durability-authorization-policy", specifier = "==0.4.0.dev5" },
     { name = "tba-primitives-identity", specifier = "==0.4.0" },
     { name = "tba-provider-authorization-policy-decision-engine", specifier = "==0.4.2" },
     { name = "tba-provider-security-authorization-provenance-builder", specifier = "==0.1.1.dev3" },

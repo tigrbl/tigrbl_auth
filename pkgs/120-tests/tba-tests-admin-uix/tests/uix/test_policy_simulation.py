@@ -11,6 +11,8 @@ from tba_provider_policy_administration_memory import (
 async def test_policy_simulation_returns_allow_deny_and_explanations(administrator_storage):
     rbac = RBACAdministrator(administrator_storage)
     await rbac.upsert_role("security-admin", ("key.rotate",), tenant_id="tenant-a")
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"alice"}})
     await rbac.assign_role("alice", "security-admin", tenant_id="tenant-a")
 
     abac = ABACAdministrator(administrator_storage)

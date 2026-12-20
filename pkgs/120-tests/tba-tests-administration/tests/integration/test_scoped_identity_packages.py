@@ -13,10 +13,10 @@ from tba_capability_agent_identity import AgentIdentityCapability
 from tba_capability_platform_administrator import PlatformAdministratorCapability
 from tba_capability_workspace_administration import WorkspaceAdministrationCapability
 from tba_contracts_identity.admin_tenants import AdminTenantCreate
-from tba_durability_agent_identity import AgentIdentityRepository
-from tba_durability_platform_administrator import PlatformAdministratorRepository
-from tba_durability_principal_directory import PrincipalDirectoryRepository
-from tba_durability_workspace_identity import WorkspaceRepository
+from tba_durability_agent_identity import bind_operations_for_session as bind_agent_identity
+from tba_durability_platform_administrator import bind_operations_for_session as bind_platform_administrator
+from tba_durability_principal_directory import bind_operations_for_session as bind_principal_directory
+from tba_durability_identity.tenants import bind_tenants
 from tba_router_principal_directory import build_principal_directory_router
 from tba_router_agent_identity import build_agent_identity_router
 from tba_router_platform_administrator import build_platform_administrator_router
@@ -45,14 +45,13 @@ async def _exercise():
     try:
         await _schema(engine)
         sessions = async_sessionmaker(engine)
-        workspaces = WorkspaceRepository(sessions)
-        workspace = await workspaces.create_workspace(
+        workspaces = bind_tenants(sessions)
+        workspace = await workspaces.create_tenant(
             AdminTenantCreate(None, "chopml", "ChopML", "ops@example.test")
         )
-        other = await workspaces.create_workspace(
+        other = await workspaces.create_tenant(
             AdminTenantCreate(None, "other", "Other", "ops@other.test")
         )
-        from uuid import UUID
 
         workspace_id = UUID(workspace.tenant_id)
         principal_id = uuid4()
@@ -81,8 +80,8 @@ async def _exercise():
         async def authenticate(request):
             return request.headers.get("x-test-actor")
 
-        directories = PrincipalDirectoryRepository(sessions)
-        agents = AgentIdentityRepository(sessions)
+        directories = bind_principal_directory(sessions)
+        agents = bind_agent_identity(sessions)
 
         async def resolve_principal(scope, user):
             assert scope == workspace_id
@@ -99,7 +98,7 @@ async def _exercise():
             AgentIdentityCapability(agents, authorize), authenticate
         ))
         app.include_router(build_platform_administrator_router(
-            PlatformAdministratorCapability(PlatformAdministratorRepository(sessions), authorize), authenticate
+            PlatformAdministratorCapability(bind_platform_administrator(sessions), authorize), authenticate
         ))
         app.include_router(build_workspace_administration_router(
             WorkspaceAdministrationCapability(workspaces, authorize, "chopml"), authenticate
@@ -137,6 +136,10 @@ async def _exercise():
             response = await client.post("/platforms/chopml/administrators", json={"principal_id": str(principal_id)})
             assert response.is_success, response.text
             assert response.json()["platform_instance_id"] == "chopml"
+            admin = response.json()["id"]
+            for transition in ("suspend", "revoke"):
+                denied = await client.post(f"/platforms/chopml/administrators/{admin}/{transition}")
+                assert denied.status_code == 409
 
             response = await client.post(f"/workspaces/{workspace_id}/agents", json={"name": "Report bot"})
             assert response.is_success, response.text

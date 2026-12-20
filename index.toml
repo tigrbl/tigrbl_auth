@@ -3306,13 +3306,6 @@ order = 2
 ecosystem = "pypi"
 
 [[packages]]
-id = "tba-access"
-path = "pkgs/060-runtime/tba-access"
-layer = "060-runtime"
-order = 0
-ecosystem = "pypi"
-
-[[packages]]
 id = "tba-runtime-authorization-policy"
 path = "pkgs/060-runtime/tba-runtime-authorization-policy"
 layer = "060-runtime"
@@ -4093,6 +4086,13 @@ ecosystem = "pypi"
 id = "tba-tests-zcap"
 path = "pkgs/120-tests/tba-tests-zcap"
 layer = "120-tests"
+order = 0
+ecosystem = "pypi"
+
+[[packages]]
+id = "tba-access"
+path = "pkgs/990-deprecated-unpublished/tba-access"
+layer = "990-deprecated-unpublished"
 order = 0
 ecosystem = "pypi"
 

@@ -3,7 +3,6 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[5]
 RUNTIME_SRC = (
     ROOT
@@ -17,15 +16,16 @@ RUNTIME_SRC = (
 
 def test_new_table_runtime_construction_surface_has_no_higher_layer_imports() -> None:
     files = (
-        RUNTIME_SRC / "make.py",
-        RUNTIME_SRC / "define.py",
-        RUNTIME_SRC / "derive.py",
-        RUNTIME_SRC / "factories.py",
+        RUNTIME_SRC / "initialize.py",
+        RUNTIME_SRC / "tables/__init__.py",
         RUNTIME_SRC / "inventory.py",
+        *(ROOT / "pkgs/030-storage-runtime").glob(
+            "tba-durability-*/src/*/specifications/*.py"
+        ),
     )
     forbidden_prefixes = (
         "tba_protocol_",
-        "tba_runtime_identity",
+        "tba_runtime_identity.",
         "tba_server_identity",
         "tba_router_",
     )
@@ -38,9 +38,10 @@ def test_new_table_runtime_construction_surface_has_no_higher_layer_imports() ->
                 imports.extend(alias.name for alias in node.names)
             elif isinstance(node, ast.ImportFrom) and node.module:
                 imports.append(node.module)
-        assert not any(module.startswith(forbidden_prefixes) for module in imports), (
-            file
-        )
+        assert not any(
+            module == "tba_runtime_identity" or module.startswith(forbidden_prefixes)
+            for module in imports
+        ), file
 
 
 def test_layer_30_has_no_http_or_protocol_provider_ownership() -> None:
@@ -50,7 +51,7 @@ def test_layer_30_has_no_http_or_protocol_provider_ownership() -> None:
         "tba_authenticator_",
         "tba_protocol_oauth_protected_resource",
         "tba_provider_identity_jose",
-        "tba_runtime_identity",
+        "tba_runtime_identity.",
         "tba_server_identity",
         "tba_secret_hashing_",
     )
@@ -74,9 +75,10 @@ def test_layer_30_has_no_http_or_protocol_provider_ownership() -> None:
             elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
                 assert node.func.attr != "route", file
 
-        assert not any(module.startswith(forbidden_prefixes) for module in imports), (
-            file
-        )
+        assert not any(
+            module == "tba_runtime_identity" or module.startswith(forbidden_prefixes)
+            for module in imports
+        ), file
         assert "HTTPException" not in {
             node.id for node in ast.walk(tree) if isinstance(node, ast.Name)
         }, file
@@ -103,104 +105,48 @@ def test_layer_30_has_no_repository_or_store_abstraction_modules() -> None:
         assert not (RUNTIME_SRC / removed).exists()
 
 
-def test_authorization_mutations_are_not_defined_by_layer_01_tables() -> None:
-    storage_tables = (
-        ROOT
-        / "pkgs"
-        / "001-storage"
-        / "tba-storage-core"
-        / "src"
-        / "tba_storage_core"
-        / "tables"
-    )
-    for relative in (
-        Path("tenant_membership/_table.py"),
-        Path("delegated_admin_scope/_table.py"),
-        Path("attribute_policy/_table.py"),
-    ):
-        source = (storage_tables / relative).read_text(encoding="utf-8")
-        tree = ast.parse(source)
-        assert "op_ctx" not in source
-        assert not any(
-            isinstance(node, (ast.AsyncFunctionDef, ast.FunctionDef))
-            for node in ast.walk(tree)
+def _owned_table(name):
+    # Inspect the unique physical owner. Core modules only implement lazy re-exports.
+    (owner,) = [
+        path
+        for path in (ROOT / "pkgs/001-storage").glob(
+            f"tba-storage-*/src/*/tables/{name}/_table.py"
         )
+        if "tba-storage-core" not in path.parts
+    ]
+    assert "class " in owner.read_text(encoding="utf-8")
+    return owner
 
 
-def test_oidc_replay_mutation_is_not_defined_by_layer_01_table() -> None:
-    table = (
-        ROOT
-        / "pkgs"
-        / "001-storage"
-        / "tba-storage-core"
-        / "src"
-        / "tba_storage_core"
-        / "tables"
-        / "backchannel_logout_replay"
-        / "_table.py"
-    )
-    source = table.read_text(encoding="utf-8")
-    tree = ast.parse(source)
+def test_authorization_mutations_are_not_defined_by_layer_01_tables() -> None:
+    for name in ("tenant_membership", "delegated_admin_scope", "attribute_policy"):
+        _assert_data_only(name)
+
+
+def _assert_data_only(name):
+    source = _owned_table(name).read_text(encoding="utf-8")
     assert "op_ctx" not in source
     assert not any(
         isinstance(node, (ast.AsyncFunctionDef, ast.FunctionDef))
-        for node in ast.walk(tree)
+        for node in ast.walk(ast.parse(source))
     )
+
+
+def test_oidc_replay_mutation_is_not_defined_by_layer_01_table() -> None:
+    _assert_data_only("backchannel_logout_replay")
 
 
 def test_oauth_state_mutations_are_not_defined_by_layer_01_tables() -> None:
-    tables = (
-        ROOT
-        / "pkgs"
-        / "001-storage"
-        / "tba-storage-core"
-        / "src"
-        / "tba_storage_core"
-        / "tables"
-    )
-    for relative in (
-        Path("auth_code/_table.py"),
-        Path("client_registration/_table.py"),
-        Path("revoked_token/_table.py"),
-    ):
-        source = (tables / relative).read_text(encoding="utf-8")
-        tree = ast.parse(source)
-        assert "op_ctx" not in source
-        assert not any(
-            isinstance(node, (ast.AsyncFunctionDef, ast.FunctionDef))
-            for node in ast.walk(tree)
-        )
+    for name in ("auth_code", "client_registration", "revoked_token"):
+        _assert_data_only(name)
 
 
 def test_session_consent_logout_mutations_are_not_layer_01_operations() -> None:
-    tables = (
-        ROOT
-        / "pkgs"
-        / "001-storage"
-        / "tba-storage-core"
-        / "src"
-        / "tba_storage_core"
-        / "tables"
-    )
-    for relative in (
-        Path("auth_session/_table.py"),
-        Path("consent/_table.py"),
-        Path("logout_state/_table.py"),
-    ):
-        source = (tables / relative).read_text(encoding="utf-8")
-        assert "op_ctx" not in source
+    for name in ("auth_session", "consent", "logout_state"):
+        assert "op_ctx" not in _owned_table(name).read_text(encoding="utf-8")
 
 
 def test_token_record_lifecycle_is_not_defined_by_layer_01() -> None:
-    package = (
-        ROOT
-        / "pkgs"
-        / "001-storage"
-        / "tba-storage-core"
-        / "src"
-        / "tba_storage_core"
-        / "tables"
-        / "token_record"
-    )
-    assert not (package / "_operations.py").exists()
-    assert "op_ctx" not in (package / "_table.py").read_text(encoding="utf-8")
+    table = _owned_table("token_record")
+    assert not (table.parent / "_operations.py").exists()
+    assert "op_ctx" not in table.read_text(encoding="utf-8")

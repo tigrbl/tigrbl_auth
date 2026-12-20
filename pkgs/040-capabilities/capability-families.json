@@ -103,9 +103,7 @@
       "compatibility_aggregator": false,
       "dependencies": {
         "capabilities": [],
-        "durability": [
-          "tba-durability-agent-identity"
-        ],
+        "durability": [],
         "providers": []
       },
       "families": [
@@ -131,7 +129,7 @@
       ],
       "package": "tba-capability-agent-identity",
       "protocol_packages": [],
-      "purpose": "authorize agent lifecycle and coordinate principals, workspace scope and workload bindings"
+      "purpose": "coordinate authorization for agent lifecycle and coordinate principals, workspace scope and workload bindings"
     },
     {
       "compatibility_aggregator": false,
@@ -349,7 +347,7 @@
       ],
       "package": "tba-capability-communications-identity",
       "protocol_packages": [],
-      "purpose": "Compose domain assessment and recheck with injected protocol checks and audit writing."
+      "purpose": "coordinate domain assessment and recheck with injected protocol checks and audit writing"
     },
     {
       "compatibility_aggregator": false,
@@ -627,9 +625,7 @@
       "compatibility_aggregator": false,
       "dependencies": {
         "capabilities": [],
-        "durability": [
-          "tba-durability-platform-administrator"
-        ],
+        "durability": [],
         "providers": []
       },
       "families": [
@@ -653,7 +649,7 @@
       ],
       "package": "tba-capability-platform-administrator",
       "protocol_packages": [],
-      "purpose": "authorize scoped human administrator enrollment and revocation independently from product grants"
+      "purpose": "coordinate authorization for scoped human administrator enrollment and revocation independently from product grants"
     },
     {
       "compatibility_aggregator": false,
@@ -740,6 +736,7 @@
           "class": "PolicyEvaluationCapability",
           "operations": [
             "describe",
+            "effective_actions",
             "evaluate",
             "evaluate_many",
             "search_entities"
@@ -786,9 +783,7 @@
       "compatibility_aggregator": false,
       "dependencies": {
         "capabilities": [],
-        "durability": [
-          "tba-durability-principal-directory"
-        ],
+        "durability": [],
         "providers": []
       },
       "families": [
@@ -819,7 +814,7 @@
       ],
       "package": "tba-capability-principal-directory",
       "protocol_packages": [],
-      "purpose": "authorize directory lifecycle, principal enrollment and client binding operations"
+      "purpose": "coordinate authorization for directory lifecycle, principal enrollment and client binding operations"
     },
     {
       "compatibility_aggregator": false,
@@ -1255,10 +1250,11 @@
     {
       "compatibility_aggregator": false,
       "dependencies": {
-        "capabilities": [],
-        "durability": [
-          "tba-durability-workspace-identity"
+        "capabilities": [
+          "tba-capability-identity-administration",
+          "tba-capability-tenant-administration"
         ],
+        "durability": [],
         "providers": []
       },
       "families": [
@@ -1270,15 +1266,9 @@
           "class": "WorkspaceAdministrationCapability",
           "operations": [
             "create_workspace",
-            "grant_membership",
-            "list_memberships",
             "list_workspaces",
-            "read_membership",
             "read_workspace",
-            "reinstate_membership",
             "retire_workspace",
-            "revoke_membership",
-            "suspend_membership",
             "update_workspace"
           ],
           "source": "pkgs/040-capabilities/tba-capability-workspace-administration/src/tba_capability_workspace_administration/__init__.py",
@@ -1287,7 +1277,7 @@
       ],
       "package": "tba-capability-workspace-administration",
       "protocol_packages": [],
-      "purpose": "authorize workspace lifecycle over the canonical tenant record"
+      "purpose": "coordinate authorization for workspace lifecycle over the canonical tenant record"
     }
   ],
   "schema_version": 1

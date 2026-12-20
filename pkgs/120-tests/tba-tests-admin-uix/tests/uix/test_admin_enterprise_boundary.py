@@ -114,6 +114,8 @@ async def test_admin_enterprise_boundary_t1_happy_path_composes_shell_views_muta
 
     rbac = RBACAdministrator(administrator_storage)
     await rbac.upsert_role("security-admin", ("jwks.show",), tenant_id="tenant-a")
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"admin@example.test"}})
     await rbac.assign_role("admin@example.test", "security-admin", tenant_id="tenant-a")
     abac = ABACAdministrator(administrator_storage)
     await abac.upsert_policy(
@@ -169,6 +171,8 @@ async def test_admin_enterprise_boundary_t2_fail_closed_guards_for_auth_readines
 
     rbac = RBACAdministrator(administrator_storage)
     await rbac.upsert_role("security-admin", ("key.rotate",), tenant_id="tenant-a")
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"admin@example.test"}})
     await rbac.assign_role("admin@example.test", "security-admin", tenant_id="tenant-a")
     abac = ABACAdministrator(administrator_storage)
     await abac.upsert_policy(

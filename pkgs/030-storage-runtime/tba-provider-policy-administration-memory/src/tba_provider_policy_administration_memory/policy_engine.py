@@ -179,7 +179,7 @@ class PolicyEngine:
         clients_list = [dict(client) for client in clients]
         audit_list = list(self.audit_events)
         delegated_summary = await self.delegated_admin.summary()
-        rbac_summary = await self.rbac.summary()
+        role_count = await self.rbac.count_roles(tenant_ids_tuple)
         abac_summary = await self.abac.summary()
         return {
             "tenant_isolation": {
@@ -189,7 +189,7 @@ class PolicyEngine:
             },
             "service_identities": service_registry.summary(),
             "policy_engine": {
-                "role_count": rbac_summary["role_count"],
+                "role_count": role_count,
                 "policy_count": abac_summary["policy_count"],
                 "audit_event_count": len(audit_list),
             },

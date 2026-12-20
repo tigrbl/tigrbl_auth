@@ -4,18 +4,17 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-from tigrbl import first_table_record, list_table_records
-from tba_storage_core.tables.delegated_admin_scope import DelegatedAdminScope
 from tba_runtime_identity_storage import (
     assign_role,
-    list_active_attribute_policies,
     grant_delegated_scope,
     grant_membership,
+    list_active_attribute_policies,
     revoke_delegated_scope,
     role_names_for_principal,
     upsert_attribute_policy,
 )
-
+from tba_storage_core.tables.delegated_admin_scope import DelegatedAdminScope
+from tigrbl import first_table_record, list_table_records
 
 ROOT = Path(__file__).resolve().parents[5]
 
@@ -29,9 +28,7 @@ async def _runtime_op(operation, db, **payload):
 
 
 def test_authz_policy_store_facade_is_removed() -> None:
-    assert (
-        importlib.util.find_spec("tba_storage_core.authz_policy_store") is None
-    )
+    assert importlib.util.find_spec("tba_storage_core.authz_policy_store") is None
     assert not (
         ROOT
         / "pkgs"
@@ -45,35 +42,50 @@ def test_authz_policy_store_facade_is_removed() -> None:
 
 @pytest.mark.asyncio
 async def test_rbac_assignment_helpers_are_runtime_owned(administrator_storage) -> None:
-    await _runtime_op(
-        grant_membership,
-        administrator_storage,
-        tenant_id="tenant-a",
-        principal_id="alice",
-        roles=("reader",),
-    )
-    await _runtime_op(
-        assign_role,
-        administrator_storage,
-        tenant_id="tenant-a",
-        principal_id="alice",
-        role_name="editor",
-    )
-    await _runtime_op(
-        grant_membership,
-        administrator_storage,
-        tenant_id="tenant-b",
-        principal_id="alice",
-        roles=("other-tenant",),
-    )
-    await _runtime_op(
-        grant_membership,
-        administrator_storage,
-        tenant_id="tenant-a",
-        principal_id="bob",
-        roles=("revoked",),
-        status="revoked",
-    )
+    from tba_durability_authorization_policy.operations.authorization import upsert_role
+
+    for tenant, names in (
+        ("tenant-a", ("reader", "editor")),
+        ("tenant-b", ("other-tenant",)),
+    ):
+        await _runtime_op(
+            grant_membership,
+            administrator_storage,
+            tenant_id=tenant,
+            principal_id="alice",
+        )
+        for name in names:
+            await _runtime_op(
+                upsert_role,
+                administrator_storage,
+                tenant_id=tenant,
+                name=name,
+                permissions=("read",),
+            )
+            await _runtime_op(
+                assign_role,
+                administrator_storage,
+                tenant_id=tenant,
+                principal_id="alice",
+                role_name=name,
+            )
+    with pytest.raises(ValueError):
+        await _runtime_op(
+            grant_membership,
+            administrator_storage,
+            tenant_id="tenant-a",
+            principal_id="bob",
+            roles=("revoked",),
+            status="revoked",
+        )
+    with pytest.raises(PermissionError):
+        await _runtime_op(
+            assign_role,
+            administrator_storage,
+            tenant_id="tenant-a",
+            principal_id="alice",
+            role_name="other-tenant",
+        )
 
     assert await _runtime_op(
         role_names_for_principal,
@@ -88,7 +100,9 @@ async def test_rbac_assignment_helpers_are_runtime_owned(administrator_storage) 
         tenant_id="tenant-b",
     ) == ("other-tenant",)
     with pytest.raises(ValueError, match="tenant and principal required"):
-        await _runtime_op(role_names_for_principal, administrator_storage, principal_id="alice")
+        await _runtime_op(
+            role_names_for_principal, administrator_storage, principal_id="alice"
+        )
     assert (
         await _runtime_op(
             role_names_for_principal,

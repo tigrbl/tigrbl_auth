@@ -150,7 +150,7 @@ async def build_compliance_report(
     clients_list = [dict(client) for client in clients]
     audit_list = list(audit_events)
     delegated_summary = await delegated_admin.summary()
-    rbac_summary = await rbac.summary()
+    role_count = await rbac.count_roles(tenant_ids_tuple)
     abac_summary = await abac.summary()
     return {
         "tenant_isolation": {
@@ -160,7 +160,7 @@ async def build_compliance_report(
         },
         "service_identities": service_registry.summary(),
         "policy_engine": {
-            "role_count": rbac_summary["role_count"],
+            "role_count": role_count,
             "policy_count": abac_summary["policy_count"],
             "audit_event_count": len(audit_list),
         },

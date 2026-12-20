@@ -1,6 +1,6 @@
 import pytest
 
-from tba_auth.uix import (
+from tba_provider_policy_administration_memory import (
     ABACAdministrator,
     ADMIN_CLIENT_FIELDS,
     PUBLIC_CLIENT_FIELDS,
@@ -60,10 +60,10 @@ def test_service_identities_support_tenant_scoped_authentication_and_revocation(
 
 
 def test_administrator_hard_rename_exports_only_new_names():
-    import tba_auth.uix as uix
+    import tba_provider_policy_administration_memory as provider
     import tba_runtime_authorization_policy as authz_policy
 
-    for module in (uix, authz_policy):
+    for module in (provider, authz_policy):
         assert module.RBACAdministrator is CanonicalRBACAdministrator
         assert module.ABACAdministrator is CanonicalABACAdministrator
         assert module.DelegatedAdministrator is CanonicalDelegatedAdministrator
@@ -87,6 +87,8 @@ async def test_rbac_supports_inheritance_tenant_scoping_and_fine_grained_denies(
         denied_permissions=("client.update.secret",),
         inherited_roles=("support-reader",),
     )
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"alice"}})
     await rbac.assign_role("alice", "support-editor", tenant_id="tenant-a")
 
     reader = RBACAdministrator(administrator_storage)
@@ -110,6 +112,8 @@ async def test_policy_engine_supports_abac_dynamic_conditions_simulation_and_aud
 
     rbac = RBACAdministrator(administrator_storage)
     await rbac.upsert_role("security-admin", ("key.rotate",), tenant_id="tenant-a")
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"alice"}})
     await rbac.assign_role("alice", "security-admin", tenant_id="tenant-a")
 
     abac = ABACAdministrator(administrator_storage)
@@ -217,6 +221,8 @@ async def test_compliance_report_summarizes_cross_plane_policy_state(administrat
     )
     rbac = RBACAdministrator(administrator_storage)
     await rbac.upsert_role("auditor", ("audit.read",), tenant_id="tenant-a")
+    from tba_durability_authorization_policy.operations.authorization import grant_membership
+    await grant_membership({"db": administrator_storage, "payload": {"tenant_id":"tenant-a", "principal_id":"dana"}})
     await rbac.assign_role("dana", "auditor", tenant_id="tenant-a")
     abac = ABACAdministrator(administrator_storage)
     await abac.upsert_policy(

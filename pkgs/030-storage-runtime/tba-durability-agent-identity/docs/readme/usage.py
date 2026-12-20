@@ -1,3 +1,3 @@
-from tba_durability_agent_identity import AgentIdentityRepository
+from tba_durability_agent_identity import bind_operations_for_session
 
-assert AgentIdentityRepository is not None
+assert bind_operations_for_session is not None

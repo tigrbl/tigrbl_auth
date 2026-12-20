@@ -41,7 +41,7 @@ Provides the capabilities boundary for scoped platform identities in Tigrbl Auth
 
 ### When to Use
 
-Provide a repository and an authorizer that evaluates grants for the supplied scope.
+Provide bound operations and an authorizer that evaluates grants for the supplied scope.
 
 ### Features
 
@@ -133,7 +133,7 @@ assert PrincipalDirectoryCapability is not None
 ```
 <!-- readme-standards:end example.usage -->
 
-Typical workflow. Provide a repository and an authorizer that evaluates grants for the supplied scope.
+Typical workflow. Provide bound operations and an authorizer that evaluates grants for the supplied scope.
 
 ### Configuration
 
@@ -169,7 +169,7 @@ Python API `tba_capability_principal_directory.PrincipalDirectoryCapability`.
 
 ### Injected Dependencies
 
-Composition requirement. Provide a repository and an authorizer that evaluates grants for the supplied scope.
+Composition requirement. Provide bound operations and an authorizer that evaluates grants for the supplied scope.
 
 ### Protocol Consumers
 
@@ -185,7 +185,7 @@ Use the owning layer's contracts when composing this package into a TBA applicat
 
 ### Operational Requirements
 
-Deployment requirement. Provide a repository and an authorizer that evaluates grants for the supplied scope.
+Deployment requirement. Provide bound operations and an authorizer that evaluates grants for the supplied scope.
 
 ### Health and Observability
 
@@ -225,7 +225,7 @@ Use this package when the application needs the capabilities boundary for this i
 
 ### How
 
-Integration step. Provide a repository and an authorizer that evaluates grants for the supplied scope.
+Integration step. Provide bound operations and an authorizer that evaluates grants for the supplied scope.
 
 ### When
 
@@ -241,7 +241,7 @@ Integrate after configuring the identity authority and the application's scoped 
 
 ### Related Packages
 
-`tba-contracts-identity`, `tba-durability-principal-directory`
+`tba-contracts-identity`
 
 ### Project Links
 

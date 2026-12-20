@@ -1,3 +1,3 @@
-from tba_durability_workspace_identity import WorkspaceRepository
+from tba_durability_workspace_identity import bind_operations_for_session
 
-print(WorkspaceRepository.__class__.__name__)
+print(bind_operations_for_session.__class__.__name__)

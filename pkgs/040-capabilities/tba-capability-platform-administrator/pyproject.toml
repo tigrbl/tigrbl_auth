@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["tba-concrete-capability==0.4.2", "tba-contracts-identity==0.4.2", "tba-durability-platform-administrator==0.1.0.dev3"]
+dependencies = ["tba-concrete-capability==0.4.2", "tba-contracts-identity==0.4.2"]
 
 [[project.authors]]
 name = "Jacob Stewart"

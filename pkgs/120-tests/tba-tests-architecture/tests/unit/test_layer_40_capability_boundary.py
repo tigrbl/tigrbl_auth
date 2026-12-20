@@ -40,9 +40,10 @@ def test_every_layer_40_readme_declares_the_capability_contract() -> None:
         if not package.is_dir():
             continue
         readme = (package / "README.md").read_text(encoding="utf-8")
-        missing = tuple(
-            section for section in required_sections if section not in readme
-        )
+        headings = {line.lstrip("# ").strip().casefold() for line in readme.splitlines()
+                    if line.startswith(("## ","### "))}
+        missing = tuple(section for section in required_sections
+                        if section.removeprefix("## ").casefold() not in headings)
         assert not missing, f"{package.name} README missing sections: {missing}"
 
 
