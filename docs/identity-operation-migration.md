@@ -69,6 +69,6 @@ async with sessions.begin() as session:
 5. Keep legacy writers disabled. Rolling back after commit requires restoring
    the pre-cutover data and matching package versions together.
 
-The deprecated tba-access source is retained under pkgs/999-deprecated.
+The deprecated tba-access source is retained under pkgs/990-deprecated-unpublished.
 Its application-specific data is outside the tenant role reconciliation above.
 No migration or deployment runs on import.

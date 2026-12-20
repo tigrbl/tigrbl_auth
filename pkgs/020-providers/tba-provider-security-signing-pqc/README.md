@@ -52,7 +52,7 @@ Choose `tba-provider-security-signing-pqc` for this responsibility: Concrete PQC
 ### Features
 
 - `PQCError`: Raised when a post-quantum signing operation cannot be completed.
-- `PQCSigningProvider`: Concrete ML-DSA-65 signing provider implementing the signing trust-domain base.
+- `PQCSigningProvider`: ML-DSA-44, ML-DSA-65 (default), ML-DSA-87 and raw SSH composite signing.
 
 ### Non-Goals
 
@@ -136,6 +136,23 @@ The example demonstrates the documented `tba-provider-security-signing-pqc` sour
 ---
 
 ## Usage
+
+Import `Exchange` and `respond` from `tba_provider_security_signing_pqc.exchange`.
+Create a fresh `client = Exchange(algorithm)` per handshake. The peer calls
+`reply, secret = respond(algorithm, client.offer())`. The client recovers
+the same secret with `client.finish(reply)`. Select `ML-KEM-768` for the
+standalone KEM, `X25519MLKEM768` for the 64-byte concatenated secret, or
+`mlkem768x25519-sha256` for the SSH SHA-256 result. SSH inputs and outputs
+are the contents of the exchange strings. The transport must authenticate
+the transcript and derive session keys before using the result.
+
+Select `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, or `ssh-mldsa44-ed25519`
+with the provider’s `algorithm` argument for key generation and raw signing.
+The short name `mldsa44-ed25519` is also accepted. For SSH framing, use
+`tba_provider_security_signing_pqc.composite` with `generate()` (raw public key and private seeds),
+`public_blob(public)`, `sign_blob(secret, data)`, and
+`verify_blob(key_blob, data, signature_blob)`. Both components must verify.
+Keep private seeds secret. SSH signatures use an empty application context.
 
 ### Common Workflows
 

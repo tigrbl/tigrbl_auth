@@ -11322,6 +11322,7 @@ name = "tba-provider-security-signing-pqc"
 version = "0.1.2"
 source = { editable = "pkgs/020-providers/tba-provider-security-signing-pqc" }
 dependencies = [
+    { name = "cryptography" },
     { name = "pqcrypto" },
     { name = "tba-bases-signing" },
     { name = "tba-contracts-security-trust" },
@@ -11329,6 +11330,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cryptography", specifier = ">=49" },
     { name = "pqcrypto", specifier = "==0.4.0" },
     { name = "tba-bases-signing", specifier = "==0.4.0" },
     { name = "tba-contracts-security-trust", specifier = "==0.1.1" },

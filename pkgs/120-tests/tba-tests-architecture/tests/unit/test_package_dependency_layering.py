@@ -31,7 +31,9 @@ PYTHON_LAYER_FOLDERS = {
     "backend-apps": "090-backend-apps",
     "tests": "120-tests",
     "examples": "110-examples",
-    "deprecated": "999-deprecated",
+    "deprecated-unpublished": "990-deprecated-unpublished",
+    "deprecated-pending-migration": "997-deprecated-pending-migration",
+    "deprecated-dead": "999-deprecated-dead",
 }
 
 # The layer directory is the package's authoritative ownership declaration.

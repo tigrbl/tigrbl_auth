@@ -46,14 +46,17 @@ def test_pqc_signature_round_trip_uses_required_backend() -> None:
     assert not verify_pqc_signature(b"tampered", signature, keypair.public_key)
 
 
-def test_compact_jws_uses_ml_dsa_65_signature() -> None:
-    keypair = generate_pqc_signature_keypair()
-    signing_jwk = pqc_signing_jwk(keypair.secret_key, keypair.public_key, kid="pqc-jws-test")
-    public_jwk = pqc_public_jwk(keypair.public_key, kid="pqc-jws-test")
+@pytest.mark.parametrize("algorithm", ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"])
+def test_compact_jws_uses_ml_dsa_signature(algorithm: str) -> None:
+    keypair = generate_pqc_signature_keypair(algorithm=algorithm)
+    signing_jwk = pqc_signing_jwk(
+        keypair.secret_key, keypair.public_key, kid="pqc-jws-test", algorithm=algorithm
+    )
+    public_jwk = pqc_public_jwk(keypair.public_key, kid="pqc-jws-test", algorithm=algorithm)
 
-    token = asyncio.run(sign_jws("payload", signing_jwk, alg=ML_DSA_65_ALG))
+    token = asyncio.run(sign_jws("payload", signing_jwk, alg=algorithm))
 
-    assert _jwt_header(token)["alg"] == ML_DSA_65_ALG
+    assert _jwt_header(token)["alg"] == algorithm
     assert asyncio.run(verify_jws(token, public_jwk)) == "payload"
 
     tampered = token.rsplit(".", 1)[0] + ".AA"

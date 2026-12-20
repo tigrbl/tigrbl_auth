@@ -59,16 +59,16 @@ def verify(root: Path = ROOT) -> dict:
             p
             for pattern in ("pkgs/[0-9]*/*/pyproject.toml", "pkgs/[0-9]*/*/package.json")
             for p in root.glob(pattern)
-            if p.parent.parent.name != "999-deprecated"
+            if p.parent.parent.name not in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead")
         }
     )
     manifests.extend(
-        root / "pkgs/999-deprecated" / name / "pyproject.toml"
+        root / "pkgs/999-deprecated-dead" / name / "pyproject.toml"
         for name in (
             "tba-testkit-identity",
             "tba-testkit-workload-credential-conformance",
         )
-        if (root / "pkgs/999-deprecated" / name / "pyproject.toml").is_file()
+        if (root / "pkgs/999-deprecated-dead" / name / "pyproject.toml").is_file()
     )
     for path in manifests:
         folder = path.parent
@@ -143,7 +143,7 @@ def verify(root: Path = ROOT) -> dict:
                 if fragment.stack:
                     errors.append("branding fragment has unclosed tags")
                 brands = [
-                    i for i in fragment.images if i.get("alt") == "TBA · Tigrbl Auth"
+                    i for i in fragment.images if i.get("alt") == "TBA Â· Tigrbl Auth"
                 ]
                 if (
                     len(brands) != 1

@@ -75,7 +75,7 @@ def discover_package_manifests(repo_root: Path) -> list[PackageManifest]:
     root = repo_root.resolve()
     manifests: list[PackageManifest] = []
     for pyproject in sorted((root / "pkgs").glob("*/*/pyproject.toml")):
-        if pyproject.parent.parent.name == "999-deprecated":
+        if pyproject.parent.parent.name in ("990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead"):
             continue
         metadata = _load_toml(pyproject)
         if metadata.get("tool", {}).get("uv", {}).get("package") is False:
