@@ -21,7 +21,9 @@ def test_durability_packages_use_declared_domain_storage_owners() -> None:
         project = tomllib.loads((package / "pyproject.toml").read_text())["project"]
         dependencies = project.get("dependencies", [])
         assert any(value.startswith("tba-storage-") for value in dependencies), package
-        assert not any(value.startswith("tba-storage-core") for value in dependencies), package
+        assert not any(
+            value.startswith("tba-storage-core") for value in dependencies
+        ), package
         declared = {value.split("==")[0].replace("-", "_") for value in dependencies}
         for source in (package / "src").rglob("*.py"):
             for imported in _imports(source):
@@ -130,8 +132,21 @@ def test_identity_storage_runtime_uses_direct_tba_packages() -> None:
     manifest = (package / "pyproject.toml").read_text(encoding="utf-8")
 
     assert facade_imports == []
-    pins = {p["name"]:p["version"] for p in tomllib.loads((ROOT/"uv.lock").read_text(encoding="utf-8"))["package"]}
-    dependencies = tomllib.loads(manifest)["project"]["dependencies"]
-    for name in ("tigrbl-concrete","tigrbl-core"):
-        assert f"{name}=={pins[name]}" in dependencies
-    assert not any(dep.startswith("tigrbl==") for dep in dependencies)
+    from packaging.requirements import Requirement
+
+    pins = {
+        package["name"]: package["version"]
+        for package in tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))[
+            "package"
+        ]
+    }
+    direct = {
+        requirement.name: requirement.specifier
+        for requirement in map(
+            Requirement, tomllib.loads(manifest)["project"]["dependencies"]
+        )
+    }
+    for name in ("tigrbl-concrete", "tigrbl-core"):
+        assert str(direct[name])
+        assert pins[name] in direct[name]
+    assert "tigrbl" not in direct

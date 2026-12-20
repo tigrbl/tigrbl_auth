@@ -1,6 +1,6 @@
 [project]
 name = "tba-bases-identity-model"
-version = "0.4.0.dev4"
+version = "0.4.0.dev5"
 description = "Base classes for concrete TBA identity and credential models."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["tba-bases-authentication-credential==0.4.0.dev4", "tba-bases-identity==0.4.1", "tba-primitives-identity==0.4.0", "tba-contracts-identity==0.4.1"]
+dependencies = ["tba-bases-authentication-credential==0.4.0.dev5", "tba-bases-identity==0.4.2", "tba-primitives-identity==0.4.0", "tba-contracts-identity==0.4.2"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

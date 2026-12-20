@@ -6,7 +6,7 @@
 <p align="center">Concrete identity assurance value types for Tigrbl Auth.</p>
 <p align="center">
 <a href="https://pypi.org/project/tba-concrete-identity-assurance/"><img alt="pypi: tba-concrete-identity-assurance" src="https://img.shields.io/pypi/v/tba-concrete-identity-assurance?labelColor=1E293B&amp;color=1D4ED8"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/010-concrete/tba-concrete-identity-assurance/pyproject.toml"><img alt="Source version: 0.4.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.1&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/010-concrete/tba-concrete-identity-assurance/pyproject.toml"><img alt="Source version: 0.4.2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.2&amp;labelColor=1E293B&amp;color=4338CA"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/010-concrete/tba-concrete-identity-assurance/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/010-concrete/tba-concrete-identity-assurance/pyproject.toml"><img alt="Layer: 010-concrete" src="https://img.shields.io/static/v1?label=Layer&amp;message=010-concrete&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/010-concrete/tba-concrete-identity-assurance/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
