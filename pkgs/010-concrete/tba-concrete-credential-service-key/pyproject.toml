@@ -1,6 +1,6 @@
 [project]
 name="tba-concrete-credential-service-key"
-version="0.4.0.dev4"
+version="0.4.0.dev5"
 description = "Concrete credential service key value types for Tigrbl Auth."
 readme = "README.md"
 requires-python=">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license="Apache-2.0"
-dependencies=["tba-contracts-identity==0.4.1", "tba-bases-authentication-credential==0.4.0.dev4"]
+dependencies=["tba-contracts-identity==0.4.2", "tba-bases-authentication-credential==0.4.0.dev5"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 

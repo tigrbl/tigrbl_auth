@@ -60,7 +60,8 @@ def discover_local_projects() -> dict[str, LocalProject]:
         projects[_normalize_dist_name(name)] = LocalProject(
             name=name,
             version=version,
-            path=pyproject.parent,
+            # pip runs from ROOT. Keep hundreds of local paths within Windows argv limits.
+            path=pyproject.parent.relative_to(ROOT),
         )
     return projects
 

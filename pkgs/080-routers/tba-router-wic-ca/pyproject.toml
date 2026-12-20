@@ -1,11 +1,11 @@
 [project]
 name = "tba-router-wic-ca"
-version = "0.4.0.dev4"
+version = "0.4.0.dev5"
 description = "Mountable native WIMSE WIC enrollment endpoint."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
-dependencies = ["tigrbl==0.4.10", "pydantic>=2,<3", "tba-runtime-identity==0.4.0.dev5"]
+dependencies = ["tigrbl==0.4.10", "pydantic>=2,<3", "tba-runtime-identity==0.4.0.dev6"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 classifiers = [

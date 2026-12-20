@@ -1,12 +1,12 @@
 [project]
 name = "tba-durability-platform-administrator"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 description = "Durable administrator enrollment operations"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["tba-durability-identity==0.4.0.dev4", "tba-storage-platform-administrator==0.1.0.dev2", "tba-concrete-administrator-identity==0.4.0.dev4", "tba-contracts-identity==0.4.1", "tba-storage-principals==0.4.0.dev3", "sqlalchemy>=2,<3"]
+dependencies = ["tba-durability-identity==0.4.0.dev5", "tba-storage-platform-administrator==0.1.0.dev2", "tba-concrete-administrator-identity==0.4.0.dev5", "tba-contracts-identity==0.4.2", "tba-storage-principals==0.4.0.dev3", "sqlalchemy>=2,<3"]
 
 [[project.authors]]
 name = "Jacob Stewart"
