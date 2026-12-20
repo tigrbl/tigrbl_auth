@@ -2,7 +2,7 @@
 name = "tba-access"
 version = "0.1.0.dev1"
 readme = "README.md"
-description = "Embedded scoped application access authority for Tigrbl Auth"
+description = "Deprecated embedded access authority retained for migration"
 requires-python = ">=3.11,<3.16"
 classifiers = [
     "Programming Language :: Python :: 3.11",
@@ -25,10 +25,10 @@ name = "Jacob Stewart"
 email = "jacob@swarmauri.com"
 
 [project.urls]
-Homepage = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/060-runtime/tba-access#readme"
-Documentation = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/060-runtime/tba-access#readme"
+Homepage = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/999-deprecated/tba-access#readme"
+Documentation = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/999-deprecated/tba-access#readme"
 Repository = "https://github.com/tigrbl/tigrbl_auth"
-Source = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/060-runtime/tba-access"
+Source = "https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/999-deprecated/tba-access"
 Issues = "https://github.com/tigrbl/tigrbl_auth/issues"
 PyPI = "https://pypi.org/project/tba-access/"
 [build-system]
@@ -42,8 +42,8 @@ brand = "tigrbl-auth"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/tigrbl/tigrbl_auth"
 ref = "master"
-package_path = "pkgs/060-runtime/tba-access"
-layer = "060-runtime"
+package_path = "pkgs/999-deprecated/tba-access"
+layer = "999-deprecated"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -70,11 +70,11 @@ url = "https://github.com/tigrbl/tigrbl_auth/actions/workflows/readme-standards.
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-access/docs/readme/test_examples.py"
+url = "https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/999-deprecated/tba-access/docs/readme/test_examples.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/060-runtime/tba-access/README.md#certification-status"
+url = "https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/999-deprecated/tba-access/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"

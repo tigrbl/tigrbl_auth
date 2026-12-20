@@ -4,11 +4,13 @@ from .machine_identity import MachineIdentity
 from .principal import Principal
 from .service_identity import ServiceIdentity
 from .subject_alias import SubjectAlias
+from .tenant_membership import TenantMembership
 from .user import User
 
 TABLE_MODELS = (
     User,
     Principal,
+    TenantMembership,
     SubjectAlias,
     ServiceIdentity,
     MachineIdentity,

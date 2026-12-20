@@ -8,6 +8,9 @@ rules:
   - one package groups tables that participate in the same durable lifecycle or atomic consistency boundary
 substrate: tigrbl
 canonical_packages:
+  - tba-durability-agent-identity
+  - tba-durability-principal-directory
+  - tba-durability-platform-administrator
   - tba-durability-attestation
   - tba-durability-audit
   - tba-durability-authority-graph
@@ -30,6 +33,8 @@ canonical_packages:
   - tba-durability-webauthn
   - tba-durability-workload-identity
 compatibility_packages:
+  tba-runtime-relying-party-session: relying-party login and one-time state runtime
+  tba-durability-workspace-identity: workspace names for canonical tenant operations
   tba-runtime-identity-storage: aggregate facade and legacy lifecycle adapters
   tba-durability-authorization-policy-authority-derivation-graph: compatibility name and concrete graph re-exports
   tba-durability-identity-administration-trust-federation-graph: compatibility name and concrete graph re-exports

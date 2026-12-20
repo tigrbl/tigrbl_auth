@@ -41,11 +41,11 @@ Provides the storage-runtime boundary for scoped platform identities in Tigrbl A
 
 ### When to Use
 
-Provide an async SQLAlchemy session factory when constructing the repository.
+Pass the current async session to bind_operations_for_session. A session factory opens a transaction per operation.
 
 ### Features
 
-Public entry point `PrincipalDirectoryRepository`.
+Public entry point `bind_operations_for_session`.
 
 ### Non-Goals
 
@@ -107,9 +107,9 @@ The example resolves the package's public entry point.
 Source: [docs/readme/quick_start.py](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/030-storage-runtime/tba-durability-principal-directory/docs/readme/quick_start.py).
 
 ```python
-from tba_durability_principal_directory import PrincipalDirectoryRepository
+from tba_durability_principal_directory import bind_operations_for_session
 
-print(PrincipalDirectoryRepository.__class__.__name__)
+print(bind_operations_for_session.__class__.__name__)
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -127,13 +127,13 @@ The import succeeds and the example prints the entry point's Python object type.
 Source: [docs/readme/usage.py](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/030-storage-runtime/tba-durability-principal-directory/docs/readme/usage.py).
 
 ```python
-from tba_durability_principal_directory import PrincipalDirectoryRepository
+from tba_durability_principal_directory import bind_operations_for_session
 
-assert PrincipalDirectoryRepository is not None
+assert bind_operations_for_session is not None
 ```
 <!-- readme-standards:end example.usage -->
 
-Typical workflow. Provide an async SQLAlchemy session factory when constructing the repository.
+Typical workflow. Pass the current async session to bind_operations_for_session. A session factory opens a transaction per operation.
 
 ### Configuration
 
@@ -157,7 +157,7 @@ Durable directory enrollment and client eligibility operations.
 
 ### Public API and Import Surfaces
 
-Import `PrincipalDirectoryRepository` from `tba_durability_principal_directory`.
+Import `bind_operations_for_session` from `tba_durability_principal_directory`.
 
 ### Entry Points
 
@@ -165,11 +165,11 @@ Import `PrincipalDirectoryRepository` from `tba_durability_principal_directory`.
 This package declares no command-line, GUI, or plugin entry points in its manifest.
 <!-- readme-standards:end entry-points -->
 
-Python API `tba_durability_principal_directory.PrincipalDirectoryRepository`.
+Python API `tba_durability_principal_directory.bind_operations_for_session`.
 
 ### Injected Dependencies
 
-Composition requirement. Provide an async SQLAlchemy session factory when constructing the repository.
+Composition requirement. Pass the current async session to bind_operations_for_session. A session factory opens a transaction per operation.
 
 ### Protocol Consumers
 
@@ -185,7 +185,7 @@ Use the owning layer's contracts when composing this package into a TBA applicat
 
 ### Operational Requirements
 
-Deployment requirement. Provide an async SQLAlchemy session factory when constructing the repository.
+Deployment requirement. Pass the current async session to bind_operations_for_session. A session factory opens a transaction per operation.
 
 ### Health and Observability
 
@@ -225,7 +225,7 @@ Use this package when the application needs the storage-runtime boundary for thi
 
 ### How
 
-Integration step. Provide an async SQLAlchemy session factory when constructing the repository.
+Integration step. Pass the current async session to bind_operations_for_session. A session factory opens a transaction per operation.
 
 ### When
 

@@ -1,3 +1,3 @@
-from tba_durability_principal_directory import PrincipalDirectoryRepository
+from tba_durability_principal_directory import bind_operations_for_session
 
-assert PrincipalDirectoryRepository is not None
+assert bind_operations_for_session is not None

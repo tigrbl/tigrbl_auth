@@ -21,7 +21,17 @@ from .tokens import *
 from .workloads import *
 from .webauthn import *
 
+from tba_durability_identity.tenants import TenantRuntimeSpec
+from tba_durability_authorization_policy.specifications import (
+    RoleGrantRuntimeSpec, RolePermissionRuntimeSpec, AuthorizationGroupRuntimeSpec, AuthorizationGroupMembershipRuntimeSpec
+)
+
 DURABLE_RUNTIME_TABLE_SPECS = (
+    TenantRuntimeSpec,
+    RoleGrantRuntimeSpec,
+    RolePermissionRuntimeSpec,
+    AuthorizationGroupRuntimeSpec,
+    AuthorizationGroupMembershipRuntimeSpec,
     AttributePolicyRuntimeSpec,
     AuditEventRuntimeSpec,
     RoleRuntimeSpec,

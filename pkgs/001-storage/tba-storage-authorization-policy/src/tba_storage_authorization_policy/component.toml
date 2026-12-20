@@ -11,12 +11,6 @@ migration_head = "5b573a6c-8268-5af3-a505-ea2c8a7c9dcc"
 migrations_package = "tba_storage_authorization_policy.migrations.versions"
 
 [[schema.objects]]
-id = "tigrbl.identity.storage.authorization-policy:table:tenant_memberships"
-kind = "table"
-physical_name = "authn.tenant_memberships"
-model = "tba_storage_authorization_policy.tables:TenantMembership"
-
-[[schema.objects]]
 id = "tigrbl.identity.storage.authorization-policy:table:roles"
 kind = "table"
 physical_name = "authn.roles"

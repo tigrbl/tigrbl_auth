@@ -1,22 +1,35 @@
 """Authorization table aliases and executable runtime specifications."""
 
-from tba_storage_authorization_policy.tables import AttributePolicy, AuthorizationInvariant, DelegatedAdminScope, InvariantEvaluation, InvariantViolation, Policy, PolicyVersion, Role, TenantMembership
+from tba_durability_identity.memberships import (
+    TenantMembershipRuntimeSpec as MembershipLifecycle,
+)
+from tba_storage_authorization_policy.tables import (
+    AttributePolicy,
+    AuthorizationInvariant,
+    DelegatedAdminScope,
+    InvariantEvaluation,
+    InvariantViolation,
+    Policy,
+    PolicyVersion,
+    Role,
+)
+from tba_storage_principals.tables import TenantMembership
+from tigrbl import deriveTableSpec, makeOp
 
-from tigrbl import deriveTableSpec
-from tigrbl import makeOp
 from tba_durability_authorization_policy.operations.authorization import (
     assign_role,
     delegated_scope_for_subject,
     grant_delegated_scope,
-    grant_membership,
     list_active_attribute_policies,
     list_active_delegated_scopes,
     list_roles_for_tenant,
     revoke_delegated_scope,
     role_names_for_principal,
-    upsert_role,
     upsert_attribute_policy,
+    upsert_role,
 )
+
+from .. import rbac
 
 TenantMembershipTable = TenantMembership
 DelegatedAdminScopeTable = DelegatedAdminScope
@@ -56,13 +69,18 @@ AttributePolicyRuntimeSpec = deriveTableSpec(
 RoleRuntimeSpec = deriveTableSpec(
     RoleTable,
     ops=(
+        *(
+            op
+            for op in rbac.RoleRuntimeSpec.ops
+            if op.extra.get("owner_layer") == "030-storage-runtime"
+        ),
         makeOp(
             extra={"owner_layer": "030-storage-runtime"},
             expose_routes=False,
             expose_rpc=False,
             expose_method=True,
             tx_scope="read_write",
-            alias="create_role",
+            alias="upsert_role",
             handler=upsert_role,
         ),
         makeOp(
@@ -81,14 +99,10 @@ RoleRuntimeSpec = deriveTableSpec(
 TenantMembershipRuntimeSpec = deriveTableSpec(
     TenantMembershipTable,
     ops=(
-        makeOp(
-            extra={"owner_layer": "030-storage-runtime"},
-            expose_routes=False,
-            expose_rpc=False,
-            expose_method=True,
-            tx_scope="read_write",
-            alias="grant_membership",
-            handler=grant_membership,
+        *(
+            op
+            for op in MembershipLifecycle.ops
+            if op.extra.get("owner_layer") == "030-storage-runtime"
         ),
         makeOp(
             extra={"owner_layer": "030-storage-runtime"},

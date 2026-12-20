@@ -130,6 +130,8 @@ def test_identity_storage_runtime_uses_direct_tba_packages() -> None:
     manifest = (package / "pyproject.toml").read_text(encoding="utf-8")
 
     assert facade_imports == []
-    assert '"tigrbl-concrete==0.4.5.dev8"' in manifest
-    assert '"tigrbl-core==0.4.5.dev6"' in manifest
-    assert '"tigrbl==0.4.5.dev8"' not in manifest
+    pins = {p["name"]:p["version"] for p in tomllib.loads((ROOT/"uv.lock").read_text(encoding="utf-8"))["package"]}
+    dependencies = tomllib.loads(manifest)["project"]["dependencies"]
+    for name in ("tigrbl-concrete","tigrbl-core"):
+        assert f"{name}=={pins[name]}" in dependencies
+    assert not any(dep.startswith("tigrbl==") for dep in dependencies)

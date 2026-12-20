@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from typing import TypeAlias
 
 from tba_concrete_capability import Capability
@@ -37,6 +37,7 @@ class PolicyEvaluationCapability(Capability):
         *,
         search_entities: EntitySearchTarget | None = None,
         describe: DescriptionTarget | None = None,
+        effective_actions: Callable[[str], Awaitable[frozenset[str]]] | None = None,
     ) -> None:
         self._evaluate = evaluate
         self._search_entities = search_entities
@@ -44,6 +45,11 @@ class PolicyEvaluationCapability(Capability):
         super().__init__(
             CapabilityDefinition("policy.evaluation", "1.0"),
             operations={
+                "effective_actions": CapabilityOperation(
+                    target=effective_actions,
+                    required=False,
+                    delegated=True,
+                ),
                 "evaluate": CapabilityOperation(
                     target=self.evaluate if evaluate is not None else None,
                     delegated=True,

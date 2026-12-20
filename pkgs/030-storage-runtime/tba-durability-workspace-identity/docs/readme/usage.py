@@ -1,3 +1,3 @@
-from tba_durability_workspace_identity import WorkspaceRepository
+from tba_durability_workspace_identity import bind_operations_for_session
 
-assert WorkspaceRepository is not None
+assert bind_operations_for_session is not None

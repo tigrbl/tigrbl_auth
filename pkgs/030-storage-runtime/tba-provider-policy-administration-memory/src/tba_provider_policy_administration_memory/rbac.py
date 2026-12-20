@@ -41,7 +41,7 @@ class RBACAdministrator:
     ) -> Role:
         if not name or not permissions:
             raise ValueError("role name and permissions are required")
-        row = await _StoredRole.handlers.create_role.core(
+        row = await _StoredRole.handlers.upsert_role.core(
             {
                 "db": self.db,
                 "payload": {
@@ -112,6 +112,13 @@ class RBACAdministrator:
     async def summary(self, tenant_id: str | None = None) -> dict[str, Any]:
         roles = await self.list_roles(tenant_id)
         return {"role_count": len(roles), "roles": [role.name for role in roles]}
+
+    async def count_roles(self, tenant_ids) -> int:
+        """Count each global role once and keep same-named tenant roles distinct."""
+        keys = {(role.tenant_id,role.name) for role in await self.list_roles()}
+        for tenant_id in tenant_ids:
+            keys.update((role.tenant_id,role.name) for role in await self.list_roles(tenant_id))
+        return len(keys)
 
     async def _role_for(self, role_name: str, tenant_id: str | None) -> Role | None:
         return (await self._role_map_for_tenant(tenant_id)).get(role_name)

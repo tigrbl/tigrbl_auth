@@ -162,6 +162,7 @@ def administrator_storage(monkeypatch: pytest.MonkeyPatch):
     from tba_storage_core.tables.delegated_admin_scope import DelegatedAdminScope
     from tba_storage_core.tables.policy_condition import PolicyCondition
     from tba_storage_core.tables.role import Role
+    from tba_storage_authorization_policy.tables import RoleGrant, RolePermission
     from tba_storage_core.tables.tenant_membership import TenantMembership
     from tba_runtime_identity_storage import (
         DelegatedAdminScopeRuntimeSpec,
@@ -180,7 +181,7 @@ def administrator_storage(monkeypatch: pytest.MonkeyPatch):
         )
     )
     storage = _InMemoryTableStorage()
-    for model in (Role, TenantMembership, AttributePolicy, PolicyCondition, DelegatedAdminScope):
+    for model in (Role, RoleGrant, RolePermission, TenantMembership, AttributePolicy, PolicyCondition, DelegatedAdminScope):
         runtime_handlers = model.handlers
         test_handlers = storage.handlers_for(model)
         for name, value in vars(runtime_handlers).items():

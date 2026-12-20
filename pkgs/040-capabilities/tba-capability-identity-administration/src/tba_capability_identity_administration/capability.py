@@ -20,7 +20,10 @@ from tba_contracts_identity.capabilities import (
     CapabilityDefinition,
     CapabilityOperation,
 )
+from tba_contracts_identity.principals.memberships import MembershipOperations
+from tba_contracts_identity.scoped_identities import IdentityAuthorizer
 
+from .memberships import MembershipAdministration
 
 IdentityListOperation: TypeAlias = Callable[[str], object]
 IdentityCreateOperation: TypeAlias = Callable[[AdminIdentityCreate], object]
@@ -33,7 +36,7 @@ async def _resolve(value: object) -> object:
     return await value if inspect.isawaitable(value) else value
 
 
-class IdentityAdministrationCapability(Capability):
+class IdentityAdministrationCapability(MembershipAdministration, Capability):
     def __init__(
         self,
         *,
@@ -42,6 +45,8 @@ class IdentityAdministrationCapability(Capability):
         reader: IdentityReadOperation,
         updater: IdentityUpdateOperation,
         deleter: IdentityDeleteOperation,
+        memberships: MembershipOperations | None = None,
+        authorize: IdentityAuthorizer | None = None,
     ) -> None:
         delegates = {
             "list_identities": lister,
@@ -57,6 +62,8 @@ class IdentityAdministrationCapability(Capability):
             raise TypeError(
                 f"identity administration delegates must be callable: {invalid}"
             )
+        self.memberships = memberships
+        self.authorize = authorize
         self._lister = lister
         self._creator = creator
         self._reader = reader
@@ -67,7 +74,8 @@ class IdentityAdministrationCapability(Capability):
             operations={
                 name: CapabilityOperation(target=getattr(self, name), delegated=True)
                 for name in delegates
-            },
+            }
+            | self.membership_operations(),
         )
 
     @staticmethod
