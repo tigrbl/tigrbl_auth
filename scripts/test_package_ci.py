@@ -9,6 +9,21 @@ from monorepo_release import Package
 
 
 class PackageMatrixSelectionTest(unittest.TestCase):
+    def test_balanced_batches_preserve_every_supported_cell(self):
+        versions = ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        packages = [Package(f"p{i}", "1.0", Path(f"p{i}"), f"p{i}") for i in range(561)]
+        with patch.object(package_ci, "_supported_package_python_versions", return_value=versions):
+            for size in (0, 1, 21, 380, 561):
+                matrix, plan = package_ci.python_batches(packages[:size], versions)
+                self.assertLessEqual(len(matrix), 256)
+                self.assertCountEqual(
+                    [(row["python"], cell["name"]) for row in matrix for cell in plan[row["batch"]]],
+                    [(v, p.name) for v in versions for p in packages[:size]],
+                )
+                if size == 21:
+                    self.assertEqual([len(x) for x in plan[:3]], [7, 7, 7])
+                    self.assertEqual(plan[0][1]["name"], "p3")
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

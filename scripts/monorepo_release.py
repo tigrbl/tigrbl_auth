@@ -386,6 +386,7 @@ def _build_local_dependency_wheels(
                 "build",
                 "--project",
                 str(ROOT / dependency.path),
+                "--wheel",
                 "--out-dir",
                 str(wheelhouse),
             ]
