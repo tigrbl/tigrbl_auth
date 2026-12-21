@@ -162,12 +162,14 @@ def python_batches(packages: list[Package], versions: list[str]) -> tuple[list[d
                 "cell_id": f"{package.name}-{_python_tag(version)}",
             })
     cell_count = sum(len(group) for group in by_python.values())
-    batch_size = max(20, math.ceil(cell_count / 250))
+    batch_size = max(10, math.ceil(cell_count / 250))
     matrix, plan = [], []
     for version, group in sorted(by_python.items()):
-        for offset in range(0, len(group), batch_size):
+        # Spread adjacent packages from the same family across runners.
+        count = math.ceil(len(group) / batch_size)
+        for offset in range(count):
             matrix.append({"batch": len(plan), "python": version})
-            plan.append(group[offset:offset + batch_size])
+            plan.append(group[offset::count])
     if len(matrix) > 256:
         raise ValueError("Python package matrix exceeds GitHub's job limit")
     return matrix, plan
