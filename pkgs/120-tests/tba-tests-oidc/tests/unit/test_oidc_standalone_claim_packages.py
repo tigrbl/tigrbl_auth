@@ -9,7 +9,7 @@ from tba_protocol_oidc import (
 from tba_concrete_claim_email import EmailClaim
 from tba_concrete_claim_email_verified import EmailVerifiedClaim
 from tba_concrete_claim_name import NameClaim
-from tba_bases_identity_claims import ClaimBase
+from tba_bases_claim import ClaimBase
 
 ROOT = Path(__file__).resolve().parents[5]
 
