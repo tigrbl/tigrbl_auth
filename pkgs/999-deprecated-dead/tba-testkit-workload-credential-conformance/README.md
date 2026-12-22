@@ -9,7 +9,7 @@
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/999-deprecated-dead/tba-testkit-workload-credential-conformance/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.16" src="https://img.shields.io/badge/Python-%3E%3D3.10%2C%3C3.16-3776ab"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/tba-testkit-workload-credential-conformance%3D%3D0.4.0.dev4/pkgs/999-deprecated-dead/tba-testkit-workload-credential-conformance/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-525252"></a>
 <a href="https://github.com/tigrbl/tigrbl_auth/blob/tba-testkit-workload-credential-conformance%3D%3D0.4.0.dev4/pkgs/999-deprecated-dead/tba-testkit-workload-credential-conformance/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/badge/Notice-attribution-525252"></a>
-<a href="https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/999-deprecated-dead"><img alt="Layer: 999 deprecated" src="https://img.shields.io/badge/Layer-999%20deprecated-0a7f5a"></a>
+<a href="https://github.com/tigrbl/tigrbl_auth/tree/master/pkgs/999-deprecated-dead"><img alt="Layer: 999 deprecated dead" src="https://img.shields.io/badge/Layer-999%20deprecated%20dead-0a7f5a"></a>
 <a href="https://pypi.org/project/tba-testkit-workload-credential-conformance/"><img alt="PyPI version for tba-testkit-workload-credential-conformance" src="https://img.shields.io/pypi/v/tba-testkit-workload-credential-conformance?label=tba-testkit-workload-credential-conformance%20PyPI"></a>
 </p>
 <p align="center">

@@ -175,7 +175,7 @@ def header(readme: Path, original: str, root_path: Path | None = None) -> str:
         [
             START,
             '<p align="center">',
-            f'<a href="{REPO}#readme"><img src="{brand_url}" alt="TBA Â· Tigrbl Auth" width="{width}"></a>',
+            f'<a href="{REPO}#readme"><img src="{brand_url}" alt="TBA · Tigrbl Auth" width="{width}"></a>',
             "</p>",
             '<p align="center">',
             *metadata,
