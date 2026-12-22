@@ -187,7 +187,7 @@ jobs:
       - name: Verify affected package selection
         run: uv run --no-project python scripts/test_package_ci.py
       - name: Verify PyPI environment selection
-        run: uv run --locked --only-group dev python -m pytest -q scripts/tests/test_pypi_environment.py
+        run: uv run --locked --only-group dev python -m pytest -q scripts/tests/test_pypi_environment.py scripts/tests/test_validate_sdist.py
       - name: Upload package test plan
         if: ${{ steps.matrix.outputs.count != '0' }}
         uses: actions/upload-artifact@v7

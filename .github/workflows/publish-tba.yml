@@ -28,10 +28,18 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
       - uses: actions/download-artifact@v8
         with:
           name: python-dist-tba
           path: dist/tba
+      - name: Validate POSIX source archive headers
+        env:
+          DIST_DIR: dist/tba
+        run: python3 -I scripts/validate_sdist.py "$DIST_DIR"
       - name: Publish tba to PyPI with Trusted Publishing
         uses: cobycloud/actions/actions/pypi-trusted-publish@015241121574571751a79fbade11437a8c031e34
         with:
