@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["tba-primitives-identity==0.4.0", "tba-storage-principals==0.4.0.dev3", "sqlalchemy>=2,<3", "tigrbl-migrations>=0.4.5.dev4,<0.5"]
+dependencies = ["tba-primitives-identity==0.4.0", "tba-storage-principals==0.4.0.dev4", "sqlalchemy>=2,<3", "tigrbl-migrations>=0.4.5.dev4,<0.5"]
 
 [[project.authors]]
 name = "Jacob Stewart"

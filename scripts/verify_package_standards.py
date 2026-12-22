@@ -143,7 +143,7 @@ def verify(root: Path = ROOT) -> dict:
                 if fragment.stack:
                     errors.append("branding fragment has unclosed tags")
                 brands = [
-                    i for i in fragment.images if i.get("alt") == "TBA Â· Tigrbl Auth"
+                    i for i in fragment.images if i.get("alt") == "TBA · Tigrbl Auth"
                 ]
                 if (
                     len(brands) != 1
