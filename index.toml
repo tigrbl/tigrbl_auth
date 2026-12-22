@@ -2511,7 +2511,7 @@ ecosystem = "pypi"
 id = "tba-durability-authorization-policy"
 path = "pkgs/030-storage-runtime/tba-durability-authorization-policy"
 layer = "030-storage-runtime"
-order = 0
+order = 1
 ecosystem = "pypi"
 
 [[packages]]
@@ -2679,14 +2679,14 @@ ecosystem = "pypi"
 id = "tba-provider-policy-administration-memory"
 path = "pkgs/030-storage-runtime/tba-provider-policy-administration-memory"
 layer = "030-storage-runtime"
-order = 1
+order = 2
 ecosystem = "pypi"
 
 [[packages]]
 id = "tba-runtime-identity-storage"
 path = "pkgs/030-storage-runtime/tba-runtime-identity-storage"
 layer = "030-storage-runtime"
-order = 1
+order = 2
 ecosystem = "pypi"
 
 [[packages]]
@@ -3001,7 +3001,7 @@ ecosystem = "pypi"
 id = "tba-capability-workspace-administration"
 path = "pkgs/040-capabilities/tba-capability-workspace-administration"
 layer = "040-capabilities"
-order = 0
+order = 1
 ecosystem = "pypi"
 
 [[packages]]
