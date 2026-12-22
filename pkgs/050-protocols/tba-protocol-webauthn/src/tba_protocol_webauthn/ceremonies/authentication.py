@@ -19,6 +19,8 @@ from tba_contracts_identity.public_key_authentication import (
 )
 from tba_provider_cose_cryptography import verify_detached_signature
 
+from ..configuration import WebAuthnConfiguration
+from ..extensions.prf import prf_options
 from ..codecs import decode_authenticator_data, parse_client_data
 from ..errors import AuthenticationVerificationError
 from ..schemas import (
@@ -45,8 +47,16 @@ def build_request_options(
     user_verification: str = "preferred",
     timeout_ms: int = 300_000,
     challenge: bytes | None = None,
+    prf: object = None,
+    configuration: WebAuthnConfiguration | None = None,
 ) -> PublicKeyCredentialRequestOptions:
     return PublicKeyCredentialRequestOptions(
+        extensions=prf_options(
+            configuration,
+            prf,
+            creation=False,
+            allowed_ids=tuple(item.external_id for item in allowed_credentials),
+        ),
         challenge=challenge or secrets.token_bytes(32),
         timeout=timeout_ms,
         rp_id=rp_id,

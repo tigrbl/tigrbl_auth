@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 
+from .prf import validate_prf
+
 ExtensionValidator = Callable[[object], object]
 
 
@@ -50,12 +52,22 @@ class ExtensionRegistry:
         }
 
     def validate(
-        self, values: Mapping[str, object], *, allowed: frozenset[str]
+        self,
+        values: Mapping[str, object],
+        *,
+        allowed: frozenset[str],
+        creation: bool = False,
+        allowed_ids: tuple[bytes, ...] = (),
     ) -> dict[str, object]:
         unknown = set(values).difference(allowed)
         if unknown:
             raise ValueError(f"WebAuthn extensions are not enabled: {sorted(unknown)}")
-        return {name: self._validators[name](value) for name, value in values.items()}
+        return {
+            name: validate_prf(value, creation=creation, allowed_ids=allowed_ids)
+            if name == "prf"
+            else self._validators[name](value)
+            for name, value in values.items()
+        }
 
 
 __all__ = [
