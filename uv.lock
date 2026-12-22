@@ -8019,7 +8019,7 @@ requires-dist = [
     { name = "tba-concrete-agent-identity", specifier = "==0.1.0.dev1" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-durability-identity", specifier = "==0.4.0.dev5" },
-    { name = "tba-storage-agent-identity", specifier = "==0.1.0.dev2" },
+    { name = "tba-storage-agent-identity", specifier = "==0.1.0.dev3" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev4" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-workload-identity", specifier = "==0.4.0.dev3" },
@@ -8444,7 +8444,7 @@ requires-dist = [
     { name = "tba-concrete-administrator-identity", specifier = "==0.4.0.dev5" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-durability-identity", specifier = "==0.4.0.dev5" },
-    { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev2" },
+    { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev3" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev4" },
     { name = "tigrbl", specifier = "==0.4.10" },
 ]
@@ -8501,7 +8501,7 @@ requires-dist = [
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-durability-identity", specifier = "==0.4.0.dev5" },
     { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
-    { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev2" },
+    { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev3" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev4" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tigrbl", specifier = "==0.4.10" },
@@ -12616,7 +12616,7 @@ dev = [
 
 [[package]]
 name = "tba-storage-agent-identity"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 source = { editable = "pkgs/001-storage/tba-storage-agent-identity" }
 dependencies = [
     { name = "sqlalchemy" },
@@ -12886,7 +12886,7 @@ dependencies = [
 requires-dist = [
     { name = "tba-primitives-identity", specifier = "==0.4.0" },
     { name = "tba-storage-access-governance", specifier = "==0.4.0.dev3" },
-    { name = "tba-storage-agent-identity", specifier = "==0.1.0.dev2" },
+    { name = "tba-storage-agent-identity", specifier = "==0.1.0.dev3" },
     { name = "tba-storage-attestation", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-audit", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-authentication", specifier = "==0.4.0.dev3" },
@@ -12904,9 +12904,9 @@ requires-dist = [
     { name = "tba-storage-oauth", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-oidc", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-operator", specifier = "==0.4.0.dev3" },
-    { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev2" },
+    { name = "tba-storage-platform-administrator", specifier = "==0.1.0.dev3" },
     { name = "tba-storage-presentation", specifier = "==0.4.0.dev3" },
-    { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev2" },
+    { name = "tba-storage-principal-directory", specifier = "==0.1.0.dev3" },
     { name = "tba-storage-principals", specifier = "==0.4.0.dev4" },
     { name = "tba-storage-release-governance", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-replay-protection", specifier = "==0.4.0.dev3" },
@@ -13153,7 +13153,7 @@ dev = [
 
 [[package]]
 name = "tba-storage-platform-administrator"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 source = { editable = "pkgs/001-storage/tba-storage-platform-administrator" }
 dependencies = [
     { name = "sqlalchemy" },
@@ -13195,7 +13195,7 @@ dev = [
 
 [[package]]
 name = "tba-storage-principal-directory"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 source = { editable = "pkgs/001-storage/tba-storage-principal-directory" }
 dependencies = [
     { name = "sqlalchemy" },

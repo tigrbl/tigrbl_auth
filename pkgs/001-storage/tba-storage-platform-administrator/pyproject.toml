@@ -1,6 +1,6 @@
 [project]
 name = "tba-storage-platform-administrator"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 description = "Platform administrator enrollments"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
