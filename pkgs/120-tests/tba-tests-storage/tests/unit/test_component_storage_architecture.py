@@ -4,6 +4,7 @@ import hashlib
 import importlib
 import pkgutil
 from pathlib import Path
+from importlib.metadata import version
 from importlib.resources import as_file, files
 from uuid import uuid4
 
@@ -184,7 +185,7 @@ def test_legacy_adoption_preserves_data_and_claims_every_object(monkeypatch) -> 
         api_id, service_id = uuid4(), uuid4()
         api = CredentialApiKey.__table__
         service = CredentialServiceKey.__table__
-        raw = "existing-key-π"
+        raw = "existing-key-Ï€"
         old_digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         connection.execute(api.insert().values(
             id=api_id, principal_id=str(uuid4()), label="existing API", digest=old_digest,
@@ -251,13 +252,7 @@ def test_checked_in_deployment_lock_matches_every_manifest_digest() -> None:
     lock.verify(
         composition,
         artifact_versions={
-            manifest.component_id: (
-                "0.1.0.dev1" if manifest.component_id in {
-                    "tigrbl.identity.storage.agent-identity",
-                    "tigrbl.identity.storage.platform-administrator",
-                    "tigrbl.identity.storage.principal-directory",
-                } else "0.4.0.dev3" if manifest.component_id == "tigrbl.identity.storage.tenancy" else "0.4.0.dev2"
-            )
+            manifest.component_id: version(manifest.distribution)
             for manifest in composition.manifests
         },
     )
