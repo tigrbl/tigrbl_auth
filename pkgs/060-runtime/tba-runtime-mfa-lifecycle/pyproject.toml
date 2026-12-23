@@ -1,6 +1,6 @@
 [project]
 name = "tba-runtime-mfa-lifecycle"
-version = "0.4.1"
+version = "0.4.2"
 description = "Carrier-neutral multi-factor enrollment, replacement, replay protection, and step-up lifecycle."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
