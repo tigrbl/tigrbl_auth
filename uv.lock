@@ -8853,7 +8853,7 @@ dev = [
 
 [[package]]
 name = "tba-profile-communications-identity-bimi"
-version = "0.4.0.dev4"
+version = "0.4.0.dev5"
 source = { editable = "pkgs/055-profiles/tba-profile-communications-identity-bimi" }
 dependencies = [
     { name = "cryptography" },
