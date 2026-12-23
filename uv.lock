@@ -12450,7 +12450,7 @@ dev = [
 
 [[package]]
 name = "tba-runtime-mfa-lifecycle"
-version = "0.4.1"
+version = "0.4.2"
 source = { editable = "pkgs/060-runtime/tba-runtime-mfa-lifecycle" }
 
 [package.optional-dependencies]
