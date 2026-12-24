@@ -6566,7 +6566,7 @@ dev = [
 
 [[package]]
 name = "tba-concrete-credential-recovery-code-set"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "pkgs/010-concrete/tba-concrete-credential-recovery-code-set" }
 dependencies = [
     { name = "tba-bases-credential-use" },
@@ -7979,7 +7979,7 @@ requires-dist = [
     { name = "tba-concrete-credential-passkey", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-credential-password", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-credential-password-reset", specifier = "==0.4.0.dev5" },
-    { name = "tba-concrete-credential-recovery-code-set", specifier = "==0.1.0" },
+    { name = "tba-concrete-credential-recovery-code-set", specifier = "==0.1.1" },
     { name = "tba-concrete-credential-service-key", specifier = "==0.4.0.dev5" },
     { name = "tba-concrete-credential-ssh", specifier = "==0.1.0" },
     { name = "tba-concrete-credential-ssh-certificate", specifier = "==0.1.0" },
