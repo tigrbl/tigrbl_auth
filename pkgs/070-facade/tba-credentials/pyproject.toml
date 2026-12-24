@@ -1,6 +1,6 @@
 [project]
 name = "tba-credentials"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 description = "Credential facade for authentication, digital, and workload credential domains in the TBA package suite."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"

@@ -2129,7 +2129,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-developer"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-developer" }
 dependencies = [
     { name = "tba-app-backend-core" },
@@ -2143,7 +2143,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-router-administration-gate", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-authorization-server-metadata", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-registration", specifier = "==0.4.0.dev5" },
@@ -2158,7 +2158,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-my-account"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-my-account" }
 dependencies = [
     { name = "pydantic" },
@@ -2175,7 +2175,7 @@ dependencies = [
 requires-dist = [
     { name = "pydantic", specifier = ">=2.12.5,<3" },
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-capability-account-self-service", specifier = "==0.4.0.dev5" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-router-oidc-discovery", specifier = "==0.4.0.dev5" },
@@ -2191,7 +2191,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-platform-administration"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-platform-administration" }
 dependencies = [
     { name = "pydantic" },
@@ -2207,7 +2207,7 @@ dependencies = [
 requires-dist = [
     { name = "pydantic", specifier = ">=2.12.5,<3" },
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-router-administration-gate", specifier = "==0.4.0.dev5" },
     { name = "tba-server-identity", specifier = "==0.4.0.dev6" },
@@ -2239,7 +2239,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-public"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-public" }
 dependencies = [
     { name = "tba-app-backend-core" },
@@ -2264,7 +2264,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-router-oauth-authorization", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-authorization-server-metadata", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-device-authorization", specifier = "==0.4.0.dev5" },
@@ -2307,7 +2307,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-resource-validation"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-resource-validation" }
 dependencies = [
     { name = "tba-app-backend-core" },
@@ -2321,7 +2321,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-router-oauth-introspection", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-protected-resource-metadata", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oidc-discovery", specifier = "==0.4.0.dev5" },
@@ -2336,7 +2336,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-service-administration"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-service-administration" }
 dependencies = [
     { name = "tba-app-backend-core" },
@@ -2350,7 +2350,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-router-administration-gate", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-introspection", specifier = "==0.4.0.dev5" },
     { name = "tba-router-oauth-protected-resource-metadata", specifier = "==0.4.0.dev5" },
@@ -2365,7 +2365,7 @@ dev = [
 
 [[package]]
 name = "tba-app-backend-tenant-administration"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-tenant-administration" }
 dependencies = [
     { name = "tba-app-backend-core" },
@@ -2376,7 +2376,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
-    { name = "tba-auth", specifier = "==0.4.0.dev5" },
+    { name = "tba-auth", specifier = "==0.4.0.dev6" },
     { name = "tba-router-administration-gate", specifier = "==0.4.0.dev5" },
 ]
 
@@ -2463,7 +2463,7 @@ dev = [
 
 [[package]]
 name = "tba-auth"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/070-facade/tba-auth" }
 dependencies = [
     { name = "tba-certification-release" },
@@ -2509,7 +2509,7 @@ requires-dist = [
     { name = "tba-concrete-authorization-policy-rules", specifier = "==0.4.2" },
     { name = "tba-concrete-identity-principals", specifier = "==0.4.0.dev5" },
     { name = "tba-contracts-identity", specifier = "==0.4.2" },
-    { name = "tba-credentials", specifier = "==0.4.0.dev5" },
+    { name = "tba-credentials", specifier = "==0.4.0.dev6" },
     { name = "tba-operator-identity", specifier = "==0.4.0.dev5" },
     { name = "tba-plugin-tigrbl", specifier = "==0.4.0.dev5" },
     { name = "tba-primitives-identity", specifier = "==0.4.0" },
@@ -7936,7 +7936,7 @@ dev = [
 
 [[package]]
 name = "tba-credentials"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 source = { editable = "pkgs/070-facade/tba-credentials" }
 dependencies = [
     { name = "tba-bases-credential-use" },
