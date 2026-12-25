@@ -236,7 +236,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Create npm package GitHub release
-        uses: cobycloud/actions/actions/github-release@015241121574571751a79fbade11437a8c031e34
+        uses: cobycloud/actions/actions/github-release@434d82650f0ae0812cc103f1ed4794caa9b3d480
         with:
           tag-name: ${{ needs.resolve-npm-package-tag.outputs.release-tag }}
           name: ${{ needs.resolve-npm-package-tag.outputs.release-tag }}
