@@ -184,7 +184,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Test npm package before publication
-        uses: cobycloud/actions/actions/js-framework-ci@015241121574571751a79fbade11437a8c031e34
+        uses: cobycloud/actions/actions/js-framework-ci@434d82650f0ae0812cc103f1ed4794caa9b3d480
         with:
           framework: vite
           node-version: "26"
