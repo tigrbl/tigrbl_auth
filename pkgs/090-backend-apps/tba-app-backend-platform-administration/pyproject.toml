@@ -1,6 +1,6 @@
 [project]
 name = "tba-app-backend-platform-administration"
-version = "0.4.0.dev5"
+version = "0.4.0.dev6"
 description = "Platform owner and operator control-plane backend application for TBA."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -16,7 +16,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 license = "Apache-2.0"
-dependencies = ["pydantic>=2.12.5,<3", "tigrbl==0.4.10", "tba-auth==0.4.0.dev5", "tba-app-backend-core==0.4.0.dev5", "tba-router-administration-gate==0.4.0.dev5", "tba-contracts-identity==0.4.2", "tba-server-identity==0.4.0.dev6"]
+dependencies = ["pydantic>=2.12.5,<3", "tigrbl==0.4.10", "tba-auth==0.4.0.dev6", "tba-app-backend-core==0.4.0.dev5", "tba-router-administration-gate==0.4.0.dev5", "tba-contracts-identity==0.4.2", "tba-server-identity==0.4.0.dev6"]
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["tigrbl", "tba", "identity"]
 
