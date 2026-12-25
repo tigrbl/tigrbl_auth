@@ -133,6 +133,24 @@ def build_openid_config(deployment: OidcDiscoveryDeployment) -> dict[str, Any]:
             "introspection_endpoint": f"{issuer}/introspect",
             "registration_endpoint": f"{issuer}/register",
         }
+    if (
+        deployment.flags.get("enable_ciba", False)
+        and deployment.route_enabled("/bc-authorize")
+        and deployment.route_enabled("/token")
+    ):
+        from .ciba import GRANT, discovery
+
+        config.update(discovery(issuer))
+        config["grant_types_supported"] = list(
+            dict.fromkeys(
+                [
+                    *config.get(
+                        "grant_types_supported", ["authorization_code", "implicit"]
+                    ),
+                    GRANT,
+                ]
+            )
+        )
     config["tba_auth_capabilities"] = sorted(
         capability
         for capability in deployment.active_capabilities
