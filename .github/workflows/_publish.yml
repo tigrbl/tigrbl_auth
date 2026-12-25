@@ -45,6 +45,6 @@ jobs:
           DIST_DIR: dist
         run: python3 -I scripts/validate_sdist.py "$DIST_DIR"
       - name: Publish to PyPI with Trusted Publishing
-        uses: cobycloud/actions/actions/pypi-publish@015241121574571751a79fbade11437a8c031e34
+        uses: cobycloud/actions/actions/pypi-publish@434d82650f0ae0812cc103f1ed4794caa9b3d480
         with:
           packages-dir: dist
