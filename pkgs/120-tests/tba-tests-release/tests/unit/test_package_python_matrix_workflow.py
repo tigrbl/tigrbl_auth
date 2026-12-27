@@ -6,15 +6,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 
 
-def test_package_python_matrix_builds_wheels_with_repo_uv_step() -> None:
+def test_package_python_matrix_runs_isolated_batches_directly() -> None:
     workflow = (ROOT / ".github" / "workflows" / "package-python-matrix.yml").read_text(
         encoding="utf-8"
     )
 
-    assert "build-wheelhouse:" in workflow
-    assert "needs: [runner-policy, discover-package-matrix, build-wheelhouse]" in workflow
-    assert workflow.count("name: python-wheels-${{ github.sha }}-${{ matrix.python }}") == 2
-    assert workflow.count("scripts/package_wheels.py") == 2
+    assert "wheelhouse" not in workflow
+    assert "python-wheels-" not in workflow
+    assert "needs: [runner-policy, discover-package-matrix]" in workflow
+    assert "scripts/package_isolation.py" in workflow
     assert ' --batch "$PACKAGE_BATCH"' in workflow
     assert 'max-parallel: 10' in workflow
     assert 'python -m pip' not in workflow

@@ -27,7 +27,7 @@ from monorepo_release import (
 NODE_VERSIONS = ("22", "24", "26")
 PYTHON_SHARED = {
     "pyproject.toml", "uv.lock", "conftest.py", "tox.ini", "scripts/monorepo_release.py",
-    "scripts/package_ci.py", "scripts/package_wheels.py", ".github/workflows/package-python-matrix.yml",
+    "scripts/package_ci.py", "scripts/package_isolation.py", ".github/workflows/package-python-matrix.yml",
     ".github/actions/package-python/action.yml",
 }
 NODE_SHARED = {".npmrc", "tsconfig.json", "tsconfig.base.json", "vite.config.ts", "vitest.config.ts"}
@@ -161,7 +161,7 @@ def python_batches(packages: list[Package], versions: list[str]) -> tuple[list[d
     by_python: dict[str, list[dict[str, str]]] = defaultdict(list)
     weights = {}
     for package in packages:
-        # Account for fixed venv/import work even when there are no local wheels.
+        # Account for fixed venv/import work even when there are no local dependencies.
         weights[package.name] = 10 + len(isolated_dependencies(package))
         for version in _supported_package_python_versions(package, versions):
             by_python[version].append({
@@ -230,6 +230,7 @@ def main() -> None:
         ]
     print(f"Selected {len(matrix)} {args.ecosystem} matrix jobs")
     outputs = {"matrix": json.dumps(matrix, separators=(",", ":")), "count": str(len(matrix))}
+    # PRs targeting the pre-migration reusable workflow still read this output.
     if args.ecosystem == "python":
         outputs["pythons"] = json.dumps(sorted({row["python"] for row in matrix}))
     _write_github_output(outputs)
