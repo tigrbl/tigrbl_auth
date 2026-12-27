@@ -10,6 +10,18 @@ from tba_auth.cli.reports import _dependency_artifact_paths, generate_state_repo
 ROOT = Path(__file__).resolve().parents[5]
 
 
+def test_dependency_checks_must_target_the_tox_environment() -> None:
+    from tba_cli_identity.cli.install_substrate._common import _tox_section_checks
+
+    text = (ROOT / "tox.ini").read_text(encoding="utf-8")
+    expected = 'uv pip check --python "{envpython}"'
+    assert text.count(expected) == 14
+    assert _tox_section_checks(text)["passed"]
+    assert _tox_section_checks(text.replace(expected, "python -I -m pip check"))["passed"]
+    for invalid in ("uv pip check", "uv pip check --system", "# " + expected):
+        assert not _tox_section_checks(text.replace(expected, invalid, 1))["passed"]
+
+
 def test_install_substrate_report_static_manifest_passes_and_tracks_profile_counts() -> None:
     payload = build_install_substrate_report(ROOT)
     summary = payload["summary"]
