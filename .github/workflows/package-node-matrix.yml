@@ -2,9 +2,6 @@ name: package-node-matrix
 
 on:
   workflow_call:
-  push:
-    branches:
-      - master
   workflow_dispatch:
     inputs:
       package:

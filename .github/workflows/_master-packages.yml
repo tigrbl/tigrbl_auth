@@ -1,0 +1,19 @@
+name: Master package checks
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  package-python-matrix:
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    uses: ./.github/workflows/package-python-matrix.yml
+  package-node-matrix:
+    uses: ./.github/workflows/package-node-matrix.yml
+  readme-standards:
+    uses: ./.github/workflows/readme-standards.yml

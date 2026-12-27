@@ -2,15 +2,45 @@
 
 ## Workflow topology
 
-- `/.github/workflows/pr.yml` calls reusable quality and contract lanes for pull requests.
-- `/.github/workflows/main.yml` calls reusable quality, contracts, certification-matrix, and evidence lanes for `main` / `master`.
+- `/.github/workflows/pr.yml` admits the entire PR suite through the reusable contract workflow on master.
+- `/.github/workflows/trusted-package-python.yml` admits the master Python, Node and README checks together.
+- `/.github/workflows/master.yml` calls reusable quality, contracts, certification-matrix, and evidence lanes for `master`.
 - `/.github/workflows/release-candidate.yml` builds release candidates, SBOMs, signed bundles, and GitHub artifact attestations.
 - `/.github/workflows/release.yml` is the tag-driven final release orchestrator and publishes only after the reusable certification, evidence, and attestation lanes succeed.
 - `/.github/workflows/recertify.yml` runs the reusable certification stack on schedule or on demand, then records recertification state.
 
+## PR and package scheduling
+
+Each PR has its own concurrency group. A new head cancels the old run,
+including a run waiting for admission. The new revision joins the back of
+the queue. Closing or merging a PR cancels its run without starting another
+validation. To replace several PRs with one consolidated change, close the
+obsolete PRs explicitly. File overlap never implies supersession. A manual
+retry cannot preempt the current revision.
+
+The single call to `_contract-build.yml@master` holds admission until all
+five lanes finish or the run is cancelled. The check required by branch
+protection remains `contract-build / build-contracts`. The four additional
+lanes are opt-in for PRs only. They run in parallel with the contract job
+and retain their own runner policies and package isolation.
+
+Same-repository human PRs to master and automatic master package sweeps
+share `tba-trusted-validation`. Each newer master push supersedes only the
+older package sweep. Bot and fork PRs use `tba-hosted-validation`. Queue
+membership never grants access to the trusted runner group. The pinned
+workflows still verify the PR head and contributor permissions.
+
+GitHub orders each queue by arrival at the concurrency group and accepts
+up to 100 pending entries. Check the Actions run for pending admission
+before investigating runner availability. Once admitted, the Python matrix
+can use up to ten slots. Master certification, manual package dispatches
+and protected releases remain independent and may use available slots.
+
 ## Reusable workflows
 
 - `/.github/workflows/_quality.yml`
+- `/.github/workflows/_contract-build.yml`
+- `/.github/workflows/_master-packages.yml`
 - `/.github/workflows/_contracts.yml`
 - `/.github/workflows/_certification-matrix.yml`
 - `/.github/workflows/_evidence.yml`

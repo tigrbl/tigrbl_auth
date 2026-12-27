@@ -1,4 +1,4 @@
-name: Trusted Python package validation
+name: Trusted package validation
 on:
   push:
     branches: [master]
@@ -8,6 +8,15 @@ permissions:
   pull-requests: read
   id-token: write
 
+# Replace obsolete package sweeps without interrupting any PR or certification.
+concurrency:
+  group: tba-master-packages
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
+
 jobs:
-  package-python-matrix:
-    uses: ./.github/workflows/package-python-matrix.yml
+  packages:
+    concurrency:
+      group: tba-trusted-validation
+      queue: max
+      cancel-in-progress: false
+    uses: ./.github/workflows/_master-packages.yml
