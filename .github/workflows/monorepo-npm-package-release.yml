@@ -210,7 +210,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Publish npm package
-        uses: cobycloud/actions/actions/npm-publish@015241121574571751a79fbade11437a8c031e34
+        uses: cobycloud/actions/actions/npm-publish@434d82650f0ae0812cc103f1ed4794caa9b3d480
         with:
           node-version: "26"
           package-directory: ${{ needs.resolve-npm-package-tag.outputs.package-path }}
