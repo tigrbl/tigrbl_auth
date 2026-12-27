@@ -19,7 +19,7 @@ build-backend = "hatchling.build"
 packages = ["src/tba_concrete_credential_recovery_code_set"]
 
 [dependency-groups]
-dev = ["readme-standards==0.1.3; python_version >= '3.11'", "pytest"]
+dev = ["readme-standards==0.2.0; python_version >= '3.11'", "pytest"]
 
 [tool.readme_standards]
 policy = "package-guide-v1"
