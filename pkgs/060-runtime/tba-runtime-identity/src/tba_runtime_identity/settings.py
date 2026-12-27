@@ -200,6 +200,10 @@ class Settings(BaseSettings):
         default=_env_bool("TBA_AUTH_BOOTSTRAP_ADMIN_FORCE_PASSWORD_CHANGE", "true"),
         description="Require the bootstrap super-admin to change their password after first login.",
     )
+    admin_recovery_config_file: Optional[str] = Field(
+        default=os.environ.get("TBA_AUTH_ADMIN_RECOVERY_CONFIG_FILE"),
+        description="Mounted JSON secret with the SMTP relay and verified administrator mailboxes.",
+    )
     log_level: str = Field(default=os.environ.get("LOG_LEVEL", "INFO"))
     id_token_encryption_key: str = Field(
         default=os.environ.get("TBA_AUTH_ID_TOKEN_ENC_KEY", "0" * 32),

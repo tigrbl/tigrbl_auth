@@ -1,0 +1,11 @@
+# Use with docker-compose.yml. See admin-recovery.md for mailbox enrollment.
+services:
+  tba-auth:
+    environment:
+      TBA_AUTH_ADMIN_RECOVERY_CONFIG_FILE: /run/secrets/admin_recovery
+    secrets:
+      - admin_recovery
+
+secrets:
+  admin_recovery:
+    file: ${TBA_AUTH_ADMIN_RECOVERY_CONFIG_FILE:?Set the absolute path to the administrator recovery secret}

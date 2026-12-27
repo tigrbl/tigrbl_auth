@@ -199,19 +199,23 @@ async def admin_forgot_password(
     request: Request,
     payload: AdminPasswordResetRequestIn | None = None,
     db: Any = Depends(get_db),
-) -> AdminSessionOut:
-    from tba_server_identity.admin_bootstrap import (
-        issue_password_reset_token,
-        user_is_admin,
-    )
+) -> Response:
+    from tba_runtime_identity.settings import settings
+    from tba_server_identity.admin_recovery import RecoveryMail
 
     if payload is None:
         payload = AdminPasswordResetRequestIn.model_validate(await request.json() or {})
+    state = getattr(getattr(request, "app", None), "state", None)
+    mail = RecoveryMail.load(getattr(state, "tba_auth_settings", settings))
+    if mail is None:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Administrator recovery is unavailable. Contact your administrator.",
+        )
     row = await _find_user_by_identifier(db, payload.identifier)
-    if row is not None and user_is_admin(row):
-        await issue_password_reset_token(user=row, db=db)
-    # Recovery secrets must be delivered out of band, never in this public response.
-    return _admin_session_payload(None)
+    await mail.process_request(row, db)
+    # Acknowledge the request without confirming account existence or delivery.
+    return JSONResponse(_admin_session_payload(None).model_dump(), status_code=202)
 
 
 @admin_api.route(
@@ -239,6 +243,7 @@ async def admin_reset_password(
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST, "invalid or expired reset token"
         )
+    await db.commit()
     response = JSONResponse(_admin_session_payload(None).model_dump())
     clear_session_cookie(response)
     return response

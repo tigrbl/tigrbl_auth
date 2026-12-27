@@ -369,7 +369,7 @@ const AdminAuthShell: React.FC<AdminAuthShellProps> = ({
             {mode === 'forgot'
               ? 'Request a one-time password reset for an administrator account.'
               : mode === 'reset'
-                ? 'Enter the token delivered through your administrator recovery channel.'
+                ? 'If your account is enrolled, check your recovery mailbox. Enter the token within 15 minutes. If no email arrives, contact your administrator.'
                 : mode === 'change-password'
                   ? 'A password change is required before the admin console can continue.'
                   : 'Sign in with an administrator account.'}
@@ -393,7 +393,7 @@ const AdminAuthShell: React.FC<AdminAuthShellProps> = ({
         )}
         {mode === 'reset' && (
           <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); void onResetPassword(resetToken, newPassword); }}>
-            <input className="w-full border border-[#1a1a1a] px-3 py-2 bg-white" placeholder="Reset token" value={resetToken} onChange={(event) => setResetToken(event.target.value)} />
+            <input className="w-full border border-[#1a1a1a] px-3 py-2 bg-white" placeholder="Reset token" type="password" autoComplete="one-time-code" value={resetToken} onChange={(event) => setResetToken(event.target.value)} />
             <input className="w-full border border-[#1a1a1a] px-3 py-2 bg-white" placeholder="New password" type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} />
             <button className="btn-parian w-full" disabled={loading}>{loading ? 'Resetting...' : 'Reset Password'}</button>
             <button type="button" className="w-full text-xs font-bold uppercase tracking-widest text-[#55554e]" onClick={() => onModeChange('login')}>Return to Login</button>

@@ -8,6 +8,30 @@ describe('adminAuthService validation messaging', () => {
     vi.unstubAllGlobals();
   });
 
+  it('submits only the identifier and leaves token delivery to the recovery mailbox', async () => {
+    const request = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 202,
+      text: async () => JSON.stringify({ authenticated: false }),
+    });
+    vi.stubGlobal('fetch', request);
+
+    await expect(adminAuthService.requestPasswordReset('admin-user')).resolves.toBeUndefined();
+    expect(request).toHaveBeenCalledWith('/admin/auth/forgot-password', expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ identifier: 'admin-user' }),
+    }));
+  });
+
+  it('rejects the request when recovery is unavailable', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      text: async () => JSON.stringify({ detail: 'Administrator recovery is unavailable.' }),
+    }));
+    await expect(adminAuthService.requestPasswordReset('admin-user')).rejects.toThrow(/unavailable/i);
+  });
+
   it('surfaces a friendly password-length message from validation detail arrays', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: false,
