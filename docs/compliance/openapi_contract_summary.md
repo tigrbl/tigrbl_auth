@@ -4,7 +4,7 @@
 - Version: `0.4.0.dev2`
 - Profile: `baseline`
 - Surface sets: `public-rest`
-- Path count: `25`
+- Path count: `18`
 - Schema count: `16`
 
 ## Paths
@@ -17,16 +17,9 @@
 - `/attestations/appraise` → `post`
 - `/standards` → `get`
 - `/login` → `post`
+- `/login/password-change` → `post`
 - `/authorize` → `get`
 - `/token` → `post`
-- `/account/profile` → `get, patch`
-- `/account/sessions` → `delete, get`
-- `/account/sessions/{session_id}` → `delete, get`
-- `/account/consents` → `delete, get`
-- `/account/consents/{consent_id}` → `delete, get`
-- `/account/authorized-apps` → `delete, get`
-- `/account/authorized-apps/{client_id}` → `delete, get`
-- `/account/password/change` → `post`
 - `/.well-known/openid-configuration` → `get`
 - `/tenants/{tenant_slug}/.well-known/openid-configuration` → `get`
 - `/realms/{realm_slug}/.well-known/openid-configuration` → `get`
