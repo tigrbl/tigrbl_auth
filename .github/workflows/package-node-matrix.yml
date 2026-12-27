@@ -131,7 +131,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run isolated UIX package checks
-        uses: cobycloud/actions/actions/js-framework-ci@434d82650f0ae0812cc103f1ed4794caa9b3d480
+        uses: cobycloud/actions/actions/js-framework-ci@c7b2f7d4939b4907fbd6510ef3ed49ffabd806cb
         env:
           TBA_WORKSPACE: ${{ matrix.package.name }}
         with:
