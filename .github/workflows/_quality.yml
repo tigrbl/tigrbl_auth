@@ -107,10 +107,11 @@ jobs:
       - name: Verify package layer ownership
         shell: bash
         run: uv run python scripts/validate_layer_boundaries.py
-      - name: Run independent identity runtime tests
+      - name: Run PR queue regressions and independent identity runtime tests
         shell: bash
         run: |
           uv run --locked --group identity-lifecycle pytest -q \
+            pkgs/120-tests/tba-tests-release/tests/unit/test_pr_queue.py \
             pkgs/120-tests/tba-tests-oidc/tests/unit/test_rp_session_vectors.py \
             pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_logout_http_binding.py \
             pkgs/120-tests/tba-tests-browser-session/tests/integration/test_provider_logout_runtime.py \

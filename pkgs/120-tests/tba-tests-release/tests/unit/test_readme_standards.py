@@ -40,17 +40,12 @@ def test_push_pull_request_quality_and_release_workflows_keep_the_gate():
     workflows = ROOT / ".github/workflows"
     dedicated = (workflows / "readme-standards.yml").read_text(encoding="utf-8")
     assert "  workflow_call:" in dedicated and "  push:" in dedicated
-    callers = [
-        path.read_text("utf-8")
-        for name in ("pr.yml", "readme-pr.yml")
-        if (path := workflows / name).is_file()
-    ]
-    assert any(
-        "  pull_request:" in caller
-        and "readme-standards.yml@" in caller
-        and "paths:" not in caller
-        for caller in callers
-    )
+    caller = (workflows / "pr.yml").read_text("utf-8")
+    suite = (workflows / "_contract-build.yml").read_text("utf-8")
+    assert "  pull_request:" in caller and "paths:" not in caller
+    assert "_contract-build.yml@master" in caller and "include-pr-checks: true" in caller
+    assert "readme-standards.yml@master" in suite
+    assert "readme-standards.yml" in (workflows / "_master-packages.yml").read_text("utf-8")
     assert "paths:" not in dedicated
     assert "--readme-all" in dedicated
     for name in (

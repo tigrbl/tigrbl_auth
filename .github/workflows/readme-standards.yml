@@ -3,7 +3,7 @@ name: README standards
 on:
   workflow_call:
   push:
-    branches: [master, main, "release/**"]
+    branches: [main, "release/**"]
 
 permissions:
   contents: read
