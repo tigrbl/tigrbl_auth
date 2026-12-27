@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build tbauth distributions
-        uses: cobycloud/actions/actions/python-package-build@015241121574571751a79fbade11437a8c031e34
+        uses: cobycloud/actions/actions/python-package-build@434d82650f0ae0812cc103f1ed4794caa9b3d480
         with:
           python-version: "3.12"
           project-path: pkgs/070-facade/tbauth
