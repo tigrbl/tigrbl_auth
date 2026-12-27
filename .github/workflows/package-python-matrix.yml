@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       package:
-        description: Package name to test, or all.
+        description: Comma-separated package names to test, or all.
         required: false
         default: all
       python-version:

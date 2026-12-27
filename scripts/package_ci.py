@@ -192,7 +192,7 @@ def main() -> None:
         packages = (
             python_selection(discover_packages(), args.base, paths)
             if args.package == "all"
-            else [_find_package(args.package)]
+            else [_find_package(name) for name in dict.fromkeys(args.package.split(","))]
         )
         versions = list(SUPPORTED_PYTHON_VERSIONS) if args.version == "all" else [args.version]
         matrix, plan = python_batches(packages, versions)
