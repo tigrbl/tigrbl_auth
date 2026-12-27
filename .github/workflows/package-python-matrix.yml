@@ -138,7 +138,6 @@ jobs:
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       count: ${{ steps.matrix.outputs.count }}
-      pythons: ${{ steps.matrix.outputs.pythons }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -187,8 +186,8 @@ jobs:
           --plan "$RUNNER_TEMP/package-test-plan.json"
       - name: Verify affected package selection
         run: uv run --no-project python scripts/test_package_ci.py
-      - name: Verify wheel reuse and isolation
-        run: uv run --no-project python scripts/test_package_wheels.py
+      - name: Verify isolated uv environments
+        run: uv run --no-project python scripts/test_package_isolation.py
       - name: Verify PyPI environment selection
         run: uv run --locked --only-group dev python -m pytest -q scripts/tests/test_pypi_environment.py scripts/tests/test_validate_sdist.py
       - name: Upload package test plan
@@ -199,44 +198,8 @@ jobs:
           path: ${{ runner.temp }}/package-test-plan.json
           if-no-files-found: error
 
-  build-wheelhouse:
-    needs: [runner-policy, discover-package-matrix]
-    if: ${{ !cancelled() && needs.discover-package-matrix.result == 'success' && needs.discover-package-matrix.outputs.count != '0' }}
-    runs-on: *trusted-runner
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ${{ fromJSON(needs.discover-package-matrix.outputs.pythons) }}
-    name: Python ${{ matrix.python }} / Build wheelhouse
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/package-python
-        id: runtime
-        with:
-          python: ${{ matrix.python }}
-      - name: Build targets and local dependencies once
-        shell: bash
-        env:
-          PYTHONDONTWRITEBYTECODE: "1"
-          TEST_PYTHON: ${{ steps.runtime.outputs.interpreter }}
-          PYTHON_VERSION: ${{ matrix.python }}
-        run: |
-          "$TEST_PYTHON" scripts/package_wheels.py \
-            --plan "$RUNNER_TEMP/package-test-plan.json" --python-version "$PYTHON_VERSION" \
-            --wheelhouse "$RUNNER_TEMP/wheels"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: python-wheels-${{ github.sha }}-${{ matrix.python }}
-          path: |
-            ${{ runner.temp }}/wheels/*.whl
-            ${{ runner.temp }}/wheels/manifest.json
-          if-no-files-found: error
-          retention-days: 1
-          compression-level: 0
-          overwrite: true
-
   isolated-package-tests:
-    needs: [runner-policy, discover-package-matrix, build-wheelhouse]
+    needs: [runner-policy, discover-package-matrix]
     if: ${{ !cancelled() && needs.discover-package-matrix.result == 'success' && needs.discover-package-matrix.outputs.count != '0' }}
     runs-on: *trusted-runner
     strategy:
@@ -251,10 +214,6 @@ jobs:
         id: runtime
         with:
           python: ${{ matrix.python }}
-      - uses: actions/download-artifact@v8
-        with:
-          name: python-wheels-${{ github.sha }}-${{ matrix.python }}
-          path: ${{ runner.temp }}/wheels
       - name: Test each package in isolation
         shell: bash
         env:
@@ -263,6 +222,6 @@ jobs:
           PYTHON_VERSION: ${{ matrix.python }}
           PACKAGE_BATCH: ${{ matrix.batch }}
         run: |
-          "$TEST_PYTHON" scripts/package_wheels.py \
+          "$TEST_PYTHON" scripts/package_isolation.py \
             --plan "$RUNNER_TEMP/package-test-plan.json" --python-version "$PYTHON_VERSION" \
-            --wheelhouse "$RUNNER_TEMP/wheels" --batch "$PACKAGE_BATCH"
+            --batch "$PACKAGE_BATCH"
