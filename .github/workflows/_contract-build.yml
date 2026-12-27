@@ -11,11 +11,39 @@ on:
         required: false
         type: string
         default: generated-contracts
+      include-pr-checks:
+        description: Run the other PR checks alongside the required contract job.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  # Keep the required "contract-build / build-contracts" check at its original
+  # depth. A single caller can then hold the queue until all five lanes finish.
+  # Master certification and release callers use the contract job alone.
+  quality:
+    if: github.event_name == 'pull_request' && inputs.include-pr-checks
+    uses: tigrbl/tigrbl_auth/.github/workflows/_quality.yml@master
+    permissions: &pr-read
+      contents: read
+      pull-requests: read
+    with:
+      python-version: ${{ inputs.python-version }}
+      run-dependency-review: true
+  package-python-matrix:
+    if: github.event_name == 'pull_request' && inputs.include-pr-checks
+    uses: tigrbl/tigrbl_auth/.github/workflows/package-python-matrix.yml@master
+    permissions: *pr-read
+  package-node-matrix:
+    if: github.event_name == 'pull_request' && inputs.include-pr-checks
+    uses: tigrbl/tigrbl_auth/.github/workflows/package-node-matrix.yml@master
+    permissions: *pr-read
+  readme-standards:
+    if: github.event_name == 'pull_request' && inputs.include-pr-checks
+    uses: tigrbl/tigrbl_auth/.github/workflows/readme-standards.yml@master
+    permissions: *pr-read
   runner-policy:
     if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'master' && !endsWith(github.actor, '[bot]') && !endsWith(github.event.pull_request.user.login, '[bot]') }}
     runs-on:
