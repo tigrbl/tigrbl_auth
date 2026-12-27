@@ -4,6 +4,7 @@ import secrets
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Any
+from uuid import UUID
 
 from tba_primitives_identity.digests import sha256_text_digest
 from tba_runtime_identity.deployment import deployment_from_request
@@ -22,7 +23,8 @@ from tba_server_identity.security.handler_records import (
 from tba_storage_core.tables import Realm, Tenant, User
 
 DEFAULT_BOOTSTRAP_SUPERUSER_ID = "FFFFFFFF-0000-0000-0000-000000000001"
-DEFAULT_BOOTSTRAP_SUPERUSER_PASSWORD = "AdminPass123!"
+# Used solely to reject the compromised legacy default during upgrades.
+_RETIRED_PASSWORD = "AdminPass123!"
 
 
 def user_is_admin(user: User | None) -> bool:
@@ -91,9 +93,7 @@ async def ensure_default_superuser_async(
         getattr(settings_obj, "bootstrap_admin_tenant_slug", "public")
     ).strip()
     password = getattr(settings_obj, "bootstrap_admin_password", None)
-    generated_password = False
-    if not password:
-        password = DEFAULT_BOOTSTRAP_SUPERUSER_PASSWORD
+    password_text = str(password) if password is not None else ""
 
     async with _session() as db:
         tenant = await _ensure_default_tenant(db, tenant_slug=tenant_slug)
@@ -101,27 +101,44 @@ async def ensure_default_superuser_async(
         if existing is None:
             existing = await first_handler_record(User, db, {"email": email})
         if existing is not None:
-            changes: dict[str, Any] = {}
-            if not getattr(existing, "is_admin", False):
-                changes["is_admin"] = True
-            if not getattr(existing, "is_superuser", False):
-                changes["is_superuser"] = True
-            if getattr(existing, "tenant_id", None) != tenant.id:
-                changes["tenant_id"] = tenant.id
-            if changes:
-                await update_handler_record(User, db, existing.id, changes)
+            if not user_is_admin(existing) or not bool(
+                getattr(existing, "is_superuser", False)
+            ):
+                raise RuntimeError(
+                    "bootstrap administrator username or email belongs to an "
+                    "existing non-superuser identity"
+                )
+            if BcryptSecretHasher().verify_secret(
+                _RETIRED_PASSWORD, existing.password_hash
+            ).verified:
+                raise RuntimeError(
+                    "Rotate the legacy bootstrap administrator password before startup"
+                )
             return None
+
+        if not password_text.strip():
+            raise RuntimeError(
+                "TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD must be set when creating "
+                "the bootstrap superuser"
+            )
+        if password_text == _RETIRED_PASSWORD:
+            raise RuntimeError("The legacy bootstrap administrator password is retired")
+        if len(password_text) < 8 or len(password_text.encode("utf-8")) > 72:
+            raise RuntimeError(
+                "TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD requires at least 8 characters "
+                "and at most 72 UTF-8 bytes"
+            )
 
         await create_handler_record(
             User,
             db,
             {
-                "id": DEFAULT_BOOTSTRAP_SUPERUSER_ID,
+                "id": UUID(DEFAULT_BOOTSTRAP_SUPERUSER_ID),
                 "tenant_id": tenant.id,
                 "username": username,
                 "email": email,
                 "password_hash": BcryptSecretHasher()
-                .hash_secret(str(password))
+                .hash_secret(password_text)
                 .encoded,
                 "is_admin": True,
                 "is_superuser": True,
@@ -134,8 +151,7 @@ async def ensure_default_superuser_async(
         return {
             "username": username,
             "email": email,
-            "password": str(password),
-            "generated_password": generated_password,
+            "generated_password": False,
         }
 
 
@@ -229,7 +245,6 @@ async def consume_password_reset_token(
 
 __all__ = [
     "DEFAULT_BOOTSTRAP_SUPERUSER_ID",
-    "DEFAULT_BOOTSTRAP_SUPERUSER_PASSWORD",
     "consume_password_reset_token",
     "ensure_default_superuser_async",
     "issue_password_reset_token",

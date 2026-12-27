@@ -83,9 +83,9 @@ async def test_required_password_change_carrier_is_explicit_and_validated() -> N
         return {"access_token": "access", "token_type": "bearer"}
 
     async def password_change_request(
-        *, request, db, current_password, new_password
+        *, request, db, identifier, current_password, new_password
     ):
-        observed.append((db, current_password, new_password))
+        observed.append((db, identifier, current_password, new_password))
         return {"password_changed": True}
 
     router = build_login_router(
@@ -102,15 +102,19 @@ async def test_required_password_change_carrier_is_explicit_and_validated() -> N
         response = await client.post(
             "/login/password-change",
             json={
+                "identifier": "alice",
                 "current_password": "temporary-password",
                 "new_password": "permanent-password",
             },
         )
 
     assert RequiredPasswordChangeIn.model_json_schema()["required"] == [
+        "identifier",
         "current_password",
         "new_password",
     ]
     assert response.status_code == 200
     assert response.json() == {"password_changed": True}
-    assert observed == [(database, "temporary-password", "permanent-password")]
+    assert observed == [
+        (database, "alice", "temporary-password", "permanent-password")
+    ]

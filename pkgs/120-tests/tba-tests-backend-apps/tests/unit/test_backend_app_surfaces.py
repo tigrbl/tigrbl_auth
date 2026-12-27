@@ -71,10 +71,20 @@ def test_product_surfaces_are_registered_as_named_surface_sets() -> None:
 
 
 def test_backend_app_surface_resources_are_canonical_storage_tables() -> None:
+    from tba_storage_core import tables
+
     for resource in surfaces.TABLE_RESOURCES:
+        assert resource is getattr(tables, resource.__name__)
         module_name = resource.__module__
-        assert module_name.startswith("tba_storage_core_")
+        assert module_name.startswith("tba_storage_")
         assert not module_name.startswith("tba_storage_core.tables.")
+
+
+def test_admin_product_surfaces_do_not_select_raw_user_crud() -> None:
+    for product_surface in ("platform-admin-app", "tenant-admin-app"):
+        assert "User" not in PRODUCT_SURFACE_REGISTRY[product_surface][
+            "admin_resources"
+        ]
 
 
 @pytest.mark.parametrize("product_surface", sorted(BACKEND_APP_PACKAGES))
@@ -121,7 +131,7 @@ def test_platform_admin_surface_owns_tenant_lifecycle_without_public_login_route
     assert deployment.plugin_mode == "admin-only"
     assert not deployment.surface_enabled("public-rest")
     assert "/admin/tenant" in admin_resource_path_prefixes(deployment)
-    assert "/admin/identity" in admin_resource_path_prefixes(deployment)
+    assert "/admin/identity" not in admin_resource_path_prefixes(deployment)
     assert "/authsession" not in admin_resource_path_prefixes(deployment)
     assert "/tenant" not in admin_resource_path_prefixes(deployment)
     assert "/user" not in admin_resource_path_prefixes(deployment)
@@ -135,7 +145,7 @@ def test_tenant_admin_surface_excludes_platform_tenant_lifecycle() -> None:
     assert deployment.surface_enabled("admin-rest")
     assert deployment.plugin_mode == "admin-only"
     assert "/tenant" not in admin_resource_path_prefixes(deployment)
-    assert "/user" in admin_resource_path_prefixes(deployment)
+    assert "/user" not in admin_resource_path_prefixes(deployment)
     assert "/authsession" not in admin_resource_path_prefixes(deployment)
 
 
@@ -198,6 +208,10 @@ async def test_product_apps_fail_closed_for_cross_surface_paths(tmp_path: Path) 
         tenant_tenant = await client.get(
             "/tenant", headers={"X-API-Key": "test-admin-key"}
         )
+        tenant_user = await client.get(
+            "/user", headers={"X-API-Key": "test-admin-key"}
+        )
+        tenant_identities = await client.get("/admin/identities")
 
     assert public_rpc.status_code == 404
     assert public_tenant.status_code == 404
@@ -205,9 +219,11 @@ async def test_product_apps_fail_closed_for_cross_surface_paths(tmp_path: Path) 
     assert platform_tenant.status_code == 404
     assert platform_user.status_code == 404
     assert platform_admin_tenants.status_code == 401
-    assert platform_identity.status_code == 401
+    assert platform_identity.status_code == 404
     assert platform_identities.status_code == 401
     assert platform_authsession.status_code == 404
     assert platform_rpc.status_code == 404
     assert platform_openrpc.status_code == 404
     assert tenant_tenant.status_code == 404
+    assert tenant_user.status_code == 404
+    assert tenant_identities.status_code == 401

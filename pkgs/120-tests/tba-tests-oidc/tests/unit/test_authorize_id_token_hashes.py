@@ -5,7 +5,7 @@ import pytest
 from http import HTTPStatus as status
 
 from tba_auth.crypto import hash_pw
-from tba_auth.tables import Client, Tenant, User
+from tba_auth.tables import Client, Consent, Tenant, User
 from tba_auth.oidc_id_token import oidc_hash, verify_id_token
 from tba_auth.rfc.rfc8414_metadata import ISSUER
 
@@ -30,7 +30,16 @@ async def test_authorize_includes_at_hash(async_client, db_session):
         email="alice@example.com",
         password_hash=hash_pw("password"),
     )
+    consent = Consent(
+        tenant_id=tenant_id,
+        user_id=user.id,
+        client_id=client_id,
+        scope="openid",
+        state="active",
+    )
     db_session.add_all([tenant, client, user])
+    await db_session.flush()
+    db_session.add(consent)
     await db_session.commit()
 
     await async_client.post(
@@ -74,7 +83,16 @@ async def test_authorize_includes_c_hash(async_client, db_session):
         email="bob@example.com",
         password_hash=hash_pw("password"),
     )
+    consent = Consent(
+        tenant_id=tenant_id,
+        user_id=user.id,
+        client_id=client_id,
+        scope="openid",
+        state="active",
+    )
     db_session.add_all([tenant, client, user])
+    await db_session.flush()
+    db_session.add(consent)
     await db_session.commit()
 
     await async_client.post(

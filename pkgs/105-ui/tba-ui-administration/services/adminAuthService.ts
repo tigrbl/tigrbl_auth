@@ -11,7 +11,6 @@ export type AdminSessionState = {
   is_superuser: boolean;
   must_change_password: boolean;
   roles: string[];
-  debug_reset_token?: string | null;
 };
 
 type JsonObject = Record<string, unknown>;
@@ -51,15 +50,15 @@ export const adminAuthService = {
     await postJson('/admin/auth/logout', {});
   },
 
-  async requestPasswordReset(identifier: string): Promise<AdminSessionState> {
-    return postJson<AdminSessionState>('/admin/auth/forgot-password', { identifier });
+  async requestPasswordReset(identifier: string): Promise<void> {
+    await postJson('/admin/auth/forgot-password', { identifier });
   },
 
   async resetPassword(token: string, password: string): Promise<void> {
     await postJson('/admin/auth/reset-password', { token, password });
   },
 
-  async changePassword(current_password: string, new_password: string): Promise<AdminSessionState> {
-    return postJson<AdminSessionState>('/admin/auth/change-password', { current_password, new_password });
+  async changePassword(identifier: string, current_password: string, new_password: string): Promise<AdminSessionState> {
+    return postJson<AdminSessionState>('/admin/auth/change-password', { identifier, current_password, new_password });
   },
 };

@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 from tigrbl.engine import HybridSession
 from tba_auth.crypto import hash_pw
-from tba_auth.tables import Client, Tenant, User
+from tba_auth.tables import Client, Consent, Tenant, User
 from tba_auth.rfc.rfc7636_pkce import makeCodeChallenge, makeCodeVerifier
 
 
@@ -27,13 +27,22 @@ async def test_authorization_code_pkce_flow(
     await db_session.commit()
 
     client_id = str(uuid4())
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=client_id,
-        client_secret="secret",
-        redirects=["https://client.example.com/cb"],
+        id=UUID(client_id),
+        client_secret_hash=hash_pw("secret"),
+        redirect_uris="https://client.example.com/cb",
     )
     db_session.add(client)
+    await db_session.flush()
+    consent = Consent(
+        tenant_id=tenant.id,
+        user_id=user.id,
+        client_id=client.id,
+        scope="openid",
+        state="active",
+    )
+    db_session.add(consent)
     await db_session.commit()
 
     # Establish session via login
@@ -68,7 +77,7 @@ async def test_authorization_code_pkce_flow(
         "client_id": client_id,
         "code_verifier": verifier,
     }
-    token_resp = await async_client.post("/token", data=data)
+    token_resp = await async_client.post("/token", data=data, auth=(client_id, "secret"))
     assert token_resp.status_code == 200
     body = token_resp.json()
     assert "access_token" in body and "refresh_token" in body
@@ -92,13 +101,22 @@ async def test_authorization_code_pkce_invalid_verifier(
     await db_session.commit()
 
     client_id = str(uuid4())
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=client_id,
-        client_secret="secret",
-        redirects=["https://client.example.com/cb"],
+        id=UUID(client_id),
+        client_secret_hash=hash_pw("secret"),
+        redirect_uris="https://client.example.com/cb",
     )
     db_session.add(client)
+    await db_session.flush()
+    consent = Consent(
+        tenant_id=tenant.id,
+        user_id=user.id,
+        client_id=client.id,
+        scope="openid",
+        state="active",
+    )
+    db_session.add(consent)
     await db_session.commit()
 
     login_resp = await async_client.post(
@@ -129,6 +147,6 @@ async def test_authorization_code_pkce_invalid_verifier(
         "client_id": client_id,
         "code_verifier": "wrong",
     }
-    token_resp = await async_client.post("/token", data=data)
+    token_resp = await async_client.post("/token", data=data, auth=(client_id, "secret"))
     assert token_resp.status_code == 400
     assert token_resp.json()["error"] == "invalid_grant"

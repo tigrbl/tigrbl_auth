@@ -1,3 +1,5 @@
+import html
+import re
 import uuid
 from urllib.parse import parse_qs, urlparse
 
@@ -5,7 +7,7 @@ import pytest
 from http import HTTPStatus as status
 
 from tba_auth.crypto import hash_pw
-from tba_auth.tables import Client, Tenant, User
+from tba_auth.tables import Client, Consent, Tenant, User
 
 
 async def _setup(async_client, db_session):
@@ -25,7 +27,16 @@ async def _setup(async_client, db_session):
         email="alice@example.com",
         password_hash=hash_pw("password"),
     )
+    consent = Consent(
+        tenant_id=tenant_id,
+        user_id=user.id,
+        client_id=client_id,
+        scope="openid",
+        state="active",
+    )
     db_session.add_all([tenant, client, user])
+    await db_session.flush()
+    db_session.add(consent)
     await db_session.commit()
     await async_client.post(
         "/login", json={"identifier": "alice", "password": "password"}
@@ -80,16 +91,30 @@ async def test_authorize_response_mode_fragment(async_client, db_session):
 @pytest.mark.asyncio
 async def test_authorize_response_mode_form_post(async_client, db_session):
     client_id = await _setup(async_client, db_session)
+    state = 'form\"><img src=x onerror=alert(1)>&quot;\''
     params = {
         "response_type": "code",
         "client_id": client_id,
         "redirect_uri": "https://client.example/cb",
         "scope": "openid",
-        "state": "form",
+        "state": state,
         "response_mode": "form_post",
     }
     resp = await async_client.get("/authorize", params=params, follow_redirects=False)
     assert resp.status_code == status.HTTP_200_OK
     assert '<form method="post" action="https://client.example/cb">' in resp.text
     assert 'name="code"' in resp.text
-    assert 'name="state"' in resp.text
+    state_input = re.search(r'name="state" value="([^"]*)"', resp.text)
+    assert state_input is not None
+    assert state not in resp.text
+    assert html.unescape(state_input.group(1)) == state
+
+    submit_script = re.search(
+        r'<script nonce="([^"]+)">document\.forms\[0\]\.submit\(\)</script>',
+        resp.text,
+    )
+    assert submit_script is not None
+    assert resp.headers["content-security-policy"] == (
+        "default-src 'none'; base-uri 'none'; "
+        f"script-src 'nonce-{submit_script.group(1)}'"
+    )

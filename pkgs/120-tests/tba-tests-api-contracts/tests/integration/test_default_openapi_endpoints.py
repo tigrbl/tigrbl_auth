@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from http import HTTPStatus as status
 from pathlib import Path
 from uuid import uuid4
@@ -19,6 +20,7 @@ from tba_runtime_identity_storage.resource_service import create_resource
 
 EXPECTED_DEFAULT_OPERATIONS = {
     ("post", "/login"),
+    ("post", "/login/password-change"),
     ("get", "/authorize"),
     ("post", "/token"),
     ("post", "/register"),
@@ -55,7 +57,8 @@ async def _create_tenant(db_session: AsyncSession, label: str) -> Tenant:
     )
     db_session.add(tenant)
     await db_session.commit()
-    create_resource(
+    await asyncio.to_thread(
+        create_resource,
         OperationContext(
             repo_root=Path.cwd(),
             command="tenant.create",
@@ -90,9 +93,16 @@ async def test_default_endpoints_cover_runtime_behavior(
         username="default-user",
         email="default-user@example.com",
         password_hash=hash_pw("TestPassword123!"),
+        is_admin=True,
     )
     db_session.add(user)
     await db_session.commit()
+
+    login_response = await async_client.post(
+        "/login",
+        json={"identifier": "default-user", "password": "TestPassword123!"},
+    )
+    assert login_response.status_code == status.HTTP_200_OK
 
     register_response = await async_client.post(
         "/register",
@@ -114,12 +124,6 @@ async def test_default_endpoints_cover_runtime_behavior(
     authorize_response = await async_client.get("/authorize")
     assert authorize_response.status_code == status.HTTP_400_BAD_REQUEST
     assert "error" in authorize_response.json()["detail"]
-
-    login_response = await async_client.post(
-        "/login",
-        json={"identifier": "default-user", "password": "TestPassword123!"},
-    )
-    assert login_response.status_code == status.HTTP_200_OK
 
     token_response = await async_client.post("/token", data={})
     assert token_response.status_code == status.HTTP_401_UNAUTHORIZED
@@ -156,7 +160,11 @@ async def test_default_endpoints_cover_runtime_behavior(
     assert legacy_put.status_code == status.HTTP_404_NOT_FOUND
     assert legacy_patch.status_code == status.HTTP_404_NOT_FOUND
 
-    revoke_response = await async_client.post("/revoke", data={"token": "tok-default"})
+    revoke_response = await async_client.post(
+        "/revoke",
+        data={"token": "tok-default"},
+        auth=(client_id, registration["client_secret"]),
+    )
     assert revoke_response.status_code == status.HTTP_200_OK
     assert revoke_response.json() == {"revoked": True}
 

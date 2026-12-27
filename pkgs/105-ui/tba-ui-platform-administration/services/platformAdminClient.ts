@@ -47,10 +47,12 @@ export class PlatformAdminClient {
     return BACKEND_APP_BASE_URL;
   }
 
-  login(identifier: string, password: string) {
-    return this.request<AdminSession>("/admin/auth/login", {
+  login(identifier: string, password: string, replacement?: string) {
+    return this.request<AdminSession>(replacement !== undefined ? "/admin/auth/change-password" : "/admin/auth/login", {
       method: "POST",
-      body: JSON.stringify({ identifier, password })
+      body: JSON.stringify(replacement !== undefined
+        ? { identifier, current_password: password, new_password: replacement }
+        : { identifier, password })
     });
   }
 

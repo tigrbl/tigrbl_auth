@@ -4,7 +4,7 @@ from urllib.parse import parse_qs, urlparse
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tba_auth.tables import Tenant, User, Client
+from tba_auth.tables import Client, Consent, Tenant, User
 from tba_auth.crypto import hash_pw
 
 
@@ -26,7 +26,16 @@ async def _prepare(db: AsyncSession) -> str:
         client_secret_hash=hash_pw("secret"),
         redirect_uris="https://client.example.com/cb",
     )
+    consent = Consent(
+        tenant_id=tenant.id,
+        user_id=user.id,
+        client_id=client.id,
+        scope="openid",
+        state="active",
+    )
     db.add(client)
+    await db.flush()
+    db.add(consent)
     await db.commit()
     return str(client.id)
 

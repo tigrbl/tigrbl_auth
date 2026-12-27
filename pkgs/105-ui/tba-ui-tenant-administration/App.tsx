@@ -67,7 +67,7 @@ export default function App() {
           subtitle="Use a tenant-scoped administrator session to manage identities, clients, consents, sessions, and audit posture."
           title="Tenant Admin"
         >
-          <LoginPage error={tenant.error} onLogin={tenant.login} />
+          <LoginPage mustChange={Boolean(tenant.session?.must_change_password)} error={tenant.error} onLogin={tenant.login} />
         </AuthShell>
       ) : (
         <AppShell

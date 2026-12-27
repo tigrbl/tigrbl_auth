@@ -261,6 +261,26 @@ def attach_runtime_surfaces(
     return surface_router
 
 
+def gate_runtime_surfaces(
+    app: TigrblApp,
+    settings_obj: object | None = None,
+    *,
+    deployment: ResolvedDeployment | None = None,
+    diagnostics_prefix: str = "/system",
+) -> Any:
+    deployment = _as_deployment(settings_obj, deployment=deployment)
+
+    from tba_router_administration_gate import AdminGate
+
+    return AdminGate(
+        app,
+        deployment=deployment,
+        settings_obj=settings_obj,
+        admin_path_prefixes=admin_resource_path_prefixes(deployment),
+        diagnostics_prefix=diagnostics_prefix,
+    )
+
+
 __all__ = [
     "ADMIN_ROUTER_BINDINGS",
     "AdminRouter",
@@ -274,6 +294,7 @@ __all__ = [
     "build_admin_router",
     "build_public_router",
     "build_surface_api",
+    "gate_runtime_surfaces",
     "include_admin_routes",
     "include_public_runtime_publishers",
     "PublicRouter",

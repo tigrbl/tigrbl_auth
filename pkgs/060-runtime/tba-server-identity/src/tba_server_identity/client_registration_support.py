@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 
 from tigrbl import Request
 from tigrbl.runtime.status import HTTPException, status
+from tba_protocol_oauth import OAuthError, resolve_client_registration_scopes
 from tba_protocol_oauth.schemas import (
     DynamicClientRegistrationIn,
     DynamicClientRegistrationOut,
@@ -34,6 +35,8 @@ DEFAULT_TOKEN_ENDPOINT_AUTH_METHODS = {
     PRIVATE_KEY_JWT_AUTH_METHOD,
     *SUPPORTED_MTLS_AUTH_METHODS,
 }
+SUPPORTED_CLIENT_SCOPES = ("openid", "profile", "email")
+DEFAULT_CLIENT_SCOPES = SUPPORTED_CLIENT_SCOPES
 TLS_CLIENT_AUTH_IDENTITY_FIELDS = (
     "tls_client_auth_subject_dn",
     "tls_client_auth_san_dns",
@@ -126,6 +129,17 @@ def merge_registration_metadata(
 def validate_registration_metadata(
     payload: DynamicClientRegistrationIn, *, policy
 ) -> dict[str, object]:
+    try:
+        registered_scopes = resolve_client_registration_scopes(
+            payload.scope,
+            supported_scopes=SUPPORTED_CLIENT_SCOPES,
+            default_scopes=DEFAULT_CLIENT_SCOPES,
+        )
+    except OAuthError as exc:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            f"{exc.code}: {exc.description}",
+        ) from exc
     unsupported_grants = sorted(
         set(payload.grant_types) - set(policy.allowed_grant_types)
     )
@@ -165,6 +179,7 @@ def validate_registration_metadata(
             status.HTTP_400_BAD_REQUEST,
             f"invalid_client_metadata: {exc}",
         ) from exc
+    derived_metadata["scope"] = " ".join(registered_scopes)
     validate_token_endpoint_auth_method(payload, policy=policy)
     for uri in payload.post_logout_redirect_uris or []:
         _require_https_uri(uri, field="post_logout_redirect_uris")

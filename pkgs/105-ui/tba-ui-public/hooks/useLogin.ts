@@ -120,6 +120,7 @@ export const useLogin = () => {
         endpoint.toString(),
         buildBrowserJsonRequestInit(
           {
+            identifier: requiredPasswordChange.identifier,
             current_password: requiredPasswordChange.password,
             new_password: newPassword,
           },

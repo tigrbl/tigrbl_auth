@@ -191,7 +191,7 @@ class JWTCoder(JwtCoderBase):
             if payload.get("iss") in {None, "", "placeholder-issuer"}:
                 raise InvalidTokenError("missing issuer")
             aud = payload.get("aud")
-            if aud in {None, ""} or aud == []:
+            if aud is None or aud == "" or aud == []:
                 raise InvalidTokenError("missing audience")
         cnf = payload.get("cnf") if isinstance(payload.get("cnf"), dict) else {}
         if getattr(settings, "enable_rfc8705", False) and cnf.get("x5t#S256") is not None:

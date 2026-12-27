@@ -34,6 +34,7 @@ from tba_protocol_oauth.standards.oauth_security_bcp import (
     dpop_proof_from_request,
     runtime_security_profile,
 )
+from tba_primitives_identity.errors import InvalidTokenError
 from tba_protocol_oauth.standards.resource_indicators import (
     select_resource_indicator,
 )
@@ -228,7 +229,7 @@ async def _authenticate_fapi_par_client(
             await consume_client_assertion(db, client, client_assertion_claims)
         except ReplayUnavailable as exc:
             raise HTTPException(503, {"error": "temporarily_unavailable"}) from exc
-        except ValueError as exc:
+        except (InvalidTokenError, ValueError) as exc:
             raise HTTPException(
                 status.HTTP_401_UNAUTHORIZED,
                 {"error": "invalid_client", "error_description": str(exc)},

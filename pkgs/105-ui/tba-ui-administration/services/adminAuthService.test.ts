@@ -26,7 +26,7 @@ describe('adminAuthService validation messaging', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(
-      adminAuthService.changePassword('AdminPass123!', 'short'),
+      adminAuthService.changePassword('admin', 'AdminPass123!', 'short'),
     ).rejects.toThrow('New password must be at least 8 characters.');
   });
 
@@ -56,7 +56,7 @@ describe('adminAuthService validation messaging', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(
-      adminAuthService.changePassword('AdminPass123!', 'tiny'),
+      adminAuthService.changePassword('admin', 'AdminPass123!', 'tiny'),
     ).rejects.toThrow('New password must be at least 8 characters.');
   });
 
@@ -71,7 +71,7 @@ describe('adminAuthService validation messaging', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(
-      adminAuthService.changePassword('wrong-password', 'LongEnough123!'),
+      adminAuthService.changePassword('admin', 'wrong-password', 'LongEnough123!'),
     ).rejects.toThrow('Invalid current password');
   });
 });

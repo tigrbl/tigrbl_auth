@@ -8,10 +8,11 @@ describe("tenant admin API boundary", () => {
   });
 
   it("permits tenant-scoped paths and rejects platform tenant lifecycle paths", () => {
-    expect(backendAppUrl("/user").pathname).toBe("/user");
+    expect(backendAppUrl("/admin/identities").pathname).toBe("/admin/identities");
     expect(backendAppUrl("/rpc").pathname).toBe("/rpc");
     expect(backendAppUrl("/admin/auth/login").pathname).toBe("/admin/auth/login");
     expect(() => assertSurfacePath("/auth/admin/login")).toThrow(/not part/);
+    expect(() => assertSurfacePath("/user")).toThrow(/outside/);
     expect(() => assertSurfacePath("/admin/tenant")).toThrow(/not part/);
     for (const path of FORBIDDEN_PATH_PREFIXES) {
       expect(() => assertSurfacePath(path)).toThrow(/outside/);

@@ -40,6 +40,10 @@ ADMIN_OPENAPI_SECURITY_DEPENDENCIES = (
 )
 logger = logging.getLogger(__name__)
 
+_EXPLICIT_ADMIN_REST_PREFIXES = {
+    "/admin/identities": "admin_identities",
+}
+
 
 def _extract_credential(scope: dict[str, Any]) -> str | None:
     headers = _headers(scope)
@@ -119,6 +123,9 @@ def _disallowed_admin_resource_path(
     deployment: ResolvedDeployment,
     admin_path_prefixes: tuple[str, ...],
 ) -> bool:
+    for prefix, group in _EXPLICIT_ADMIN_REST_PREFIXES.items():
+        if _path_has_prefix(path, prefix):
+            return not deployment.admin_rest_group_enabled(group)
     allowed_resources = {
         str(name).lower() for name in getattr(deployment, "allowed_admin_resources", ())
     }

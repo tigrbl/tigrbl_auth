@@ -43,6 +43,7 @@ class AdminPasswordResetCompleteIn(BaseModel):
 
 
 class AdminPasswordChangeIn(BaseModel):
+    identifier: constr(strip_whitespace=True, min_length=3, max_length=120) | None = None
     current_password: _password
     new_password: _password
 
@@ -58,7 +59,6 @@ class AdminSessionOut(BaseModel):
     is_superuser: bool = False
     must_change_password: bool = False
     roles: list[str] = Field(default_factory=list)
-    debug_reset_token: str | None = None
 
 
 admin_api = admin_router = TigrblRouter()
@@ -68,10 +68,10 @@ def _admin_session_payload(
     user: User | None,
     *,
     session_id: str | None = None,
-    debug_reset_token: str | None = None,
+    authenticated: bool | None = None,
 ) -> AdminSessionOut:
     return AdminSessionOut(
-        authenticated=user is not None,
+        authenticated=user is not None if authenticated is None else authenticated,
         session_id=session_id,
         user_id=str(user.id) if user is not None else None,
         tenant_id=str(user.tenant_id) if user is not None else None,
@@ -85,7 +85,6 @@ def _admin_session_payload(
         if user is not None
         else False,
         roles=list(getattr(user, "roles", ()) if user is not None else ()),
-        debug_reset_token=debug_reset_token,
     )
 
 
@@ -151,7 +150,13 @@ async def admin_login(
     login_response = await login_user(
         request=request, db=db, identifier=creds.identifier, password=creds.password
     )
-    response = JSONResponse(_admin_session_payload(row, session_id=None).model_dump())
+    response = JSONResponse(
+        _admin_session_payload(
+            row,
+            session_id=None,
+            authenticated=False if login_response.status_code == 428 else None,
+        ).model_dump()
+    )
     set_cookie = login_response.headers.get("set-cookie")
     if set_cookie:
         response.headers["set-cookie"] = set_cookie
@@ -170,11 +175,7 @@ async def admin_login_browser_redirect() -> Response:
     tags=ADMIN_AUTH_TAGS,
 )
 async def admin_session(request: Request, db: Any = Depends(get_db)) -> AdminSessionOut:
-    session_row, user = await _resolve_admin_session_and_user(
-        request,
-        db,
-        allow_password_change_required=True,
-    )
+    session_row, user = await _resolve_admin_session_and_user(request, db)
     return _admin_session_payload(user, session_id=str(session_row.id))
 
 
@@ -207,17 +208,19 @@ async def admin_forgot_password(
         issue_password_reset_token,
         user_is_admin,
     )
-    from tba_runtime_identity.settings import settings
 
     if payload is None:
         payload = AdminPasswordResetRequestIn.model_validate(await request.json() or {})
-    row = await _find_user_by_identifier(db, payload.identifier)
-    debug_token = None
-    if row is not None and user_is_admin(row):
-        debug_token = await issue_password_reset_token(user=row, db=db)
-        if not settings.admin_password_reset_debug_disclosure:
-            debug_token = None
-    return _admin_session_payload(None, debug_reset_token=debug_token)
+    state = getattr(getattr(request, "app", None), "state", None)
+    deliver = getattr(state, "tba_deliver_admin_password_reset", None)
+    if callable(deliver):
+        row = await _find_user_by_identifier(db, payload.identifier)
+        if user_is_admin(row) and row.is_active:
+            # Only a trusted deployment hook may deliver the token, using the
+            # account's verified recovery channel, never a caller-supplied address.
+            token = await issue_password_reset_token(user=row, db=db)
+            await deliver(user_id=row.id, tenant_id=row.tenant_id, token=token)
+    return _admin_session_payload(None)
 
 
 @admin_api.route(
@@ -260,14 +263,52 @@ async def admin_change_password(
     request: Request,
     payload: AdminPasswordChangeIn | None = None,
     db: Any = Depends(get_db),
-) -> AdminSessionOut:
+) -> AdminSessionOut | Response:
+    from tba_runtime_identity.deployment import deployment_from_request
+    from tba_runtime_identity.settings import settings
+    from tba_server_identity.admin_bootstrap import (
+        resolve_admin_user_from_request,
+        user_is_admin,
+    )
+    from tba_server_identity.login_runtime import login_user
+    from tba_server_identity.security.handler_records import (
+        resolve_browser_session_record,
+    )
+
+    from tba_server_identity.rest.shared import _require_tls
+
+    _require_tls(request)
     if payload is None:
         payload = AdminPasswordChangeIn.model_validate(await request.json() or {})
-    session_row, user = await _resolve_admin_session_and_user(
-        request,
+    if payload.current_password == payload.new_password:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "new password must differ")
+    session_row = await resolve_browser_session_record(
         db,
+        request,
+        deployment=deployment_from_request(request, settings),
+    )
+    user = await resolve_admin_user_from_request(
+        request,
+        db=db,
         allow_password_change_required=True,
     )
+    if session_row is None or user is None:
+        session_row = None
+        user = (
+            await _find_user_by_identifier(db, payload.identifier)
+            if payload.identifier is not None
+            else None
+        )
+        if (
+            user is None
+            or not user_is_admin(user)
+            or not bool(getattr(user, "is_active", True))
+            or not bool(getattr(user, "must_change_password", False))
+        ):
+            raise HTTPException(
+                status.HTTP_401_UNAUTHORIZED,
+                "authenticated admin session or required password change credentials needed",
+            )
     hasher = BcryptSecretHasher()
     verification = hasher.verify_secret(payload.current_password, user.password_hash)
     if not verification.verified:
@@ -286,6 +327,18 @@ async def admin_change_password(
             "password_reset_expires_at": None,
         },
     )
+    if session_row is None:
+        login_response = await login_user(
+            request=request,
+            db=db,
+            identifier=str(payload.identifier),
+            password=payload.new_password,
+        )
+        response = JSONResponse(_admin_session_payload(row).model_dump())
+        set_cookie = login_response.headers.get("set-cookie")
+        if set_cookie:
+            response.headers["set-cookie"] = set_cookie
+        return response
     return _admin_session_payload(row, session_id=str(session_row.id))
 
 

@@ -34,8 +34,12 @@ from tba_server_identity.security.user_lookup import first_user_by_filters
 from tba_server_identity.security.handler_records import (
     resolve_browser_session_record,
 )
+from tba_runtime_identity_storage.dpop_state import (
+    check_and_store_dpop_replay,
+    consume_dpop_nonce,
+)
 from tba_protocol_oauth.standards.bearer_token_usage import extract_bearer_token
-from tba_protocol_oauth.standards.oauth_security_bcp import runtime_security_profile, verify_access_token_sender_constraint
+from tba_protocol_oauth.standards.oauth_security_bcp import verify_access_token_sender_constraint_async
 from tba_protocol_oauth.standards.mutual_tls_client_authentication import presented_certificate_thumbprint
 from tba_contracts_identity.principals import PrincipalLike
 from tba_runtime_identity.settings import settings
@@ -80,7 +84,14 @@ async def _user_from_browser_session(request: Request, db: AsyncSession) -> User
     )
     if session is None:
         return None
-    return await first_user_by_filters(db, {"id": session.user_id, "is_active": True})
+    return await first_user_by_filters(
+        db,
+        {
+            "id": session.user_id,
+            "is_active": True,
+            "must_change_password": False,
+        },
+    )
 
 
 # ---------------------------------------------------------------------
@@ -147,17 +158,18 @@ async def get_current_principal(  # type: ignore[override]
         if user:
             proof = dpop if isinstance(dpop, str) and dpop.strip() else None
             deployment = deployment_from_request(request, settings)
-            policy = runtime_security_profile(deployment)
-            if not (policy.sender_constraint_required or proof or cert_thumbprint):
-                return user
             try:
                 payload = await (await _get_jwt_coder()).async_decode(token, cert_thumbprint=cert_thumbprint)
-                verify_access_token_sender_constraint(
+                await verify_access_token_sender_constraint_async(
                     request,
                     payload,
                     deployment,
                     access_token=token,
                     dpop_proof=proof,
+                    replay_checker=lambda claims, ttl_s=300: check_and_store_dpop_replay(
+                        db, claims, ttl_s=ttl_s
+                    ),
+                    nonce_consumer=lambda nonce, now=None: consume_dpop_nonce(db, nonce, now=now),
                 )
             except InvalidTokenError:
                 raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid token")

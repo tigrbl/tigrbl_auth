@@ -26,7 +26,7 @@ const App: React.FC = () => {
   const [auth_mode, set_auth_mode] = useState<AuthMode>('login');
   const [auth_error, set_auth_error] = useState<string | null>(null);
   const [auth_loading, set_auth_loading] = useState(false);
-  const [debug_reset_token, set_debug_reset_token] = useState<string | null>(null);
+  const [required_password_change_identifier, set_required_password_change_identifier] = useState<string | null>(null);
   const delegated_scope = loadDelegatedAdminScope();
 
   const refresh_tenants = async () => {
@@ -100,10 +100,11 @@ const App: React.FC = () => {
     try {
       const nextSession = await adminAuthService.login(identifier, password);
       set_session(nextSession);
-      set_debug_reset_token(null);
       if (nextSession.must_change_password) {
+        set_required_password_change_identifier(identifier);
         set_auth_mode('change-password');
       } else {
+        set_required_password_change_identifier(null);
         set_auth_mode('login');
         await refresh_tenants();
       }
@@ -119,8 +120,7 @@ const App: React.FC = () => {
     set_auth_loading(true);
     set_auth_error(null);
     try {
-      const response = await adminAuthService.requestPasswordReset(identifier);
-      set_debug_reset_token(response.debug_reset_token ?? null);
+      await adminAuthService.requestPasswordReset(identifier);
       set_auth_mode('reset');
     } catch (error) {
       set_auth_error(humanizeError(error, 'Failed to request password reset.'));
@@ -134,7 +134,6 @@ const App: React.FC = () => {
     set_auth_error(null);
     try {
       await adminAuthService.resetPassword(token, password);
-      set_debug_reset_token(null);
       set_auth_mode('login');
     } catch (error) {
       set_auth_error(humanizeError(error, 'Failed to reset password.'));
@@ -147,8 +146,16 @@ const App: React.FC = () => {
     set_auth_loading(true);
     set_auth_error(null);
     try {
-      const nextSession = await adminAuthService.changePassword(currentPassword, newPassword);
+      if (!required_password_change_identifier) {
+        throw new Error('Sign in again before changing the required password.');
+      }
+      const nextSession = await adminAuthService.changePassword(
+        required_password_change_identifier,
+        currentPassword,
+        newPassword,
+      );
       set_session(nextSession);
+      set_required_password_change_identifier(null);
       set_auth_mode('login');
       await refresh_tenants();
     } catch (error) {
@@ -163,6 +170,7 @@ const App: React.FC = () => {
     set_session(null);
     set_tenants([]);
     set_current_tenant(null);
+    set_required_password_change_identifier(null);
     set_auth_mode('login');
   };
 
@@ -181,7 +189,6 @@ const App: React.FC = () => {
         mode={auth_mode}
         loading={auth_loading}
         error={auth_error}
-        debug_reset_token={debug_reset_token}
         onLogin={finishLogin}
         onForgotPassword={requestReset}
         onResetPassword={completeReset}
@@ -197,7 +204,6 @@ const App: React.FC = () => {
         mode="change-password"
         loading={auth_loading}
         error={auth_error}
-        debug_reset_token={null}
         onLogin={finishLogin}
         onForgotPassword={requestReset}
         onResetPassword={completeReset}
@@ -340,7 +346,6 @@ type AdminAuthShellProps = {
   mode: AuthMode;
   loading: boolean;
   error: string | null;
-  debug_reset_token: string | null;
   onLogin: (identifier: string, password: string) => Promise<void>;
   onForgotPassword: (identifier: string) => Promise<void>;
   onResetPassword: (token: string, password: string) => Promise<void>;
@@ -352,7 +357,6 @@ const AdminAuthShell: React.FC<AdminAuthShellProps> = ({
   mode,
   loading,
   error,
-  debug_reset_token,
   onLogin,
   onForgotPassword,
   onResetPassword,
@@ -377,7 +381,7 @@ const AdminAuthShell: React.FC<AdminAuthShellProps> = ({
             {mode === 'forgot'
               ? 'Request a one-time password reset for an administrator account.'
               : mode === 'reset'
-                ? 'Complete the administrator password reset.'
+                ? 'Enter the token delivered through your administrator recovery channel.'
                 : mode === 'change-password'
                   ? 'A password change is required before the admin console can continue.'
                   : 'Sign in with an administrator account.'}
@@ -401,12 +405,6 @@ const AdminAuthShell: React.FC<AdminAuthShellProps> = ({
         )}
         {mode === 'reset' && (
           <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); void onResetPassword(resetToken, newPassword); }}>
-            {debug_reset_token && (
-              <div className="border border-[#1a1a1a] bg-white px-4 py-3 text-xs">
-                <div className="font-bold uppercase tracking-widest mb-2">Local Debug Reset Token</div>
-                <div className="break-all">{debug_reset_token}</div>
-              </div>
-            )}
             <input className="w-full border border-[#1a1a1a] px-3 py-2 bg-white" placeholder="Reset token" value={resetToken} onChange={(event) => setResetToken(event.target.value)} />
             <input className="w-full border border-[#1a1a1a] px-3 py-2 bg-white" placeholder="New password" type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} />
             <button className="btn-parian w-full" disabled={loading}>{loading ? 'Resetting...' : 'Reset Password'}</button>

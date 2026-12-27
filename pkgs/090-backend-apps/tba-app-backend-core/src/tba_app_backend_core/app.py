@@ -91,10 +91,9 @@ def build_app(
 
     from tba_server_identity.composition.lifecycle import register_lifecycle
     from tba_app_backend_core.surfaces import (
-        admin_resource_path_prefixes,
         attach_runtime_surfaces,
+        gate_runtime_surfaces,
     )
-    from tba_router_administration_gate import AdminGate
     from tba_runtime_identity_storage.engine import dsn
 
     app = TigrblApp(
@@ -124,11 +123,10 @@ def build_app(
         assembly_factory=runtime_assembly_factory,
         surface_initializer=surface_router.initialize,
     )
-    return AdminGate(
+    return gate_runtime_surfaces(
         app,
         deployment=resolved_deployment,
         settings_obj=resolved_settings,
-        admin_path_prefixes=admin_resource_path_prefixes(resolved_deployment),
         diagnostics_prefix="/system",
     )
 

@@ -13,7 +13,7 @@ from tba_app_backend_core import build_app
 from tba_auth.config.deployment import DEFAULT_VALUES, resolve_deployment
 from tba_auth.crypto import hash_pw
 from tba_auth.db import get_db as legacy_get_db
-from tba_auth.tables import Client, Tenant, User
+from tba_auth.tables import Client, Consent, Tenant, User
 from tba_runtime_identity_storage.engine import get_db as tables_get_db
 from tba_auth.tables.engine import get_db as engine_get_db
 from tba_auth.rfc.rfc7636_pkce import makeCodeChallenge, makeCodeVerifier
@@ -67,13 +67,22 @@ async def test_authorization_code_tokens_match_runtime_discovery_issuer(
     await db_session.commit()
 
     client_id = str(uuid4())
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=client_id,
-        client_secret="secret",
-        redirects=["https://client.example.com/cb"],
+        id=UUID(client_id),
+        client_secret_hash=hash_pw("secret"),
+        redirect_uris="https://client.example.com/cb",
     )
     db_session.add(client)
+    await db_session.flush()
+    consent = Consent(
+        tenant_id=tenant.id,
+        user_id=user.id,
+        client_id=client.id,
+        scope="openid",
+        state="active",
+    )
+    db_session.add(consent)
     await db_session.commit()
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url=deployment.issuer) as client_http:
@@ -105,6 +114,7 @@ async def test_authorization_code_tokens_match_runtime_discovery_issuer(
 
         token_resp = await client_http.post(
             "/token",
+            auth=(client_id, "secret"),
             data={
                 "grant_type": "authorization_code",
                 "code": code,

@@ -87,7 +87,7 @@ class TenantAdministrationCapability(Capability):
             )
 
     async def list_tenants(self, actor: TenantAdministrator) -> tuple[AdminTenant, ...]:
-        self._require_admin(actor)
+        self._require_superuser(actor, "list")
         tenants = tuple(await _resolve(self._lister()))
         if not all(isinstance(tenant, AdminTenant) for tenant in tenants):
             raise TypeError("tenant lister returned an invalid record")
@@ -113,7 +113,7 @@ class TenantAdministrationCapability(Capability):
         actor: TenantAdministrator,
         tenant_id: str,
     ) -> AdminTenant | None:
-        self._require_admin(actor)
+        self._require_superuser(actor, "read")
         tenant = await _resolve(self._reader(tenant_id))
         if tenant is not None and not isinstance(tenant, AdminTenant):
             raise TypeError("tenant reader returned an invalid record")

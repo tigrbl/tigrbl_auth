@@ -18,7 +18,7 @@ from tba_auth.rfc.rfc8693 import TOKEN_EXCHANGE_GRANT_TYPE, TokenType
 async def test_token_exchange_endpoint(
     async_client: AsyncClient, enable_rfc8693
 ) -> None:
-    """Server should exchange tokens when RFC 8693 is enabled."""
+    """Server should reject exchange requests without client authentication."""
     subject_token = encode_jwt(sub="user123", exp=int(time.time()) + 3600)
     payload = {
         "grant_type": TOKEN_EXCHANGE_GRANT_TYPE,
@@ -26,10 +26,8 @@ async def test_token_exchange_endpoint(
         "subject_token_type": TokenType.ACCESS_TOKEN.value,
     }
     response = await async_client.post("/token/exchange", data=payload)
-    assert response.status_code == status.HTTP_200_OK, response.text
-    data = response.json()
-    assert "access_token" in data
-    assert data["token_type"].lower() == "bearer"
+    assert response.status_code == status.HTTP_401_UNAUTHORIZED, response.text
+    assert response.json()["detail"]["error"] == "invalid_client"
 
 
 @pytest.mark.integration

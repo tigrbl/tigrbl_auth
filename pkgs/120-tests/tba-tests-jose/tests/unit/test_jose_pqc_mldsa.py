@@ -3,6 +3,8 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import os
+import stat
 
 import pytest
 
@@ -65,19 +67,51 @@ def test_compact_jws_uses_ml_dsa_signature(algorithm: str) -> None:
 
 
 def test_pqc_key_management_persists_signing_jwk_and_exports_public_jwk(tmp_path) -> None:
-    key_path = tmp_path / "jwt_ml_dsa_65.json"
+    key_path = tmp_path / "keys" / "jwt_ml_dsa_65.json"
 
     created = key_management.generate_pqc_jwt_keypair(path=key_path)
     signing_jwk = key_management.load_pqc_signing_jwk(path=key_path)
     public_jwk = key_management.load_pqc_public_jwk(path=key_path)
 
     assert key_path.is_file()
+    if os.name == "posix":
+        assert stat.S_IMODE(key_path.parent.stat().st_mode) == 0o700
+        assert stat.S_IMODE(key_path.stat().st_mode) == 0o600
     assert signing_jwk["kid"] == created["kid"]
     assert signing_jwk["alg"] == ML_DSA_65_ALG
     assert "d" in signing_jwk
     assert public_jwk["kid"] == signing_jwk["kid"]
     assert public_jwk["x"] == signing_jwk["x"]
     assert "d" not in public_jwk
+
+
+def test_pqc_key_management_rejects_insecure_private_key_permissions(tmp_path) -> None:
+    key_path = tmp_path / "keys" / "jwt_ml_dsa_65.json"
+    key_management.generate_pqc_jwt_keypair(path=key_path)
+    if os.name == "nt":
+        # A normally created file inherits the parent DACL.
+        key_path.unlink()
+        key_path.write_text("{}", encoding="utf-8")
+    else:
+        os.chmod(key_path, 0o644)
+
+    with pytest.raises(PermissionError, match="must have (mode 0600|an owner-only DACL)"):
+        key_management.load_pqc_signing_jwk(path=key_path)
+
+
+def test_pqc_key_management_rejects_private_key_symlinks(tmp_path) -> None:
+    key_path = tmp_path / "keys" / "jwt_ml_dsa_65.json"
+    alias_path = tmp_path / "keys" / "jwt_ml_dsa_65.alias.json"
+    key_management.generate_pqc_jwt_keypair(path=key_path)
+    try:
+        alias_path.symlink_to(key_path)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Creating Windows symlinks requires developer mode or privilege")
+        raise
+
+    with pytest.raises(PermissionError, match="must not be a symbolic link"):
+        key_management.load_pqc_signing_jwk(path=alias_path)
 
 
 def test_top_level_pqc_jwk_exports_share_runtime_key(monkeypatch, tmp_path) -> None:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, Field, constr
+from pydantic import BaseModel, ConfigDict, Field, constr
 from tigrbl import TigrblRouter
 from tigrbl.requests import Request
 from tigrbl.runtime.status import HTTPException
@@ -49,6 +49,8 @@ class AdminIdentityOut(BaseModel):
 
 
 class AdminIdentityProvisionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     tenant_id: str
     username: _username
     email: _email
@@ -59,6 +61,8 @@ class AdminIdentityProvisionIn(BaseModel):
 
 
 class AdminIdentityUpdateIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     username: _username | None = None
     email: _email | None = None
     password: _password | None = None

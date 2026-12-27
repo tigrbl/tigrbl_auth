@@ -7,6 +7,7 @@ from typing import Any
 
 from pydantic import BaseModel
 from tigrbl.requests import Request
+from tigrbl.runtime.status import HTTPException
 from tigrbl.security import Depends
 from tba_contracts_identity.account_self_service import AccountPrincipal
 from tba_server_identity.account_self_service import (
@@ -18,6 +19,23 @@ from tba_server_identity.account_self_service import (
 class MyAccountMutationOut(BaseModel):
     status: str
     id: str | None = None
+
+
+MY_ACCOUNT_READ_SCOPE = "account:read"
+MY_ACCOUNT_WRITE_SCOPE = "account:write"
+
+
+def _required_token_scopes(request: Request) -> frozenset[str]:
+    request_scope = getattr(request, "scope", {})
+    scoped_method = (
+        request_scope.get("method") if isinstance(request_scope, dict) else None
+    )
+    method = str(getattr(request, "method", None) or scoped_method or "").upper()
+    if method in {"GET", "HEAD"}:
+        return frozenset({MY_ACCOUNT_READ_SCOPE})
+    if method in {"POST", "PUT", "PATCH", "DELETE"}:
+        return frozenset({MY_ACCOUNT_WRITE_SCOPE})
+    raise HTTPException(403, "account endpoint scope policy missing")
 
 
 async def current_principal_dependency(
@@ -48,11 +66,14 @@ async def current_principal_dependency(
         authorization=authorization,
         api_key=api_key,
         dpop=dpop,
+        required_scopes=_required_token_scopes(request),
         db=db,
     )
 
 
 __all__ = [
+    "MY_ACCOUNT_READ_SCOPE",
+    "MY_ACCOUNT_WRITE_SCOPE",
     "MyAccountMutationOut",
     "current_principal_dependency",
 ]

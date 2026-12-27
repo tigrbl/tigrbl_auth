@@ -34,6 +34,12 @@ def test_backend_app_table_initialization_t0_exports_manifest_surface() -> None:
     }
 
 
+def test_backend_app_table_initialization_never_mounts_raw_user_crud() -> None:
+    deployment = resolve_deployment(plugin_mode="mixed")
+
+    assert "User" not in _route_model_names(build_surface_api(deployment=deployment))
+
+
 @pytest.mark.parametrize("product_surface", sorted(PRODUCT_SURFACE_REGISTRY))
 def test_backend_app_table_initialization_t1_matches_product_contract(
     product_surface: str,

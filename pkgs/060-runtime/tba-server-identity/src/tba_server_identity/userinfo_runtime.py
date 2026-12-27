@@ -20,6 +20,15 @@ from tba_provider_identity_jose.framework import JWAAlg
 from tba_runtime_identity.deployment import deployment_from_request
 from tba_runtime_identity.settings import settings
 from tba_runtime_identity_storage.revocation import is_revoked_async
+from tba_protocol_oauth.standards.oauth_security_bcp import (
+    OAuthPolicyViolation,
+    dpop_proof_from_request,
+    verify_access_token_sender_constraint_async,
+)
+from tba_runtime_identity_storage.dpop_state import (
+    check_and_store_dpop_replay,
+    consume_dpop_nonce,
+)
 
 _jwt_coder: JWTCoder | None = None
 
@@ -170,11 +179,23 @@ async def userinfo(
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "missing access token")
     try:
         payload = await (await _runtime_jwt_coder()).async_decode(token)
-    except InvalidTokenError as exc:
+        await verify_access_token_sender_constraint_async(
+            request,
+            payload,
+            deployment,
+            access_token=token,
+            dpop_proof=dpop_proof_from_request(request),
+            replay_checker=lambda claims, ttl_s=300: check_and_store_dpop_replay(
+                db, claims, ttl_s=ttl_s
+            ),
+            nonce_consumer=lambda nonce, now=None: consume_dpop_nonce(db, nonce, now=now),
+        )
+    except (InvalidTokenError, OAuthPolicyViolation, ValueError) as exc:
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED, "invalid access token"
         ) from exc
-    scopes: set[str] = set(payload.get("scope", "").split())
+    raw_scope = payload.get("scope")
+    scopes: set[str] = set(raw_scope.split()) if isinstance(raw_scope, str) else set()
     user = await _resolve_current_user(request, db, payload)
 
     claims: dict[str, str] = {"sub": str(user.id)}

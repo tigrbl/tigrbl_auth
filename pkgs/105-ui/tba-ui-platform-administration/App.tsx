@@ -102,7 +102,7 @@ export default function App() {
           subtitle="Use an operator session to manage tenant lifecycle, platform authority, signing posture, and audit state."
           title="Platform Admin"
         >
-          <LoginPage error={platform.error} onLogin={platform.login} />
+          <LoginPage mustChange={Boolean(platform.session?.must_change_password)} error={platform.error} onLogin={platform.login} />
         </AuthShell>
       ) : (
         <AppShell

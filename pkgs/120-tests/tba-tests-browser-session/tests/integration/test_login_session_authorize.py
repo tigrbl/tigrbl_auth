@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tba_auth.crypto import hash_pw
-from tba_auth.tables import AuthSession, Client, Tenant, User
+from tba_auth.tables import AuthSession, Client, Consent, Tenant, User
 
 
 @pytest.mark.integration
@@ -33,20 +33,29 @@ async def test_login_commits_browser_session_for_authorize(
     )
     db_session.add(user)
 
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=str(uuid4()),
-        client_secret="authorize-secret",
-        redirects=["https://client.example/callback"],
+        id=uuid4(),
+        client_secret_hash=hash_pw("authorize-secret"),
+        redirect_uris="https://client.example/callback",
     )
     db_session.add(client)
+    await db_session.flush()
+    consent = Consent(
+        tenant_id=tenant.id,
+        user_id=user.id,
+        client_id=client.id,
+        scope="openid profile email",
+        state="active",
+    )
+    db_session.add(consent)
     await db_session.commit()
 
     login = await async_client.post(
         "/login",
         json={"identifier": user.email, "password": "TestPassword123!"},
     )
-    assert login.status_code == status.OK
+    assert login.status_code == status.OK, login.text
     session_id = UUID(str(login.json()["session_id"]))
     assert async_client.cookies.get("sid") is not None
 
@@ -101,13 +110,22 @@ async def test_required_password_change_blocks_authorization_until_replaced(
         must_change_password=True,
     )
     db_session.add(user)
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=str(uuid4()),
-        client_secret="required-change-secret",
-        redirects=["https://client.example/callback"],
+        id=uuid4(),
+        client_secret_hash=hash_pw("required-change-secret"),
+        redirect_uris="https://client.example/callback",
     )
     db_session.add(client)
+    await db_session.flush()
+    consent = Consent(
+        tenant_id=tenant.id,
+        user_id=user.id,
+        client_id=client.id,
+        scope="openid profile email",
+        state="active",
+    )
+    db_session.add(consent)
     await db_session.commit()
 
     login = await async_client.post(
@@ -120,7 +138,10 @@ async def test_required_password_change_blocks_authorization_until_replaced(
     assert login.status_code == status.PRECONDITION_REQUIRED
     assert login.json()["error"] == "password_change_required"
     assert "access_token" not in login.json()
-    assert async_client.cookies.get("sid") is not None
+    assert async_client.cookies.get("sid") is None
+    assert await db_session.scalar(
+        select(AuthSession).where(AuthSession.user_id == user.id)
+    ) is None
 
     params = {
         "client_id": str(client.id),
@@ -132,12 +153,13 @@ async def test_required_password_change_blocks_authorization_until_replaced(
         "code_challenge_method": "S256",
     }
     blocked = await async_client.get("/authorize", params=params)
-    assert blocked.status_code == status.PRECONDITION_REQUIRED
-    assert blocked.json()["error"] == "password_change_required"
+    assert blocked.status_code == status.UNAUTHORIZED
+    assert blocked.json()["detail"]["error"] == "login_required", blocked.text
 
     unchanged = await async_client.post(
         "/login/password-change",
         json={
+            "identifier": user.email,
             "current_password": "TemporaryPassword123!",
             "new_password": "TemporaryPassword123!",
         },
@@ -147,6 +169,7 @@ async def test_required_password_change_blocks_authorization_until_replaced(
     changed = await async_client.post(
         "/login/password-change",
         json={
+            "identifier": user.email,
             "current_password": "TemporaryPassword123!",
             "new_password": "PermanentPassword456!",
         },
@@ -170,7 +193,7 @@ async def test_required_password_change_blocks_authorization_until_replaced(
             "password": "PermanentPassword456!",
         },
     )
-    assert new_login.status_code == status.OK
+    assert new_login.status_code == status.OK, new_login.text
 
     authorized = await async_client.get("/authorize", params=params)
     assert authorized.status_code in {

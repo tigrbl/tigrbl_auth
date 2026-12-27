@@ -26,6 +26,9 @@ from tba_storage_core.tables import (
     Consent,
     CredentialApiKey,
     CredentialServiceKey,
+    DpopNonce,
+    DpopReplay,
+    ReplayReservation,
     CryptoKey,
     CryptoKeyVersion,
     KeyAttestationEvidence,
@@ -70,6 +73,14 @@ TABLE_RESOURCES = [
     PushedAuthorizationRequest,
 ]
 
+RAW_ADMIN_TABLE_RESOURCE_EXCLUSIONS: Final[frozenset[str]] = frozenset({"User"})
+
+# Bind the internal operations used by login, reset and account management.
+# Never include this router in a public or administrative application.
+_identity_operations = TigrblRouter(engine=dsn)
+for _internal_table in (User, DpopNonce, DpopReplay, ReplayReservation):
+    _identity_operations.include_table(_internal_table)
+
 ADMIN_ROUTER_BINDINGS: Final[tuple[dict[str, Any], ...]] = (
     {"mount_group": "admin_auth", "router": admin_auth_api},
 )
@@ -83,11 +94,17 @@ def _admin_table_resources(
     deployment: ResolvedDeployment | None = None,
 ) -> tuple[type[Any], ...]:
     if deployment is None or getattr(deployment, "product_surface", None) is None:
-        return tuple(TABLE_RESOURCES)
+        return tuple(
+            resource
+            for resource in TABLE_RESOURCES
+            if resource.__name__ not in RAW_ADMIN_TABLE_RESOURCE_EXCLUSIONS
+        )
     required = getattr(deployment, "required_table_resources", ())
     if required:
         resources_by_name = {
-            resource.__name__: resource for resource in TABLE_RESOURCES
+            resource.__name__: resource
+            for resource in TABLE_RESOURCES
+            if resource.__name__ not in RAW_ADMIN_TABLE_RESOURCE_EXCLUSIONS
         }
         return tuple(
             resources_by_name[name]
@@ -97,7 +114,8 @@ def _admin_table_resources(
     return tuple(
         resource
         for resource in TABLE_RESOURCES
-        if deployment.admin_resource_enabled(resource.__name__)
+        if resource.__name__ not in RAW_ADMIN_TABLE_RESOURCE_EXCLUSIONS
+        and deployment.admin_resource_enabled(resource.__name__)
     )
 
 

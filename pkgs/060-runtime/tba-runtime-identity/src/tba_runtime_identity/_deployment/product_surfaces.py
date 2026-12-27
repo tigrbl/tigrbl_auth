@@ -38,7 +38,6 @@ PRODUCT_SURFACE_REGISTRY: Final[dict[str, dict[str, Any]]] = {
         "admin_resources": (
             "Realm",
             "Tenant",
-            "User",
             "AuditEvent",
             "CryptoKey",
             "CryptoKeyVersion",
@@ -54,7 +53,6 @@ PRODUCT_SURFACE_REGISTRY: Final[dict[str, dict[str, Any]]] = {
         "surface_sets": ("admin-rest",),
         "allowed_capabilities": (),
         "admin_resources": (
-            "User",
             "Client",
             "ClientRegistration",
             "Consent",

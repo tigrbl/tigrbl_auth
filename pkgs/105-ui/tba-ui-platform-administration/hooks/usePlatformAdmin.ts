@@ -85,10 +85,11 @@ export function usePlatformAdmin() {
     };
   }, [selectedTenantId, session?.authenticated]);
 
-  async function login(identifier: string, password: string) {
+  async function login(identifier: string, password: string, replacement?: string) {
     setError("");
-    const nextSession = await platformAdminClient.login(identifier, password);
+    const nextSession = await platformAdminClient.login(identifier, password, replacement);
     setSession(nextSession);
+    if (!nextSession.authenticated || nextSession.must_change_password) return;
     await loadRealms();
     await loadTenants();
   }

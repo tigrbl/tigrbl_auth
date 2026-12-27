@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 from collections.abc import Mapping
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -269,9 +270,13 @@ async def resolve_browser_session_record(
     if expires_at is not None and expires_at <= now:
         await update_handler_record(AuthSession, db, row.id, {"session_state": "expired", "ended_at": now})
         return None
-    if parsed.secret:
-        if not getattr(row, "cookie_secret_hash", None) or row.cookie_secret_hash != hash_cookie_secret(parsed.secret):
-            return None
+    stored_secret_hash = getattr(row, "cookie_secret_hash", None)
+    if (
+        not parsed.secret
+        or not stored_secret_hash
+        or not hmac.compare_digest(stored_secret_hash, hash_cookie_secret(parsed.secret))
+    ):
+        return None
     if update_last_seen:
         await update_handler_record(AuthSession, db, row.id, {"last_seen_at": now})
         row.last_seen_at = now

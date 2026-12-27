@@ -282,6 +282,9 @@ def test_register_client_uses_request_scoped_registration_client_uri(
             "pkce_required": False,
         }
 
+    async def _authorized_registration_tenant(db, principal):
+        return SimpleNamespace(id=tenant_id, slug="tenant-a")
+
     observed: dict[str, object] = {}
 
     class _Service:
@@ -312,6 +315,9 @@ def test_register_client_uses_request_scoped_registration_client_uri(
     )
     monkeypatch.setattr(
         register_ops, "_validated_registration_payload", _validated_registration_payload
+    )
+    monkeypatch.setattr(
+        register_ops, "_authorized_registration_tenant", _authorized_registration_tenant
     )
     monkeypatch.setattr(register_ops, "_rfc7591_service", lambda request, db: _Service())
     monkeypatch.setattr(
@@ -345,6 +351,10 @@ def test_register_client_uses_request_scoped_registration_client_uri(
             ),
             db=_DB(),
             payload=payload,
+            registration_principal=SimpleNamespace(
+                tenant_id=tenant_id,
+                is_admin=True,
+            ),
         )
     )
     assert result["registration_client_uri"].startswith(

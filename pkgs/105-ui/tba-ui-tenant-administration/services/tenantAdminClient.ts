@@ -57,10 +57,12 @@ export class TenantAdminClient {
     return BACKEND_APP_BASE_URL;
   }
 
-  login(identifier: string, password: string) {
-    return this.request<TenantAdminSession>("/admin/auth/login", {
+  login(identifier: string, password: string, replacement?: string) {
+    return this.request<TenantAdminSession>(replacement !== undefined ? "/admin/auth/change-password" : "/admin/auth/login", {
       method: "POST",
-      body: JSON.stringify({ identifier, password })
+      body: JSON.stringify(replacement !== undefined
+        ? { identifier, current_password: password, new_password: replacement }
+        : { identifier, password })
     });
   }
 
@@ -73,18 +75,18 @@ export class TenantAdminClient {
   }
 
   identities() {
-    return this.request<TenantIdentity[]>("/user");
+    return this.request<TenantIdentity[]>("/admin/identities");
   }
 
   createIdentity(payload: CreateTenantIdentityInput) {
-    return this.request<TenantIdentity>("/user", {
+    return this.request<TenantIdentity>("/admin/identities", {
       method: "POST",
       body: JSON.stringify(payload)
     });
   }
 
   updateIdentity(identityId: string, payload: UpdateTenantIdentityInput) {
-    return this.request<TenantIdentity>(`/user/${pathSegment(identityId)}`, {
+    return this.request<TenantIdentity>(`/admin/identities/${pathSegment(identityId)}`, {
       method: "PATCH",
       body: JSON.stringify(payload)
     });
@@ -99,7 +101,7 @@ export class TenantAdminClient {
   }
 
   deleteIdentity(identityId: string) {
-    return this.request<TenantIdentity>(`/user/${pathSegment(identityId)}`, { method: "DELETE" });
+    return this.request<TenantIdentity>(`/admin/identities/${pathSegment(identityId)}`, { method: "DELETE" });
   }
 
   clients() {

@@ -80,12 +80,17 @@ def test_tenant_capability_reports_complete_delegated_operation_set() -> None:
 
 
 def test_tenant_capability_enforces_admin_and_superuser_policy() -> None:
-    capability = _capability([])
+    events: list[str] = []
+    capability = _capability(events)
     non_admin = TenantAdministrator("actor", "tenant-2")
     admin = TenantAdministrator("actor", "tenant-2", is_admin=True)
 
     with pytest.raises(TenantAdministrationPolicyError):
         asyncio.run(capability.call("list_tenants", non_admin))
+    with pytest.raises(TenantAdministrationPolicyError, match="superuser"):
+        asyncio.run(capability.call("list_tenants", admin))
+    with pytest.raises(TenantAdministrationPolicyError, match="superuser"):
+        asyncio.run(capability.call("read_tenant", admin, "tenant-1"))
     with pytest.raises(TenantAdministrationPolicyError):
         asyncio.run(
             capability.call(
@@ -94,6 +99,20 @@ def test_tenant_capability_enforces_admin_and_superuser_policy() -> None:
                 AdminTenantCreate(None, "new", "New", "new@example.test"),
             )
         )
+    assert events == []
+
+
+def test_tenant_capability_preserves_superuser_global_reads() -> None:
+    events: list[str] = []
+    capability = _capability(events)
+    superuser = TenantAdministrator("actor", "tenant-2", is_superuser=True)
+
+    listed = asyncio.run(capability.call("list_tenants", superuser)).value
+    read = asyncio.run(capability.call("read_tenant", superuser, "tenant-1")).value
+
+    assert listed == (_tenant(),)
+    assert read == _tenant("tenant-1")
+    assert events == ["list", "read:tenant-1"]
 
 
 def test_tenant_capability_prevents_default_and_current_tenant_deletion() -> None:

@@ -104,6 +104,7 @@ async def _seed_user(db_session: AsyncSession, tenant: Tenant, username: str, pa
         username=username,
         email=f"{username}@example.com",
         password_hash=hash_pw(password),
+        is_admin=True,
     )
     db_session.add(user)
     await db_session.commit()
@@ -238,8 +239,7 @@ async def _exercise_profile_operations(
     if ("post", "/revoke") in documented_operations:
         response = await client.post("/revoke", data={"token": f"{deployment.profile}-token"})
         observed.add(("post", "/revoke"))
-        assert response.status_code == HTTPStatus.OK, response.text
-        assert response.json() == {"revoked": True}
+        assert response.status_code == HTTPStatus.UNAUTHORIZED, response.text
 
     if ("get", "/userinfo") in documented_operations:
         response = await client.get("/userinfo")

@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
       host: "0.0.0.0",
       proxy: {
         "/rpc": { target, changeOrigin: true },
-        "/user": { target, changeOrigin: true },
+        "/admin": { target, changeOrigin: true },
         "/client": { target, changeOrigin: true },
         "/clientregistration": { target, changeOrigin: true },
         "/consent": { target, changeOrigin: true },

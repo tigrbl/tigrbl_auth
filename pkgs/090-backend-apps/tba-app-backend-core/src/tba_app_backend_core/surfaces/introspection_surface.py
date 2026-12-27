@@ -15,6 +15,8 @@ from tba_router_oauth_introspection import (
     include_introspection_endpoint as include_http_introspection_endpoint,
 )
 from tba_protocol_oauth.standards._introspection_activity import header
+from tba_protocol_oauth.standards.jwt_assertion_replay import ReplayUnavailable
+from tba_server_identity.security.client_assertions import consume_client_assertion
 from tba_protocol_oauth.standards.jwt_client_auth import (
     PRIVATE_KEY_JWT_AUTH_METHOD,
     authenticate_client_assertion,
@@ -28,6 +30,7 @@ from tba_protocol_oauth.standards.mutual_tls_client_authentication import (
 from tba_protocol_oauth.standards.resource_verifier_contract import (
     build_protected_resource_verifier_contract,
 )
+from tba_primitives_identity.errors import InvalidTokenError
 from tba_runtime_identity.deployment import deployment_from_request
 from tba_runtime_identity.settings import settings
 from tba_storage_oauth.tables import Client
@@ -109,19 +112,25 @@ def _protected_resource_verifier_contract(request: Any):
     )
 
 
-def _introspection_endpoint_audiences(request: Any) -> set[str]:
+def _oauth_endpoint_audiences(request: Any, endpoint_path: str) -> set[str]:
     deployment = deployment_from_request(request, settings)
     issuer = str(getattr(deployment, "issuer", None) or settings.issuer).rstrip("/")
-    return {issuer, f"{issuer}/introspect", f"{issuer}/token"} - {""}
+    return {issuer, f"{issuer}{endpoint_path}", f"{issuer}/token"} - {""}
 
 
-async def authorize_introspection_caller(
+def _introspection_endpoint_audiences(request: Any) -> set[str]:
+    return _oauth_endpoint_audiences(request, "/introspect")
+
+
+async def _authenticate_oauth_client(
     request: Request,
     form_data: Mapping[str, object],
     db: AsyncSession,
-) -> None:
-    contract = _protected_resource_verifier_contract(request)
-    allowed_auth_methods = set(contract.introspection_auth_methods)
+    *,
+    endpoint_path: str,
+    allowed_auth_methods: set[str],
+) -> str:
+    endpoint_audiences = _oauth_endpoint_audiences(request, endpoint_path)
     authorization = header(request, "Authorization") or ""
     client_assertion = str(form_data.get("client_assertion") or "").strip()
     client_assertion_type = str(form_data.get("client_assertion_type") or "").strip()
@@ -143,10 +152,10 @@ async def authorize_introspection_caller(
             claims = authenticate_client_assertion(
                 client_assertion_type=client_assertion_type,
                 client_assertion=client_assertion,
-                audience=_introspection_endpoint_audiences(request),
+                audience=endpoint_audiences,
                 client_id=None,
             )
-        except ValueError as exc:
+        except (InvalidTokenError, ValueError) as exc:
             raise HTTPException(HTTPStatus.UNAUTHORIZED, "invalid_client") from exc
         client_id = str(claims.get("iss") or "").strip() or None
 
@@ -157,7 +166,7 @@ async def authorize_introspection_caller(
         )
 
     client, registration = await _load_client(db, client_id)
-    if client is None:
+    if client is None or getattr(client, 'disabled_at', None) is not None:
         raise HTTPException(HTTPStatus.UNAUTHORIZED, "invalid_client")
 
     registered_auth_method = _registered_auth_method(registration)
@@ -171,16 +180,19 @@ async def authorize_introspection_caller(
         ):
             raise HTTPException(HTTPStatus.UNAUTHORIZED, "invalid_client")
         try:
-            authenticate_client_assertion(
+            claims = authenticate_client_assertion(
                 client_assertion_type=client_assertion_type,
                 client_assertion=client_assertion,
-                audience=_introspection_endpoint_audiences(request),
+                audience=endpoint_audiences,
                 client_id=str(client.id),
                 token_endpoint_auth_method=registered_auth_method,
             )
-        except ValueError as exc:
+            await consume_client_assertion(db, client, claims)
+        except ReplayUnavailable as exc:
+            raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "temporarily_unavailable") from exc
+        except (InvalidTokenError, ValueError) as exc:
             raise HTTPException(HTTPStatus.UNAUTHORIZED, "invalid_client") from exc
-        return None
+        return str(client.id)
 
     if registered_auth_method in SUPPORTED_MTLS_AUTH_METHODS:
         if registered_auth_method not in allowed_auth_methods:
@@ -194,7 +206,7 @@ async def authorize_introspection_caller(
             )
         except ValueError as exc:
             raise HTTPException(HTTPStatus.UNAUTHORIZED, "invalid_client") from exc
-        return None
+        return str(client.id)
 
     if registered_auth_method == "client_secret_post":
         valid_shape = registered_auth_method in allowed_auth_methods and bool(
@@ -214,6 +226,22 @@ async def authorize_introspection_caller(
     result = client_secret_authentication.verify_client_record(client, client_secret)
     if not result.authenticated:
         raise HTTPException(HTTPStatus.UNAUTHORIZED, "invalid_client")
+    return str(client.id)
+
+
+async def authorize_introspection_caller(
+    request: Request,
+    form_data: Mapping[str, object],
+    db: AsyncSession,
+) -> None:
+    contract = _protected_resource_verifier_contract(request)
+    await _authenticate_oauth_client(
+        request,
+        form_data,
+        db,
+        endpoint_path="/introspect",
+        allowed_auth_methods=set(contract.introspection_auth_methods),
+    )
 
 
 def _service_for_request(request: Request):

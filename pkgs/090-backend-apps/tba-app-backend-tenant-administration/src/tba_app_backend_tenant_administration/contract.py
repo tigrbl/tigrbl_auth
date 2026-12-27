@@ -24,7 +24,6 @@ TENANT_ADMIN_BACKEND_APP_CONTRACT = TenantAdminBackendAppContract(
     product_surface="tenant-admin-app",
     intended_uix="@tbauth/ui-tenant-administration",
     admin_resources=(
-        "User",
         "Client",
         "ClientRegistration",
         "Consent",
@@ -45,6 +44,7 @@ TENANT_ADMIN_BACKEND_APP_CONTRACT = TenantAdminBackendAppContract(
         "/tokenrecord",
         "/revokedtoken",
         "/authsession",
+        "/user",
     ),
     forbidden_exact_routes=(
         "/login",
@@ -67,7 +67,7 @@ TENANT_ADMIN_BACKEND_APP_CONTRACT = TenantAdminBackendAppContract(
         "tba-runtime-authorization-policy",
     ),
     mounted_router_packages=("tba-router-administration-gate",),
-    app_local_route_groups=(),
+    app_local_route_groups=("identities",),
 )
 
 __all__ = ["TENANT_ADMIN_BACKEND_APP_CONTRACT", "TenantAdminBackendAppContract"]

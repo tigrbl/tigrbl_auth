@@ -6,11 +6,15 @@ from tba_router_oauth_token_exchange import (
     include_token_exchange_endpoint as include_token_exchange_carrier,
 )
 from tba_runtime_identity.settings import settings
+from tba_runtime_identity_storage.engine import get_db
 
 from tba_server_identity.token_exchange_runtime import token_exchange
 
 
-router = build_token_exchange_router(token_exchange_request=token_exchange)
+router = build_token_exchange_router(
+    token_exchange_request=token_exchange,
+    get_db=get_db,
+)
 api = router
 
 

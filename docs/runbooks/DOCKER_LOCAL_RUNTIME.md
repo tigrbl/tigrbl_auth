@@ -5,36 +5,49 @@ inside Docker and exposes it on `http://127.0.0.1:8001`.
 
 ## Build and Run
 
+In PowerShell 7.1 or later, enter the password at the masked prompt.
+
 ```powershell
+$env:TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD = Read-Host "Enter a unique bootstrap admin password" -MaskInput
 docker build -f docker/Dockerfile.dev-tigrbl -t tba-auth-local:latest .
-docker run -d --name tba-auth-local -p 8001:8000 `
+docker run -d --name tba-auth-local -p 127.0.0.1:8001:8000 `
   -e AUTHN_ISSUER=http://localhost:8001 `
   -e TBA_AUTH_PROTECTED_RESOURCE_IDENTIFIER=http://localhost:8001/resource `
   -e TBA_AUTH_REQUIRE_TLS=false `
   -e TBA_AUTH_SESSION_COOKIE_FORCE_SECURE=false `
   -e TBA_AUTH_BOOTSTRAP_ADMIN_USERNAME=admin `
   -e TBA_AUTH_BOOTSTRAP_ADMIN_EMAIL=admin@example.test `
-  -e TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD=AdminPass123! `
+  -e TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD `
   -e TBA_AUTH_BOOTSTRAP_ADMIN_FORCE_PASSWORD_CHANGE=true `
   tba-auth-local:latest
 ```
 
-Equivalent compose workflow:
+For Compose, set the same environment variable first.
 
 ```powershell
 docker compose -f docker/docker-compose.yml up -d --build
 ```
 
-The local compose runtime now bootstraps a default super-admin identity for the
-admin UIX:
+The local administrator signs in as `admin` or `admin@example.test` with the
+unique password supplied through `TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD`.
 
-- username: `admin`
-- email: `admin@example.test`
-- password: `AdminPass123!`
+The first login is expected to force a password rotation. After the bootstrap
+identity exists, the environment variable can be removed from later starts.
 
-The first login is expected to force a password rotation.
+Before upgrading, rotate any existing bootstrap account that still uses the
+legacy shared password. Startup rejects that password on both new and existing
+accounts. The bootstrap secret must contain at least eight characters and fit
+within 72 UTF-8 bytes. Configure the demo hub separately with the post-rotation
+credential in `TBA_AUTH_DEMO_ADMIN_PASSWORD`.
 
-Useful container checks:
+For administrator recovery, set `app.state.tba_deliver_admin_password_reset`
+to an async callable accepting `user_id`, `tenant_id` and `token` as keyword
+arguments. It must deliver via a verified channel for that account and keep the
+token out of logs. Without this hook the public recovery endpoint returns the
+same acknowledgement without issuing a token. A trusted operator must then
+handle recovery.
+
+Use these commands to check the container.
 
 ```powershell
 docker ps --filter name=tba-auth-local

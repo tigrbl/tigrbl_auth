@@ -123,6 +123,20 @@ def test_identity_capability_rejects_privilege_escalation() -> None:
         asyncio.run(_capability([]).call("create_identity", actor, spec))
 
 
+@pytest.mark.parametrize("superuser", [True, False])
+def test_tenant_admin_cannot_demote_or_delete_privileged_identity(superuser: bool) -> None:
+    events: list[str] = []
+    actor = PlatformAdministrator("actor", "tenant-1", is_admin=True)
+    current = _identity(is_admin=True, is_superuser=superuser)
+    service = _capability(events, current=current)
+    changes = AdminIdentityUpdate(is_admin=False, is_superuser=False)
+    with pytest.raises(IdentityAdministrationPolicyError):
+        asyncio.run(service.update_identity(actor, current.identity_id, changes))
+    with pytest.raises(IdentityAdministrationPolicyError):
+        asyncio.run(service.delete_identity(actor, current.identity_id))
+    assert events == ["read:identity-1", "read:identity-1"]
+
+
 def test_identity_capability_prevents_self_deactivation_and_deletion() -> None:
     current = _identity("actor", "tenant-1", is_admin=True, is_superuser=True)
     actor = PlatformAdministrator("actor", "tenant-1", is_admin=True, is_superuser=True)

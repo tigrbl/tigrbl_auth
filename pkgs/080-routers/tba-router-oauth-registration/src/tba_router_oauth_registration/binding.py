@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Awaitable, Callable, Mapping
 from typing import TypeAlias
 
@@ -14,8 +15,9 @@ from tba_protocol_oauth.schemas import (
 
 
 DatabaseDependency: TypeAlias = Callable[..., object]
+RegistrationPrincipalDependency: TypeAlias = Callable[..., object]
 RegisterTarget: TypeAlias = Callable[
-    [Request, object, DynamicClientRegistrationIn],
+    [Request, object, DynamicClientRegistrationIn, object],
     Mapping[str, object] | Awaitable[Mapping[str, object]],
 ]
 GetRegistrationTarget: TypeAlias = Callable[
@@ -39,6 +41,7 @@ def build_client_registration_router(
     update_registration: UpdateRegistrationTarget,
     delete_registration: DeleteRegistrationTarget,
     get_db: DatabaseDependency,
+    get_registration_principal: RegistrationPrincipalDependency,
 ) -> TigrblRouter:
     """Build registration routes around injected runtime collaborators."""
 
@@ -49,10 +52,16 @@ def build_client_registration_router(
         methods=["POST"],
         response_model=DynamicClientRegistrationOut,
     )
-    async def register(request: Request, db=Depends(get_db)):
+    async def register(
+        request: Request,
+        db=Depends(get_db),
+    ):
+        registration_principal = get_registration_principal(request, db)
+        if inspect.isawaitable(registration_principal):
+            registration_principal = await registration_principal
         body = await request.json() if hasattr(request, "json") else {}
         payload = DynamicClientRegistrationIn(**body)
-        return await register_client(request, db, payload)
+        return await register_client(request, db, payload, registration_principal)
 
     @router.route(
         "/register/{client_id}",
@@ -106,6 +115,7 @@ __all__ = [
     "DatabaseDependency",
     "DeleteRegistrationTarget",
     "GetRegistrationTarget",
+    "RegistrationPrincipalDependency",
     "RegisterTarget",
     "UpdateRegistrationTarget",
     "build_client_registration_router",

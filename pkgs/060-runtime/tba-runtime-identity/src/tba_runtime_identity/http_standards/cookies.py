@@ -112,13 +112,11 @@ def parse_session_cookie_value(value: str | None) -> SessionCookieMaterial | Non
     if not value or not isinstance(value, str):
         return None
     parts = value.split(".", 2)
-    if len(parts) == 3:
-        version, raw_session_id, secret = parts
-        if version != COOKIE_VALUE_VERSION or not secret:
-            return None
-    else:
-        raw_session_id = value
-        secret = ""
+    if len(parts) != 3:
+        return None
+    version, raw_session_id, secret = parts
+    if version != COOKIE_VALUE_VERSION or not secret:
+        return None
     try:
         session_id = UUID(str(raw_session_id))
     except Exception:

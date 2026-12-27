@@ -195,7 +195,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 Explicit construction inputs and collaborators for `tba-router-oauth-token-exchange`:
 
-- `build_token_exchange_router` construction inputs: `token_exchange_request`. [Definition](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/080-routers/tba-router-oauth-token-exchange/src/tba_router_oauth_token_exchange/binding.py).
+- `build_token_exchange_router` construction inputs: `token_exchange_request`, `get_db`. [Definition](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/080-routers/tba-router-oauth-token-exchange/src/tba_router_oauth_token_exchange/binding.py).
 - `include_token_exchange_endpoint` construction inputs: `enabled`. [Definition](https://github.com/tigrbl/tigrbl_auth/blob/master/pkgs/080-routers/tba-router-oauth-token-exchange/src/tba_router_oauth_token_exchange/binding.py).
 
 Configuration values are not automatically service implementations. Supply trust, storage, transport, and policy collaborators at the composition boundary where the API requests them.
