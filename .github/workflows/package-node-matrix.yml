@@ -90,7 +90,7 @@ jobs:
         with:
           node-version: '24'
       - name: Discover UIX packages
-        uses: cobycloud/actions/actions/monorepo-discover@015241121574571751a79fbade11437a8c031e34
+        uses: cobycloud/actions/actions/monorepo-discover@434d82650f0ae0812cc103f1ed4794caa9b3d480
         with:
           package-globs: |
             pkgs/100-uix-core/*
