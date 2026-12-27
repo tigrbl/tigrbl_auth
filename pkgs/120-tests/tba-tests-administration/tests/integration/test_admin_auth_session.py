@@ -22,6 +22,7 @@ from tba_auth.runtime.engine_resolver import (
     set_default_provider,
 )
 from tba_runtime_identity_administration.bootstrap import ensure_default_superuser_async
+from tba_server_identity.admin_bootstrap import issue_password_reset_token
 from tba_auth.tables import Tenant, User
 from tba_runtime_identity_storage.engine import get_db as tables_get_db
 from tba_auth.tables.engine import get_db as engine_get_db
@@ -44,7 +45,6 @@ def _settings(tmp_path: Path) -> SimpleNamespace:
         bootstrap_admin_email="admin@example.test",
         bootstrap_admin_password="AdminPass123!",
         bootstrap_admin_force_password_change=True,
-        admin_password_reset_debug_disclosure=True,
     )
     return SimpleNamespace(**values)
 
@@ -143,12 +143,16 @@ async def test_admin_auth_login_sets_session_cookie_and_resolves_session(tmp_pat
 
 @pytest.mark.asyncio
 async def test_admin_auth_forgot_reset_and_change_password_flow(tmp_path, db_session: AsyncSession, test_db_engine) -> None:
-    await _seed_admin_user(db_session)
+    user = await _seed_admin_user(db_session)
     async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _settings_obj):
         forgot = await client.post("/admin/auth/forgot-password", json={"identifier": "admin-user"})
         assert forgot.status_code == 200, forgot.text
-        token = forgot.json()["debug_reset_token"]
-        assert token
+        unknown = await client.post("/admin/auth/forgot-password", json={"identifier": "unknown-admin"})
+        assert unknown.status_code == 200, unknown.text
+        assert forgot.json() == unknown.json()
+        assert "debug_reset_token" not in forgot.json()
+
+        token = await issue_password_reset_token(user=user, db=db_session)
 
         reset = await client.post("/admin/auth/reset-password", json={"token": token, "password": "NewAdminPass123!"})
         assert reset.status_code == 200, reset.text

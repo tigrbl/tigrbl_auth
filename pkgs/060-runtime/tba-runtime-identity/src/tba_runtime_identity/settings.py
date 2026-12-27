@@ -200,10 +200,6 @@ class Settings(BaseSettings):
         default=_env_bool("TBA_AUTH_BOOTSTRAP_ADMIN_FORCE_PASSWORD_CHANGE", "true"),
         description="Require the bootstrap super-admin to change their password after first login.",
     )
-    admin_password_reset_debug_disclosure: bool = Field(
-        default=_env_bool("TBA_AUTH_ADMIN_PASSWORD_RESET_DEBUG_DISCLOSURE", "true"),
-        description="Allow local development reset flows to disclose a one-time reset token in the response when no mail channel exists.",
-    )
     log_level: str = Field(default=os.environ.get("LOG_LEVEL", "INFO"))
     id_token_encryption_key: str = Field(
         default=os.environ.get("TBA_AUTH_ID_TOKEN_ENC_KEY", "0" * 32),

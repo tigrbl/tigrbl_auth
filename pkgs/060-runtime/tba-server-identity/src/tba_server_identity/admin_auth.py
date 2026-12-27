@@ -58,7 +58,6 @@ class AdminSessionOut(BaseModel):
     is_superuser: bool = False
     must_change_password: bool = False
     roles: list[str] = Field(default_factory=list)
-    debug_reset_token: str | None = None
 
 
 admin_api = admin_router = TigrblRouter()
@@ -68,7 +67,6 @@ def _admin_session_payload(
     user: User | None,
     *,
     session_id: str | None = None,
-    debug_reset_token: str | None = None,
 ) -> AdminSessionOut:
     return AdminSessionOut(
         authenticated=user is not None,
@@ -85,7 +83,6 @@ def _admin_session_payload(
         if user is not None
         else False,
         roles=list(getattr(user, "roles", ()) if user is not None else ()),
-        debug_reset_token=debug_reset_token,
     )
 
 
@@ -207,17 +204,14 @@ async def admin_forgot_password(
         issue_password_reset_token,
         user_is_admin,
     )
-    from tba_runtime_identity.settings import settings
 
     if payload is None:
         payload = AdminPasswordResetRequestIn.model_validate(await request.json() or {})
     row = await _find_user_by_identifier(db, payload.identifier)
-    debug_token = None
     if row is not None and user_is_admin(row):
-        debug_token = await issue_password_reset_token(user=row, db=db)
-        if not settings.admin_password_reset_debug_disclosure:
-            debug_token = None
-    return _admin_session_payload(None, debug_reset_token=debug_token)
+        await issue_password_reset_token(user=row, db=db)
+    # Recovery secrets must be delivered out of band, never in this public response.
+    return _admin_session_payload(None)
 
 
 @admin_api.route(
