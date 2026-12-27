@@ -423,13 +423,17 @@ def _package_test_paths(package: Package) -> list[Path]:
 
 
 def _uv_install(python: Path, *args: str) -> None:
-    # Resolve from explicit distributions, never the workspace's editable sources.
+    # Install only explicitly supplied local projects or distributions.
     # Copy files so writes from one test cannot affect the cache or another venv.
     _run(["uv", "pip", "install", "--python", str(python), "--no-sources", "--link-mode", "copy", *args])
 
 
 def _install_wheels(python: Path, wheels: list[Path], requirements_file: Path, *extra: str) -> None:
     requirements_file.write_text("".join(f"{wheel.resolve().as_uri()}\n" for wheel in wheels), encoding="utf-8")
+    _install_constrained(python, requirements_file, *extra)
+
+
+def _install_constrained(python: Path, requirements_file: Path, *extra: str) -> None:
     # Keep loosely constrained published components on the same Tigrbl versions
     # used by the locked workspace.
     locked = _load_pyproject(ROOT / "uv.lock")["package"]
@@ -493,6 +497,21 @@ def run_isolated_test(package: Package, work_dir: Path, wheel: Path, dependencie
     # Verify the distribution on its own before adding any test harness.
     runtime = [dependencies[item.name] for item in _local_dependency_closure(package)]
     _install_wheels(python, [*runtime, wheel], work_dir / "package-wheels.txt")
+    return check_package_environment(package, python, work_dir, dependencies)
+
+
+def install_local_projects(python: Path, work_dir: Path, projects: list[Package], *extra: str) -> None:
+    requirements = work_dir / "local-projects.txt"
+    requirements.write_text(
+        "".join(f"-e {(ROOT / project.path).as_uri()}\n" for project in projects), encoding="utf-8"
+    )
+    _install_constrained(python, requirements, *extra)
+
+
+def check_package_environment(
+    package: Package, python: Path, work_dir: Path, dependencies: dict[str, Path] | None = None
+) -> int:
+    """Check runtime imports before adding any suite-specific test harness."""
     _run(["uv", "pip", "check", "--python", str(python)])
 
     check_code = """
@@ -520,10 +539,11 @@ print(json.dumps({"package": dist_name, "import_root": import_root, "version": v
     package_test_paths = _package_test_paths(package)
     if package_test_paths:
         if package.name == TESTKIT_PACKAGE_NAME:
-            _install_wheels(
-                python, list(dependencies.values()), work_dir / "testkit-wheels.txt",
-                "-e", f".[{','.join(TESTKIT_ROOT_EXTRAS)}]",
-            )
+            root = f".[{','.join(TESTKIT_ROOT_EXTRAS)}]"
+            if dependencies is None:
+                install_local_projects(python, work_dir, isolated_dependencies(package), "-e", root)
+            else:
+                _install_wheels(python, list(dependencies.values()), work_dir / "testkit-wheels.txt", "-e", root)
             _materialize_testkit_interop_artifacts(python)
         elif package.path.parts[1] == "090-backend-apps":
             _install_backend_test_harness(python)
