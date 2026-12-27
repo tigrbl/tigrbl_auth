@@ -203,24 +203,23 @@ async def admin_forgot_password(
     request: Request,
     payload: AdminPasswordResetRequestIn | None = None,
     db: Any = Depends(get_db),
-) -> AdminSessionOut:
-    from tba_server_identity.admin_bootstrap import (
-        issue_password_reset_token,
-        user_is_admin,
-    )
+) -> Response:
+    from tba_runtime_identity.settings import settings
+    from tba_server_identity.admin_recovery import RecoveryMail
 
     if payload is None:
         payload = AdminPasswordResetRequestIn.model_validate(await request.json() or {})
     state = getattr(getattr(request, "app", None), "state", None)
-    deliver = getattr(state, "tba_deliver_admin_password_reset", None)
-    if callable(deliver):
-        row = await _find_user_by_identifier(db, payload.identifier)
-        if user_is_admin(row) and row.is_active:
-            # Only a trusted deployment hook may deliver the token, using the
-            # account's verified recovery channel, never a caller-supplied address.
-            token = await issue_password_reset_token(user=row, db=db)
-            await deliver(user_id=row.id, tenant_id=row.tenant_id, token=token)
-    return _admin_session_payload(None)
+    mail = RecoveryMail.load(getattr(state, "tba_auth_settings", settings))
+    if mail is None:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Administrator recovery is unavailable. Contact your administrator.",
+        )
+    row = await _find_user_by_identifier(db, payload.identifier)
+    await mail.process_request(row, db)
+    # Acknowledge the request without confirming account existence or delivery.
+    return JSONResponse(_admin_session_payload(None).model_dump(), status_code=202)
 
 
 @admin_api.route(
@@ -248,6 +247,7 @@ async def admin_reset_password(
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST, "invalid or expired reset token"
         )
+    await db.commit()
     response = JSONResponse(_admin_session_payload(None).model_dump())
     clear_session_cookie(response)
     return response

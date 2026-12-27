@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import json
+import smtplib
+import ssl
 from contextlib import asynccontextmanager
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 from uuid import uuid4
 
 import pytest
@@ -22,6 +26,8 @@ from tba_auth.runtime.engine_resolver import (
     set_default_provider,
 )
 from tba_runtime_identity_administration.bootstrap import ensure_default_superuser_async
+from tba_primitives_identity.digests import sha256_text_digest
+from tba_server_identity import admin_recovery
 from tba_auth.tables import Tenant, User
 from tba_runtime_identity_storage.engine import get_db as tables_get_db
 from tba_auth.tables.engine import get_db as engine_get_db
@@ -39,6 +45,7 @@ def _settings(tmp_path: Path) -> SimpleNamespace:
         require_tls=False,
         admin_api_key="test-admin-key",
         admin_api_key_dir=str(tmp_path),
+        admin_recovery_config_file=str(tmp_path / "recovery.json"),
         session_cookie_force_secure=False,
         bootstrap_admin_username="admin",
         bootstrap_admin_email="admin@example.test",
@@ -79,12 +86,10 @@ async def _ensure_runtime_tables(provider: object) -> None:
 
 
 @asynccontextmanager
-async def _admin_client(tmp_path: Path, db_session: AsyncSession, test_db_engine, *, deliver=None):
+async def _admin_client(tmp_path: Path, db_session: AsyncSession, test_db_engine):
     settings_obj = _settings(tmp_path)
     deployment = resolve_deployment(settings_obj, plugin_mode="mixed")
     app = build_app(settings_obj)
-    if deliver is not None:
-        app.state.tba_deliver_admin_password_reset = deliver
     provider = test_db_engine.provider
     original_admin_router = resolve_api_provider(AdminRouter)
     original_app = resolve_api_provider(app)
@@ -177,29 +182,66 @@ async def test_admin_auth_login_sets_session_cookie_and_resolves_session(tmp_pat
         assert payload["is_superuser"] is True
 
 
+@pytest.fixture
+def relay(monkeypatch):
+    smtp = MagicMock(spec=smtplib.SMTP_SSL)
+    smtp.return_value.__enter__.return_value.send_message.return_value = {}
+    monkeypatch.setattr(admin_recovery.smtplib, "SMTP_SSL", smtp)
+    monkeypatch.setattr(admin_recovery, "_DELIVERY_SECONDS", 1)
+    return smtp
+
+
+def _configure_recovery(tmp_path, user_id):
+    config = {
+        "host": "smtp.example.test",
+        "username": "recovery",
+        "password": "fixture-only",
+        "sender": "security@example.test",
+        "recipients": {str(user_id): "enrolled@example.test"},
+    }
+    (tmp_path / "recovery.json").write_text(json.dumps(config), encoding="utf-8")
+
+
 @pytest.mark.asyncio
-async def test_admin_auth_forgot_reset_and_change_password_flow(tmp_path, db_session: AsyncSession, test_db_engine) -> None:
+async def test_admin_auth_forgot_reset_and_change_password_flow(
+    tmp_path, db_session: AsyncSession, test_db_engine, relay
+) -> None:
     user = await _seed_admin_user(db_session)
-    deliveries = []
-
-    async def deliver(*, user_id, tenant_id, token):
-        deliveries.append((user_id, tenant_id, token))
-
-    async with _admin_client(tmp_path, db_session, test_db_engine, deliver=deliver) as (client, _settings_obj):
-        forgot = await client.post("/admin/auth/forgot-password", json={"identifier": "admin-user"})
-        assert forgot.status_code == 200, forgot.text
-        unknown = await client.post("/admin/auth/forgot-password", json={"identifier": "unknown-admin"})
-        assert unknown.status_code == 200, unknown.text
-        assert forgot.json() == unknown.json()
+    user_id = user.id
+    _configure_recovery(tmp_path, user_id)
+    _, session = test_db_engine.provider.ensure()
+    async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _settings_obj):
+        path = "/admin/auth/forgot-password"
+        forgot = await client.post(path, json={"identifier": "admin-user", "email": "other@example.test"})
+        assert forgot.status_code == 202, forgot.text
+        unknown = await client.post(path, json={"identifier": "unknown-admin"})
+        repeated = await client.post(path, json={"identifier": "admin-user@example.test"})
+        assert unknown.status_code == repeated.status_code == forgot.status_code
+        assert forgot.json() == unknown.json() == repeated.json()
         assert "debug_reset_token" not in forgot.json()
-
-        assert len(deliveries) == 1
-        user_id, tenant_id, token = deliveries[0]
-        assert (user_id, tenant_id) == (user.id, user.tenant_id)
-        assert token not in forgot.text
-
+        relay.assert_called_once()
+        assert relay.call_args.args == ("smtp.example.test", 465)
+        context = relay.call_args.kwargs["context"]
+        assert context.check_hostname and context.verify_mode == ssl.CERT_REQUIRED
+        smtp = relay.return_value.__enter__.return_value
+        smtp.login.assert_called_once_with("recovery", "fixture-only")
+        smtp.send_message.assert_called_once()
+        message = smtp.send_message.call_args.args[0]
+        assert smtp.send_message.call_args.kwargs["to_addrs"] == ["enrolled@example.test"]
+        assert message["To"] == "enrolled@example.test"
+        token = message.get_content().splitlines()[2]
+        assert token and token not in forgot.text and "enrolled@example.test" not in forgot.text
+        async with session() as fresh:
+            stored = await fresh.get(User, user_id)
+            assert stored.password_reset_token_hash == sha256_text_digest(token)
         reset = await client.post("/admin/auth/reset-password", json={"token": token, "password": "NewAdminPass123!"})
         assert reset.status_code == 200, reset.text
+        async with session() as fresh:
+            stored = await fresh.get(User, user_id)
+            assert stored.password_reset_token_hash is None
+            assert stored.password_reset_expires_at is None
+        replay = await client.post("/admin/auth/reset-password", json={"token": token, "password": "OtherAdminPass123!"})
+        assert replay.status_code == 400
 
         login = await client.post("/admin/auth/login", json={"identifier": "admin-user", "password": "NewAdminPass123!"})
         assert login.status_code == 200, login.text
@@ -216,6 +258,51 @@ async def test_admin_auth_forgot_reset_and_change_password_flow(tmp_path, db_ses
 
         relogin = await client.post("/admin/auth/login", json={"identifier": "admin-user", "password": "RotatedAdminPass123!"})
         assert relogin.status_code == 200, relogin.text
+
+
+@pytest.mark.asyncio
+async def test_admin_recovery_fails_closed_without_enrollment(
+    tmp_path, db_session, test_db_engine, relay
+):
+    user = await _seed_admin_user(db_session)
+    async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _):
+        path = "/admin/auth/forgot-password"
+        known = await client.post(path, json={"identifier": "admin-user"})
+        unknown = await client.post(path, json={"identifier": "unknown-admin"})
+        assert known.status_code == unknown.status_code == 503
+        assert known.json() == unknown.json()
+        (tmp_path / "recovery.json").write_text('{"password":"secret-sentinel"}', encoding="utf-8")
+        invalid = await client.post(path, json={"identifier": "admin-user"})
+        assert invalid.status_code == 503 and "secret-sentinel" not in invalid.text
+        _configure_recovery(tmp_path, uuid4())
+        unbound = await client.post(path, json={"identifier": "admin-user"})
+        assert unbound.status_code == 202
+        relay.assert_not_called()
+        await db_session.refresh(user)
+        assert user.password_reset_token_hash is None
+
+
+@pytest.mark.asyncio
+async def test_admin_recovery_rejected_mail_rolls_back_without_disclosure(
+    tmp_path, db_session, test_db_engine, relay, caplog
+):
+    user = await _seed_admin_user(db_session)
+    _configure_recovery(tmp_path, user.id)
+    smtp = relay.return_value.__enter__.return_value
+    smtp.send_message.side_effect = smtplib.SMTPDataError(550, b"private relay detail")
+    async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _):
+        path = "/admin/auth/forgot-password"
+        known = await client.post(path, json={"identifier": "admin-user"})
+        unknown = await client.post(path, json={"identifier": "unknown-admin"})
+        assert known.status_code == unknown.status_code == 202
+        assert known.json() == unknown.json()
+        smtp.send_message.assert_called_once()
+        token = smtp.send_message.call_args.args[0].get_content().splitlines()[2]
+        for secret in (token, "private relay detail", "fixture-only", "enrolled@example.test"):
+            assert secret not in known.text and secret not in caplog.text
+        await db_session.refresh(user)
+        assert user.password_reset_token_hash is None
+        assert user.password_reset_expires_at is None
 
 
 @pytest.mark.asyncio
