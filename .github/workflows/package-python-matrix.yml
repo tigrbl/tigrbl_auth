@@ -27,6 +27,43 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify-quality:
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/_quality.yml
+    permissions:
+      contents: read
+      pull-requests: read
+
+  verify-contracts:
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/_contract-build.yml
+    permissions:
+      contents: read
+      pull-requests: read
+
+  compare-devtest:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: [fdc189adea63cb62c82d7458a7f6f69a52511f75, 68809564e1fcb26a9ab9c0d6be87f975e8d28ded]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Run devtest lane
+        run: uv run --locked --only-group dev --python 3.11 tox run -e py311-devtest
+
   runner-policy:
     if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'master' && !endsWith(github.actor, '[bot]') && !endsWith(github.event.pull_request.user.login, '[bot]') }}
     runs-on:
