@@ -12,7 +12,10 @@ class PackageMatrixSelectionTest(unittest.TestCase):
     def test_balanced_batches_preserve_every_supported_cell(self):
         versions = ["3.11", "3.12", "3.13", "3.14", "3.15"]
         packages = [Package(f"p{i}", "1.0", Path(f"p{i}"), f"p{i}") for i in range(561)]
-        with patch.object(package_ci, "_supported_package_python_versions", return_value=versions):
+        with (
+            patch.object(package_ci, "_supported_package_python_versions", return_value=versions),
+            patch.object(package_ci, "isolated_dependencies", return_value=[]),
+        ):
             for size in (0, 1, 21, 380, 561):
                 matrix, plan = package_ci.python_batches(packages[:size], versions)
                 self.assertLessEqual(len(matrix), 256)
@@ -23,6 +26,21 @@ class PackageMatrixSelectionTest(unittest.TestCase):
                 if size == 21:
                     self.assertEqual([len(x) for x in plan[:3]], [7, 7, 7])
                     self.assertEqual(plan[0][1]["name"], "p3")
+
+    def test_heavy_dependency_closures_are_spread_between_batches(self):
+        packages = [Package(f"p{i}", "1.0", Path(f"p{i}"), f"p{i}") for i in range(12)]
+        def dependencies(package):
+            return [None] * (300 if package.name in {"p0", "p2"} else 1)
+
+        with (
+            patch.object(package_ci, "_supported_package_python_versions", return_value=["3.11"]),
+            patch.object(package_ci, "isolated_dependencies", side_effect=dependencies),
+        ):
+            _, plan = package_ci.python_batches(packages, ["3.11"])
+        self.assertEqual(len(plan), 2)
+        for batch in plan:
+            self.assertEqual(len(batch), 6)
+            self.assertEqual(sum(cell["name"] in {"p0", "p2"} for cell in batch), 1)
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory()

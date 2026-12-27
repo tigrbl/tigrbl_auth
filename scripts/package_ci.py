@@ -21,10 +21,15 @@ from monorepo_release import (
     _supported_package_python_versions,
     _write_github_output,
     discover_packages,
+    isolated_dependencies,
 )
 
 NODE_VERSIONS = ("22", "24", "26")
-PYTHON_SHARED = {"pyproject.toml", "uv.lock", "conftest.py", "tox.ini", "scripts/monorepo_release.py"}
+PYTHON_SHARED = {
+    "pyproject.toml", "uv.lock", "conftest.py", "tox.ini", "scripts/monorepo_release.py",
+    "scripts/package_ci.py", "scripts/package_wheels.py", ".github/workflows/package-python-matrix.yml",
+    ".github/actions/package-python/action.yml",
+}
 NODE_SHARED = {".npmrc", "tsconfig.json", "tsconfig.base.json", "vite.config.ts", "vitest.config.ts"}
 NODE_DEPENDENCIES = ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")
 
@@ -154,7 +159,10 @@ def node_selection(base: str, paths: set[str]) -> list[dict]:
 
 def python_batches(packages: list[Package], versions: list[str]) -> tuple[list[dict], list[list[dict]]]:
     by_python: dict[str, list[dict[str, str]]] = defaultdict(list)
+    weights = {}
     for package in packages:
+        # Account for fixed venv/import work even when there are no local wheels.
+        weights[package.name] = 10 + len(isolated_dependencies(package))
         for version in _supported_package_python_versions(package, versions):
             by_python[version].append({
                 "name": package.name,
@@ -165,11 +173,21 @@ def python_batches(packages: list[Package], versions: list[str]) -> tuple[list[d
     batch_size = max(10, math.ceil(cell_count / 250))
     matrix, plan = [], []
     for version, group in sorted(by_python.items()):
-        # Spread adjacent packages from the same family across runners.
         count = math.ceil(len(group) / batch_size)
+        # Longest processing time first, with deterministic ties and a hard
+        # cell cap. The same target remains eligible on every supported Python.
+        batches = [[] for _ in range(count)]
+        loads = [0] * count
+        for cell in sorted(group, key=lambda item: -weights[item["name"]]):
+            index = min(
+                (i for i in range(count) if len(batches[i]) < batch_size),
+                key=lambda i: (loads[i], len(batches[i]), i),
+            )
+            batches[index].append(cell)
+            loads[index] += weights[cell["name"]]
         for offset in range(count):
             matrix.append({"batch": len(plan), "python": version})
-            plan.append(group[offset::count])
+            plan.append(batches[offset])
     if len(matrix) > 256:
         raise ValueError("Python package matrix exceeds GitHub's job limit")
     return matrix, plan
@@ -192,7 +210,7 @@ def main() -> None:
         packages = (
             python_selection(discover_packages(), args.base, paths)
             if args.package == "all"
-            else [_find_package(name) for name in dict.fromkeys(args.package.split(","))]
+            else [_find_package(name) for name in dict.fromkeys(part.strip() for part in args.package.split(","))]
         )
         versions = list(SUPPORTED_PYTHON_VERSIONS) if args.version == "all" else [args.version]
         matrix, plan = python_batches(packages, versions)
@@ -211,7 +229,10 @@ def main() -> None:
             for version in versions
         ]
     print(f"Selected {len(matrix)} {args.ecosystem} matrix jobs")
-    _write_github_output({"matrix": json.dumps(matrix, separators=(",", ":")), "count": str(len(matrix))})
+    outputs = {"matrix": json.dumps(matrix, separators=(",", ":")), "count": str(len(matrix))}
+    if args.ecosystem == "python":
+        outputs["pythons"] = json.dumps(sorted({row["python"] for row in matrix}))
+    _write_github_output(outputs)
 
 
 if __name__ == "__main__":
