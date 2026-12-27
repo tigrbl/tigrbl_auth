@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build tba distributions
-        uses: cobycloud/actions/actions/python-package-build@434d82650f0ae0812cc103f1ed4794caa9b3d480
+        uses: cobycloud/actions/actions/python-package-build@c7b2f7d4939b4907fbd6510ef3ed49ffabd806cb
         with:
           python-version: "3.12"
           project-path: pkgs/070-facade/tba
