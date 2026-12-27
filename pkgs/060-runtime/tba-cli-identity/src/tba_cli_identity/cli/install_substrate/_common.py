@@ -158,7 +158,11 @@ def _tox_section_checks(text: str) -> dict[str, Any]:
     install_probe_ok_count = 0
     for header, profile in TOX_PROFILE_SECTION_EXPECTATIONS.items():
         block = _section_block(text, header)
-        pip_check_present = "python -I -m pip check" in block
+        # A bare "uv pip check" can inspect the workspace instead of this tox env.
+        pip_check_present = any(
+            line.strip() in {"python -I -m pip check", 'uv pip check --python "{envpython}"'}
+            for line in block.splitlines()
+        )
         install_probe_present = "scripts/verify_clean_room_install_substrate.py" in block
         profile_present = f"TBA_AUTH_INSTALL_PROFILE = {profile}" in block
         extras = PROFILE_TOGGLES.get(profile, {}).get("extras", [])
