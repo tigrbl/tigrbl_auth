@@ -60,7 +60,7 @@ def test_push_pull_request_quality_and_release_workflows_keep_the_gate():
     ):
         source = (workflows / name).read_text("utf-8")
         assert "scripts/verify_readme_standards.py" in source
-        assert "readme-standards==0.1.3" in source
+        assert "readme-standards==0.2.0" in source
 
 
 @pytest.fixture
@@ -114,7 +114,9 @@ def test_heading_inside_code_cannot_satisfy_missing_section(package_fixture):
 
 def test_wrong_parent_and_order_fail(package_fixture):
     root, readme = package_fixture
-    text = readme.read_text("utf-8").replace("#### uv", "### uv", 1)
+    text = readme.read_text("utf-8").replace(
+        "#### Install with uv", "### Install with uv", 1
+    )
     readme.write_text(text, encoding="utf-8")
     assert any(
         "heading.level" in failure or "heading.parent" in failure

@@ -296,7 +296,7 @@ jobs:
           STANDARDS_PLAN: ${{ inputs.standards_plan }}
           SELECTED_PACKAGE: ${{ inputs.package }}
         run: |
-          uv run --no-project --with readme-standards==0.1.3 python scripts/verify_readme_standards.py
+          uv run --no-project --with readme-standards==0.2.0 python scripts/verify_readme_standards.py
           uv run --no-project python scripts/release_one_standards_package.py --plan "$STANDARDS_PLAN" --dist standards-dist --package "$SELECTED_PACKAGE" --phase prepare
       - name: Validate POSIX source archive headers
         env:
