@@ -27,7 +27,8 @@ from monorepo_release import (
 NODE_VERSIONS = ("22", "24", "26")
 PYTHON_SHARED = {
     "pyproject.toml", "uv.lock", "conftest.py", "tox.ini", "scripts/monorepo_release.py",
-    "scripts/package_ci.py", "scripts/package_isolation.py", ".github/workflows/package-python-matrix.yml",
+    "scripts/package_ci.py", "scripts/package_isolation.py", "scripts/prepare_package_sources.py",
+    "scripts/test_package_isolation.py", ".github/workflows/package-python-matrix.yml",
     ".github/actions/package-python/action.yml",
 }
 NODE_SHARED = {".npmrc", "tsconfig.json", "tsconfig.base.json", "vite.config.ts", "vitest.config.ts"}
