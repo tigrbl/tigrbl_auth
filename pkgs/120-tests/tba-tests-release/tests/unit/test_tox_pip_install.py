@@ -11,6 +11,21 @@ if str(ROOT) not in sys.path:
 from scripts.tox_pip_install import LocalProject, discover_local_projects, rewrite_install_args
 
 
+def test_tox_uses_selected_interpreter_and_translates_force_reinstall(monkeypatch):
+    from scripts import tox_pip_install as installer
+    from unittest.mock import Mock
+
+    run = Mock(return_value=Mock(returncode=7))
+    monkeypatch.setattr(installer.subprocess, "run", run)
+    monkeypatch.setattr(installer, "discover_local_projects", lambda: {})
+    assert installer.main(["--force-reinstall", "--no-deps", "pkg.whl"]) == 7
+    run.assert_called_once_with(
+        ["uv", "pip", "install", "--python", sys.executable, "--no-sources",
+         "--link-mode", "copy", "--reinstall", "--no-deps", "pkg.whl"],
+        cwd=ROOT,
+    )
+
+
 def test_tox_pip_install_rewrites_first_party_pins_to_local_paths() -> None:
     projects = {
         "tba-protocol-oauth": LocalProject(

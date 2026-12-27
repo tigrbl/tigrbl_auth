@@ -17,6 +17,8 @@ from tba_contracts_identity.public_key_authentication import (
 from tba_concrete_cose import decode_cose_key
 from tba_provider_cose_cryptography import verify_detached_signature
 
+from ..configuration import WebAuthnConfiguration
+from ..extensions.prf import prf_options
 from ..codecs import decode_attestation_object, parse_client_data
 from ..attestation import AttestationVerificationInput, AttestationVerifierRegistry
 from ..errors import RegistrationVerificationError
@@ -63,10 +65,13 @@ def build_creation_options(
     attestation: str = "none",
     timeout_ms: int = 300_000,
     challenge: bytes | None = None,
+    prf: object = None,
+    configuration: WebAuthnConfiguration | None = None,
 ) -> PublicKeyCredentialCreationOptions:
     if not algorithms:
         raise ValueError("at least one credential algorithm is required")
     return PublicKeyCredentialCreationOptions(
+        extensions=prf_options(configuration, prf, creation=True),
         challenge=challenge or secrets.token_bytes(32),
         rp=PublicKeyCredentialRpEntity(id=rp_id, name=rp_name),
         user=PublicKeyCredentialUserEntity(
