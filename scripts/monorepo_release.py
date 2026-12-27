@@ -47,6 +47,7 @@ def _python_tag(version: str) -> str:
     return f"py{version.replace('.', '')}"
 
 
+@cache
 def _load_pyproject(path: Path) -> dict:
     return tomllib.loads(path.read_text(encoding="utf-8"))
 
@@ -312,7 +313,7 @@ def cmd_test_matrix(args: argparse.Namespace) -> int:
             pytest_args = ""
             cross_cutting = package.name == TESTKIT_PACKAGE_NAME
             if cross_cutting:
-                pre_test_command = '$VENV_PYTHON -m pip install -e ".[test,sqlite,postgres,servers]"'
+                pre_test_command = 'uv pip install --python "$VENV_PYTHON" --no-sources -e ".[test,sqlite,postgres,servers]"'
                 pytest_args = "--certification-lane\nall"
             cell = package.as_cell()
             cell.update(
@@ -373,26 +374,14 @@ def _built_local_wheel_path(package: Package, wheelhouse: Path) -> Path:
     return candidates[-1]
 
 
-def _build_local_dependency_wheels(
-    package: Package, wheelhouse: Path, *, extras: tuple[str, ...] = ()
-) -> list[Path]:
-    dependencies = _local_dependency_closure(package, extras=extras)
-    wheelhouse.mkdir(parents=True, exist_ok=True)
-    wheels: list[Path] = []
-    for dependency in dependencies:
-        _run(
-            [
-                "uv",
-                "build",
-                "--project",
-                str(ROOT / dependency.path),
-                "--wheel",
-                "--out-dir",
-                str(wheelhouse),
-            ]
-        )
-        wheels.append(_built_local_wheel_path(dependency, wheelhouse))
-    return wheels
+def _build_wheel(package: Package, wheelhouse: Path, *, target: bool) -> Path:
+    # Targets still exercise the full sdist -> wheel build. Only dependency-only
+    # projects may skip the sdist step.
+    _run([
+        "uv", "build", "--python", sys.executable, "--project", str(ROOT / package.path),
+        *([] if target else ["--wheel"]), "--out-dir", str(wheelhouse),
+    ])
+    return _built_local_wheel_path(package, wheelhouse)
 
 
 def _root_project_package() -> Package:
@@ -402,10 +391,11 @@ def _root_project_package() -> Package:
     return Package(name=name, version=version, path=Path("."), import_root="tba_auth")
 
 
-def _build_testkit_root_dependency_wheels(wheelhouse: Path) -> list[Path]:
-    return _build_local_dependency_wheels(
-        _root_project_package(), wheelhouse, extras=TESTKIT_ROOT_EXTRAS
-    )
+def isolated_dependencies(package: Package) -> list[Package]:
+    dependencies = _local_dependency_closure(package)
+    if package.name == TESTKIT_PACKAGE_NAME:
+        dependencies.extend(_local_dependency_closure(_root_project_package(), extras=TESTKIT_ROOT_EXTRAS))
+    return list({dep.name: dep for dep in dependencies if dep.name != package.name}.values())
 
 
 def _materialize_testkit_interop_artifacts(python: Path) -> None:
@@ -432,22 +422,13 @@ def _package_test_paths(package: Package) -> list[Path]:
     return [path for path in candidates if path.is_dir()]
 
 
-def _install_package_test_harness(python: Path) -> None:
-    subprocess.run(
-        [
-            str(python),
-            "-m",
-            "pip",
-            "install",
-            "-e",
-            ".[test]",
-        ],
-        cwd=ROOT,
-        check=True,
-    )
+def _uv_install(python: Path, *args: str) -> None:
+    # Resolve from explicit distributions, never the workspace's editable sources.
+    # Copy files so writes from one test cannot affect the cache or another venv.
+    _run(["uv", "pip", "install", "--python", str(python), "--no-sources", "--link-mode", "copy", *args])
 
 
-def _install_wheels(python: Path, wheels: list[Path], requirements_file: Path) -> None:
+def _install_wheels(python: Path, wheels: list[Path], requirements_file: Path, *extra: str) -> None:
     requirements_file.write_text("".join(f"{wheel.resolve().as_uri()}\n" for wheel in wheels), encoding="utf-8")
     # Keep loosely constrained published components on the same Tigrbl versions
     # used by the locked workspace.
@@ -467,18 +448,7 @@ def _install_wheels(python: Path, wheels: list[Path], requirements_file: Path) -
         "".join(f"{name}=={version}\n" for name, version in sorted(versions.items())),
         encoding="utf-8",
     )
-    _run(
-        [
-            str(python),
-            "-m",
-            "pip",
-            "install",
-            "--constraint",
-            str(constraints),
-            "-r",
-            str(requirements_file),
-        ]
-    )
+    _uv_install(python, "--constraints", str(constraints), "-r", str(requirements_file), *extra)
 
 
 def _install_backend_test_harness(python: Path) -> None:
@@ -489,34 +459,41 @@ def _install_backend_test_harness(python: Path) -> None:
         for requirement in (*extras["test"], *project["dependencies"])
         if _dependency_name(requirement) in {"pytest", "pytest-asyncio", "aiosqlite", "httpx"}
     ]
-    _run([str(python), "-m", "pip", "install", *requirements])
+    _uv_install(python, *requirements)
 
 
 def cmd_isolated_test(args: argparse.Namespace) -> int:
     package = _find_package(args.package)
-    expected_minor = tuple(int(part) for part in args.python_version.split("."))
-    actual_minor = sys.version_info[:2]
-    if actual_minor != expected_minor:
-        raise SystemExit(
-            f"expected Python {args.python_version}, running {actual_minor[0]}.{actual_minor[1]}"
-        )
-
+    _check_python(args.python_version)
     dist_dir = (ROOT / args.dist_dir).resolve()
     wheel = _find_built_wheel(package, dist_dir)
     work_dir = (ROOT / args.work_dir / package.name / _python_tag(args.python_version)).resolve()
-    work_dir.mkdir(parents=True, exist_ok=True)
-    venv = work_dir / ".venv"
-    if venv.exists():
-        shutil.rmtree(venv)
-    subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
-    python = _venv_python(venv)
-
     wheelhouse = work_dir / "local-wheelhouse"
     if wheelhouse.exists():
         shutil.rmtree(wheelhouse)
-    local_dependency_wheels = _build_local_dependency_wheels(package, wheelhouse)
-    _install_wheels(python, [*local_dependency_wheels, wheel], work_dir / "package-wheels.txt")
-    subprocess.run([str(python), "-m", "pip", "check"], check=True)
+    wheelhouse.mkdir(parents=True)
+    wheels = {dep.name: _build_wheel(dep, wheelhouse, target=False) for dep in isolated_dependencies(package)}
+    return run_isolated_test(package, work_dir, wheel, wheels)
+
+
+def _check_python(version: str) -> None:
+    expected_minor = tuple(int(part) for part in version.split("."))
+    actual_minor = sys.version_info[:2]
+    if actual_minor != expected_minor:
+        raise SystemExit(
+            f"expected Python {version}, running {actual_minor[0]}.{actual_minor[1]}"
+        )
+
+
+def run_isolated_test(package: Package, work_dir: Path, wheel: Path, dependencies: dict[str, Path]) -> int:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    venv = work_dir / ".venv"
+    _run(["uv", "venv", "--clear", "--python", sys.executable, str(venv)])
+    python = _venv_python(venv)
+    # Verify the distribution on its own before adding any test harness.
+    runtime = [dependencies[item.name] for item in _local_dependency_closure(package)]
+    _install_wheels(python, [*runtime, wheel], work_dir / "package-wheels.txt")
+    _run(["uv", "pip", "check", "--python", str(python)])
 
     check_code = """
 import importlib
@@ -535,7 +512,7 @@ assert version == expected_version, version
 print(json.dumps({"package": dist_name, "import_root": import_root, "version": version}))
 """
     output = _run_capture(
-        [str(python), "-c", check_code, package.name, package.import_root, package.version],
+        [str(python), "-I", "-c", check_code, package.name, package.import_root, package.version],
         cwd=work_dir,
     )
     print(output)
@@ -543,30 +520,16 @@ print(json.dumps({"package": dist_name, "import_root": import_root, "version": v
     package_test_paths = _package_test_paths(package)
     if package_test_paths:
         if package.name == TESTKIT_PACKAGE_NAME:
-            root_dependency_wheels = _build_testkit_root_dependency_wheels(wheelhouse)
-            for path in root_dependency_wheels:
-                if path not in local_dependency_wheels:
-                    local_dependency_wheels.append(path)
-            _install_wheels(python, root_dependency_wheels, work_dir / "testkit-wheels.txt")
-            subprocess.run(
-                [
-                    str(python),
-                    "-m",
-                    "pip",
-                    "install",
-                    "--find-links",
-                    str(wheelhouse),
-                    "-e",
-                    f".[{','.join(TESTKIT_ROOT_EXTRAS)}]",
-                ],
-                cwd=ROOT,
-                check=True,
+            _install_wheels(
+                python, list(dependencies.values()), work_dir / "testkit-wheels.txt",
+                "-e", f".[{','.join(TESTKIT_ROOT_EXTRAS)}]",
             )
             _materialize_testkit_interop_artifacts(python)
-        if package.path.parts[1] == "090-backend-apps":
+        elif package.path.parts[1] == "090-backend-apps":
             _install_backend_test_harness(python)
         else:
-            _install_package_test_harness(python)
+            _uv_install(python, "-e", ".[test]")
+        _run(["uv", "pip", "check", "--python", str(python)])
         env = os.environ.copy()
         env.update(
             {
