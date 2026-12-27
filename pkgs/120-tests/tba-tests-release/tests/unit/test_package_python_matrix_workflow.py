@@ -11,7 +11,13 @@ def test_package_python_matrix_builds_wheels_with_repo_uv_step() -> None:
         encoding="utf-8"
     )
 
-    assert "python -m uv build" in workflow
+    assert "build-wheelhouse:" in workflow
+    assert "needs: [runner-policy, discover-package-matrix, build-wheelhouse]" in workflow
+    assert workflow.count("name: python-wheels-${{ github.sha }}-${{ matrix.python }}") == 2
+    assert workflow.count("scripts/package_wheels.py") == 2
+    assert ' --batch "$PACKAGE_BATCH"' in workflow
+    assert 'max-parallel: 10' in workflow
+    assert 'python -m pip' not in workflow
     assert "cobycloud/actions/actions/python-package-build" not in workflow
     for suite in (
         "tba-tests-wimse",

@@ -60,7 +60,7 @@ def discover_local_projects() -> dict[str, LocalProject]:
         projects[_normalize_dist_name(name)] = LocalProject(
             name=name,
             version=version,
-            # pip runs from ROOT. Keep hundreds of local paths within Windows argv limits.
+            # uv runs from ROOT. Keep hundreds of local paths within Windows argv limits.
             path=pyproject.parent.relative_to(ROOT),
         )
     return projects
@@ -93,7 +93,10 @@ def rewrite_install_args(args: list[str], projects: dict[str, LocalProject] | No
 
 
 def main(argv: list[str]) -> int:
-    command = [sys.executable, "-I", "-m", "pip", "install", *rewrite_install_args(argv)]
+    # This wrapper runs under the tox environment's Python, not the interpreter
+    # running tox itself. Do not let workspace sources override validated pins.
+    args = ["--reinstall" if arg == "--force-reinstall" else arg for arg in rewrite_install_args(argv)]
+    command = ["uv", "pip", "install", "--python", sys.executable, "--no-sources", "--link-mode", "copy", *args]
     return subprocess.run(command, cwd=ROOT).returncode
 
 

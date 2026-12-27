@@ -1,0 +1,49 @@
+name: Prepare isolated package Python
+description: Use the managed Python and cache when authorized, otherwise set up Python and uv.
+inputs:
+  python:
+    required: true
+    description: Python minor version
+outputs:
+  interpreter:
+    value: ${{ steps.preseed.outputs.interpreter || 'python' }}
+    description: Selected interpreter
+runs:
+  using: composite
+  steps:
+    - name: Lease Sad Lewin uv cache
+      id: sad-lewin-cache
+      if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      uses: ./.github/actions/sad-lewin-cache
+    - name: Check for the runner's managed Python
+      id: preseed
+      if: runner.environment == 'self-hosted'
+      shell: bash
+      env:
+        PYTHON_VERSION: ${{ inputs.python }}
+      run: |
+        if [[ -f /run/gsram/ram_cache.py ]] &&
+           interpreter=$(python3 -I /run/gsram/ram_cache.py --python "$PYTHON_VERSION") &&
+           [[ -n "$interpreter" ]]; then
+          echo "interpreter=$interpreter" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+        fi
+    - id: setup-python
+      if: steps.preseed.outputs.ready != 'true'
+      uses: actions/setup-python@v7
+      continue-on-error: true
+      with:
+        python-version: ${{ inputs.python }}
+    - name: Retry Python setup
+      if: steps.setup-python.outcome == 'failure'
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python }}
+    - uses: astral-sh/setup-uv@v7
+      if: steps.preseed.outputs.ready != 'true'
+      with:
+        enable-cache: false
+    - uses: actions/download-artifact@v8
+      with:
+        name: package-test-plan
+        path: ${{ runner.temp }}
