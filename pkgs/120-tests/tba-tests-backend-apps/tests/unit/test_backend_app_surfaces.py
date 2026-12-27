@@ -80,6 +80,18 @@ def test_backend_app_surface_resources_are_canonical_storage_tables() -> None:
         assert not module_name.startswith("tba_storage_core.tables.")
 
 
+def test_account_routes_belong_to_the_my_account_backend() -> None:
+    settings = SimpleNamespace(**DEFAULT_VALUES)
+    generic = resolve_deployment(settings, plugin_mode="public-only")
+    public = resolve_deployment(settings, product_surface="public-app")
+    account = resolve_deployment(settings, product_surface="my-account-app")
+    account_paths = {path for path in account.active_routes if path.startswith("/account/")}
+    assert "/account/profile" in account_paths
+    for other in (generic, public):
+        assert not account_paths.intersection(other.active_routes)
+        assert "/login/password-change" in other.active_contract_routes
+
+
 def test_admin_product_surfaces_do_not_select_raw_user_crud() -> None:
     for product_surface in ("platform-admin-app", "tenant-admin-app"):
         assert "User" not in PRODUCT_SURFACE_REGISTRY[product_surface][

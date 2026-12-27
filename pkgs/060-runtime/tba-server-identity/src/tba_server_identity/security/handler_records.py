@@ -321,7 +321,9 @@ async def create_token_record(db: Any, token: str, claims: dict[str, Any] | None
     )
     return _created_item(row)
 
-async def _decode_issued_claims(jwt: Any, token: str) -> dict[str, Any]:
+async def _decode_issued_claims(
+    jwt: Any, token: str, cert_thumbprint: str | None = None
+) -> dict[str, Any]:
     decode = jwt.async_decode
     try:
         parameters = inspect.signature(decode).parameters
@@ -331,9 +333,12 @@ async def _decode_issued_claims(jwt: Any, token: str) -> dict[str, Any]:
         parameter.kind is inspect.Parameter.VAR_KEYWORD
         for parameter in parameters.values()
     )
+    options: dict[str, Any] = {"verify_exp": False}
     if supports_skip:
-        return await decode(token, verify_exp=False, verify_revocation=False)
-    return await decode(token, verify_exp=False)
+        options["verify_revocation"] = False
+    if cert_thumbprint is not None:
+        options["cert_thumbprint"] = cert_thumbprint
+    return await decode(token, **options)
 
 async def issue_token_pair_records(
     db: Any,
@@ -356,8 +361,8 @@ async def issue_token_pair_records(
         persist_token=False,
         **extra,
     )
-    access_claims = await _decode_issued_claims(jwt, access_token)
-    refresh_claims = await _decode_issued_claims(jwt, refresh_token)
+    access_claims = await _decode_issued_claims(jwt, access_token, cert_thumbprint)
+    refresh_claims = await _decode_issued_claims(jwt, refresh_token, cert_thumbprint)
     if authorization_trace is not None:
         access_claims["authorization_trace"] = deepcopy(authorization_trace)
         refresh_claims["authorization_trace"] = deepcopy(authorization_trace)

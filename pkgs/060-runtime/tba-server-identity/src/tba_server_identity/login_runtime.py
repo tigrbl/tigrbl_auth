@@ -11,6 +11,10 @@ from .security.password_authentication import password_authentication
 
 async def login_user(*, request: Request, db: Any, identifier: str, password: str) -> Any:
     from tba_protocol_oauth.standards.authorization_server_metadata import ISSUER
+    from tba_protocol_oauth.standards.mutual_tls_client_authentication import (
+        presented_trusted_certificate_thumbprint,
+    )
+    from tba_runtime_identity.deployment import deployment_from_request
     from tba_protocol_oidc.id_token import mint_id_token
     from tba_provider_identity_jose.jwt_coder import JWTCoder
     from tba_runtime_identity.http_standards.cookies import (
@@ -28,6 +32,10 @@ async def login_user(*, request: Request, db: Any, identifier: str, password: st
     )
 
     _require_tls(request)
+    deployment = deployment_from_request(request, settings)
+    cert_thumbprint = presented_trusted_certificate_thumbprint(request)
+    if deployment.flag_enabled("enable_rfc8705") and not cert_thumbprint:
+        raise HTTPException(status_code=401, detail="client certificate required")
     authentication = await password_authentication.authenticate_password(
         identifier=identifier,
         password=password,
@@ -81,6 +89,7 @@ async def login_user(*, request: Request, db: Any, identifier: str, password: st
         sub=str(session_row.user_id),
         tid=str(session_row.tenant_id),
         client_id=None,
+        cert_thumbprint=cert_thumbprint,
         scope="openid profile email",
         issuer=ISSUER,
         audience=settings.protected_resource_identifier,
