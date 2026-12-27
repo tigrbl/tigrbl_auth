@@ -49,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        revision: [fdc189adea63cb62c82d7458a7f6f69a52511f75, 68809564e1fcb26a9ab9c0d6be87f975e8d28ded]
+        revision: ["${{ github.sha }}"]
     steps:
       - uses: actions/checkout@v7
         with:
