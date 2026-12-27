@@ -38,6 +38,9 @@ from .errors import (
     WebAuthnVerificationError,
 )
 from .extensions import (
+    validate_prf,
+    prf_salts,
+    prf_capability,
     ExtensionRegistry,
     validate_appid,
     validate_cred_props,
@@ -90,6 +93,9 @@ __all__ = [
     "ClientDataError",
     "CollectedClientData",
     "ExtensionRegistry",
+    "validate_prf",
+    "prf_salts",
+    "prf_capability",
     "LEVEL_3_FEATURES",
     "ParsedClientData",
     "PublicKeyCredential",
