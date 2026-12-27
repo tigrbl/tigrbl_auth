@@ -12,6 +12,7 @@ class WebAuthnFeature:
     BACKUP_STATE = "backup-state"
     JSON_SERIALIZATION = "json-serialization"
     CONDITIONAL_MEDIATION = "conditional-mediation"
+    PRF = 'prf'
     RELATED_ORIGINS = "related-origins"
 
 
@@ -29,6 +30,7 @@ LEVEL_3_FEATURES = BASE_FEATURES | {
     WebAuthnFeature.JSON_SERIALIZATION,
     WebAuthnFeature.CONDITIONAL_MEDIATION,
     WebAuthnFeature.RELATED_ORIGINS,
+    WebAuthnFeature.PRF,
 }
 
 
