@@ -6,4 +6,4 @@ The gate checks structure, declared inputs, examples’ syntax, and referenced f
 
 Retired packages, historical archives, and nested demonstration fixtures are explicit inventory exclusions. They are not reactivated or republished by this migration. Existing deprecation and migration instructions remain authoritative.
 
-Run the dedicated workflow or `uv run --no-project --with readme-standards==0.2.0 pytest --readme-standards --readme-all --readme-root . -c tools/readme/pytest.ini --confcutdir tools/readme tools/readme`. Use the same environment for `readme-standards render --root PACKAGE --write`, then review the diff. A missing section or authored explanation fails; CI does not repair it.
+Run the dedicated workflow or `uv run --isolated --no-project --with readme-standards==0.2.0 pytest --readme-standards --readme-all --readme-root . -c tools/readme/pytest.ini --confcutdir tools/readme tools/readme`. Use the same environment for `readme-standards render --root PACKAGE --write`, then review the diff. A missing section or authored explanation fails; CI does not repair it.

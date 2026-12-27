@@ -83,11 +83,11 @@ jobs:
         with:
           enable-cache: false
       - name: Verify shared README headers
-        run: uv run --no-project --with readme-standards==0.2.0 python scripts/render_readme_branding.py --check
+        run: uv run --isolated --no-project --with readme-standards==0.2.0 python scripts/render_readme_branding.py --check
       - name: Verify package metadata, legal files, and counters
-        run: uv run --no-project --with readme-standards==0.2.0 python scripts/verify_package_standards.py
+        run: uv run --isolated --no-project --with readme-standards==0.2.0 python scripts/verify_package_standards.py
       - name: Verify complete README sections, branding, and badges
-        run: uv run --no-project --with readme-standards==0.2.0 python scripts/verify_readme_standards.py
+        run: uv run --isolated --no-project --with readme-standards==0.2.0 python scripts/verify_readme_standards.py
       - name: Select the requested runtime test interpreter
         uses: actions/setup-python@v7
         with:

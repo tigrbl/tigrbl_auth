@@ -60,7 +60,13 @@ def test_push_pull_request_quality_and_release_workflows_keep_the_gate():
     ):
         source = (workflows / name).read_text("utf-8")
         assert "scripts/verify_readme_standards.py" in source
-        assert "readme-standards==0.2.0" in source
+        invocations = [
+            line for line in source.splitlines() if "--with readme-standards" in line
+        ]
+        assert invocations
+        for command in invocations:
+            assert "uv run --isolated --no-project" in command
+            assert "--with readme-standards==0.2.0 " in command
 
 
 @pytest.fixture
