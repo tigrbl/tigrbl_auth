@@ -58,7 +58,6 @@ class AdminSessionOut(BaseModel):
     is_superuser: bool = False
     must_change_password: bool = False
     roles: list[str] = Field(default_factory=list)
-    debug_reset_token: str | None = None
 
 
 admin_api = admin_router = TigrblRouter()
@@ -68,7 +67,6 @@ def _admin_session_payload(
     user: User | None,
     *,
     session_id: str | None = None,
-    debug_reset_token: str | None = None,
 ) -> AdminSessionOut:
     return AdminSessionOut(
         authenticated=user is not None,
@@ -85,7 +83,6 @@ def _admin_session_payload(
         if user is not None
         else False,
         roles=list(getattr(user, "roles", ()) if user is not None else ()),
-        debug_reset_token=debug_reset_token,
     )
 
 
@@ -202,22 +199,23 @@ async def admin_forgot_password(
     request: Request,
     payload: AdminPasswordResetRequestIn | None = None,
     db: Any = Depends(get_db),
-) -> AdminSessionOut:
-    from tba_server_identity.admin_bootstrap import (
-        issue_password_reset_token,
-        user_is_admin,
-    )
+) -> Response:
     from tba_runtime_identity.settings import settings
+    from tba_server_identity.admin_recovery import RecoveryMail
 
     if payload is None:
         payload = AdminPasswordResetRequestIn.model_validate(await request.json() or {})
+    state = getattr(getattr(request, "app", None), "state", None)
+    mail = RecoveryMail.load(getattr(state, "tba_auth_settings", settings))
+    if mail is None:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Administrator recovery is unavailable. Contact your administrator.",
+        )
     row = await _find_user_by_identifier(db, payload.identifier)
-    debug_token = None
-    if row is not None and user_is_admin(row):
-        debug_token = await issue_password_reset_token(user=row, db=db)
-        if not settings.admin_password_reset_debug_disclosure:
-            debug_token = None
-    return _admin_session_payload(None, debug_reset_token=debug_token)
+    await mail.process_request(row, db)
+    # Acknowledge the request without confirming account existence or delivery.
+    return JSONResponse(_admin_session_payload(None).model_dump(), status_code=202)
 
 
 @admin_api.route(
@@ -245,6 +243,7 @@ async def admin_reset_password(
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST, "invalid or expired reset token"
         )
+    await db.commit()
     response = JSONResponse(_admin_session_payload(None).model_dump())
     clear_session_cookie(response)
     return response
