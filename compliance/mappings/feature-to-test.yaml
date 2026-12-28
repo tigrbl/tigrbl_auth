@@ -1980,12 +1980,14 @@ cli-verb:verify:
 - pkgs/120-tests/tba-tests-operator-cli/tests/unit/test_cli_surface_checkpoint.py
 - pkgs/120-tests/tba-tests-operator-cli/tests/unit/test_operator_service_layer.py
 - pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_launcher.py
-extension:dns-privacy: []
+extension:dns-privacy:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 extension:set:
 - pkgs/010-concrete/tba-concrete-set/tests/test_rfc8417.py
 extension:webauthn-passkeys:
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_rfc8812_webauthn_algorithms.py
-extension:webpush: []
+extension:webpush:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 profile:baseline:
 - pkgs/120-tests/tba-tests-administration/tests/integration/test_full_workflow.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/conformance/production/test_rfc8615_well_known_uris.py
@@ -2618,7 +2620,8 @@ slice:token-exchange:
 - pkgs/120-tests/tba-tests-oauth/tests/integration/test_token_exchange_flow.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_token_exchange.py
-route:access-v1-evaluation: []
+route:access-v1-evaluation:
+- pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
 route:account-authorized-apps:
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
 - pkgs/120-tests/tba-tests-did/tests/unit/test_did_document_relationship_rejection.py
@@ -2759,7 +2762,8 @@ route:account-sessions-session-id:
 - pkgs/120-tests/tba-tests-oidc/tests/unit/test_session_logout_cluster_b.py
 - pkgs/120-tests/tba-tests-storage/tests/integration/test_migration_upgrade_downgrade_safety.py
 - pkgs/120-tests/tba-tests-storage/tests/integration/test_persistence_lifecycle_durability.py
-route:attestations-appraise: []
+route:attestations-appraise:
+- pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
 route:authorize:
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_advanced_surface_contracts.py
@@ -2806,7 +2810,8 @@ route:authorize:
 - pkgs/120-tests/tba-tests-storage/tests/integration/test_migration_upgrade_downgrade_safety.py
 - pkgs/120-tests/tba-tests-storage/tests/integration/test_persistence_lifecycle_durability.py
 - pkgs/120-tests/tba-tests-vc-jose-cose/tests/unit/test_vc_profile_confusion.py
-route:credential: []
+route:credential:
+- pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
 route:device-authorization:
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_advanced_surface_contracts.py
@@ -2819,7 +2824,8 @@ route:device-authorization:
 - pkgs/120-tests/tba-tests-oauth/tests/integration/test_device_code_flow.py
 - pkgs/120-tests/tba-tests-oauth/tests/integration/test_rfc8628.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py
-route:gnap-tx: []
+route:gnap-tx:
+- pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
 route:introspect:
 - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_public_route_contracts.py
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py
@@ -2902,7 +2908,8 @@ route:par:
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc9700_security_bcp_profile_checkpoint.py
 - pkgs/120-tests/tba-tests-oidc/tests/unit/test_hardening_logout.py
 - pkgs/120-tests/tba-tests-runtime/tests/unit/test_profile_discovery_runtime.py
-route:presentation-verify: []
+route:presentation-verify:
+- pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
 route:realms-realm-slug-well-known-jwks-json:
 - pkgs/120-tests/tba-tests-api-contracts/tests/conformance/production/test_rfc8615_well_known_uris.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
@@ -2966,7 +2973,8 @@ route:revoke:
 - pkgs/120-tests/tba-tests-storage/tests/integration/test_persistence_lifecycle_durability.py
 route:security-events-receive:
 - pkgs/010-concrete/tba-concrete-set/tests/test_rfc8417.py
-route:standards: []
+route:standards:
+- pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
 route:tenants-tenant-slug-well-known-jwks-json:
 - pkgs/120-tests/tba-tests-api-contracts/tests/conformance/production/test_rfc8615_well_known_uris.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
@@ -4005,6 +4013,7 @@ target:fdx-csdf-security-model-and-profile:
 - pkgs/120-tests/tba-tests-architecture/tests/unit/test_feature_flag_registry.py
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 target:fido2-server-implementation-profile:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_attestation_delivery.py
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_protocol_delivery.py
 target:gnap-core-resource-server-profile:
@@ -4197,7 +4206,8 @@ target:rfc-8252:
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_tier4_promotion_fail_closed.py
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/production/test_rfc8252_native_apps.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8252_native_app_redirects.py
-target:rfc-8291: []
+target:rfc-8291:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 target:rfc-8414:
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc8414_authorization_server_metadata.py
 - pkgs/120-tests/tba-tests-oauth/tests/integration/test_rfc8414_metadata.py
@@ -4245,7 +4255,8 @@ target:rfc-8707:
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py
 target:rfc-8812:
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_rfc8812_webauthn_algorithms.py
-target:rfc-8932: []
+target:rfc-8932:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 target:rfc-9068:
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_advanced_surface_contracts.py

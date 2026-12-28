@@ -378,7 +378,8 @@ RFC 7800:
 - pkgs/120-tests/tba-tests-jose/tests/unit/test_rfc7800_proof_of_possession.py
 RFC 8417:
 - pkgs/010-concrete/tba-concrete-set/tests/test_rfc8417.py
-RFC 8291: []
+RFC 8291:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 RFC 8812:
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_rfc8812_webauthn_algorithms.py
 WebAuthn Level 2 relying-party implementation:
@@ -388,6 +389,8 @@ WebAuthn Level 2 relying-party implementation:
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_api_delivery.py
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_attestation_delivery.py
 FIDO2 server implementation profile:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_protocol_delivery.py
 - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_webauthn_attestation_delivery.py
-RFC 8932: []
+RFC 8932:
+- pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_boundary_freeze_checkpoint.py

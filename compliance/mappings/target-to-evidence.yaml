@@ -138,8 +138,17 @@ RFC 7800:
 RFC 8417:
 - compliance/evidence/tier3/jwt/
 RFC 8291:
-- compliance/evidence/tier3/jwe/
+- compliance/targets/certification_scope.yaml
+- pkgs/060-runtime/tba-runtime-identity/src/tba_runtime_identity/_deployment/product_surfaces.py
 RFC 8812:
 - compliance/evidence/tier3/jose/
 RFC 8932:
-- compliance/evidence/tier3/discovery/
+- compliance/targets/certification_scope.yaml
+- pkgs/060-runtime/tba-runtime-identity/src/tba_runtime_identity/_deployment/product_surfaces.py
+WebAuthn Level 2 relying-party implementation:
+- compliance/targets/extension-targets.yaml
+- pkgs/050-protocols/tba-protocol-webauthn/src/tba_protocol_webauthn/versions.py
+FIDO2 server implementation profile:
+- compliance/targets/extension-targets.yaml
+- pkgs/055-profiles/tba-profile-fido2-server/src/tba_profile_fido2_server/requirements.py
+- pkgs/055-profiles/tba-profile-fido2-server/src/tba_profile_fido2_server/certification.py

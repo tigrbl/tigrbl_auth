@@ -2,9 +2,13 @@ from __future__ import annotations
 
 def _feature_to_evidence(repo_root: Path, features: list[dict[str, Any]]) -> dict[str, list[str]]:
     target_to_evidence = _load_mapping(repo_root, "compliance/mappings/target-to-evidence.yaml")
+    routes = _route_proofs(repo_root, "evidence")
     mapping: dict[str, list[str]] = {}
     for feature in features:
         refs: list[str] = []
+        if feature["kind"] == "public-route":
+            for path in feature["paths"]:
+                refs.extend(routes.get(path, ()))
         for target in feature.get("targets", []):
             refs.extend(target_to_evidence.get(str(target), []))
         mapping[str(feature["id"])] = sorted(dict.fromkeys(refs))

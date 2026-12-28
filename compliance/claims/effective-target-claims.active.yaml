@@ -66,10 +66,22 @@ effective_deployment:
     surface_diagnostics_enabled: false
     surface_plugin_mode: public-only
     oauth21_alignment_mode: tracked
+    enable_spiffe_x509_svid: false
+    enable_spiffe_jwt_svid: false
+    enable_spiffe_workload_api: false
+    enable_spiffe_broker_api: false
+    enable_wimse_mtls: false
+    enable_wimse_wit: false
+    enable_wimse_wpt: false
+    enable_spiffe_wit_svid: false
+    enable_cwt_svid_extension: false
     enable_rfc7800: false
     enable_rfc8417: false
     enable_rfc8291: false
     enable_rfc8812: false
+    enable_webauthn: false
+    enable_fido2_server_profile: false
+    enable_fido_metadata_service: false
     enable_rfc8932: false
     enable_rfc8523: false
   active_capabilities:
@@ -83,10 +95,6 @@ effective_deployment:
   - login
   - authorize
   - token
-  - account-profile
-  - account-sessions
-  - account-consents
-  - account-credentials
   - openid-configuration
   - tenant-openid-configuration
   - realm-openid-configuration
@@ -103,16 +111,9 @@ effective_deployment:
   - /attestations/appraise
   - /standards
   - /login
+  - /login/password-change
   - /authorize
   - /token
-  - /account/profile
-  - /account/sessions
-  - /account/sessions/{session_id}
-  - /account/consents
-  - /account/consents/{consent_id}
-  - /account/authorized-apps
-  - /account/authorized-apps/{client_id}
-  - /account/password/change
   - /.well-known/openid-configuration
   - /tenants/{tenant_slug}/.well-known/openid-configuration
   - /realms/{realm_slug}/.well-known/openid-configuration
@@ -129,16 +130,9 @@ effective_deployment:
   - /attestations/appraise
   - /standards
   - /login
+  - /login/password-change
   - /authorize
   - /token
-  - /account/profile
-  - /account/sessions
-  - /account/sessions/{session_id}
-  - /account/consents
-  - /account/consents/{consent_id}
-  - /account/authorized-apps
-  - /account/authorized-apps/{client_id}
-  - /account/password/change
   - /.well-known/openid-configuration
   - /tenants/{tenant_slug}/.well-known/openid-configuration
   - /realms/{realm_slug}/.well-known/openid-configuration
@@ -180,6 +174,7 @@ effective_deployment:
   - Import/export portability
   - Release bundle and signature verification
   product_surface: null
+  router_packages: []
   allowed_admin_resources: []
   required_table_resources: []
   allowed_admin_rest_groups: []

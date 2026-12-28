@@ -80,6 +80,7 @@
       "profile": "baseline",
       "target": "OIDC Core 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_oidc_id_token.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_userinfo_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token_canonical_verification.py",
@@ -101,6 +102,7 @@
       "profile": "baseline",
       "target": "OIDC Discovery 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_configuration.py",
         "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -156,6 +158,7 @@
       "profile": "baseline",
       "target": "RFC 6749",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_auth_flow_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_token_endpoint.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
@@ -173,6 +176,7 @@
       "profile": "baseline",
       "target": "RFC 6750",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6750_bearer_token.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
         "pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py",
@@ -238,6 +242,7 @@
       "profile": "baseline",
       "target": "RFC 7519",
       "tests": [
+        "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py",
         "pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7519_jwt.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_complete_wire_objects.py",
@@ -426,6 +431,7 @@
       "profile": "production",
       "target": "OIDC Core 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_oidc_id_token.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_userinfo_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token_canonical_verification.py",
@@ -447,6 +453,7 @@
       "profile": "production",
       "target": "OIDC Discovery 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_configuration.py",
         "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -528,6 +535,7 @@
       "profile": "production",
       "target": "RFC 6749",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_auth_flow_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_token_endpoint.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
@@ -545,6 +553,7 @@
       "profile": "production",
       "target": "RFC 6750",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6750_bearer_token.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
         "pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py",
@@ -624,6 +633,7 @@
       "profile": "production",
       "target": "RFC 7519",
       "tests": [
+        "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py",
         "pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7519_jwt.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_complete_wire_objects.py",
@@ -950,6 +960,7 @@
       "profile": "hardening",
       "target": "OIDC Core 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_oidc_id_token.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_userinfo_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token_canonical_verification.py",
@@ -971,6 +982,7 @@
       "profile": "hardening",
       "target": "OIDC Discovery 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_configuration.py",
         "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -1067,6 +1079,7 @@
       "profile": "hardening",
       "target": "RFC 6749",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_auth_flow_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_token_endpoint.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
@@ -1084,6 +1097,7 @@
       "profile": "hardening",
       "target": "RFC 6750",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6750_bearer_token.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
         "pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py",
@@ -1163,6 +1177,7 @@
       "profile": "hardening",
       "target": "RFC 7519",
       "tests": [
+        "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py",
         "pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7519_jwt.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_complete_wire_objects.py",
@@ -1310,6 +1325,7 @@
       "profile": "hardening",
       "target": "RFC 8693",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_token_exchange.py",
         "pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc8693_token_exchange.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -1372,6 +1388,7 @@
       "profile": "hardening",
       "target": "RFC 9126",
       "tests": [
+        "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_all_documented_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc9126_par.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_public_route_contracts.py",
@@ -1621,6 +1638,7 @@
       "profile": "fapi2-security",
       "target": "OIDC Core 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_oidc_id_token.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_userinfo_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token_canonical_verification.py",
@@ -1642,6 +1660,7 @@
       "profile": "fapi2-security",
       "target": "OIDC Discovery 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_configuration.py",
         "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -1738,6 +1757,7 @@
       "profile": "fapi2-security",
       "target": "RFC 6749",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_auth_flow_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_token_endpoint.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
@@ -1755,6 +1775,7 @@
       "profile": "fapi2-security",
       "target": "RFC 6750",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6750_bearer_token.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
         "pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py",
@@ -1834,6 +1855,7 @@
       "profile": "fapi2-security",
       "target": "RFC 7519",
       "tests": [
+        "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py",
         "pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7519_jwt.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_complete_wire_objects.py",
@@ -1981,6 +2003,7 @@
       "profile": "fapi2-security",
       "target": "RFC 8693",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_token_exchange.py",
         "pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc8693_token_exchange.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -2061,6 +2084,7 @@
       "profile": "fapi2-security",
       "target": "RFC 9126",
       "tests": [
+        "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_all_documented_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc9126_par.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_public_route_contracts.py",
@@ -2310,6 +2334,7 @@
       "profile": "peer-claim",
       "target": "OIDC Core 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_oidc_id_token.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_userinfo_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token_canonical_verification.py",
@@ -2331,6 +2356,7 @@
       "profile": "peer-claim",
       "target": "OIDC Discovery 1.0",
       "tests": [
+        "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py",
         "pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_configuration.py",
         "pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -2427,6 +2453,7 @@
       "profile": "peer-claim",
       "target": "RFC 6749",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_auth_flow_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_token_endpoint.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
@@ -2444,6 +2471,7 @@
       "profile": "peer-claim",
       "target": "RFC 6750",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6750_bearer_token.py",
         "pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py",
         "pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py",
@@ -2523,6 +2551,7 @@
       "profile": "peer-claim",
       "target": "RFC 7519",
       "tests": [
+        "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py",
         "pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7519_jwt.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py",
         "pkgs/120-tests/tba-tests-jose/tests/unit/test_complete_wire_objects.py",
@@ -2670,6 +2699,7 @@
       "profile": "peer-claim",
       "target": "RFC 8693",
       "tests": [
+        "pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_token_exchange.py",
         "pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc8693_token_exchange.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
@@ -2732,6 +2762,7 @@
       "profile": "peer-claim",
       "target": "RFC 9126",
       "tests": [
+        "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_all_documented_endpoints.py",
         "pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc9126_par.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py",
         "pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_public_route_contracts.py",

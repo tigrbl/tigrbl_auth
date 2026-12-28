@@ -360,11 +360,29 @@ def _feature_to_target(features: list[dict[str, Any]]) -> dict[str, list[str]]:
     }
 
 
+def _route_proofs(repo_root: Path, field: str) -> dict[str, list[str]]:
+    """Bind HTTP surfaces directly without inventing standards coverage."""
+    proofs = {}
+    for group in _load_yaml(repo_root / "compliance/mappings/route-proofs.yaml"):
+        refs = group[field]
+        if not refs or not all((repo_root / ref).is_file() for ref in refs):
+            raise ValueError(f"Missing route {field} for {group['paths']}")
+        for path in group["paths"]:
+            if path in proofs or ROUTE_REGISTRY.get(path, {}).get("surface_set") != "public-rest":
+                raise ValueError(f"Duplicate or unknown public route: {path}")
+            proofs[path] = refs
+    return proofs
+
+
 def _feature_to_tests(repo_root: Path, features: list[dict[str, Any]]) -> dict[str, list[str]]:
     target_to_test = _load_mapping(repo_root, "compliance/mappings/target-to-test.yaml")
+    routes = _route_proofs(repo_root, "tests")
     mapping: dict[str, list[str]] = {}
     for feature in features:
         refs: list[str] = []
+        if feature["kind"] == "public-route":
+            for path in feature["paths"]:
+                refs.extend(routes.get(path, ()))
         for target in feature.get("targets", []):
             refs.extend(target_to_test.get(str(target), []))
         mapping[str(feature["id"])] = sorted(dict.fromkeys(refs))
