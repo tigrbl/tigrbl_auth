@@ -1,0 +1,12 @@
+# These public endpoints have executable contracts independent of a standards target.
+- paths:
+  - /access/v1/evaluation
+  - /attestations/appraise
+  - /credential
+  - /gnap/tx
+  - /presentation/verify
+  - /standards
+  tests:
+  - pkgs/120-tests/tba-tests-runtime/tests/unit/test_runtime_standards_manifest.py
+  evidence:
+  - specs/openapi/tba_auth.public.openapi.json

@@ -9,8 +9,8 @@ required_targets:
 - ASGI 3 application package
 - 'Runner profile: Uvicorn'
 required_artifacts:
-- tba_auth/api/app.py
-- tba_auth/gateway.py
+- pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/app.py
+- pkgs/060-runtime/tba-server-identity/src/tba_server_identity/gateway.py
 - pkgs/120-tests/tba-tests-runtime/tests/runtime/test_runner_uvicorn.py
 required_peer_artifacts:
 - http-transcript.yaml

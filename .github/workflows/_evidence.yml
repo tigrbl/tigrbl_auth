@@ -37,10 +37,13 @@ jobs:
         shell: bash
         env:
           TBA_AUTH_VALIDATED_ARTIFACT_DOWNLOAD_ROOT: .artifacts/validated-downloads
+          TBA_AUTH_RUNTIME_REPORT_MODE: validated-runs
         run: |
+          uv run python scripts/collect_validated_artifact_downloads.py --download-root "$TBA_AUTH_VALIDATED_ARTIFACT_DOWNLOAD_ROOT"
           uv run python scripts/generate_effective_release_manifests.py
           uv run python scripts/generate_certification_evidence_index.py
           uv run python scripts/generate_state_reports.py
+          uv run python scripts/record_validated_run.py tier3-evidence
           uv run python scripts/run_release_gates.py
           uv run python scripts/verify_truth_chain.py --mode all
       - name: Upload evidence artifacts

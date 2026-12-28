@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import yaml
@@ -47,10 +48,50 @@ def test_claim_registry_imports_fapi_atomic_claims() -> None:
 
 
 def test_repository_state_tracks_claim_model_completion() -> None:
-    repository_state = _load_yaml("compliance/claims/repository-state.yaml")["repository_state"]
+    repository_state = _load_yaml("compliance/claims/repository-state.yaml")[
+        "repository_state"
+    ]
     assert repository_state["claim_registry_canonical_complete"] is True
     assert repository_state["fapi2_security_profile_declared_complete"] is True
     assert repository_state["release_claims_machine_derivable"] is True
     assert repository_state["core_targets_missing_from_feature_map"] == 0
     assert repository_state["extension_targets_missing_from_feature_map"] == 0
     assert repository_state["settings_backed_flags_missing_from_flag_map"] == 0
+
+
+def test_public_route_and_extension_proofs_are_resolvable() -> None:
+    tests = _load_yaml("compliance/mappings/feature-to-test.yaml")
+    evidence = _load_yaml("compliance/mappings/feature-to-evidence.yaml")
+    features = {
+        item["id"]: item
+        for item in _load_yaml("compliance/claims/feature-registry.yaml")["features"]
+    }
+    routes = {
+        "route:access-v1-evaluation": ("/access/v1/evaluation", "post"),
+        "route:attestations-appraise": ("/attestations/appraise", "post"),
+        "route:credential": ("/credential", "post"),
+        "route:gnap-tx": ("/gnap/tx", "post"),
+        "route:presentation-verify": ("/presentation/verify", "post"),
+        "route:standards": ("/standards", "get"),
+    }
+    extensions = {
+        "extension:dns-privacy",
+        "extension:webpush",
+        "target:rfc-8932",
+        "target:rfc-8291",
+        "target:fido2-server-implementation-profile",
+        "target:webauthn-level-2-relying-party-implementation",
+    }
+    contract = "specs/openapi/tba_auth.public.openapi.json"
+    paths = json.loads((ROOT / contract).read_text(encoding="utf-8"))["paths"]
+    for claim_id in routes.keys() | extensions:
+        assert tests[claim_id] and evidence[claim_id], claim_id
+        for proof in tests[claim_id] + evidence[claim_id]:
+            assert (ROOT / proof).is_file(), (claim_id, proof)
+        if claim_id in extensions:
+            assert features[claim_id]["scope"] == "extension"
+        else:
+            path, method = routes[claim_id]
+            assert contract in evidence[claim_id]
+            assert method in paths[path]
+            assert features[claim_id]["paths"] == [path]
