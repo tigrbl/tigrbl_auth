@@ -3,16 +3,16 @@ name: reusable certification matrix
 on:
   workflow_call:
 
-# Callers bound permissions. Only master validation adds OIDC for cache leases.
+permissions:
+  contents: read
 
 jobs:
   clean-room-matrix:
     name: ${{ matrix.toxenv }}
-    runs-on: >-
-      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     services:
       postgres:
-        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
+        image: postgres:16
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -51,23 +51,11 @@ jobs:
           - python-version: '3.12'
             toxenv: py312-devtest
     steps:
-      - name: Start job-local PostgreSQL on Sad Lewin
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
-      - name: Set the job-local database URL
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         id: target-python
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Lease Sad Lewin uv cache
-        id: sad-lewin-cache
-        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: ./.github/actions/sad-lewin-cache
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
@@ -91,18 +79,12 @@ jobs:
             dist/install-substrate
             dist/runtime-smoke
 
-      - name: Stop job-local PostgreSQL
-        if: ${{ always() && runner.environment == 'self-hosted' }}
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
-
   certification-lanes:
     name: ${{ matrix.toxenv }}
-    runs-on: >-
-      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     services:
       postgres:
-        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
+        image: postgres:16
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -141,23 +123,11 @@ jobs:
           - python-version: '3.12'
             toxenv: py312-test-interop
     steps:
-      - name: Start job-local PostgreSQL on Sad Lewin
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
-      - name: Set the job-local database URL
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         id: target-python
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Lease Sad Lewin uv cache
-        id: sad-lewin-cache
-        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: ./.github/actions/sad-lewin-cache
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
@@ -180,17 +150,11 @@ jobs:
             dist/install-substrate
             dist/runtime-smoke
 
-      - name: Stop job-local PostgreSQL
-        if: ${{ always() && runner.environment == 'self-hosted' }}
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
-
   migration-portability:
-    runs-on: >-
-      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     services:
       postgres:
-        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
+        image: postgres:16
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -205,22 +169,10 @@ jobs:
     env:
       POSTGRES_URL: postgresql://postgres:postgres@127.0.0.1:5432/tba_auth_ci
     steps:
-      - name: Start job-local PostgreSQL on Sad Lewin
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
-      - name: Set the job-local database URL
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Lease Sad Lewin uv cache
-        id: sad-lewin-cache
-        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: ./.github/actions/sad-lewin-cache
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
@@ -239,21 +191,15 @@ jobs:
             dist/migration-portability
             dist/test-reports
 
-      - name: Stop job-local PostgreSQL
-        if: ${{ always() && runner.environment == 'self-hosted' }}
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
-
   final-certification:
     needs:
       - clean-room-matrix
       - certification-lanes
       - migration-portability
-    runs-on: >-
-      ${{ (github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && fromJSON('{"group":"tba-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     services:
       postgres:
-        image: ${{ !(github.repository == 'tigrbl/tigrbl_auth' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && 'postgres:16' || '' }}
+        image: postgres:16
         env:
           POSTGRES_DB: tba_auth_ci
           POSTGRES_USER: postgres
@@ -268,14 +214,6 @@ jobs:
     env:
       POSTGRES_URL: postgresql://postgres:postgres@127.0.0.1:5432/tba_auth_ci
     steps:
-      - name: Start job-local PostgreSQL on Sad Lewin
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql start postgres tba_auth_ci
-      - name: Set the job-local database URL
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: printf 'POSTGRES_URL=postgresql://%s\n' "$SAD_LEWIN_POSTGRES_ADDRESS" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -285,10 +223,6 @@ jobs:
         with:
           pattern: validated-*
           path: .artifacts/validated-downloads
-      - name: Lease Sad Lewin uv cache
-        id: sad-lewin-cache
-        if: runner.environment == 'self-hosted' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: ./.github/actions/sad-lewin-cache
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
@@ -319,8 +253,3 @@ jobs:
             dist/migration-portability
             dist/release-bundles
             tox.ini
-
-      - name: Stop job-local PostgreSQL
-        if: ${{ always() && runner.environment == 'self-hosted' }}
-        shell: bash
-        run: /opt/sad-lewin/toolchains/postgresql-16/ci-postgresql stop
