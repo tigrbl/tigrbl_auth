@@ -5,9 +5,9 @@ The full RFC 6750 specification text is stored in the specs directory to ensure 
 validate the stated requirements.
 """
 
-from unittest.mock import AsyncMock, MagicMock, patch
-
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from tigrbl import Request, TigrblApp
@@ -17,6 +17,25 @@ from httpx import ASGITransport, AsyncClient
 
 from tba_server_identity.security.security_deps import get_current_principal, get_db
 from tba_auth.runtime_cfg import settings
+
+
+@pytest.fixture
+def bearer_user(monkeypatch):
+    user = SimpleNamespace(id="test-user", is_active=True)
+
+    async def decode(token, **kwargs):
+        assert token == "token"
+        return {"sub": user.id}
+
+    lookup = AsyncMock(return_value=user)
+    monkeypatch.setattr(
+        "tba_server_identity.security.security_deps._jwt_coder",
+        SimpleNamespace(async_decode=decode),
+    )
+    monkeypatch.setattr(
+        "tba_server_identity.security.security_deps.first_user_by_filters", lookup
+    )
+    return lookup
 
 
 async def _protected(request: Request, db=Depends(get_db)):
@@ -47,7 +66,7 @@ async def test_www_authenticate_header_on_missing_token():
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_lowercase_bearer_scheme():
+async def test_lowercase_bearer_scheme(bearer_user):
     """RFC 6750 §2.1: Authorization scheme name is case-insensitive."""
     app = TigrblApp()
 
@@ -56,17 +75,13 @@ async def test_lowercase_bearer_scheme():
     mock_db = AsyncMock()
     app.dependency_overrides[get_db] = lambda: mock_db
 
-    mock_user = MagicMock()
-    with patch(
-        "tba_server_identity.security.security_deps._user_from_jwt",
-        AsyncMock(return_value=mock_user),
-    ):
-        transport = ASGITransport(app=app)
-        async with AsyncClient(transport=transport, base_url="http://test") as client:
-            resp = await client.get(
-                "/protected", headers={"Authorization": "bearer token"}
-            )
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        resp = await client.get(
+            "/protected", headers={"Authorization": "bearer token"}
+        )
     assert resp.status_code == status.HTTP_200_OK
+    bearer_user.assert_awaited_once_with(mock_db, {"id": "test-user", "is_active": True})
 
 
 @pytest.mark.unit
@@ -91,7 +106,7 @@ async def test_rfc6750_disabled_rejects_header():
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_access_token_query_parameter_enabled():
+async def test_access_token_query_parameter_enabled(bearer_user):
     """RFC 6750 §2.3: Access token may be provided as URI query parameter."""
     app = TigrblApp()
 
@@ -100,18 +115,14 @@ async def test_access_token_query_parameter_enabled():
     mock_db = AsyncMock()
     app.dependency_overrides[get_db] = lambda: mock_db
 
-    mock_user = MagicMock()
     with patch.object(settings, "enable_rfc6750_query", True):
-        with patch(
-            "tba_server_identity.security.security_deps._user_from_jwt",
-            AsyncMock(return_value=mock_user),
-        ):
-            transport = ASGITransport(app=app)
-            async with AsyncClient(
-                transport=transport, base_url="http://test"
-            ) as client:
-                resp = await client.get("/protected?access_token=token")
+        transport = ASGITransport(app=app)
+        async with AsyncClient(
+            transport=transport, base_url="http://test"
+        ) as client:
+            resp = await client.get("/protected?access_token=token")
     assert resp.status_code == status.HTTP_200_OK
+    bearer_user.assert_awaited_once_with(mock_db, {"id": "test-user", "is_active": True})
 
 
 @pytest.mark.unit
@@ -134,7 +145,7 @@ async def test_access_token_query_parameter_disabled():
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_access_token_form_body_enabled():
+async def test_access_token_form_body_enabled(bearer_user):
     """RFC 6750 §2.2: Access token may be provided in the request body."""
     app = TigrblApp()
 
@@ -143,22 +154,18 @@ async def test_access_token_form_body_enabled():
     mock_db = AsyncMock()
     app.dependency_overrides[get_db] = lambda: mock_db
 
-    mock_user = MagicMock()
     with patch.object(settings, "enable_rfc6750_form", True):
-        with patch(
-            "tba_server_identity.security.security_deps._user_from_jwt",
-            AsyncMock(return_value=mock_user),
-        ):
-            transport = ASGITransport(app=app)
-            async with AsyncClient(
-                transport=transport, base_url="http://test"
-            ) as client:
-                resp = await client.post(
-                    "/protected",
-                    data={"access_token": "token"},
-                    headers={"Content-Type": "application/x-www-form-urlencoded"},
-                )
+        transport = ASGITransport(app=app)
+        async with AsyncClient(
+            transport=transport, base_url="http://test"
+        ) as client:
+            resp = await client.post(
+                "/protected",
+                data={"access_token": "token"},
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+            )
     assert resp.status_code == status.HTTP_200_OK
+    bearer_user.assert_awaited_once_with(mock_db, {"id": "test-user", "is_active": True})
 
 
 @pytest.mark.unit

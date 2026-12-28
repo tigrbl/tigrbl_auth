@@ -19,7 +19,7 @@ def package_root(name: str) -> Path:
 
 
 def package_src_roots() -> list[Path]:
-    return sorted(PKGS.glob("**/src"))
+    return sorted(PKGS.glob("[01]??-*/*/src"))
 
 
 FACADE_PACKAGE = package_root("tba-auth")

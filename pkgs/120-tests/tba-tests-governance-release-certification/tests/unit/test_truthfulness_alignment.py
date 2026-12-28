@@ -247,3 +247,20 @@ def test_truth_materializer_is_only_root_status_markdown_writer() -> None:
                     offenders.append(f"{rel}:{line_number}")
 
     assert offenders == []
+
+
+def test_document_authority_projection_is_stable_until_content_changes(tmp_path) -> None:
+    from tba_cli_identity.cli.reports import write_authoritative_current_docs_manifest
+
+    write_authoritative_current_docs_manifest(tmp_path)
+    path = tmp_path / "compliance/targets/document-authority.yaml"
+    expected = yaml.safe_load(path.read_text(encoding="utf-8"))
+    prior = {**expected, "generated_at": "2000-01-01"}
+    path.write_text(yaml.safe_dump(prior), encoding="utf-8")
+    original = path.read_bytes()
+    write_authoritative_current_docs_manifest(tmp_path)
+    assert path.read_bytes() == original
+
+    path.write_text(yaml.safe_dump({**prior, "schema_version": 0}), encoding="utf-8")
+    write_authoritative_current_docs_manifest(tmp_path)
+    assert yaml.safe_load(path.read_text(encoding="utf-8")) == expected

@@ -55,8 +55,12 @@ def test_framework_facades_are_not_package_surfaces() -> None:
 def test_install_substrate_report_tracks_extras_consistency() -> None:
     payload = build_install_substrate_report(ROOT, execute_import_probes=False)
     assert payload["extras_consistency"]["passed"] is True
+    import tomllib
+
+    manifest = ROOT / "pkgs/060-runtime/tba-runtime-identity/pyproject.toml"
+    version = tomllib.loads(manifest.read_text(encoding="utf-8"))["project"]["version"]
     assert payload["extras_consistency"]["workspace_runner_extras"]["uvicorn"] == [
-        "tba-runtime-identity[uvicorn]==0.4.0.dev4"
+        f"tba-runtime-identity[uvicorn]=={version}"
     ]
 
 

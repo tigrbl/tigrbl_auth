@@ -12,6 +12,10 @@ import pytest
 def archived_module(monkeypatch):
     """Link a frozen import name to its migrated owner for one isolated test."""
     pkgs = Path(__file__).resolve().parents[4]
+    # Other suites may have changed sys.path during collection. Exercise the
+    # isolated file without making any retired distribution importable.
+    retired = {src.resolve() for src in pkgs.glob("9??-deprecated-*/*/src")}
+    monkeypatch.setattr(sys, "path", [p for p in sys.path if Path(p).resolve() not in retired])
 
     def load(name: str, aliases: dict[str, str] | None = None):
         root, _, child = name.partition(".")

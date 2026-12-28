@@ -3,9 +3,10 @@ from __future__ import annotations
 import ast
 import importlib
 import re
-import pytest
 import tomllib
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -49,6 +50,17 @@ DEPRECATED_DIST_TO_IMPORT_ROOT = {
 }
 
 DEPRECATED_MODULE_CANONICAL_IMPORT_ROOT = {
+    "tigrbl_identity_credentials/auth_context.py": "tba_server_identity.security.authn_adapters.context",
+    "tigrbl_identity_credentials/adapters/local.py": "tba_server_identity.security.authn_adapters.local",
+    "tigrbl_identity_credentials/adapters/remote.py": "tba_server_identity.security.authn_adapters.remote",
+    "tigrbl_identity_oauth/ops/device_authorization.py": "tba_app_backend_core.surfaces.device_authorization_surface",
+    "tigrbl_identity_oauth/ops/par.py": "tba_app_backend_core.surfaces.par_surface",
+    "tigrbl_identity_oauth/ops/register.py": "tba_app_backend_core.surfaces.client_registration_surface",
+    "tigrbl_identity_oauth/ops/revoke.py": "tba_runtime_identity_storage.revocation",
+    "tigrbl_identity_oauth/ops/token.py": "tba_runtime_identity_storage.token_persistence",
+    "tigrbl_identity_oauth/ops/__init__.py": "tba_storage_core.tables",
+    "tigrbl_identity_oauth/ops/_register/__init__.py": "tba_app_backend_core.surfaces.client_registration_surface",
+    "tigrbl_identity_oauth/ops/_token/__init__.py": "tba_runtime_identity_storage.token_persistence",
     "tigrbl_identity_oauth/ops/authorize.py": "tba_app_backend_core.surfaces.authorization_surface",
     "tigrbl_identity_credentials/authenticators.py": "tba_server_identity.security.auth",
     "tigrbl_identity_credentials/_operator_store.py": "tba_runtime_identity_storage.operator_store",
@@ -120,8 +132,8 @@ def _absolute_imports(path: Path) -> set[str]:
 
 
 def _package_path(dist_name: str) -> Path:
-    matches = sorted(PKGS.glob(f"**/{dist_name}/pyproject.toml"))
-    assert matches, dist_name
+    matches = list(PKGS.glob(f"[01]??-*/{dist_name}/pyproject.toml"))
+    assert len(matches) == 1, dist_name
     return matches[0].parent
 
 
@@ -168,6 +180,7 @@ def test_deprecated_taxonomy_package_metadata_lives_under_deprecated_folder() ->
 
 def test_deprecated_taxonomy_roots_delegate_to_preferred_roots() -> None:
     deprecated_imports = set(COMPAT_TO_PREFERRED)
+    seen_redirects = set()
 
     for dist_name, import_root in DEPRECATED_DIST_TO_IMPORT_ROOT.items():
         package_root = next(PKGS.glob(f"9??-deprecated-*/{dist_name}")) / "src" / import_root
@@ -191,19 +204,26 @@ def test_deprecated_taxonomy_roots_delegate_to_preferred_roots() -> None:
             canonical_root = MIGRATED_ROOTS[old_root]
             canonical_module = canonical_root + dot + suffix
             if expected_root is None:
-                assert canonical_root == preferred_root or canonical_root not in COMPAT_TO_PREFERRED.values(), path
+                assert canonical_root == preferred_root, path
             else:
                 assert canonical_module == expected_root, path
+                seen_redirects.add(relative_key)
             assert old_root not in deprecated_imports, path
             assert canonical_root != "tba_auth", path
             assert _absolute_imports(path) <= {"__future__", "importlib", "warnings"}, path
+    assert seen_redirects == set(DEPRECATED_MODULE_CANONICAL_IMPORT_ROOT)
 
 
 def test_authn_authz_protocol_roots_do_not_import_deprecated_roots() -> None:
-    deprecated_imports = set(COMPAT_TO_PREFERRED)
+    deprecated_imports = {
+        path.name for path in PKGS.glob("9??-deprecated-*/*/src/*")
+        if (path / "__init__.py").is_file()
+    }
+    assert set(COMPAT_TO_PREFERRED) <= deprecated_imports
 
-    for import_root in DIST_TO_IMPORT_ROOT.values():
-        package_root = next(PKGS.glob(f"**/src/{import_root}"))
+    for dist_name, import_root in DIST_TO_IMPORT_ROOT.items():
+        package_root = _package_path(dist_name) / "src" / import_root
+        assert (package_root / "__init__.py").is_file(), package_root
         for path in package_root.rglob("*.py"):
             imports = _absolute_imports(path)
             assert "tba_auth" not in imports, path

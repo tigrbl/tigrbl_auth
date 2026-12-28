@@ -375,7 +375,10 @@ async def test_admin_jsonrpc_table_methods_are_all_exercised(
 
         observed: set[str] = set()
         for method_name in sorted(methods):
-            params = {"filters": {"email": "absent@example.test"}} if method_name == "Tenant.clear" else {}
+            params = {
+                "Tenant.clear": {"filters": {"email": "absent@example.test"}},
+                "Client.clear": {"filters": {"id": seed_ids["client_id"]}},
+            }.get(method_name, {})
             payload = await _invoke_rpc(client, headers, method_name, params)
             if payload.get("error", {}).get("code") == -32603:
                 payload = await _invoke_rpc(
@@ -385,6 +388,9 @@ async def test_admin_jsonrpc_table_methods_are_all_exercised(
                     _build_rpc_params(methods[method_name]),
                 )
             observed.add(method_name)
+            bindings = methods[method_name]["x-tigrbl-surface"]["bindings"]
+            if not any(b["proto"] == "http.jsonrpc" for b in bindings):
+                assert payload["error"]["code"] == -32601, payload
             if "error" in payload:
                 assert payload["error"]["code"] != -32603, payload
             else:

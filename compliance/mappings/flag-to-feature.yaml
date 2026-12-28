@@ -4,6 +4,12 @@ active_protocol_slices:
 - flag:active_protocol_slices
 active_surface_sets:
 - flag:active_surface_sets
+enable_cwt_svid_extension:
+- flag:enable_cwt_svid_extension
+enable_fido2_server_profile:
+- flag:enable_fido2_server_profile
+enable_fido_metadata_service:
+- flag:enable_fido_metadata_service
 enable_id_token_encryption:
 - flag:enable_id_token_encryption
 enable_oidc_backchannel_logout:
@@ -72,6 +78,7 @@ enable_rfc6749:
 - profile:production
 - route:authorize
 - route:login
+- route:login-password-change
 - route:token
 - target:rfc-6749
 enable_rfc6750:
@@ -257,12 +264,6 @@ enable_rfc8707:
 enable_rfc8812:
 - extension:webauthn-passkeys
 - flag:enable_rfc8812
-enable_webauthn:
-- extension:webauthn-passkeys
-enable_fido2_server_profile:
-- extension:webauthn-passkeys
-enable_fido_metadata_service:
-- extension:webauthn-passkeys
 enable_rfc8932:
 - extension:dns-privacy
 - flag:enable_rfc8932
@@ -323,6 +324,24 @@ enable_rfc9728:
 - profile:production
 - route:well-known-oauth-protected-resource
 - target:rfc-9728
+enable_spiffe_broker_api:
+- flag:enable_spiffe_broker_api
+enable_spiffe_jwt_svid:
+- flag:enable_spiffe_jwt_svid
+enable_spiffe_wit_svid:
+- flag:enable_spiffe_wit_svid
+enable_spiffe_workload_api:
+- flag:enable_spiffe_workload_api
+enable_spiffe_x509_svid:
+- flag:enable_spiffe_x509_svid
+enable_webauthn:
+- flag:enable_webauthn
+enable_wimse_mtls:
+- flag:enable_wimse_mtls
+enable_wimse_wit:
+- flag:enable_wimse_wit
+enable_wimse_wpt:
+- flag:enable_wimse_wpt
 enforce_rfc8252:
 - flag:enforce_rfc8252
 oauth21_alignment_mode:

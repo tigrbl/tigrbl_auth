@@ -115,6 +115,26 @@ async def _applied_revision_snapshot(revision_order: list[str]) -> list[str]:
     return [revision for revision in revision_order if revision in set(applied)]
 
 
+def scope_postgres_ledger(raw_engine: Any) -> str:
+    """Isolate unqualified operator and migration tables from the public schema.
+
+    Each portability case drops authn. A surviving ledger in public would
+    incorrectly suppress component migrations in the next case.
+    """
+    from uuid import uuid4
+    from sqlalchemy import event
+
+    engine = getattr(raw_engine, "sync_engine", raw_engine)
+    schema = f"tba_cert_{uuid4().hex}"
+
+    @event.listens_for(engine, "begin")
+    def _scope_transaction(connection):
+        connection.exec_driver_sql(f"CREATE SCHEMA IF NOT EXISTS {schema}")
+        connection.exec_driver_sql(f"SET LOCAL search_path TO {schema}")
+
+    return schema
+
+
 async def seed_legacy_schema(provider: Any) -> None:
     """Upgrade an empty certification database to the last reversible revision."""
     from tba_runtime_identity_storage.migrations.runtime import (
@@ -166,6 +186,9 @@ async def _exercise_backend(
         spec = EngineSpec.from_any(database_url)
         engine = Engine(spec)
         provider = engine.provider
+        raw_engine, _ = provider.ensure()
+        if str(database_url).startswith("postgresql"):
+            ledger_schema = scope_postgres_ledger(raw_engine)
         original_provider = resolve_default_provider()
         set_default_provider(provider)
         try:
@@ -178,9 +201,11 @@ async def _exercise_backend(
                     if hasattr(cleanup_ctx, "__aenter__"):
                         async with cleanup_ctx as conn:
                             await conn.exec_driver_sql("DROP SCHEMA IF EXISTS authn CASCADE")
+                            await conn.exec_driver_sql(f"DROP SCHEMA {ledger_schema} CASCADE")
                     else:
                         with cleanup_ctx as conn:
                             conn.exec_driver_sql("DROP SCHEMA IF EXISTS authn CASCADE")
+                            conn.exec_driver_sql(f"DROP SCHEMA {ledger_schema} CASCADE")
                 except Exception:
                     pass
             dispose_result = raw_engine.dispose()

@@ -688,6 +688,11 @@ route:login:
 - RFC 6265
 - RFC 6749
 - RFC 9068
+route:login-password-change:
+- OIDC Session Management
+- RFC 6265
+- RFC 6749
+- RFC 9068
 route:logout:
 - OIDC Back-Channel Logout
 - OIDC Front-Channel Logout
@@ -764,6 +769,12 @@ flag:active_protocol_slices:
 - CLI operator surface
 flag:active_surface_sets:
 - ASGI 3 application package
+- CLI operator surface
+flag:enable_cwt_svid_extension:
+- CLI operator surface
+flag:enable_fido2_server_profile:
+- CLI operator surface
+flag:enable_fido_metadata_service:
 - CLI operator surface
 flag:enable_id_token_encryption:
 - CLI operator surface
@@ -858,6 +869,24 @@ flag:enable_rfc9700:
 - CLI operator surface
 flag:enable_rfc9728:
 - CLI operator surface
+flag:enable_spiffe_broker_api:
+- CLI operator surface
+flag:enable_spiffe_jwt_svid:
+- CLI operator surface
+flag:enable_spiffe_wit_svid:
+- CLI operator surface
+flag:enable_spiffe_workload_api:
+- CLI operator surface
+flag:enable_spiffe_x509_svid:
+- CLI operator surface
+flag:enable_webauthn:
+- CLI operator surface
+flag:enable_wimse_mtls:
+- CLI operator surface
+flag:enable_wimse_wit:
+- CLI operator surface
+flag:enable_wimse_wpt:
+- CLI operator surface
 flag:enforce_rfc8252:
 - RFC 8252
 flag:oauth21_alignment_mode:
@@ -941,6 +970,8 @@ target:fast-udap-security-profile:
 - FAST / UDAP Security profile
 target:fdx-csdf-security-model-and-profile:
 - FDX CSDF Security Model and Profile
+target:fido2-server-implementation-profile:
+- FIDO2 server implementation profile
 target:gnap-core-resource-server-profile:
 - GNAP Core + Resource Server profile
 target:ihe-iua-profile:
@@ -1057,3 +1088,5 @@ target:smart-backend-services-profile:
 - SMART Backend Services profile
 target:webauthn-and-passkey-bound-oauth-patterns:
 - WebAuthn and passkey-bound OAuth patterns
+target:webauthn-level-2-relying-party-implementation:
+- WebAuthn Level 2 relying-party implementation

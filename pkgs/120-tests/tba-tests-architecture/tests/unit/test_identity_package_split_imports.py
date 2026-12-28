@@ -40,7 +40,7 @@ DEPRECATED_DIST_NAMES = {
 }
 
 def _install_package_src_paths() -> None:
-    for src in PKGS.rglob("src"):
+    for src in PKGS.glob("[01]??-*/*/src"):
         value = str(src)
         if value not in sys.path:
             sys.path.append(value)

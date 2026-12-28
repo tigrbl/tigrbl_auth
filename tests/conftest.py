@@ -344,6 +344,10 @@ async def _runtime_engine_context(database_url: str, *, initialize_schema: bool 
     set_default_provider(provider)
     raw_engine, _ = provider.ensure()
     try:
+        if str(database_url).startswith("postgresql"):
+            from scripts.run_migration_portability import scope_postgres_ledger
+
+            ledger_schema = scope_postgres_ledger(raw_engine)
         # Migration tests must start without tables from later component revisions.
         if initialize_schema:
             setattr(surface_api, "_ddl_executed", False)
@@ -378,9 +382,11 @@ async def _runtime_engine_context(database_url: str, *, initialize_schema: bool 
                 if hasattr(cleanup_ctx, "__aenter__"):
                     async with cleanup_ctx as conn:
                         await conn.exec_driver_sql("DROP SCHEMA IF EXISTS authn CASCADE")
+                        await conn.exec_driver_sql(f"DROP SCHEMA {ledger_schema} CASCADE")
                 else:
                     with cleanup_ctx as conn:
                         conn.exec_driver_sql("DROP SCHEMA IF EXISTS authn CASCADE")
+                        conn.exec_driver_sql(f"DROP SCHEMA {ledger_schema} CASCADE")
             except Exception:
                 pass
         dispose_result = raw_engine.dispose()

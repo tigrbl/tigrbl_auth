@@ -108,3 +108,10 @@ async def test_downgrade_then_reapply_is_schema_safe_on_sqlite_and_postgres(runt
             await _assert_upgrade_state()
             assert REVISION_0010 in downgraded_newer_revisions
             assert COMPONENT_ADOPTION_REVISION in reapplied.applied
+            if backend == "postgres":
+                raw_engine, _ = engine.provider.ensure()
+                async with raw_engine.connect() as connection:
+                    ledger = await connection.exec_driver_sql(
+                        "SELECT current_schema() LIKE 'tba_cert_%' AND to_regclass('tigrbl_schema_migrations') IS NOT NULL"
+                    )
+                    assert ledger.scalar_one() is True

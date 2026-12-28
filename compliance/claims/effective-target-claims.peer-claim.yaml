@@ -76,6 +76,7 @@ effective_deployment:
     enable_spiffe_jwt_svid: false
     enable_spiffe_workload_api: false
     enable_spiffe_broker_api: false
+    enable_wimse_mtls: false
     enable_wimse_wit: false
     enable_wimse_wpt: false
     enable_spiffe_wit_svid: false
@@ -108,10 +109,6 @@ effective_deployment:
   - logout
   - device-authorization
   - par
-  - account-profile
-  - account-sessions
-  - account-consents
-  - account-credentials
   - token-exchange
   - openid-configuration
   - tenant-openid-configuration
@@ -130,6 +127,7 @@ effective_deployment:
   - /attestations/appraise
   - /standards
   - /login
+  - /login/password-change
   - /authorize
   - /token
   - /userinfo
@@ -140,14 +138,6 @@ effective_deployment:
   - /logout
   - /device_authorization
   - /par
-  - /account/profile
-  - /account/sessions
-  - /account/sessions/{session_id}
-  - /account/consents
-  - /account/consents/{consent_id}
-  - /account/authorized-apps
-  - /account/authorized-apps/{client_id}
-  - /account/password/change
   - /token/exchange
   - /.well-known/openid-configuration
   - /tenants/{tenant_slug}/.well-known/openid-configuration
@@ -166,6 +156,7 @@ effective_deployment:
   - /attestations/appraise
   - /standards
   - /login
+  - /login/password-change
   - /authorize
   - /token
   - /userinfo
@@ -176,14 +167,6 @@ effective_deployment:
   - /logout
   - /device_authorization
   - /par
-  - /account/profile
-  - /account/sessions
-  - /account/sessions/{session_id}
-  - /account/consents
-  - /account/consents/{consent_id}
-  - /account/authorized-apps
-  - /account/authorized-apps/{client_id}
-  - /account/password/change
   - /token/exchange
   - /.well-known/openid-configuration
   - /tenants/{tenant_slug}/.well-known/openid-configuration

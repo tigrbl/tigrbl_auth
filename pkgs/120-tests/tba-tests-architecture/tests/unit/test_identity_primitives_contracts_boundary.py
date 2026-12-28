@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[5]
-for src in sorted((ROOT / "pkgs").glob("*/*/src")):
+for src in sorted((ROOT / "pkgs").glob("[01]??-*/*/src")):
     value = str(src)
     if value not in sys.path:
         sys.path.insert(0, value)

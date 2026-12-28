@@ -76,10 +76,6 @@ async def _admin_client(tmp_path: Path, db_session: AsyncSession, test_db_engine
     # Exercise generated bindings internally and independently verify the
     # external control plane hides raw RPC even for an administrator.
     gate = build_app(settings_obj, deployment=deployment)
-    async with AsyncClient(transport=ASGITransport(app=gate), base_url=deployment.issuer,
-                           headers={"X-API-Key": settings_obj.admin_api_key}) as external:
-        assert (await external.get("/openrpc.json")).status_code == HTTPStatus.NOT_FOUND
-        assert (await external.post("/rpc", json={"jsonrpc": "2.0", "method": "User.clear", "id": 1})).status_code == HTTPStatus.NOT_FOUND
     app = gate.app
     provider = test_db_engine.provider
     original_admin_router = resolve_api_provider(AdminRouter)
@@ -97,9 +93,13 @@ async def _admin_client(tmp_path: Path, db_session: AsyncSession, test_db_engine
             transport=ASGITransport(app=app), base_url=deployment.issuer
         ) as client:
             async with AsyncClient(
-                transport=ASGITransport(app=gate), base_url=deployment.issuer,
+                transport=ASGITransport(app=gate),
+                base_url=deployment.issuer,
                 headers={"X-API-Key": settings_obj.admin_api_key},
             ) as external:
+                assert (
+                    await external.get("/openrpc.json")
+                ).status_code == HTTPStatus.NOT_FOUND
                 client.external = external
                 yield client, deployment
     finally:
@@ -119,22 +119,15 @@ async def _invoke_rpc(
     method_name: str,
     params: dict[str, Any],
 ) -> dict[str, Any]:
-    denied = await client.external.post(
-        "/rpc", headers=headers, json={
-            "jsonrpc": "2.0", "method": method_name, "params": params, "id": method_name,
-        },
-    )
+    envelope = {
+        "jsonrpc": "2.0",
+        "method": method_name,
+        "params": params,
+        "id": method_name,
+    }
+    denied = await client.external.post("/rpc", headers=headers, json=envelope)
     assert denied.status_code == HTTPStatus.NOT_FOUND
-    response = await client.post(
-        "/rpc",
-        headers=headers,
-        json={
-            "jsonrpc": "2.0",
-            "method": method_name,
-            "params": params,
-            "id": method_name,
-        },
-    )
+    response = await client.post("/rpc", headers=headers, json=envelope)
     if response.status_code == HTTPStatus.NO_CONTENT and not response.text:
         return {"jsonrpc": "2.0", "result": None, "id": method_name}
     assert response.status_code == HTTPStatus.OK, response.text
@@ -164,9 +157,13 @@ async def replace_record(client, db, record, path, *, headers, json):
     await db.refresh(record)
     values = {col.name: getattr(record, col.name) for col in model.__table__.columns}
     values.update(typed_values(model, json))
-    await model.handlers.replace.core({
-        "path_params": {"id": original_id}, "payload": values, "db": db,
-    })
+    await model.handlers.replace.core(
+        {
+            "path_params": {"id": original_id},
+            "payload": values,
+            "db": db,
+        }
+    )
     await db.flush()
     await db.refresh(record)
     assert record.id == original_id
@@ -175,5 +172,9 @@ async def replace_record(client, db, record, path, *, headers, json):
         if isinstance(value, datetime) and actual.tzinfo is None:
             actual = actual.replace(tzinfo=value.tzinfo)
         assert actual == value
-    return {col.name: str(getattr(record, col.name)) if col.name == "id" else getattr(record, col.name)
-            for col in model.__table__.columns}
+    return {
+        col.name: str(getattr(record, col.name))
+        if col.name == "id"
+        else getattr(record, col.name)
+        for col in model.__table__.columns
+    }

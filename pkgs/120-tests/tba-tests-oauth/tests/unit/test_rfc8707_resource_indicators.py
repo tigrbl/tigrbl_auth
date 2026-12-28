@@ -5,7 +5,8 @@ The full RFC 8707 specification text is stored in the specs directory to ensure 
 validate the stated requirements.
 """
 
-from unittest.mock import AsyncMock, MagicMock
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 from pathlib import Path
 
@@ -80,7 +81,7 @@ async def test_token_includes_aud_when_resource_provided(
     monkeypatch, token_client, token_issue_stub
 ):
     """RFC 8707 §2: resource parameter indicates the target resource."""
-    mock_user = MagicMock(id="user", tenant_id="tenant")
+    mock_user = SimpleNamespace(id="user", tenant_id="tenant", must_change_password=False)
     monkeypatch.setattr(settings, "rfc8707_enabled", True)
     monkeypatch.setattr(
         "tba_server_identity.token_request.authenticate_password",
@@ -132,7 +133,7 @@ async def test_multiple_resources_uses_first(
     monkeypatch, token_client, token_issue_stub
 ):
     """RFC 8707 §2: first valid resource is used as audience."""
-    mock_user = MagicMock(id="user", tenant_id="tenant")
+    mock_user = SimpleNamespace(id="user", tenant_id="tenant", must_change_password=False)
     monkeypatch.setattr(settings, "rfc8707_enabled", True)
     monkeypatch.setattr(
         "tba_server_identity.token_request.authenticate_password",
@@ -184,7 +185,7 @@ async def test_feature_flag_disables_resource(
     monkeypatch, token_client, token_issue_stub
 ):
     """When disabled, resource parameter is ignored."""
-    mock_user = MagicMock(id="user", tenant_id="tenant")
+    mock_user = SimpleNamespace(id="user", tenant_id="tenant", must_change_password=False)
     monkeypatch.setattr(settings, "rfc8707_enabled", False)
     monkeypatch.setattr(
         "tba_server_identity.token_request.authenticate_password",
@@ -206,5 +207,5 @@ async def test_feature_flag_disables_resource(
     assert "aud" not in payload
 
 
-# RFC 8707 full specification text appended for reference
+# RFC 8707 reference text
 RFC8707_SPEC = (Path(__file__).resolve().parents[1] / "specs" / "rfc8707.txt").read_text(encoding="utf-8")

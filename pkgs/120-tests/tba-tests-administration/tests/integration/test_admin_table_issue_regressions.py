@@ -269,6 +269,7 @@ async def test_client_clear_rejects_unsupported_filters_and_delete_is_scoped(
     suffix = uuid4().hex[:8]
     tenant = await _create_isolated_tenant(db_session, suffix=suffix)
     client_row = await _create_isolated_client(db_session, tenant_id=tenant.id, suffix=suffix)
+    sibling = await _create_isolated_client(db_session, tenant_id=tenant.id, suffix=uuid4().hex[:8])
 
     async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _deployment):
         payload = await _invoke_rpc(
@@ -288,6 +289,7 @@ async def test_client_clear_rejects_unsupported_filters_and_delete_is_scoped(
 
         remaining = await db_session.scalar(select(Client).where(Client.id == client_row.id))
         assert remaining is None
+        assert await db_session.scalar(select(Client).where(Client.id == sibling.id)) is sibling
 
 
 @pytest.mark.asyncio

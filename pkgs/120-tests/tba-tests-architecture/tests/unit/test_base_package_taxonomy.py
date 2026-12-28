@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -29,12 +30,17 @@ def test_canonical_base_packages_exist_and_are_unique() -> None:
 
 def test_compatibility_aggregates_depend_on_canonical_owners() -> None:
     data = yaml.safe_load(TAXONOMY.read_text(encoding="utf-8"))
-    for aggregate, spec in data["compatibility_aggregates"].items():
-        canonical = spec["canonical"]
-        owners = (canonical,) if isinstance(canonical, str) else tuple(canonical)
-        metadata = (BASES / aggregate / "pyproject.toml").read_text(encoding="utf-8")
-        for owner in owners:
-            assert owner in metadata, (aggregate, owner)
+    for section in ("compatibility_aggregates", "retired_aggregates"):
+        for aggregate, spec in data[section].items():
+            canonical = spec["canonical"]
+            owners = (canonical,) if isinstance(canonical, str) else tuple(canonical)
+            if section == "retired_aggregates":
+                (manifest,) = (ROOT / "pkgs").glob(f"9??-deprecated-*/{aggregate}/pyproject.toml")
+            else:
+                manifest = BASES / aggregate / "pyproject.toml"
+            metadata = tomllib.loads(manifest.read_text(encoding="utf-8"))
+            dependencies = {d.split("==")[0] for d in metadata["project"]["dependencies"]}
+            assert set(owners) <= dependencies, aggregate
 
 
 def test_canonical_and_compatibility_exports_are_identical(archived_module) -> None:

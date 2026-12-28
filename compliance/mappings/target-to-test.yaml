@@ -1,4 +1,5 @@
 RFC 6749:
+- pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_auth_flow_endpoints.py
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6749_token_endpoint.py
 - pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py
@@ -8,6 +9,7 @@ RFC 6749:
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_matrix_artifacts.py
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_tier4_promotion_fail_closed.py
 RFC 6750:
+- pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/baseline/test_rfc6750_bearer_token.py
 - pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py
@@ -40,11 +42,13 @@ RFC 7518:
 - pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7518_jwa.py
 - pkgs/120-tests/tba-tests-jose/tests/unit/test_rfc7518_jwa.py
 RFC 7519:
+- pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py
 - pkgs/120-tests/tba-tests-jose/tests/conformance/baseline/test_rfc7519_jwt.py
 - pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py
 - pkgs/120-tests/tba-tests-jose/tests/unit/test_complete_wire_objects.py
 - pkgs/120-tests/tba-tests-jose/tests/unit/test_profile_protocol_bindings.py
 OIDC Discovery 1.0:
+- pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py
 - pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_configuration.py
 - pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
@@ -53,6 +57,7 @@ OIDC Discovery 1.0:
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_matrix_artifacts.py
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_tier4_promotion_fail_closed.py
 OIDC Core 1.0:
+- pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py
 - pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_oidc_id_token.py
 - pkgs/120-tests/tba-tests-oidc/tests/conformance/baseline/test_openid_userinfo_endpoint.py
 - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token_canonical_verification.py
@@ -106,6 +111,7 @@ RFC 8628:
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_matrix_artifacts.py
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_tier4_promotion_fail_closed.py
 RFC 8693:
+- pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_token_exchange.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc8693_token_exchange.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
@@ -146,6 +152,7 @@ RFC 9101:
 - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_tier4_promotion_fail_closed.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_b.py
 RFC 9126:
+- pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_all_documented_endpoints.py
 - pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc9126_par.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
 - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_public_route_contracts.py

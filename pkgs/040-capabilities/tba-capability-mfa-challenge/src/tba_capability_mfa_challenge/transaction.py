@@ -8,8 +8,12 @@ class FactorPlan:
 
     __slots__ = ("_snapshot",)
 
-    def __init__(self, challenge, factors, expires, attempts, evidence=(), state="pending"):
-        self._snapshot = FactorPlanState(challenge, factors, expires, attempts, evidence, state)
+    def __init__(
+        self, challenge, factors, expires, attempts, evidence=(), state="pending"
+    ):
+        self._snapshot = FactorPlanState(
+            challenge, factors, expires, attempts, evidence, state
+        )
 
     def __getattr__(self, name):
         if name in FactorPlanState.__dataclass_fields__:

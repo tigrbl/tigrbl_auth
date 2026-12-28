@@ -6,10 +6,10 @@ generated_from:
 - tba_cli_identity.cli.metadata
 - tba_runtime_identity.deployment
 summary:
-  feature_count: 371
+  feature_count: 386
   tracked_core_target_count: 48
-  tracked_extension_target_count: 5
-  settings_backed_flag_count: 67
+  tracked_extension_target_count: 7
+  settings_backed_flag_count: 79
 features:
 - id: cli-flag:access_log
   kind: cli-flag
@@ -2312,7 +2312,7 @@ features:
   kind: public-route
   title: /account/authorized-apps
   description: End-user consent and authorized-app self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - OIDC Core 1.0
@@ -2327,7 +2327,7 @@ features:
   kind: public-route
   title: /account/authorized-apps/{client_id}
   description: End-user consent and authorized-app self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - OIDC Core 1.0
@@ -2342,7 +2342,7 @@ features:
   kind: public-route
   title: /account/consents
   description: End-user consent and authorized-app self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - OIDC Core 1.0
@@ -2357,7 +2357,7 @@ features:
   kind: public-route
   title: /account/consents/{consent_id}
   description: End-user consent and authorized-app self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - OIDC Core 1.0
@@ -2372,7 +2372,7 @@ features:
   kind: public-route
   title: /account/password/change
   description: End-user credential self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - RFC 6749
@@ -2385,7 +2385,7 @@ features:
   kind: public-route
   title: /account/profile
   description: End-user profile self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - OIDC Core 1.0
@@ -2401,7 +2401,7 @@ features:
   kind: public-route
   title: /account/sessions
   description: End-user session self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - RFC 6265
@@ -2416,7 +2416,7 @@ features:
   kind: public-route
   title: /account/sessions/{session_id}
   description: End-user session self-service
-  source: tba_runtime_identity_storage.account_surface:api
+  source: tba_app_backend_my_account.routes:api
   scope: core
   targets:
   - RFC 6265
@@ -2445,7 +2445,7 @@ features:
   kind: public-route
   title: /authorize
   description: Authorization endpoint
-  source: tba_runtime_identity_storage.authorization:router
+  source: tba_app_backend_core.surfaces.authorization_surface:router
   scope: core
   targets:
   - RFC 6749
@@ -2482,7 +2482,7 @@ features:
   kind: public-route
   title: /device_authorization
   description: Device authorization endpoint
-  source: tba_runtime_identity_storage.device_authorization:include_device_authorization_endpoint
+  source: tba_app_backend_core.surfaces.device_authorization_surface:include_device_authorization_endpoint
   scope: core
   targets:
   - RFC 8628
@@ -2510,7 +2510,7 @@ features:
   kind: public-route
   title: /introspect
   description: Token introspection endpoint
-  source: tba_runtime_identity_storage.introspection:include_introspection_endpoint
+  source: tba_app_backend_core.surfaces.introspection_surface:include_introspection_endpoint
   scope: core
   targets:
   - RFC 7662
@@ -2525,7 +2525,7 @@ features:
   kind: public-route
   title: /login
   description: Password login helper
-  source: tba_runtime_identity_storage.login:router
+  source: tba_app_backend_core.surfaces.login_surface:router
   scope: core
   targets:
   - RFC 6749
@@ -2538,11 +2538,28 @@ features:
   - /login
   methods:
   - POST
+- id: route:login-password-change
+  kind: public-route
+  title: /login/password-change
+  description: Password login helper
+  source: tba_app_backend_core.surfaces.login_surface:router
+  scope: core
+  targets:
+  - RFC 6749
+  - RFC 9068
+  - RFC 6265
+  - OIDC Session Management
+  required_flags:
+  - enable_rfc6749
+  paths:
+  - /login/password-change
+  methods:
+  - POST
 - id: route:logout
   kind: public-route
   title: /logout
   description: OIDC RP-initiated logout endpoint
-  source: tba_runtime_identity_storage.logout:include_logout_endpoint
+  source: tba_app_backend_core.surfaces.logout_surface:include_logout_endpoint
   scope: core
   targets:
   - RFC 6265
@@ -2592,7 +2609,7 @@ features:
   kind: public-route
   title: /realms/{realm_slug}/.well-known/jwks.json
   description: Realm-scoped JSON Web Key Set
-  source: tba_runtime_identity_storage.metadata.oidc_discovery:include_jwks
+  source: tba_app_backend_core.surfaces.oidc_discovery_surface:include_jwks
   scope: core
   targets:
   - RFC 7517
@@ -2608,7 +2625,7 @@ features:
   kind: public-route
   title: /realms/{realm_slug}/.well-known/openid-configuration
   description: Realm-scoped OIDC discovery document
-  source: tba_runtime_identity_storage.metadata.oidc_discovery:include_openid_configuration
+  source: tba_app_backend_core.surfaces.oidc_discovery_surface:include_openid_configuration
   scope: core
   targets:
   - OIDC Discovery 1.0
@@ -2659,7 +2676,7 @@ features:
   kind: public-route
   title: /revoke
   description: Token revocation endpoint
-  source: tba_runtime_identity_storage.revocation:include_revocation_endpoint
+  source: tba_app_backend_core.surfaces.revocation_surface:include_revocation_endpoint
   scope: core
   targets:
   - RFC 7009
@@ -2698,7 +2715,7 @@ features:
   kind: public-route
   title: /tenants/{tenant_slug}/.well-known/jwks.json
   description: Tenant-scoped JSON Web Key Set
-  source: tba_runtime_identity_storage.metadata.oidc_discovery:include_jwks
+  source: tba_app_backend_core.surfaces.oidc_discovery_surface:include_jwks
   scope: core
   targets:
   - RFC 7517
@@ -2714,7 +2731,7 @@ features:
   kind: public-route
   title: /tenants/{tenant_slug}/.well-known/openid-configuration
   description: Tenant-scoped OIDC discovery document
-  source: tba_runtime_identity_storage.metadata.oidc_discovery:include_openid_configuration
+  source: tba_app_backend_core.surfaces.oidc_discovery_surface:include_openid_configuration
   scope: core
   targets:
   - OIDC Discovery 1.0
@@ -2748,7 +2765,7 @@ features:
   kind: public-route
   title: /token/exchange
   description: Token exchange endpoint
-  source: tba_runtime_identity_storage.token_exchange:include_token_exchange_endpoint
+  source: tba_app_backend_core.surfaces.token_exchange_surface:include_token_exchange_endpoint
   scope: core
   targets:
   - RFC 8693
@@ -2766,7 +2783,7 @@ features:
   kind: public-route
   title: /userinfo
   description: OIDC UserInfo endpoint
-  source: tba_runtime_identity_storage.userinfo:include_oidc_userinfo
+  source: tba_app_backend_core.surfaces.userinfo_surface:include_oidc_userinfo
   scope: core
   targets:
   - OIDC UserInfo
@@ -2781,7 +2798,7 @@ features:
   kind: public-route
   title: /.well-known/jwks.json
   description: JSON Web Key Set
-  source: tba_runtime_identity_storage.metadata.oidc_discovery:include_jwks
+  source: tba_app_backend_core.surfaces.oidc_discovery_surface:include_jwks
   scope: core
   targets:
   - RFC 7517
@@ -2797,7 +2814,7 @@ features:
   kind: public-route
   title: /.well-known/oauth-authorization-server
   description: OAuth authorization server metadata
-  source: tba_runtime_identity_storage.metadata.authorization_server_metadata:include_rfc8414
+  source: tba_app_backend_core.surfaces.authorization_server_metadata_surface:include_rfc8414
   scope: core
   targets:
   - RFC 8414
@@ -2813,7 +2830,7 @@ features:
   kind: public-route
   title: /.well-known/oauth-protected-resource
   description: OAuth protected resource metadata
-  source: tba_runtime_identity_storage.metadata.protected_resource_metadata:include_rfc9728
+  source: tba_app_backend_core.surfaces.protected_resource_metadata_surface:include_rfc9728
   scope: core
   targets:
   - RFC 9728
@@ -2829,7 +2846,7 @@ features:
   kind: public-route
   title: /.well-known/openid-configuration
   description: OIDC discovery document
-  source: tba_runtime_identity_storage.metadata.oidc_discovery:include_openid_configuration
+  source: tba_app_backend_core.surfaces.oidc_discovery_surface:include_openid_configuration
   scope: core
   targets:
   - OIDC Discovery 1.0
@@ -2875,6 +2892,36 @@ features:
   - ASGI 3 application package
   required_flags:
   - active_surface_sets
+- id: flag:enable_cwt_svid_extension
+  kind: setting-flag
+  title: enable_cwt_svid_extension
+  description: Settings-backed governance flag enable_cwt_svid_extension
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_cwt_svid_extension
+- id: flag:enable_fido2_server_profile
+  kind: setting-flag
+  title: enable_fido2_server_profile
+  description: Settings-backed governance flag enable_fido2_server_profile
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_fido2_server_profile
+- id: flag:enable_fido_metadata_service
+  kind: setting-flag
+  title: enable_fido_metadata_service
+  description: Settings-backed governance flag enable_fido_metadata_service
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_fido_metadata_service
 - id: flag:enable_id_token_encryption
   kind: setting-flag
   title: enable_id_token_encryption
@@ -3328,6 +3375,96 @@ features:
   - CLI operator surface
   required_flags:
   - enable_rfc9728
+- id: flag:enable_spiffe_broker_api
+  kind: setting-flag
+  title: enable_spiffe_broker_api
+  description: Settings-backed governance flag enable_spiffe_broker_api
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_spiffe_broker_api
+- id: flag:enable_spiffe_jwt_svid
+  kind: setting-flag
+  title: enable_spiffe_jwt_svid
+  description: Settings-backed governance flag enable_spiffe_jwt_svid
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_spiffe_jwt_svid
+- id: flag:enable_spiffe_wit_svid
+  kind: setting-flag
+  title: enable_spiffe_wit_svid
+  description: Settings-backed governance flag enable_spiffe_wit_svid
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_spiffe_wit_svid
+- id: flag:enable_spiffe_workload_api
+  kind: setting-flag
+  title: enable_spiffe_workload_api
+  description: Settings-backed governance flag enable_spiffe_workload_api
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_spiffe_workload_api
+- id: flag:enable_spiffe_x509_svid
+  kind: setting-flag
+  title: enable_spiffe_x509_svid
+  description: Settings-backed governance flag enable_spiffe_x509_svid
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_spiffe_x509_svid
+- id: flag:enable_webauthn
+  kind: setting-flag
+  title: enable_webauthn
+  description: Settings-backed governance flag enable_webauthn
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_webauthn
+- id: flag:enable_wimse_mtls
+  kind: setting-flag
+  title: enable_wimse_mtls
+  description: Settings-backed governance flag enable_wimse_mtls
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_wimse_mtls
+- id: flag:enable_wimse_wit
+  kind: setting-flag
+  title: enable_wimse_wit
+  description: Settings-backed governance flag enable_wimse_wit
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_wimse_wit
+- id: flag:enable_wimse_wpt
+  kind: setting-flag
+  title: enable_wimse_wpt
+  description: Settings-backed governance flag enable_wimse_wpt
+  source: tba_runtime_identity.settings
+  scope: core
+  targets:
+  - CLI operator surface
+  required_flags:
+  - enable_wimse_wpt
 - id: flag:enforce_rfc8252
   kind: setting-flag
   title: enforce_rfc8252
@@ -3642,6 +3779,16 @@ features:
   scope: alignment-only
   targets:
   - FDX CSDF Security Model and Profile
+  required_flags: []
+  profiles: []
+- id: target:fido2-server-implementation-profile
+  kind: target
+  title: FIDO2 server implementation profile
+  description: FIDO2 server requirements and capability mapping
+  source: compliance/targets/extension-targets.yaml
+  scope: extension
+  targets:
+  - FIDO2 server implementation profile
   required_flags: []
   profiles: []
 - id: target:gnap-core-resource-server-profile
@@ -4454,5 +4601,15 @@ features:
   scope: alignment-only
   targets:
   - WebAuthn and passkey-bound OAuth patterns
+  required_flags: []
+  profiles: []
+- id: target:webauthn-level-2-relying-party-implementation
+  kind: target
+  title: WebAuthn Level 2 relying-party implementation
+  description: W3C Web Authentication Level 2 relying-party ceremonies
+  source: compliance/targets/extension-targets.yaml
+  scope: extension
+  targets:
+  - WebAuthn Level 2 relying-party implementation
   required_flags: []
   profiles: []
