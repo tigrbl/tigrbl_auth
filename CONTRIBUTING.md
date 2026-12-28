@@ -42,3 +42,10 @@ This should report `4 passed`.
 for example `uv run tox -e py311-devtest` or `uv run tox -e py311-test-core`. Agents should
 also read `AGENT.md` for the `ssot-registry` and `uv` invocation policy that
 governs repository changes.
+
+## Shared contribution workflow
+
+See the [tigrbl contribution guide](https://github.com/tigrbl/.github/blob/master/CONTRIBUTING.md)
+for finding an issue, preparing a change and reporting checks. Follow the
+project-specific instructions above wherever they differ. The pull request
+discovery question is optional.
