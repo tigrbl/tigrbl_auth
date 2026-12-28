@@ -10,6 +10,8 @@ unreserved characters [A-Z] / [a-z] / [0-9] / "-" / "." / "_" / "~",
 with a minimum length of 43 characters and a maximum length of 128 characters.
 """
 
+from types import SimpleNamespace
+
 import pytest
 
 from tba_auth import (
@@ -76,7 +78,7 @@ def test_verify_code_challenge_rejects_invalid():
 def test_verification_skipped_when_disabled(monkeypatch):
     """When RFC 7636 is disabled, verification returns True regardless."""
 
-    monkeypatch.setattr(pkce_mod.settings, "enable_rfc7636", False)
+    monkeypatch.setattr(pkce_mod, "settings", SimpleNamespace(enable_rfc7636=False))
     assert pkce_mod.verify_code_challenge("short", "bad")
 
 
@@ -84,5 +86,5 @@ def test_verification_skipped_when_disabled(monkeypatch):
 def test_verification_skipped_with_param(monkeypatch):
     """Passing ``enabled=False`` bypasses verification."""
 
-    monkeypatch.setattr(pkce_mod.settings, "enable_rfc7636", True)
+    monkeypatch.setattr(pkce_mod, "settings", SimpleNamespace(enable_rfc7636=True))
     assert pkce_mod.verify_code_challenge("short", "bad", enabled=False)

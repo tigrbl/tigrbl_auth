@@ -13,20 +13,31 @@ CONTRACTS_ROOT = (
     / "src"
     / "tba_contracts_identity"
 )
-CONCRETE_ROOTS = (
-    ROOT
-    / "pkgs"
-    / "990-deprecated-unpublished"
-    / "tigrbl-identity-identities-concrete"
-    / "src"
-    / "tigrbl_identity_identities_concrete",
-    ROOT
-    / "pkgs"
-    / "990-deprecated-unpublished"
-    / "tigrbl-identity-credentials-concrete"
-    / "src"
-    / "tigrbl_identity_credentials_concrete",
-)
+CONCRETE = ROOT / "pkgs" / "010-concrete"
+IDENTITIES = {
+    "administrator_identity": "AdminIdentity",
+    "client_identity": "ClientIdentity",
+    "device_identity": "DeviceIdentity",
+    "machine_identity": "MachineIdentity",
+    "service_identity": "ServiceIdentity",
+    "user_identity": "UserIdentity",
+    "workload_identity": "WorkloadIdentity",
+}
+CREDENTIALS = {
+    "credential_api_key": "ApiKeyCredential",
+    "credential_client_secret": "ClientSecretCredential",
+    "credential_dpop_key": "DpopKeyCredential",
+    "credential_mfa": "MfaCredential",
+    "mfa_factor": "MfaFactor",
+    "credential_mtls_certificate": "MtlsCertificateCredential",
+    "credential_passkey": "PasskeyCredential",
+    "credential_password": "PasswordCredential",
+    "credential_password_reset": "PasswordResetCredential",
+    "passwordless_credential": "PasswordlessCredential",
+    "service_credential": "ServiceCredential",
+    "credential_service_key": "ServiceKeyCredential",
+    "webauthn_credential": "WebAuthnCredential",
+}
 
 
 def _imports(path: Path) -> set[str]:
@@ -68,65 +79,28 @@ def test_contracts_do_not_own_concrete_identity_or_credential_variants() -> None
 
 
 def test_concrete_variants_subclass_contract_dataclasses() -> None:
-    import tigrbl_identity_credentials_concrete as credential_concrete
-    import tigrbl_identity_identities_concrete as identity_concrete
+    from importlib import import_module
+
     import tba_contracts_identity as contracts
 
-    for name in (
-        "AdminIdentity",
-        "ClientIdentity",
-        "DeviceIdentity",
-        "MachineIdentity",
-        "ServiceIdentity",
-        "UserIdentity",
-        "WorkloadIdentity",
-    ):
-        assert issubclass(getattr(identity_concrete, name), contracts.Identity), name
-
-    for name in (
-        "ApiKeyCredential",
-        "ClientSecretCredential",
-        "DpopKeyCredential",
-        "MfaCredential",
-        "MfaFactor",
-        "MtlsCertificateCredential",
-        "PasskeyCredential",
-        "PasswordCredential",
-        "PasswordResetCredential",
-        "PasswordlessCredential",
-        "ServiceCredential",
-        "ServiceKeyCredential",
-        "WebAuthnCredential",
-    ):
-        assert issubclass(getattr(credential_concrete, name), contracts.Credential), (
-            name
-        )
+    for families, base in ((IDENTITIES, contracts.Identity), (CREDENTIALS, contracts.Credential)):
+        for package, name in families.items():
+            implementation = getattr(import_module(f"tba_concrete_{package}"), name)
+            assert issubclass(implementation, base), name
 
 
 def test_concrete_layer_only_imports_lower_contract_surfaces() -> None:
-    # These two broad packages are temporary compatibility facades. Canonical
-    # standalone identity and credential packages remain strict layer-10 leaves.
-    compatibility_roots = {root.name for root in CONCRETE_ROOTS}
-    allowed = {
-        "__future__",
-        "dataclasses",
-        "datetime",
-        "typing",
-        "uuid",
+    import sys
+
+    allowed = set(sys.stdlib_module_names) | {
+        "tba_primitives_identity",
         "tba_contracts_identity",
-        "tba_bases_identity_model",
+        "tba_bases_identity",
+        "tba_bases_authentication_credential",
     }
-
-    offenders = {
-        str(path.relative_to(ROOT)): sorted(
-            name for name in _imports(path) - allowed if not name.endswith("_concrete")
-        )
-        for root in CONCRETE_ROOTS
-        if root.name not in compatibility_roots
-        for path in root.rglob("*.py")
-        if any(
-            name for name in _imports(path) - allowed if not name.endswith("_concrete")
-        )
-    }
-
-    assert offenders == {}
+    for package in IDENTITIES | CREDENTIALS:
+        source = CONCRETE / f"tba-concrete-{package.replace('_', '-')}" / "src"
+        assert source.is_dir(), source
+        refinements = {"tba_concrete_totp"} if package == "credential_mfa" else set()
+        for path in source.rglob("*.py"):
+            assert not (_imports(path) - allowed - refinements), path

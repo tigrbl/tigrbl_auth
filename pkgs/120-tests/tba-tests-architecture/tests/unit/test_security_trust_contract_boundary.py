@@ -28,16 +28,23 @@ def _absolute_import_roots(path: Path) -> set[str]:
     return roots
 
 
-def test_security_trust_contracts_are_dependency_free_protocols() -> None:
+def _pin(layer: str, package: str) -> str:
+    manifest = ROOT / "pkgs" / layer / package / "pyproject.toml"
+    version = tomllib.loads(manifest.read_text(encoding="utf-8"))["project"]["version"]
+    return f"{package}=={version}"
+
+
+def test_security_trust_contracts_depend_only_on_primitives() -> None:
     metadata = tomllib.loads((CONTRACTS / "pyproject.toml").read_text(encoding="utf-8"))
 
-    assert metadata["project"]["dependencies"] == []
+    assert metadata["project"]["dependencies"] == [_pin("000-primitives", "tba-primitives-identity")]
     for path in sorted((CONTRACTS / "src").rglob("*.py")):
         imports = _absolute_import_roots(path)
         assert imports <= {
             "__future__",
-        "dataclasses",
-        "datetime",
+            "dataclasses",
+            "datetime",
+            "tba_primitives_identity",
             "enum",
             "typing",
             "tba_contracts_security_trust",
@@ -49,20 +56,23 @@ def test_security_trust_domain_bases_depend_only_on_contracts_and_peer_bases() -
 
     dependencies = metadata["project"]["dependencies"]
     assert {
-        "tba-bases-certificate==0.4.0.dev2",
-        "tba-bases-capability==0.4.0.dev2",
-        "tba-bases-claim==0.4.0.dev2",
-        "tba-bases-did==0.4.0.dev2",
-        "tba-bases-encryption==0.4.0.dev2",
-        "tba-bases-key==0.4.0.dev2",
-        "tba-bases-identity==0.4.0.dev2",
-        "tba-bases-proof-of-possession==0.4.0.dev2",
-        "tba-bases-protected-artifact==0.4.0.dev2",
-        "tba-bases-signing==0.4.0.dev2",
-        "tba-bases-token-introspection==0.4.0.dev2",
-        "tba-bases-trust==0.4.0.dev2",
-        "tba-bases-workload-identity==0.4.0.dev2",
-    } <= set(dependencies)
+        _pin("005-bases", "tba-bases-certificate"),
+        _pin("005-bases", "tba-bases-capability"),
+        _pin("005-bases", "tba-bases-claim"),
+        _pin("005-bases", "tba-bases-did"),
+        _pin("005-bases", "tba-bases-encryption"),
+        _pin("005-bases", "tba-bases-key"),
+        _pin("005-bases", "tba-bases-identity"),
+        _pin("005-bases", "tba-bases-proof-of-possession"),
+        _pin("005-bases", "tba-bases-protected-artifact"),
+        _pin("005-bases", "tba-bases-signing"),
+        _pin("005-bases", "tba-bases-token-introspection"),
+        _pin("005-bases", "tba-bases-trust"),
+        _pin("005-bases", "tba-bases-workload-identity"),
+        _pin("005-bases", "tba-bases-authentication-context"),
+        _pin("002-contracts", "tba-contracts-identity"),
+        _pin("002-contracts", "tba-contracts-security-trust"),
+    } == set(dependencies)
     for path in sorted((BASES / "src").rglob("*.py")):
         imports = _absolute_import_roots(path)
         assert imports <= {
@@ -71,7 +81,6 @@ def test_security_trust_domain_bases_depend_only_on_contracts_and_peer_bases() -
             "typing",
             "tba_bases_capability",
             "tba_bases_claim",
-            "tba_bases_identity_claims",
             "tba_bases_identity",
             "tba_contracts_identity",
             "tba_bases_identity_model",
@@ -86,7 +95,6 @@ def test_security_trust_domain_bases_depend_only_on_contracts_and_peer_bases() -
             "tba_bases_token_introspection",
             "tba_bases_trust",
             "tba_bases_workload_identity",
-            "tba_bases_security_artifact",
             "tba_contracts_security_trust",
             "tba_bases_security_trust_domain",
         }, path

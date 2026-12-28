@@ -7,6 +7,8 @@ that is at least 8 characters long and consists of upper-case letters and
 digits.
 """
 
+from types import SimpleNamespace
+
 import pytest
 
 from tba_auth import (
@@ -71,7 +73,7 @@ def test_validate_user_code_accepts_longer_codes():
 def test_validation_skipped_when_disabled(monkeypatch):
     """When RFC 8628 is disabled validation always passes."""
 
-    monkeypatch.setattr(rfc8628_mod.settings, "enable_rfc8628", False)
+    monkeypatch.setattr(rfc8628_mod, "settings", SimpleNamespace(enable_rfc8628=False))
     assert validate_user_code("bad-code")
 
 

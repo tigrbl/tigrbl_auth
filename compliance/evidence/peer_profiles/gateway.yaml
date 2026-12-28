@@ -11,8 +11,9 @@ required_targets:
 - RFC 9728
 - OIDC Discovery 1.0
 required_artifacts:
-- tba_auth/plugin.py
-- tba_auth/gateway.py
+- pkgs/060-runtime/tba-plugin-tigrbl/src/tba_plugin_tigrbl/plugin.py
+- pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/plugin.py
+- pkgs/060-runtime/tba-server-identity/src/tba_server_identity/gateway.py
 - pkgs/120-tests/tba-tests-oidc/tests/unit/test_openid_configuration.py
 - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc9728_metadata_checkpoint.py
 - pkgs/120-tests/tba-tests-runtime/tests/unit/test_profile_discovery_runtime.py

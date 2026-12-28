@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+def _certification_test_paths(repo_root: Path):
+    yield from (repo_root / "tests").rglob("test_*.py")
+    yield from (repo_root / "pkgs" / "120-tests").glob("*/tests/**/test_*.py")
+
+
 def verify_test_classification(repo_root: Path, *, strict: bool = True) -> dict[str, Any]:
     repo_root = repo_root.resolve()
     preferred = repo_root / "compliance" / "mappings" / "test_classification.yaml"
     legacy = repo_root / "compliance" / "mappings" / "test-classification.yaml"
     mapping_path = preferred if preferred.exists() else legacy
-    failures: list[str] = []
-    warnings: list[str] = []
+    failures, warnings = [], []
     mapping = _load_yaml(mapping_path) if mapping_path.exists() else {"categories": {}}
     categories = mapping.get("categories", {}) or {}
     allowed_categories = {
@@ -40,10 +44,7 @@ def verify_test_classification(repo_root: Path, *, strict: bool = True) -> dict[
             classified.add(normalized)
             if not (repo_root / normalized).exists():
                 failures.append(f"Missing classified test file: {normalized}")
-    discovered = {
-        str(path.relative_to(repo_root)).replace("\\", "/")
-        for path in sorted((repo_root / "tests").glob("**/test_*.py"))
-    }
+    discovered = {p.relative_to(repo_root).as_posix() for p in _certification_test_paths(repo_root)}
     unclassified = sorted(discovered - classified)
     if unclassified:
         failures.append(f"Unclassified test files present: {', '.join(unclassified)}")
@@ -87,12 +88,12 @@ def _certification_partition_for_test(path: str) -> str:
     normalized = path.replace("\\", "/")
     parts = normalized.split("/")
     if len(parts) >= 5 and parts[:2] == ["pkgs", "120-tests"] and parts[3] == "tests":
-        if parts[2].endswith("-interop"):
+        if parts[2].endswith("-interop") or parts[2].startswith("tba-tests-interop-"):
             return "interop"
         if len(parts) == 5:
             return "unit"
         normalized = "/".join(parts[3:])
-    if "tests/interop/" in normalized:
+    if "tests/interop/" in normalized or "tests/interop_native/" in normalized:
         return "peer" if "peer_" in normalized or "tier4_" in normalized else "interop"
     if "migration" in normalized:
         return "migration-portability"
@@ -289,10 +290,7 @@ def generate_certification_evidence_index(repo_root: Path) -> dict[str, Any]:
     feature_to_evidence = _load_yaml(repo_root / "compliance" / "mappings" / "feature-to-evidence.yaml")
     classification = _load_yaml(repo_root / "compliance" / "mappings" / "test_classification.yaml")
     profiles = ("baseline", "production", "hardening", "fapi2-security", "peer-claim")
-    test_paths = (
-        *(repo_root / "tests").rglob("test_*.py"),
-        *(repo_root / "pkgs" / "120-tests").glob("*/tests/**/test_*.py"),
-    )
+    test_paths = _certification_test_paths(repo_root)
     discovered_tests = sorted(path.relative_to(repo_root).as_posix() for path in test_paths)
     partitioned_tests: dict[str, list[str]] = {}
     for path in discovered_tests:

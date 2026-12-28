@@ -22,7 +22,7 @@ surfaces:
       - /.well-known/oauth-protected-resource
       - /.well-known/jwks.json
       mounting_entrypoint: tba_app_backend_core.surfaces.attach_runtime_surfaces
-      capability_registry: tba_auth/config/surfaces.py:PUBLIC_CAPABILITIES
+      capability_registry: pkgs/060-runtime/tba-runtime-identity/src/tba_runtime_identity/surfaces.py:PUBLIC_CAPABILITIES
       discovery_snapshots:
       - specs/discovery/profiles/baseline/openid-configuration.json
       - specs/discovery/profiles/production/openid-configuration.json

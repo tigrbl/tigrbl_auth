@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from tba_provider_identity_jose.key_management import hash_pw
 from tba_provider_secret_hashing_bcrypt import BcryptSecretHasher
+from tba_runtime_identity_storage.revocation import is_revoked_async
 from tba_runtime_identity_storage import (
     append_audit_event_async,
     create_session_async,
@@ -252,7 +253,7 @@ async def test_refresh_token_rotation_and_reuse_rejection_is_durable(
     db_session, test_db_engine
 ):
     tenant, user, client = await _identity_triplet(db_session)
-    jwt = await JWTCoder.async_default()
+    jwt = await JWTCoder.async_default(revocation_checker=is_revoked_async)
 
     _, refresh_token = await issue_persisted_token_pair(
         jwt=jwt,
@@ -301,7 +302,7 @@ async def test_issue_persisted_token_pair_retains_authorization_trace_and_delega
     db_session,
 ):
     tenant, user, client = await _identity_triplet(db_session)
-    jwt = await JWTCoder.async_default()
+    jwt = await JWTCoder.async_default(revocation_checker=is_revoked_async)
     authorization_trace = {
         "artifact_type": "authorization_decision_trace",
         "artifact_version": 1,

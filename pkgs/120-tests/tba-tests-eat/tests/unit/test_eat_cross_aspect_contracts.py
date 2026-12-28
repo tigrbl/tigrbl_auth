@@ -1,6 +1,6 @@
 from tba_bases_attestation import AttestationAppraiserBase, EvidenceVerifierBase
 from tba_bases_cose import EatCwtVerifierBase
-from tba_bases_identity_claims import ClaimBase, ClaimSetComposerBase
+from tba_bases_claim import ClaimBase, ClaimSetComposerBase
 from tba_contracts_identity.attestation import (
     AttestationEvidence,
     EvidenceVerificationResult,

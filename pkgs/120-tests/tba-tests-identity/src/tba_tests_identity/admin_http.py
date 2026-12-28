@@ -7,6 +7,8 @@ from http import HTTPStatus
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+from datetime import datetime
+from uuid import UUID
 
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -71,7 +73,10 @@ async def _ensure_runtime_tables(provider: Any) -> None:
 async def _admin_client(tmp_path: Path, db_session: AsyncSession, test_db_engine):
     settings_obj = _settings(tmp_path)
     deployment = resolve_deployment(settings_obj, plugin_mode="mixed")
-    app = build_app(settings_obj, deployment=deployment)
+    # Exercise generated bindings internally and independently verify the
+    # external control plane hides raw RPC even for an administrator.
+    gate = build_app(settings_obj, deployment=deployment)
+    app = gate.app
     provider = test_db_engine.provider
     original_admin_router = resolve_api_provider(AdminRouter)
     original_composed_surface = resolve_api_provider(composed_surface_api)
@@ -87,7 +92,16 @@ async def _admin_client(tmp_path: Path, db_session: AsyncSession, test_db_engine
         async with AsyncClient(
             transport=ASGITransport(app=app), base_url=deployment.issuer
         ) as client:
-            yield client, deployment
+            async with AsyncClient(
+                transport=ASGITransport(app=gate),
+                base_url=deployment.issuer,
+                headers={"X-API-Key": settings_obj.admin_api_key},
+            ) as external:
+                assert (
+                    await external.get("/openrpc.json")
+                ).status_code == HTTPStatus.NOT_FOUND
+                client.external = external
+                yield client, deployment
     finally:
         register_api_provider(AdminRouter, original_admin_router or provider)
         register_api_provider(
@@ -105,19 +119,62 @@ async def _invoke_rpc(
     method_name: str,
     params: dict[str, Any],
 ) -> dict[str, Any]:
-    response = await client.post(
-        "/rpc",
-        headers=headers,
-        json={
-            "jsonrpc": "2.0",
-            "method": method_name,
-            "params": params,
-            "id": method_name,
-        },
-    )
+    envelope = {
+        "jsonrpc": "2.0",
+        "method": method_name,
+        "params": params,
+        "id": method_name,
+    }
+    denied = await client.external.post("/rpc", headers=headers, json=envelope)
+    assert denied.status_code == HTTPStatus.NOT_FOUND
+    response = await client.post("/rpc", headers=headers, json=envelope)
     if response.status_code == HTTPStatus.NO_CONTENT and not response.text:
         return {"jsonrpc": "2.0", "result": None, "id": method_name}
     assert response.status_code == HTTPStatus.OK, response.text
     payload = response.json()
     assert payload["jsonrpc"] == "2.0"
     return payload
+
+
+def typed_values(model, data):
+    values = dict(data)
+    for key, value in data.items():
+        if not isinstance(value, str):
+            continue
+        if key.endswith("_id") and key in model.__table__.columns:
+            values[key] = UUID(value)
+        elif key.endswith("_at") and key in model.__table__.columns:
+            values[key] = datetime.fromisoformat(value)
+    return values
+
+
+async def replace_record(client, db, record, path, *, headers, json):
+    """The baseline gate hides raw PUT. Test the complete internal replace separately."""
+    denied = await client.external.put(path, headers=headers, json=json)
+    assert denied.status_code == HTTPStatus.NOT_FOUND
+    model = type(record)
+    original_id = record.id
+    await db.refresh(record)
+    values = {col.name: getattr(record, col.name) for col in model.__table__.columns}
+    values.update(typed_values(model, json))
+    await model.handlers.replace.core(
+        {
+            "path_params": {"id": original_id},
+            "payload": values,
+            "db": db,
+        }
+    )
+    await db.flush()
+    await db.refresh(record)
+    assert record.id == original_id
+    for key, value in typed_values(model, json).items():
+        actual = getattr(record, key)
+        if isinstance(value, datetime) and actual.tzinfo is None:
+            actual = actual.replace(tzinfo=value.tzinfo)
+        assert actual == value
+    return {
+        col.name: str(getattr(record, col.name))
+        if col.name == "id"
+        else getattr(record, col.name)
+        for col in model.__table__.columns
+    }

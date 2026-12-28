@@ -35,7 +35,11 @@ from tba_contracts_identity.security_events import (
     SecurityEvent,
     SecurityEventSubscription,
 )
-from tba_contracts_identity.workloads import SpiffeId, Svid, SvidFormat
+from tba_contracts_workload_identity import (
+    WorkloadCredential, WorkloadCredentialRequest, WorkloadCredentialSet,
+    WorkloadIdentityRef, WorkloadReference,
+)
+from tba_primitives_identity import CredentialFormat as WorkloadFormat, WorkloadCredentialId, WorkloadReferenceId
 from tba_capability_security_event_delivery import SecurityEventsCapability
 from tba_capability_workload_identity import WorkloadIdentityCapability
 
@@ -183,19 +187,30 @@ def test_security_event_capability_composes_transmit_receive_and_recording():
         asyncio.run(capability.receive("a.b.c"))
 
 
-def test_workload_capability_returns_verified_identity_not_raw_svid():
-    identity = SpiffeId.parse("spiffe://example.org/workload/api")
+@pytest.mark.parametrize("format_, audience", [
+    (WorkloadFormat.X509_SVID, ()), (WorkloadFormat.JWT_SVID, ("service",)),
+])
+def test_workload_capability_returns_verified_identity_not_raw_svid(format_, audience):
+    identity = WorkloadIdentityRef("spiffe://example.org/workload/api")
+    reference = WorkloadReference(WorkloadReferenceId("ref-1"), "process", "node-1", {"pid": 42})
+    request = WorkloadCredentialRequest(reference, format_, audience)
+    credential = WorkloadCredential(WorkloadCredentialId("id"), identity, format_, "token")
+    calls = []
 
     class _Provider:
-        def fetch_svid(self, audience=None):
-            return Svid(
-                identity, SvidFormat.JWT if audience else SvidFormat.X509, "token"
-            )
+        def obtain(self, incoming):
+            assert incoming == request
+            calls.append("obtain")
+            return WorkloadCredentialSet((credential,), "1")
 
     class _Verifier:
-        def verify_svid(self, svid, audience=None):
-            return svid.spiffe_id
+        def verify(self, received, expected):
+            assert received is credential
+            assert expected == identity
+            calls.append("verify")
+            return received.identity
 
     capability = WorkloadIdentityCapability(_Provider(), _Verifier())
-    assert capability.x509_identity() == identity
-    assert capability.jwt_identity("service") == identity
+    (received,) = capability.obtain_workload_credential(request).credentials
+    assert capability.verify_workload_credential(received, identity) == identity
+    assert calls == ["obtain", "verify"]

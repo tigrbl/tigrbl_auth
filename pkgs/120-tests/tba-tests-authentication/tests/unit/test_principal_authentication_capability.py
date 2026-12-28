@@ -79,7 +79,8 @@ async def test_client_secret_capability_supports_lookup_and_loaded_record() -> N
 
 
 def test_token_and_introspection_callers_use_capability_not_model_method() -> None:
-    from tba_server_identity import introspection_surface, token_request
+    from tba_app_backend_core.surfaces import introspection_surface
+    from tba_server_identity import token_request
 
     hasher = BcryptSecretHasher()
     record = {

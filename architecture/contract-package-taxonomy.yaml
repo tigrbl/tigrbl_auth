@@ -14,11 +14,11 @@ families:
     token: tba-contracts-token
   identity_security:
     identity: tba-contracts-identity
-    administration: tba-administration-contracts
+    administration: tba-contracts-identity
     authorization: tba-contracts-authorization
-    audit: tba-audit-contracts
-    delegation: tba-delegation-contracts
-    governance: tba-governance-contracts
+    audit: tba-contracts-identity
+    delegation: tba-contracts-identity
+    governance: tba-contracts-identity
     identity_assurance: tba-contracts-identity-assurance
     did: tba-contracts-did
     workload_identity: tba-contracts-workload-identity
@@ -27,10 +27,10 @@ families:
     attestation: tba-contracts-attestation
     security_event: tba-contracts-security-event
   artifact_and_trust:
-    key: tba-key-contracts
-    certificate: tba-certificate-contracts
-    trust: tba-trust-contracts
-    protected_artifact: tba-protected-artifact-contracts
+    key: tba-contracts-security-trust
+    certificate: tba-contracts-security-trust
+    trust: tba-contracts-security-trust
+    protected_artifact: tba-contracts-security-trust
   release:
     release_assurance: tba-contracts-release
 compatibility_aggregates:

@@ -55,10 +55,6 @@
     "S256"
   ],
   "tba_auth_capabilities": [
-    "account-consents",
-    "account-credentials",
-    "account-profile",
-    "account-sessions",
     "attestation-appraisal",
     "authorize",
     "authzen-evaluation",

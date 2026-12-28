@@ -525,7 +525,7 @@ def infer_test_category(rel_path: str) -> str | None:
         return explicit
     parts = normalized.split("/")
     if len(parts) >= 5 and parts[:2] == ["pkgs", "120-tests"] and parts[3] == "tests":
-        if parts[2].endswith("-interop"):
+        if parts[2].endswith("-interop") or parts[2].startswith("tba-tests-interop-"):
             return "interop"
         if len(parts) > 5:
             return infer_test_category("/".join(parts[3:]))
@@ -536,6 +536,7 @@ def infer_test_category(rel_path: str) -> str | None:
         "tests/runtime/": "integration",
         "tests/conformance/": "conformance",
         "tests/interop/": "interop",
+        "tests/interop_native/": "interop",
         "tests/e2e/": "e2e",
         "tests/security/": "security",
         "tests/negative/": "negative",

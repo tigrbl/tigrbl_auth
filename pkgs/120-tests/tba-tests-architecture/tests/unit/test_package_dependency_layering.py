@@ -72,6 +72,18 @@ DNS_PROTOCOL_MODULES = {
 }
 
 
+# Wire-only packages own format-specific parsing and validation modules.
+# Their profiles do not use the full protocol capability layout.
+WIRE_MODULES = {
+    "tba-protocol-dns": DNS_PROTOCOL_MODULES,
+    "tba-protocol-bimi": {"discovery.py", "logotype.py", "record.py", "types.py"},
+    "tba-protocol-dmarc": {"discovery.py", "policy.py", "record.py", "types.py"},
+    "tba-protocol-ucan": {"codec.py", "policy.py", "protocol.py", "schemas.py", "versions.py"},
+    "tba-protocol-workload-wimse-identifier": {"identifier.py", "versions.py"},
+    "tba-protocol-zcap": {"http.py", "proofs.py", "protocol.py", "schemas.py", "versions.py"},
+}
+
+
 FRONTEND_WORKSPACES = {
     ROOT / "pkgs" / "100-uix-core" / "tba-ui-primitives",
     ROOT / "pkgs" / "075-clients" / "tba-typescript-client-oidc-relying-party",
@@ -206,11 +218,7 @@ def test_protocol_packages_own_complete_versioned_specification_surfaces() -> No
                 f"found {len(package_roots)}"
             )
             continue
-        required_modules = (
-            DNS_PROTOCOL_MODULES
-            if package_dir.name == "tba-protocol-dns"
-            else REQUIRED_PROTOCOL_MODULES
-        )
+        required_modules = WIRE_MODULES.get(package_dir.name, REQUIRED_PROTOCOL_MODULES)
         missing = sorted(
             module
             for module in required_modules
@@ -255,6 +263,11 @@ def test_layer_children_are_packages_or_declared_frontend_workspaces() -> None:
 
     for layer_dir in sorted(path for path in PKGS.iterdir() if path.is_dir()):
         for child in sorted(path for path in layer_dir.iterdir() if path.is_dir()):
+            if child.name == "__pycache__":
+                continue
+            if child == PKGS / "106-ui" / "_prototype":
+                assert {p.name for p in child.iterdir()} == {"dashboard.ts", "favicon.svg", "styles.css"}
+                continue
             if (child / "pyproject.toml").is_file():
                 continue
             if child.resolve() in frontend_workspaces:
@@ -271,7 +284,9 @@ def test_lower_layer_packages_do_not_import_tba_auth_facade() -> None:
         if _package_facade_imports(package)
     }
     expected_upper_layers = (
-        PYTHON_PACKAGE_LAYERS["facade"] | PYTHON_PACKAGE_LAYERS["backend-apps"]
+        PYTHON_PACKAGE_LAYERS["facade"]
+        | PYTHON_PACKAGE_LAYERS["backend-apps"]
+        | PYTHON_PACKAGE_LAYERS["tests"]
     )
     lower_layer_consumers = facade_consumers - expected_upper_layers
 

@@ -23,7 +23,7 @@ rules:
   environment_io: 020-providers
 families:
   claim:
-    package_pattern: tba-claim-*-concrete
+    package_pattern: tba-concrete-claim-*
     base: tba-bases-claim
     cardinality: one-claim-class
   identity:
@@ -49,7 +49,7 @@ families:
       - tba-concrete-credential-ssh-certificate
       - tba-concrete-credential-recovery-code-set
   authentication_credential:
-    package_pattern: tba-*-credential-concrete
+    package_pattern: tba-concrete-credential-*
     base: tba-bases-authentication-credential
     cardinality: one-credential-class
   digital_credential:

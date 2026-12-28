@@ -14,16 +14,22 @@ MIGRATED_RELEASE_PATHS = [
     ROOT / "pkgs/070-facade/tba-credentials/src/tba_credentials/backends.py",
     ROOT / "pkgs/050-protocols/tba-protocol-oidc/src/tba_protocol_oidc/standards/discovery.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/authorization_runtime.py",
+    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/_authorization_scopes.py",
+    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/_authorization_response.py",
     ROOT / "pkgs/001-storage/tba-storage-core/src/tba_storage_core/tables/auth_session/_table.py",
     ROOT / "pkgs/090-backend-apps/tba-app-backend-my-account/src/tba_app_backend_my_account/routes.py",
-    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/auth_flows.py",
-    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/authz_surface.py",
-    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/client_registration_surface.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/auth_flows.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/authz_surface.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/client_registration_surface.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/_registration_tenant.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/device_authorization_runtime.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/logout_runtime.py",
     ROOT / "pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/introspection.py",
-    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/par_surface.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/par_surface.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/token_exchange_runtime.py",
+    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/_exchange_claims.py",
+    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/_exchange_client.py",
+    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/_exchange_execution.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/userinfo_runtime.py",
     ROOT / "pkgs/001-storage/tba-storage-core/src/tba_storage_core/tables/revoked_token/_table.py",
     ROOT / "pkgs/001-storage/tba-storage-core/src/tba_storage_core/tables/token_record/_table.py",
@@ -35,6 +41,7 @@ MIGRATED_RELEASE_PATHS = [
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/security/auth.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/security/security_deps.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/security/handler_records.py",
+    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/security/_handler_results.py",
     ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/security/user_lookup.py",
 ]
 
@@ -83,8 +90,8 @@ SEMANTIC_FACADE_PATHS = [
     ROOT / "pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/operator_store.py",
     ROOT / "pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/sync.py",
     ROOT / "pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/_operator_store/__init__.py",
-    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/surfaces.py",
-    ROOT / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity/_surfaces/__init__.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/surface_api.py",
+    ROOT / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core/surfaces/__init__.py",
     ROOT / "pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/resource_service.py",
     ROOT / "pkgs/030-storage-runtime/tba-runtime-identity-storage/src/tba_runtime_identity_storage/_resource_service/__init__.py",
     ROOT / "pkgs/060-runtime/tba-operator-identity/src/tba_operator_identity/uix/admin_console.py",
@@ -204,6 +211,22 @@ def test_package_surfaces_do_not_use_generated_part_modules() -> None:
     assert violations == []
 
 
+def _uses_compiled_exec(path: Path) -> bool:
+    tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
+    return any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "exec"
+        and any(
+            isinstance(arg, ast.Call)
+            and isinstance(arg.func, ast.Name)
+            and arg.func.id == "compile"
+            for arg in node.args
+        )
+        for node in ast.walk(tree)
+    )
+
+
 @pytest.mark.unit
 def test_semantic_facades_do_not_use_split_exec_loaders() -> None:
     violations: list[str] = []
@@ -211,8 +234,7 @@ def test_semantic_facades_do_not_use_split_exec_loaders() -> None:
         if not path.exists():
             violations.append(f"{path}: semantic facade path is missing")
             continue
-        source = path.read_text(encoding="utf-8")
-        if "exec(compile(" in source:
+        if _uses_compiled_exec(path):
             violations.append(f"{path}: release-path split loader uses exec(compile(...))")
 
     assert violations == []
@@ -223,8 +245,7 @@ def test_package_code_does_not_use_exec_compile_split_loaders() -> None:
     violations: list[str] = []
     for base in (ROOT / "pkgs",):
         for path in base.rglob("*.py"):
-            source = path.read_text(encoding="utf-8")
-            if "exec(compile(" in source:
+            if _uses_compiled_exec(path):
                 violations.append(f"{path}: package code uses exec(compile(...)) split loading")
 
     assert violations == []

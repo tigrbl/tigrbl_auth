@@ -97,10 +97,6 @@
   "pushed_authorization_request_endpoint": "https://authn.example.com/par",
   "protected_resource_metadata": "https://authn.example.com/.well-known/oauth-protected-resource",
   "tba_auth_capabilities": [
-    "account-consents",
-    "account-credentials",
-    "account-profile",
-    "account-sessions",
     "attestation-appraisal",
     "authorize",
     "authzen-evaluation",

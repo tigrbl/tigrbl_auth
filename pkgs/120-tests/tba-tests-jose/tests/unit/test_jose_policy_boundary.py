@@ -216,7 +216,7 @@ def test_jose_policy_t2_public_boundary_has_no_forbidden_imports() -> None:
         root / "020-providers/tba-provider-identity-jose/src/tba_provider_identity_jose/boundary.py",
         root / "030-storage-runtime/tba-durability-authorization-policy-authority-derivation-graph/src/tba_durability_authorization_policy_authority_derivation_graph/__init__.py",
         root / "020-providers/tba-provider-authorization-policy-decision-engine/src/tba_provider_authorization_policy_decision_engine/__init__.py",
-        root / "deprecated/tigrbl-authz-policy-invariant-registry/src/tba_runtime_authorization_policy_invariant_registry/__init__.py",
+        root / "002-contracts/tba-contracts-identity/src/tba_contracts_identity/policy/ports.py",
         root / "060-runtime/tba-runtime-authorization-policy/src/tba_runtime_authorization_policy/abac.py",
         root / "060-runtime/tba-runtime-authorization-policy/src/tba_runtime_authorization_policy/delegated_admin.py",
         root / "060-runtime/tba-runtime-authorization-policy/src/tba_runtime_authorization_policy/__init__.py",

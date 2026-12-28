@@ -37,6 +37,7 @@ def build_feature_completeness_report(repo_root: Path, *, report_dir: Path | Non
         details_payload={"project_tree_layout_passed": project_tree_rc == 0, "bootstrap_verbs": sorted(bootstrap_verbs)},
     )
 
+    (repo_root / "dist").mkdir(parents=True, exist_ok=True)
     sandbox_root = Path(
         tempfile.mkdtemp(
             prefix="feature-completeness-sandbox-",

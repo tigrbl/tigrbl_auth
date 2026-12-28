@@ -17,7 +17,7 @@ for src in sorted((ROOT / "pkgs").glob("*/*/src")):
 
 def test_release_contracts_export_release_assurance_dtos() -> None:
     import tba_contracts_release as contracts
-    import tigrbl_identity_identities_concrete as identity_concrete
+    import tba_concrete_machine_identity as identity_concrete
     from tba_certification_release.certification import AlgorithmPolicy, CertificationError
     from tba_certification_release.certification import MachineIdentity
 
@@ -75,7 +75,7 @@ def test_authz_policy_no_longer_exposes_release_certification_or_posture_modules
     authz_root = (
         ROOT
         / "pkgs"
-        / "040-capabilities"
+        / "060-runtime"
         / "tba-runtime-authorization-policy"
         / "src"
         / "tba_runtime_authorization_policy"

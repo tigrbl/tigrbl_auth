@@ -46,7 +46,15 @@ def _docs_for_certification_bundle(repo_root: Path) -> list[str]:
 def write_authoritative_current_docs_manifest(repo_root: Path) -> dict[str, Any]:
     repo_root = repo_root.resolve()
     authority = load_document_authority(repo_root)
-    _write_yaml(repo_root / authority["projection_path"], render_document_authority_projection(authority))
+    # Retain the generation date when the SSOT projection is unchanged.
+    # Timestamp-only rewrites make a clean checkout dirty before signing.
+    projection_path = repo_root / authority["projection_path"]
+    projection = render_document_authority_projection(authority)
+    previous = yaml.safe_load(projection_path.read_text(encoding="utf-8")) if projection_path.exists() else None
+    if not isinstance(previous, dict) or not previous.get("generated_at") or previous != {
+        **projection, "generated_at": previous["generated_at"]
+    }:
+        _write_yaml(projection_path, projection)
     payload = {
         "schema_version": 1,
         "authority_spec": authority.get("path"),

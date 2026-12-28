@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.run_migration_portability import COMPONENT_ADOPTION_REVISION, seed_legacy_schema
+from scripts.run_migration_portability import COMPONENT_ADOPTION_REVISION, schema_snapshot, seed_legacy_schema
 
 from tba_auth.migrations import apply_all_async, column_names_async, downgrade_one_async, expected_table_names, verify_schema_async
 
@@ -37,17 +37,18 @@ def _backend_matrix(tmp_path: Path) -> list[tuple[str, str]]:
     return cases
 
 
-async def _assert_upgrade_state() -> None:
-    verification = await verify_schema_async()
+async def _assert_upgrade_state(*, legacy: bool = False) -> None:
+    verification = await schema_snapshot(legacy=legacy)
     session_columns = set(await column_names_async("sessions"))
     auth_code_columns = set(await column_names_async("auth_codes"))
     token_record_columns = set(await column_names_async("token_records"))
-    assert verification.passed is True
+    assert verification["passed"] is True
     assert SESSION_COLUMNS <= session_columns
     assert AUTH_CODE_COLUMNS <= auth_code_columns
     assert TOKEN_RECORD_COLUMNS <= token_record_columns
-    assert DELEGATION_TABLES <= set(verification.actual_tables)
-    assert set(expected_table_names()).issubset(set(verification.actual_tables))
+    assert DELEGATION_TABLES <= set(verification["actual_tables"])
+    if not legacy:
+        assert set(expected_table_names()).issubset(set(verification["actual_tables"]))
 
 
 async def _assert_downgrade_state() -> None:
@@ -72,9 +73,9 @@ async def test_migration_chain_produces_expected_schema_on_sqlite_and_postgres(r
 
 async def test_downgrade_then_reapply_is_schema_safe_on_sqlite_and_postgres(runtime_engine_factory, postgres_database_url, tmp_path):
     for backend, database_url in _backend_matrix(tmp_path):
-        async with runtime_engine_factory(database_url) as engine:
+        async with runtime_engine_factory(database_url, initialize_schema=False) as engine:
             await seed_legacy_schema(engine.provider)
-            await _assert_upgrade_state()
+            await _assert_upgrade_state(legacy=True)
 
             downgraded_newer_revisions: list[str] = []
             while True:
@@ -107,3 +108,10 @@ async def test_downgrade_then_reapply_is_schema_safe_on_sqlite_and_postgres(runt
             await _assert_upgrade_state()
             assert REVISION_0010 in downgraded_newer_revisions
             assert COMPONENT_ADOPTION_REVISION in reapplied.applied
+            if backend == "postgres":
+                raw_engine, _ = engine.provider.ensure()
+                async with raw_engine.connect() as connection:
+                    ledger = await connection.exec_driver_sql(
+                        "SELECT current_schema() LIKE 'tba_cert_%' AND to_regclass('tigrbl_schema_migrations') IS NOT NULL"
+                    )
+                    assert ledger.scalar_one() is True

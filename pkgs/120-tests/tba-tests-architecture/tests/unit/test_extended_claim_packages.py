@@ -9,7 +9,7 @@ from tba_protocol_oauth import (
     compose_dpop_proof_claim_set,
     compose_token_exchange_claim_set,
 )
-from tba_bases_identity_claims import ClaimBase
+from tba_bases_claim import ClaimBase
 
 
 PACKAGES = {

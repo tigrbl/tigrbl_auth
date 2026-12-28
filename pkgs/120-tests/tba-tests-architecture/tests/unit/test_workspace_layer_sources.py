@@ -13,8 +13,13 @@ def test_every_python_package_has_one_exact_uv_source_path() -> None:
     sources = root_data["tool"]["uv"]["sources"]
     manifests: dict[str, str] = {}
     for manifest in PKGS.rglob("pyproject.toml"):
+        if manifest.relative_to(PKGS).parts[0] in {
+            "990-deprecated-unpublished", "997-deprecated-pending-migration", "999-deprecated-dead"
+        }:
+            continue
         data = tomllib.loads(manifest.read_text(encoding="utf-8-sig"))
         name = data["project"]["name"]
+        assert name not in manifests, name
         manifests[name] = manifest.parent.relative_to(ROOT).as_posix()
     local_sources = {
         name: value["path"].replace("\\", "/")

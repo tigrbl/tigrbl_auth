@@ -4,144 +4,43 @@ from __future__ import annotations
 
 import inspect
 import json
-from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
-from html import escape
-from secrets import token_urlsafe
 from typing import Any
-from urllib.parse import urlencode
 from uuid import UUID, uuid4
 
-from tigrbl import HTMLResponse, RedirectResponse, Request, field_value
+from tigrbl import Request
 from tigrbl.runtime.status import HTTPException, status
-from tba_runtime_identity_storage.ops.consents import list_consents_for_user
-from tba_runtime_identity_storage.ops.oauth_state import (
-    persist_authorization_code,
-    read_client_registration,
-)
-
+from tba_runtime_identity_storage.ops.oauth_state import persist_authorization_code
 
 from ._authorization_inputs import (
     _coerce_multi_value,
     _resolve_pushed_authorization_request,
     _resolve_request_object,
 )
-from .client_registration_support import DEFAULT_CLIENT_SCOPES
-
-
-_DEFAULT_CLIENT_SCOPE_SET = frozenset(DEFAULT_CLIENT_SCOPES)
-
-
-def _scope_set(value: object) -> frozenset[str]:
-    if not isinstance(value, str):
-        return frozenset()
-    return frozenset(value.split())
-
-
-def _claim_scopes(claims: Mapping[str, object]) -> frozenset[str]:
-    required: set[str] = set()
-    for target in ("id_token", "userinfo"):
-        if target not in claims:
-            continue
-        target_claims = claims.get(target)
-        if not isinstance(target_claims, Mapping):
-            raise ValueError(f"{target} claims must be an object")
-        if "email" in target_claims:
-            required.add("email")
-        if any(key in target_claims for key in ("name", "preferred_username")):
-            required.add("profile")
-    return frozenset(required)
-
-
-async def _client_scope_ceiling(db: Any, client_id: UUID) -> frozenset[str]:
-    aggregate = await read_client_registration(
-        {"payload": {"client_id": client_id}, "db": db}
-    )
-    if aggregate is None:
-        return _DEFAULT_CLIENT_SCOPE_SET
-    metadata = field_value(aggregate.get("registration"), "registration_metadata")
-    if metadata is None:
-        return _DEFAULT_CLIENT_SCOPE_SET
-    if not isinstance(metadata, Mapping):
-        return frozenset()
-    registered_scope = metadata.get("scope")
-    if registered_scope is None:
-        return _DEFAULT_CLIENT_SCOPE_SET
-    return _scope_set(registered_scope)
-
-
-def _consent_is_active(row: object, *, now: datetime) -> bool:
-    if field_value(row, "state") != "active":
-        return False
-    if field_value(row, "revoked_at") is not None:
-        return False
-    expires_at = field_value(row, "expires_at")
-    if expires_at is None:
-        return True
-    if not isinstance(expires_at, datetime):
-        return False
-    if expires_at.tzinfo is None:
-        expires_at = expires_at.replace(tzinfo=timezone.utc)
-    return expires_at > now
-
-
-async def _consented_scopes(
-    db: Any,
-    *,
-    user_id: UUID,
-    tenant_id: UUID,
-    client_id: UUID,
-) -> frozenset[str]:
-    rows = await list_consents_for_user(
-        {
-            "payload": {"user_id": user_id, "tenant_id": tenant_id},
-            "db": db,
-        }
-    )
-    now = datetime.now(timezone.utc)
-    approved: set[str] = set()
-    for row in rows:
-        if (
-            str(field_value(row, "user_id")) != str(user_id)
-            or str(field_value(row, "tenant_id")) != str(tenant_id)
-            or str(field_value(row, "client_id")) != str(client_id)
-            or not _consent_is_active(row, now=now)
-        ):
-            continue
-        approved.update(_scope_set(field_value(row, "scope")))
-    return frozenset(approved)
+from ._authorization_scopes import (
+    _claim_scopes,
+    _client_scope_ceiling,
+    _consented_scopes,
+)
+from ._authorization_response import authorization_response
 
 
 async def authorize_request(
     *, request: Request, db: Any, params: dict[str, Any]
 ) -> Any:
-    from tba_protocol_oauth.standards.authorization_server_metadata import (
-        ISSUER,
-    )
-    from tba_protocol_oauth.standards.issuer_identification import (
-        authorization_response_issuer,
-    )
-    from tba_protocol_oauth.standards.native_apps import (
-        validate_native_authorization_request,
-    )
+    from tba_protocol_oauth.standards.authorization_server_metadata import ISSUER
+    from tba_protocol_oauth.standards.issuer_identification import authorization_response_issuer
+    from tba_protocol_oauth.standards.native_apps import validate_native_authorization_request
     from tba_protocol_oauth.standards.oauth_security_bcp import (
         OAuthPolicyViolation,
         assert_authorization_request_allowed,
         runtime_security_profile,
     )
-    from tba_protocol_oauth.standards.pushed_authorization_requests import (
-        consume_pushed_authorization_request,
-    )
-    from tba_protocol_oauth.standards.resource_indicators import (
-        extract_resource,
-    )
-    from tba_protocol_oauth.standards.rich_authorization_requests import (
-        normalize_authorization_details,
-    )
+    from tba_protocol_oauth.standards.pushed_authorization_requests import consume_pushed_authorization_request
+    from tba_protocol_oauth.standards.resource_indicators import extract_resource
+    from tba_protocol_oauth.standards.rich_authorization_requests import normalize_authorization_details
     from tba_protocol_oidc.id_token import mint_id_token, oidc_hash
-    from tba_protocol_oidc.standards.session_mgmt import (
-        session_state_for_client,
-    )
+    from tba_protocol_oidc.standards.session_mgmt import session_state_for_client
     from tba_runtime_identity.deployment import deployment_from_request
     from tba_runtime_identity.http_standards.cookies import issue_session_cookie
     from tba_runtime_identity.settings import settings
@@ -153,10 +52,7 @@ async def authorize_request(
         resolve_browser_session_record,
         update_handler_record,
     )
-    from tba_storage_oauth.tables import Client
-    from tba_storage_oauth.tables import (
-        PushedAuthorizationRequest,
-    )
+    from tba_storage_oauth.tables import Client, PushedAuthorizationRequest
     from tba_storage_principals.tables import User
 
     deployment = deployment_from_request(request, settings)
@@ -476,38 +372,7 @@ async def authorize_request(
         )
 
     rotated_secret = await maybe_rotate_browser_session_cookie_record(db, session)
-
-    if mode == "fragment":
-        response = RedirectResponse(
-            f"{redirect_uri}#{urlencode(params_out)}" if params_out else redirect_uri
-        )
-    elif mode == "form_post":
-        inputs = "".join(
-            f'<input type="hidden" name="{escape(k, quote=True)}" '
-            f'value="{escape(v, quote=True)}" />'
-            for k, v in params_out
-        )
-        script_nonce = token_urlsafe(32)
-        body = (
-            "<!DOCTYPE html><html><body>"
-            + f'<form method="post" action="{escape(str(redirect_uri), quote=True)}">'
-            + f"{inputs}</form>"
-            + f'<script nonce="{script_nonce}">'
-            + "document.forms[0].submit()</script></body></html>"
-        )
-        response = HTMLResponse(
-            content=body,
-            headers={
-                "Content-Security-Policy": (
-                    "default-src 'none'; base-uri 'none'; "
-                    f"script-src 'nonce-{script_nonce}'"
-                )
-            },
-        )
-    else:
-        response = RedirectResponse(
-            f"{redirect_uri}?{urlencode(params_out)}" if params_out else redirect_uri
-        )
+    response = authorization_response(mode, redirect_uri, params_out)
 
     if rotated_secret:
         issue_session_cookie(

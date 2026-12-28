@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from http import HTTPStatus
 from uuid import uuid4
 
 import pytest
+from tba_provider_secret_hashing_bcrypt import BcryptSecretHasher
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,7 +12,7 @@ from tba_auth.crypto import hash_pw
 from tba_auth.tables import Client, LogoutState, PushedAuthorizationRequest
 from tba_auth.tables import RevokedToken, Tenant, TokenRecord, User
 
-from tba_tests_identity.admin_http import _admin_client, _invoke_rpc
+from tba_tests_identity.admin_http import _admin_client, _invoke_rpc, replace_record, typed_values
 
 
 pytestmark = pytest.mark.integration
@@ -44,11 +44,11 @@ async def _create_isolated_user(db_session: AsyncSession, *, tenant_id, suffix: 
 
 
 async def _create_isolated_client(db_session: AsyncSession, *, tenant_id, suffix: str) -> Client:
-    client = Client.new(
+    client = Client(
         tenant_id=tenant_id,
-        client_id=str(uuid4()),
-        client_secret="client-secret-12345",
-        redirects=[f"https://client-{suffix}.example.test/callback"],
+        id=uuid4(),
+        client_secret_hash=BcryptSecretHasher().hash_secret("client-secret-12345").encoded,
+        redirect_uris=f"https://client-{suffix}.example.test/callback",
     )
     client.grant_types = "authorization_code refresh_token"
     client.response_types = "code"
@@ -77,7 +77,7 @@ async def test_logoutstate_replace_updates_existing_record(
         await db_session.commit()
         await db_session.refresh(record)
 
-        response = await client.put(
+        payload = await replace_record(client, db_session, record,
             f"/logoutstate/{record.id}",
             headers={"X-API-Key": "test-admin-key"},
             json={
@@ -90,8 +90,6 @@ async def test_logoutstate_replace_updates_existing_record(
             },
         )
 
-        assert response.status_code == HTTPStatus.OK, response.text
-        payload = response.json()
         assert payload["id"] == str(record.id)
         assert payload["status"] == "completed"
         assert payload["initiated_by"] == "operator"
@@ -129,14 +127,12 @@ async def test_pushedauthorizationrequest_replace_updates_existing_record(
             "expires_in": 120,
             "expires_at": (datetime.now(timezone.utc) + timedelta(seconds=120)).isoformat(),
         }
-        response = await client.put(
+        payload = await replace_record(client, db_session, record,
             f"/pushedauthorizationrequest/{record.id}",
             headers={"X-API-Key": "test-admin-key"},
             json=replacement,
         )
 
-        assert response.status_code == HTTPStatus.OK, response.text
-        payload = response.json()
         assert payload["id"] == str(record.id)
         assert payload["request_uri"] == replacement["request_uri"]
         assert payload["params"] == replacement["params"]
@@ -166,7 +162,7 @@ async def test_revokedtoken_replace_updates_existing_record(
         await db_session.commit()
         await db_session.refresh(record)
 
-        response = await client.put(
+        payload = await replace_record(client, db_session, record,
             f"/revokedtoken/{record.id}",
             headers={"X-API-Key": "test-admin-key"},
             json={
@@ -179,8 +175,6 @@ async def test_revokedtoken_replace_updates_existing_record(
             },
         )
 
-        assert response.status_code == HTTPStatus.OK, response.text
-        payload = response.json()
         assert payload["id"] == str(record.id)
         assert payload["token_hash"] == f"token-hash-{suffix}-updated"
         assert payload["revoked_reason"] == "rotated"
@@ -197,7 +191,7 @@ async def test_tenant_replace_updates_existing_record(
     async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _deployment):
         tenant = await _create_isolated_tenant(db_session, suffix=suffix)
 
-        response = await client.put(
+        payload = await replace_record(client, db_session, tenant,
             f"/tenant/{tenant.id}",
             headers={"X-API-Key": "test-admin-key"},
             json={
@@ -207,8 +201,6 @@ async def test_tenant_replace_updates_existing_record(
             },
         )
 
-        assert response.status_code == HTTPStatus.OK, response.text
-        payload = response.json()
         assert payload["id"] == str(tenant.id)
         assert payload["slug"] == f"tenant-{suffix}-updated"
         assert payload["name"] == f"Tenant {suffix} Updated"
@@ -242,7 +234,7 @@ async def test_tokenrecord_replace_updates_existing_record(
         await db_session.commit()
         await db_session.refresh(record)
 
-        response = await client.put(
+        payload = await replace_record(client, db_session, record,
             f"/tokenrecord/{record.id}",
             headers={"X-API-Key": "test-admin-key"},
             json={
@@ -261,8 +253,6 @@ async def test_tokenrecord_replace_updates_existing_record(
             },
         )
 
-        assert response.status_code == HTTPStatus.OK, response.text
-        payload = response.json()
         assert payload["id"] == str(record.id)
         assert payload["token_hash"] == f"access-token-{suffix}-updated"
         assert payload["token_kind"] == "refresh"
@@ -271,7 +261,7 @@ async def test_tokenrecord_replace_updates_existing_record(
 
 
 @pytest.mark.asyncio
-async def test_client_clear_returns_jsonrpc_result_and_deletes_matching_rows(
+async def test_client_clear_rejects_unsupported_filters_and_delete_is_scoped(
     tmp_path,
     db_session: AsyncSession,
     test_db_engine,
@@ -279,24 +269,27 @@ async def test_client_clear_returns_jsonrpc_result_and_deletes_matching_rows(
     suffix = uuid4().hex[:8]
     tenant = await _create_isolated_tenant(db_session, suffix=suffix)
     client_row = await _create_isolated_client(db_session, tenant_id=tenant.id, suffix=suffix)
+    sibling = await _create_isolated_client(db_session, tenant_id=tenant.id, suffix=uuid4().hex[:8])
 
     async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _deployment):
         payload = await _invoke_rpc(
             client,
             {"Authorization": "Bearer test-admin-key"},
             "Client.clear",
-            {
-                "client_secret_hash": client_row.client_secret_hash.decode(),
-                "redirect_uris": client_row.redirect_uris,
-                "tenant_id": str(tenant.id),
-            },
+            {"filters": {"id": str(client_row.id)}},
         )
 
-        assert "error" not in payload, payload
-        assert payload["result"]["deleted"] == 1
+        # Client has no filterable columns. An unsupported filter must
+        # never become a clear-all. Delete just the intended row by ID.
+        assert payload["error"]["code"] == -32602
+        assert await db_session.scalar(select(Client).where(Client.id == client_row.id)) is client_row
+        deleted = await _invoke_rpc(client, {"X-API-Key": "test-admin-key"},
+                                    "Client.delete", {"id": str(client_row.id)})
+        assert "result" in deleted, deleted
 
         remaining = await db_session.scalar(select(Client).where(Client.id == client_row.id))
         assert remaining is None
+        assert await db_session.scalar(select(Client).where(Client.id == sibling.id)) is sibling
 
 
 @pytest.mark.asyncio
@@ -313,20 +306,17 @@ async def test_tenant_clear_returns_jsonrpc_result_and_deletes_matching_rows(
             client,
             {"Authorization": "Bearer test-admin-key"},
             "Tenant.clear",
-            {
-                "name": tenant.name,
-                "email": tenant.email,
-                "slug": tenant.slug,
-            },
+            {"filters": {"email": tenant.email}},
         )
 
         assert "error" not in payload, payload
         assert payload["jsonrpc"] == "2.0"
-        assert isinstance(payload["result"]["deleted"], int)
+        assert payload["result"]["deleted"] == 1
+        assert await db_session.scalar(select(Tenant).where(Tenant.id == tenant.id)) is None
 
 
 @pytest.mark.asyncio
-async def test_user_clear_returns_jsonrpc_result_and_deletes_matching_rows(
+async def test_user_clear_is_unregistered_and_preserves_matching_rows(
     tmp_path,
     db_session: AsyncSession,
     test_db_engine,
@@ -347,15 +337,13 @@ async def test_user_clear_returns_jsonrpc_result_and_deletes_matching_rows(
             },
         )
 
-        assert "error" not in payload, payload
-        assert payload["result"]["deleted"] == 1
-
+        assert payload["error"]["code"] == -32601, payload
         remaining = await db_session.scalar(select(User).where(User.id == user.id))
-        assert remaining is None
+        assert remaining is user
 
 
 @pytest.mark.asyncio
-async def test_pushedauthorizationrequest_create_returns_jsonrpc_envelope(
+async def test_pushedauthorizationrequest_create_is_internal_only(
     tmp_path,
     db_session: AsyncSession,
     test_db_engine,
@@ -366,22 +354,24 @@ async def test_pushedauthorizationrequest_create_returns_jsonrpc_envelope(
 
     async with _admin_client(tmp_path, db_session, test_db_engine) as (client, _deployment):
         request_uri = f"urn:ietf:params:oauth:request_uri:{uuid4()}"
-        payload = await _invoke_rpc(
-            client,
-            {"Authorization": "Bearer test-admin-key"},
-            "PushedAuthorizationRequest.create",
-            {
+        values = {
                 "request_uri": request_uri,
                 "client_id": str(client_row.id),
                 "tenant_id": str(tenant.id),
                 "params": {"scope": "openid profile", "prompt": "consent"},
                 "expires_in": 180,
                 "expires_at": (datetime.now(timezone.utc) + timedelta(seconds=180)).isoformat(),
-            },
-        )
-
+            }
+        payload = await _invoke_rpc(client, {"Authorization": "Bearer test-admin-key"},
+                                    "PushedAuthorizationRequest.create", values)
         assert payload["jsonrpc"] == "2.0"
-        assert "error" not in payload, payload
-        assert payload["result"]["request_uri"] == request_uri
-        assert payload["result"]["client_id"] == str(client_row.id)
-        assert payload["result"]["tenant_id"] == str(tenant.id)
+        assert payload["error"]["code"] == -32601
+        await PushedAuthorizationRequest.handlers.create.core({
+            "db": db_session, "payload": typed_values(PushedAuthorizationRequest, values),
+        })
+        await db_session.flush()
+        created = await db_session.scalar(select(PushedAuthorizationRequest).where(
+            PushedAuthorizationRequest.request_uri == request_uri))
+        assert created.request_uri == request_uri
+        assert created.client_id == client_row.id
+        assert created.tenant_id == tenant.id

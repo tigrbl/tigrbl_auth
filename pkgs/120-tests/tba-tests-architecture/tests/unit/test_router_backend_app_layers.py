@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import importlib
 import sys
 from pathlib import Path
@@ -15,8 +16,8 @@ def test_router_and_backend_app_families_are_explicit() -> None:
     routers = [package for package in packages if package.layer == "080-routers"]
     apps = [package for package in packages if package.layer == "090-backend-apps"]
 
-    assert len(routers) == 20
-    assert len(apps) == 10
+    assert len(routers) == 27
+    assert len(apps) == 13
     assert all(
         package.distribution.startswith("tba-router-") for package in routers
     )
@@ -83,3 +84,26 @@ def test_backend_app_contracts_match_router_dependencies() -> None:
         }
 
         assert declared == dependencies, app.distribution
+
+
+def test_workload_backend_contracts_match_mounted_router_factories() -> None:
+    for suffix in ("wic_ca", "wit_issuance", "wpt_verifier"):
+        module = importlib.import_module(f"tba_app_backend_{suffix}")
+        contract = getattr(module, f"{suffix.upper()}_BACKEND_APP_CONTRACT")
+        path = Path(module.__file__).with_name("app.py")
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        factories = {
+            alias.asname or alias.name: node.module.replace("_", "-")
+            for node in tree.body
+            if isinstance(node, ast.ImportFrom)
+            and node.module and node.module.startswith("tba_router_")
+            for alias in node.names
+        }
+        mounted = {
+            factories[node.args[0].func.id]
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "include_router"
+        }
+        assert mounted == set(contract.mounted_router_packages), suffix

@@ -686,6 +686,11 @@ route:login:
 - compliance/evidence/tier3/jwt-access-token-profile/
 - compliance/evidence/tier3/oauth2-core/
 - compliance/evidence/tier3/oidc-session-management/
+route:login-password-change:
+- compliance/evidence/tier3/cookies/
+- compliance/evidence/tier3/jwt-access-token-profile/
+- compliance/evidence/tier3/oauth2-core/
+- compliance/evidence/tier3/oidc-session-management/
 route:logout:
 - compliance/evidence/tier3/cookies/
 - compliance/evidence/tier3/oidc-backchannel-logout/
@@ -761,6 +766,12 @@ flag:active_protocol_slices:
 - compliance/evidence/tier3/cli-operator-surface/
 flag:active_surface_sets:
 - compliance/evidence/tier3/asgi-application/
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_cwt_svid_extension:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_fido2_server_profile:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_fido_metadata_service:
 - compliance/evidence/tier3/cli-operator-surface/
 flag:enable_id_token_encryption:
 - compliance/evidence/tier3/cli-operator-surface/
@@ -855,6 +866,24 @@ flag:enable_rfc9700:
 - compliance/evidence/tier3/cli-operator-surface/
 flag:enable_rfc9728:
 - compliance/evidence/tier3/cli-operator-surface/
+flag:enable_spiffe_broker_api:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_spiffe_jwt_svid:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_spiffe_wit_svid:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_spiffe_workload_api:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_spiffe_x509_svid:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_webauthn:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_wimse_mtls:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_wimse_wit:
+- compliance/evidence/tier3/cli-operator-surface/
+flag:enable_wimse_wpt:
+- compliance/evidence/tier3/cli-operator-surface/
 flag:enforce_rfc8252:
 - compliance/evidence/tier3/native-apps/
 flag:oauth21_alignment_mode:
@@ -944,6 +973,7 @@ target:fast-udap-security-profile:
 target:fdx-csdf-security-model-and-profile:
 - docs/compliance/CERTIFICATION_BOUNDARY.md
 - docs/compliance/TARGET_REALITY_MATRIX.md
+target:fido2-server-implementation-profile: []
 target:gnap-core-resource-server-profile:
 - docs/compliance/CERTIFICATION_BOUNDARY.md
 - docs/compliance/TARGET_REALITY_MATRIX.md
@@ -1068,3 +1098,4 @@ target:smart-backend-services-profile:
 target:webauthn-and-passkey-bound-oauth-patterns:
 - docs/compliance/CERTIFICATION_BOUNDARY.md
 - docs/compliance/TARGET_REALITY_MATRIX.md
+target:webauthn-level-2-relying-party-implementation: []

@@ -96,6 +96,8 @@ class ApiKeyBackend:
         return None
 
     async def authenticate(self, db: Any, api_key: str) -> tuple[PrincipalLike, str]:
+        if not api_key:
+            raise AuthError("API key invalid, revoked, or expired")
         digest = self._digest_key(api_key)
 
         key_row = await self._get_key_row(db, digest)

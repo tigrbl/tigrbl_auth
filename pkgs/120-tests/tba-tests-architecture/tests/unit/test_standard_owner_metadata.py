@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 from dataclasses import FrozenInstanceError
 from pathlib import Path
 
@@ -64,7 +65,10 @@ def test_standard_owner_is_defined_only_in_identity_primitives() -> None:
     definitions = [
         path
         for path in (REPO_ROOT / "pkgs").rglob("*.py")
-        if "class StandardOwner" in path.read_text(encoding="utf-8")
+        if any(
+            isinstance(node, ast.ClassDef) and node.name == "StandardOwner"
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8-sig")))
+        )
     ]
 
     assert definitions == [PRIMITIVES_STANDARDS_PATH]

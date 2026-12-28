@@ -24,6 +24,9 @@ def test_crypto_key_execution_dependencies_flow_through_storage_runtime() -> Non
         _load_package_pyproject("tba-runtime-identity-storage")["project"]["dependencies"]
     )
 
-    assert "tba-storage-core==0.4.0.dev2" not in jose_dependencies
-    assert "tba-contracts-security-trust==0.1.0" in storage_dependencies
-    assert "tba-contracts-security-trust==0.1.0" in storage_runtime_dependencies
+    trust = _load_package_pyproject("tba-contracts-security-trust")["project"]
+    storage = _load_package_pyproject("tba-storage-core")["project"]
+    assert not any(dep.startswith("tba-storage-") for dep in jose_dependencies)
+    assert not any(dep.startswith("tba-contracts-") for dep in storage_dependencies)
+    assert f"tba-storage-core=={storage['version']}" in storage_runtime_dependencies
+    assert f"tba-contracts-security-trust=={trust['version']}" in storage_runtime_dependencies

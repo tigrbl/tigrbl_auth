@@ -66,6 +66,25 @@ profiles:
   - pkgs/120-tests/tba-tests-oauth/tests/conformance/hardening/test_rfc9449_dpop.py
 categories:
   unit:
+  - pkgs/120-tests/tba-tests-authentication/tests/unit/test_mfa_enrollment_step_up_runtime.py
+  - pkgs/120-tests/tba-tests-jose/tests/unit/test_x448_jwe.py
+  - pkgs/120-tests/tba-tests-oauth/tests/unit/test_authorization_code_durability.py
+  - pkgs/120-tests/tba-tests-oauth/tests/unit/test_client_registration_scopes.py
+  - pkgs/120-tests/tba-tests-oidc/tests/unit/test_ciba_storage.py
+  - pkgs/120-tests/tba-tests-oidc/tests/unit/test_rp_logout_redirect_exactness.py
+  - pkgs/120-tests/tba-tests-oidc/tests/unit/test_rp_session_vectors.py
+  - pkgs/120-tests/tba-tests-oidc/tests/unit/test_workspace_relying_party_session.py
+  - pkgs/120-tests/tba-tests-release/tests/unit/test_oauth_gnap_distribution_boundary.py
+  - pkgs/120-tests/tba-tests-release/tests/unit/test_package_standards.py
+  - pkgs/120-tests/tba-tests-release/tests/unit/test_pr_queue.py
+  - pkgs/120-tests/tba-tests-release/tests/unit/test_readme_standards.py
+  - pkgs/120-tests/tba-tests-release/tests/unit/test_sequential_standards_release.py
+  - pkgs/120-tests/tba-tests-release/tests/unit/test_standards_release_artifacts.py
+  - pkgs/120-tests/tba-tests-runtime/tests/unit/test_refresh_rotation_durability.py
+  - pkgs/120-tests/tba-tests-runtime/tests/unit/test_tigrbl_operation_adapter.py
+  - pkgs/120-tests/tba-tests-storage/tests/unit/test_replay_reservation_sql.py
+  - pkgs/120-tests/tba-tests-webauthn/tests/unit/test_prf.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/test_native_wimse_services.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_tba_namespace.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_short_facade_packages.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_component_storage_architecture.py
@@ -82,7 +101,7 @@ categories:
   - pkgs/120-tests/tba-tests-communications-identity/tests/unit/test_communications_identity_workflow.py
   - pkgs/120-tests/tba-tests-totp/tests/unit/test_native_totp.py
   - pkgs/120-tests/tba-tests-x509-certificates/tests/unit/test_x509_certificate_evidence_boundaries.py
-  - pkgs/120-tests/tba-testkit-workload-credential-conformance/tests/test_workload_identity_conformance_testkit.py
+  - pkgs/120-tests/tba-tests-workload-credential-conformance/tests/test_workload_identity_conformance_testkit.py
   - pkgs/120-tests/tba-tests-spiffe/tests/test_cwt_svid_extension.py
   - pkgs/120-tests/tba-tests-spiffe/tests/test_spiffe_assurance.py
   - pkgs/120-tests/tba-tests-spiffe/tests/test_spiffe_providers.py
@@ -91,9 +110,12 @@ categories:
   - pkgs/120-tests/tba-tests-spiffe/tests/test_spiffe_workload_and_broker_api_profiles.py
   - pkgs/120-tests/tba-tests-spiffe/tests/test_wit_svid_profile.py
   - pkgs/120-tests/tba-tests-wimse/tests/test_wimse_assurance.py
+  - pkgs/120-tests/tba-tests-wimse/tests/test_wimse_issuer_rotation.py
   - pkgs/120-tests/tba-tests-wimse/tests/test_wimse_signed_credentials.py
   - pkgs/120-tests/tba-tests-wimse/tests/test_wimse_wic_mtls.py
   - pkgs/120-tests/tba-tests-wimse/tests/test_wimse_wit_wpt_profiles.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/test_wit_wpt_services.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/test_wpt_remote_verification.py
   - pkgs/120-tests/tba-tests-workload-composition/tests/test_workload_identity_runtime_composition.py
   - pkgs/120-tests/tba-tests-workload-composition/tests/test_workload_protocol_assurance.py
   - pkgs/120-tests/tba-tests-workload-composition/tests/test_workload_protocol_composition.py
@@ -107,6 +129,7 @@ categories:
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-developer/test_developer_backend_app_package.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-my-account/test_my_account_backend_app_dev_deployment_proof.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-my-account/test_my_account_backend_app_package.py
+  - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-my-account/test_my_account_subject_scope.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-platform-administration/test_platform_admin_backend_app_dev_deployment_proof.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-platform-administration/test_platform_admin_backend_app_package.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-platform-administration/test_platform_admin_realm_router.py
@@ -119,7 +142,7 @@ categories:
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-service-administration/test_service_admin_backend_app_package.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-tenant-administration/test_tenant_admin_backend_app_dev_deployment_proof.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/packages/tba-app-backend-tenant-administration/test_tenant_admin_backend_app_package.py
-  - pkgs/120-tests/tba-testkit-identity/tests/test_identity_testkit_package.py
+  - pkgs/120-tests/tba-tests-identity/tests/test_identity_testkit_package.py
   - pkgs/120-tests/tba-tests-administration/tests/unit/test_account_self_service_capability.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_active_layer_path_hygiene.py
   - pkgs/120-tests/tba-tests-runtime/tests/unit/test_adapters.py
@@ -160,6 +183,7 @@ categories:
   - pkgs/120-tests/tba-tests-backend-apps/tests/unit/test_backend_app_surfaces.py
   - pkgs/120-tests/tba-tests-backend-apps/tests/unit/test_backend_app_table_initialization.py
   - pkgs/120-tests/tba-tests-authentication/tests/unit/test_backends.py
+  - pkgs/120-tests/tba-tests-authentication/tests/unit/test_api_key_backend.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_base_contract_inheritance.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_base_package_taxonomy.py
   - pkgs/120-tests/tba-tests-operator-cli/tests/unit/test_bootstrap_secret_scrub.py
@@ -216,6 +240,7 @@ categories:
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_delegation_attenuation_proof.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_delegation_attenuation_robustness_t2.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_delegation_grant_lifecycle_contract.py
+  - pkgs/120-tests/tba-tests-authorization/tests/unit/test_delegation_grant_oauth_boundary.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_delegation_runtime_boundary.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_delegation_table_owned_ops_contract.py
   - pkgs/120-tests/tba-tests-runtime/tests/unit/test_deployment_resolver.py
@@ -251,6 +276,7 @@ categories:
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_graph_storage_table_ownership.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_handler_records.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_a.py
+  - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_token_exchange.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_cluster_b.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_hardening_sender_constraints.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_hardening_logout.py
@@ -286,6 +312,7 @@ categories:
   - pkgs/120-tests/tba-tests-jose/tests/unit/test_jose_sd_jwt_concrete.py
   - pkgs/120-tests/tba-tests-jose/tests/unit/test_jwks_rotation.py
   - pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken.py
+  - pkgs/120-tests/tba-tests-jose/tests/unit/test_jwtoken_refresh.py
   - pkgs/120-tests/tba-tests-jose/tests/unit/test_key_rotation_policy_boundary.py
   - pkgs/120-tests/tba-tests-jose/tests/unit/test_key_rotation_policy_governance.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_key_token_table_owned_lifecycle.py
@@ -315,6 +342,7 @@ categories:
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_oauth_token_http_binding.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_authorization_code_token_claims.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_authorize_scope_nonce.py
+  - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_authorize_consent.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_eap_identity_assurance_contracts.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_and_jwt_access_token_profiles.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_oidc_id_token.py
@@ -341,6 +369,7 @@ categories:
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_path_safety.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_pkce_provider_boundary.py
   - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_plane_contracts_boundary.py
+  - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_capability_contract_ownership.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_policy_canonicalization_ownership.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_policy_concrete_layer_boundary.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_policy_control_plane_phase3.py
@@ -369,7 +398,7 @@ categories:
   - pkgs/120-tests/tba-tests-release/tests/unit/test_published_dependency_model.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_pushed_authorization_capability.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_pushed_authorization_runtime_composition.py
-  - pkgs/120-tests/tba-testkit-identity/tests/unit/test_pytest_workspace_temp_root.py
+  - pkgs/120-tests/tba-tests-identity/tests/unit/test_pytest_workspace_temp_root.py
   - pkgs/120-tests/tba-tests-administration/tests/unit/test_realm_administration_capability.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_registry_state_table_ownership.py
   - pkgs/120-tests/tba-tests-release/tests/unit/test_release_contracts_boundary.py
@@ -379,6 +408,7 @@ categories:
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_replay_migration_0033.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_repo_truth_helpers.py
   - pkgs/120-tests/tba-tests-runtime/tests/unit/test_request_scoped_runtime_authority.py
+  - pkgs/120-tests/tba-tests-runtime/tests/unit/test_request_scoped_registration.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_resource_server_consumer_boundary.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_retained_target_test_evidence.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_revocation_surface_ownership.py
@@ -413,6 +443,7 @@ categories:
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc7523_replay.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8628_device_authorization.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8693_token_exchange.py
+  - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8693_token_issuance.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8705_compliance.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8705_mtls_runtime.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_rfc8707_resource_indicators.py
@@ -444,10 +475,12 @@ categories:
   - pkgs/120-tests/tba-tests-sd-jwt-vc/tests/unit/test_sd_jwt_vc_concrete.py
   - pkgs/120-tests/tba-tests-administration/tests/unit/test_secure_default_admin_gate.py
   - pkgs/120-tests/tba-tests-authentication/tests/unit/test_security_deps.py
+  - pkgs/120-tests/tba-tests-authentication/tests/unit/test_principal_dependencies.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_security_event_migration_0029.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_security_trust_contract_boundary.py
   - pkgs/120-tests/tba-tests-administration/tests/unit/test_security_user_lookup.py
   - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_server_router_schema_ownership.py
+  - pkgs/120-tests/tba-tests-api-contracts/tests/unit/test_admin_router_schema_ownership.py
   - pkgs/120-tests/tba-tests-runtime/tests/unit/test_server_runtime_capability_assembly.py
   - pkgs/120-tests/tba-tests-runtime/tests/unit/test_server_runtime_operator_boundary.py
   - pkgs/120-tests/tba-tests-browser-session/tests/unit/test_session_consent_logout_runtime_boundary.py
@@ -469,6 +502,7 @@ categories:
   - pkgs/120-tests/tba-tests-spiffe/tests/unit/test_standalone_svid_formats.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_standard_owner_metadata.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_storage_canonical_facades.py
+  - pkgs/120-tests/tba-tests-storage/tests/unit/test_runtime_storage_ownership.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_storage_repository_boundary.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_storage_runtime_common_owner_boundary.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_storage_runtime_factory_surface.py
@@ -482,13 +516,14 @@ categories:
   - pkgs/120-tests/tba-tests-did/tests/unit/test_did_document_concrete.py
   - pkgs/120-tests/tba-tests-storage/tests/unit/test_table_owned_custom_op_schemas.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_tba_auth_facade_ownership.py
+  - pkgs/120-tests/tba-tests-architecture/tests/unit/test_tba_auth_facade_dependencies.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_tba_bcp_direct_db_boundary.py
   - pkgs/120-tests/tba-tests-runtime/tests/unit/test_tba_plugin_tigrbl_package.py
   - pkgs/120-tests/tba-tests-administration/tests/unit/test_tenant_administration_capability.py
   - pkgs/120-tests/tba-tests-oidc/tests/unit/test_tenant_public_discovery_boundary.py
   - pkgs/120-tests/tba-tests-authorization/tests/unit/test_tenant_realm_isolation_invariants.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_terminal_package_layers.py
-  - pkgs/120-tests/tba-testkit-identity/tests/unit/test_testkit_cross_cutting_boundary.py
+  - pkgs/120-tests/tba-tests-identity/tests/unit/test_testkit_cross_cutting_boundary.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_tier3_validated_rebuild.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/unit/test_tier4_checkpoint.py
   - pkgs/120-tests/tba-tests-oauth/tests/unit/test_token_endpoint_minimal_storage.py
@@ -537,6 +572,12 @@ categories:
   - pkgs/120-tests/tba-tests-wimse/tests/test_workload_proof_claims.py
   - pkgs/120-tests/tba-tests-architecture/tests/unit/test_workspace_layer_sources.py
   integration:
+  - pkgs/120-tests/tba-tests-administration/tests/integration/test_scoped_identity_packages.py
+  - pkgs/120-tests/tba-tests-administration/tests/integration/test_workspace_membership_lifecycle.py
+  - pkgs/120-tests/tba-tests-browser-session/tests/integration/test_hosted_authorization_continuation.py
+  - pkgs/120-tests/tba-tests-browser-session/tests/integration/test_provider_logout_runtime.py
+  - pkgs/120-tests/tba-tests-oauth/tests/integration/test_mounted_authorization_code_redemption.py
+  - pkgs/120-tests/tba-tests-oauth/tests/integration/test_mounted_refresh_rotation.py
   - pkgs/120-tests/tba-tests-platform-iam/tests/integration/test_platform_iam_rp_session.py
   - pkgs/120-tests/tba-tests-platform-iam/tests/integration/test_platform_iam_policy_decision.py
   - pkgs/120-tests/tba-tests-storage/tests/integration/test_platform_iam_migration.py
@@ -544,6 +585,7 @@ categories:
   - pkgs/120-tests/tba-tests-administration/tests/integration/test_admin_table_issue_regressions.py
   - pkgs/120-tests/tba-tests-administration/tests/integration/test_admin_table_surfaces.py
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_flows.py
+  - pkgs/120-tests/tba-tests-oauth/tests/integration/test_auth_token_flows.py
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_authorization_code_flow.py
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_oauth_access_token_response.py
   - pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_id_token_nonce_response.py
@@ -555,6 +597,7 @@ categories:
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_long_lived_worker_flow.py
   - pkgs/120-tests/tba-tests-storage/tests/integration/test_migration_upgrade_downgrade_safety.py
   - pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_endpoints.py
+  - pkgs/120-tests/tba-tests-oidc/tests/integration/test_oidc_jwks_endpoint.py
   - pkgs/120-tests/tba-tests-storage/tests/integration/test_persistence_lifecycle_durability.py
   - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_all_documented_endpoints.py
   - pkgs/120-tests/tba-tests-api-contracts/tests/integration/test_profile_surface_and_contract_alignment.py
@@ -562,7 +605,6 @@ categories:
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_rfc8414_metadata.py
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_rfc8628.py
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_rfc8693_token_exchange_endpoint.py
-  - pkgs/120-tests/tba-tests-oauth/tests/integration/test_rfc9126_par_runtime_surface.py
   - pkgs/120-tests/tba-tests-runtime/tests/integration/test_runtime_issuer_alignment.py
   - pkgs/120-tests/tba-tests-administration/tests/integration/test_service_key_creation.py
   - pkgs/120-tests/tba-tests-oauth/tests/integration/test_service_key_introspection_flow.py
@@ -620,7 +662,23 @@ categories:
   - pkgs/120-tests/tba-tests-oauth/tests/conformance/production/test_rfc9068_jwt_profile.py
   - pkgs/120-tests/tba-tests-oauth/tests/conformance/production/test_rfc9728_protected_resource_metadata.py
   interop:
-  - pkgs/120-tests/tba-testkit-wimse-cred-interop/tests/test_cred_wit_wpt.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t0/test_catalog.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_fixture_coverage.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_frozen_manifest.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_hop_matrix.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_matrix_exhaustiveness.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_peer_qualification.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_peer_report.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t1/test_runner_evidence.py
+  - pkgs/120-tests/tba-tests-interop-wimse-matrix/tests/t2/test_installed_matrix.py
+  - pkgs/120-tests/tba-tests-spiffe/tests/interop_native/test_native_workload_api_qualification.py
+  - pkgs/120-tests/tba-tests-wimse/tests/interop_native/test_native_wic_matrix.py
+  - pkgs/120-tests/tba-tests-wimse/tests/interop_native/test_native_wpt_matrix.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/interop_native/test_native_baseline_workload_qualification.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/interop_native/test_native_combined_svid_qualification.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/interop_native/test_native_wit_svid_qualification.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/interop_native/test_native_x509_svid_qualification.py
+  - pkgs/120-tests/tba-tests-workload-composition/tests/interop_native/test_structural_runtime.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_operator_profile_catalog_completeness.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_counterpart_catalog.py
   - pkgs/120-tests/tba-tests-governance-release-certification/tests/interop/test_peer_matrix_artifacts.py

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime, timezone
 from http import HTTPStatus
 from pathlib import Path
@@ -7,6 +8,7 @@ from typing import Any
 from uuid import uuid4
 
 import pytest
+from tba_provider_secret_hashing_bcrypt import BcryptSecretHasher
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from tba_app_backend_core.surfaces import TABLE_RESOURCES, admin_resource_path_prefixes
@@ -39,11 +41,11 @@ async def _seed_db_records(db_session: AsyncSession) -> dict[str, str]:
     db_session.add(user)
     await db_session.commit()
 
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=str(uuid4()),
-        client_secret="client-secret-12345",
-        redirects=[f"https://client-{suffix}.example.test/callback"],
+        id=uuid4(),
+        client_secret_hash=BcryptSecretHasher().hash_secret("client-secret-12345").encoded,
+        redirect_uris=f"https://client-{suffix}.example.test/callback",
     )
     client.grant_types = "authorization_code refresh_token"
     client.response_types = "code"
@@ -167,7 +169,7 @@ def _rpc_table_methods(openrpc: dict[str, Any]) -> dict[str, dict[str, Any]]:
         method_name = str(item["name"])
         if method_name.split(".", 1)[0] not in resource_names:
             continue
-        bindings = item.get("x-tba-surface", {}).get("bindings", [])
+        bindings = item.get("x-tigrbl-surface", {}).get("bindings", [])
         has_table_binding = any(
             binding.get("proto") == "http.rest"
             and isinstance(binding.get("path"), str)
@@ -193,11 +195,18 @@ async def _exercise_rest_operation(
     fake_uuid = "00000000-0000-0000-0000-000000000099"
     concrete_path = path.replace("{id}", fake_uuid).replace("{item_id}", fake_uuid)
 
+    external = await client.external.request(method.upper(), concrete_path, headers=headers, json={})
+    assert external.status_code == HTTPStatus.NOT_FOUND, (method, path, external.text)
+
     if "{id}" not in path and "{item_id}" not in path:
         if method == "get":
             response = await client.get(concrete_path, headers=headers)
             assert response.status_code == HTTPStatus.OK, response.text
-            assert isinstance(response.json(), list)
+            if operation["operationId"].endswith(".count"):
+                assert type(response.json()["count"]) is int
+                assert response.json()["count"] >= 0
+            else:
+                assert isinstance(response.json(), list)
             return
         if method == "post":
             response = await client.post(concrete_path, headers=headers, json={})
@@ -222,7 +231,11 @@ async def _exercise_rest_operation(
     else:
         if method == "get":
             response = await client.get(concrete_path, headers=headers)
-            assert response.status_code in {HTTPStatus.NOT_FOUND, HTTPStatus.UNPROCESSABLE_ENTITY}, response.text
+            if operation["operationId"].endswith(".exists"):
+                assert response.status_code == HTTPStatus.OK
+                assert response.json() == {"exists": False}
+            else:
+                assert response.status_code in {HTTPStatus.NOT_FOUND, HTTPStatus.UNPROCESSABLE_ENTITY}, response.text
             return
         if method in {"patch", "put", "post"}:
             response = await client.request(
@@ -342,6 +355,7 @@ async def test_admin_rest_table_endpoints_are_all_exercised(
             await _exercise_rest_operation(client, method, path, headers, operations[(method, path)], openapi)
             observed.add((method, path))
 
+    assert observed
     assert observed == set(operations)
     assert len({resource.__name__ for resource in TABLE_RESOURCES}) == len(TABLE_RESOURCES)
 
@@ -354,14 +368,18 @@ async def test_admin_jsonrpc_table_methods_are_all_exercised(
 ) -> None:
     async with _admin_client(tmp_path, db_session, test_db_engine) as (client, deployment):
         seed_ids = await _seed_db_records(db_session)
-        _seed_operator_records(seed_ids, deployment)
+        await asyncio.to_thread(_seed_operator_records, seed_ids, deployment)
         openrpc = (await client.get("/openrpc.json")).json()
         methods = _rpc_table_methods(openrpc)
         headers = {"Authorization": "Bearer test-admin-key"}
 
         observed: set[str] = set()
         for method_name in sorted(methods):
-            payload = await _invoke_rpc(client, headers, method_name, {})
+            params = {
+                "Tenant.clear": {"filters": {"email": "absent@example.test"}},
+                "Client.clear": {"filters": {"id": seed_ids["client_id"]}},
+            }.get(method_name, {})
+            payload = await _invoke_rpc(client, headers, method_name, params)
             if payload.get("error", {}).get("code") == -32603:
                 payload = await _invoke_rpc(
                     client,
@@ -370,6 +388,9 @@ async def test_admin_jsonrpc_table_methods_are_all_exercised(
                     _build_rpc_params(methods[method_name]),
                 )
             observed.add(method_name)
+            bindings = methods[method_name]["x-tigrbl-surface"]["bindings"]
+            if not any(b["proto"] == "http.jsonrpc" for b in bindings):
+                assert payload["error"]["code"] == -32601, payload
             if "error" in payload:
                 assert payload["error"]["code"] != -32603, payload
             else:

@@ -15,7 +15,7 @@ from tba_bases_digital_credential import (
     PresentationVerifierBase,
     WalletAttestationVerifierBase,
 )
-from tba_bases_identity_authenticator import (
+from tba_bases_authenticator import (
     AuthenticatorEvidenceEvaluatorBase,
     HardwareKeyProtectionEvaluatorBase,
     PhishingResistanceEvaluatorBase,

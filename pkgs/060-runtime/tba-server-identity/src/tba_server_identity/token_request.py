@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from ._grant_claims import grant_claims
 from tba_protocol_oauth.standards.jwt_assertion_replay import ReplayUnavailable
 from tba_server_identity.security.client_assertions import consume_client_assertion
 from . import token_runtime as _runtime
@@ -366,31 +367,6 @@ async def token_request(*, request, db):
         )
         return issued.access_token, issued.refresh_token
 
-    def _jwt_kwargs(
-        *,
-        scope: str | None = None,
-        audience: str | None = None,
-        extra: dict | None = None,
-    ) -> dict:
-        payload: dict = {"issuer": str(deployment.issuer or ISSUER)}
-        if scope:
-            payload["scope"] = scope
-        effective_audience = audience
-        if effective_audience in {None, ""} and policy.fapi_mode:
-            effective_audience = str(
-                deployment.protected_resource_identifier
-                or settings.protected_resource_identifier
-            )
-        if effective_audience is not None:
-            payload["audience"] = effective_audience
-        elif settings.enable_rfc9068:
-            payload["audience"] = settings.protected_resource_identifier
-        if sender_constraint.confirmation_claim:
-            payload["cnf"] = sender_constraint.confirmation_claim
-        if extra:
-            payload.update(extra)
-        return payload
-
     return await dispatch_token_grant(
         grant_type=grant_type,
         db=db,
@@ -404,7 +380,7 @@ async def token_request(*, request, db):
         token_endpoint_audiences=token_endpoint_audiences,
         token_service=token_service,
         issue_pair=_issue_pair,
-        jwt_kwargs=_jwt_kwargs,
+        jwt_kwargs=grant_claims(deployment, policy, sender_constraint),
         read_record=read_handler_record,
         consume_code=consume_authorization_code,
         authenticate_password_fn=authenticate_password,

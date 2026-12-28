@@ -4,8 +4,11 @@ try:
     import tomllib
 except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
     import tomli as tomllib
+from functools import lru_cache
 from pathlib import Path
 from types import SimpleNamespace
+
+from packaging.requirements import Requirement
 
 from tba_auth.cli.reports import _dependency_artifact_paths, generate_state_reports
 
@@ -17,9 +20,10 @@ def _load_pyproject() -> dict:
     return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=None)
 def _load_package_pyproject(name: str) -> dict:
-    matches = sorted((ROOT / "pkgs").glob(f"**/{name}/pyproject.toml"))
-    assert matches, name
+    matches = sorted((ROOT / "pkgs").glob(f"*/{name}/pyproject.toml"))
+    assert len(matches) == 1, name
     return tomllib.loads(matches[0].read_text(encoding="utf-8"))
 
 
@@ -30,54 +34,74 @@ def test_workspace_dns_dependencies_exclude_dnspython():
     assert "dnspython" not in packages
 
 
+def _dependency_names(project: dict) -> set[str]:
+    names = set()
+    for raw in project["dependencies"]:
+        requirement = Requirement(raw)
+        name = requirement.name
+        if name.startswith("tba-"):
+            owner = _load_package_pyproject(name)["project"]
+            assert owner["name"] == name
+            assert raw == f"{name}=={owner['version']}", project["name"]
+        names.add(name)
+    return names
+
+
+def _dependencies(name: str) -> set[str]:
+    return _dependency_names(_load_package_pyproject(name)["project"])
+
+
 def test_pyproject_uses_published_pins_and_extras():
     manifest = _load_pyproject()
     project = manifest["project"]
-    dependencies = set(project["dependencies"])
+    pins = set(project["dependencies"])
+    dependencies = _dependency_names(project)
     extras = project["optional-dependencies"]
-    removed_helper_pins = {
-        "tba-runtime-authorization-policy-abac-administrator==0.4.0.dev2",
-        "tba-runtime-authorization-policy-delegated-administrator==0.4.0.dev2",
-        "tba-runtime-authorization-policy-engine==0.4.0.dev2",
-        "tba-runtime-authorization-policy-rbac-administrator==0.4.0.dev2",
-        "tba-runtime-authorization-policy-service-identity-registry==0.4.0.dev2",
-        "tba-protocol-oauth-protected-resource-dpop-cnf-binding-validator==0.4.0.dev2",
-        "tba-protocol-oauth-protected-resource-introspection-client==0.4.0.dev2",
-        "tba-protocol-oauth-protected-resource-jwks-cache==0.4.0.dev2",
-        "tba-protocol-oauth-protected-resource-mtls-cnf-binding-validator==0.4.0.dev2",
-        "tba-protocol-oauth-protected-resource-sender-constraint-validator==0.4.0.dev2",
+    removed_helpers = {
+        "tba-runtime-authorization-policy-abac-administrator",
+        "tba-runtime-authorization-policy-delegated-administrator",
+        "tba-runtime-authorization-policy-engine",
+        "tba-runtime-authorization-policy-rbac-administrator",
+        "tba-runtime-authorization-policy-service-identity-registry",
+        "tba-protocol-oauth-protected-resource-dpop-cnf-binding-validator",
+        "tba-protocol-oauth-protected-resource-introspection-client",
+        "tba-protocol-oauth-protected-resource-jwks-cache",
+        "tba-protocol-oauth-protected-resource-mtls-cnf-binding-validator",
+        "tba-protocol-oauth-protected-resource-sender-constraint-validator",
     }
 
-    assert "tigrbl==0.4.10" in dependencies
-    assert "tigrbl-core==0.4.12" in dependencies
-    assert "swarmauri_core==0.10.0" not in dependencies
-    assert not any(dependency.startswith("swarmauri_") for dependency in dependencies)
-    assert "swarmauri_tokens_jwt==0.3.0.dev31" not in dependencies
-    assert "swarmauri_crypto_jwe==0.3.0.dev5" not in dependencies
-    assert "pqcrypto==0.4.0" not in dependencies
-    assert "tba-provider-security-signing-pqc==0.1.0" in dependencies
-    assert "tba-provider-authorization-resource-server-verifier==0.4.0.dev2" in dependencies
-    assert "tba-security-token-verification==0.4.0.dev2" not in dependencies
-    assert "tba-provider-security-token-jwks-cache==0.1.0" in dependencies
-    assert "tba-provider-token-introspection==0.1.0" in dependencies
-    assert "tigrbl-security-sender-constraint-validator==0.1.0" in dependencies
-    assert "tba-runtime-authorization-policy-concrete==0.4.0.dev2" not in dependencies
-    assert "tba-identity-concrete==0.4.0.dev2" not in dependencies
-    assert "tba-concrete-authorization-policy-rules==0.4.0.dev2" in dependencies
-    assert "tigrbl-identity-identities-concrete==0.4.0.dev2" in dependencies
-    assert "tigrbl-identity-credentials-concrete==0.4.0.dev2" in dependencies
-    assert "tba-provider-security-authorization-provenance-builder==0.1.0" in dependencies
-    assert dependencies.isdisjoint(removed_helper_pins)
+    assert "tigrbl==0.4.10" in pins
+    assert "tigrbl-core>=0.4.12,<=0.4.13" in pins
+    assert "swarmauri_core" not in dependencies
+    assert not any(dependency.startswith(("swarmauri_", "swarmauri-")) for dependency in dependencies)
+    assert "swarmauri_tokens_jwt" not in dependencies
+    assert "swarmauri_crypto_jwe" not in dependencies
+    assert "pqcrypto" not in dependencies
+    assert "tba-provider-security-signing-pqc" in dependencies
+    assert "tba-provider-authorization-resource-server-verifier" in dependencies
+    assert "tba-security-token-verification" not in dependencies
+    assert "tba-provider-security-token-jwks-cache" in dependencies
+    assert "tba-provider-token-introspection" in dependencies
+    assert "tigrbl-security-sender-constraint-validator" not in dependencies
+    assert "tba-capability-protected-resource-authorization" in dependencies
+    assert "tba-runtime-authorization-policy-concrete" not in dependencies
+    assert "tba-identity-concrete" not in dependencies
+    assert "tba-concrete-authorization-policy-rules" in dependencies
+    assert "tigrbl-identity-identities-concrete" not in dependencies
+    assert "tba-concrete-identity-principals" in dependencies
+    assert "tigrbl-identity-credentials-concrete" not in dependencies
+    assert "tba-credentials" in dependencies
+    assert "tba-provider-security-authorization-provenance-builder" in dependencies
+    assert dependencies.isdisjoint(removed_helpers)
 
     assert set(
         {"postgres", "sqlite", "uvicorn", "hypercorn", "tigrcorn", "servers"}
     ) <= set(extras)
-    assert extras["uvicorn"] == ["tba-runtime-identity[uvicorn]==0.4.0.dev2"]
-    assert "sqlalchemy[asyncio]==2.0.49" in dependencies
-    assert "pydantic==2.12.5" in dependencies
-    assert extras["hypercorn"] == ["tba-runtime-identity[hypercorn]==0.4.0.dev2"]
-    assert extras["tigrcorn"] == ["tba-runtime-identity[tigrcorn]==0.4.0.dev2"]
-    assert extras["servers"] == ["tba-runtime-identity[servers]==0.4.0.dev2"]
+    version = _load_package_pyproject("tba-runtime-identity")["project"]["version"]
+    for runner in ("uvicorn", "hypercorn", "tigrcorn", "servers"):
+        assert extras[runner] == [f"tba-runtime-identity[{runner}]=={version}"]
+    assert "sqlalchemy[asyncio]==2.1.10" in pins
+    assert "pydantic>=2.12.5,<3" in pins
 
     runtime_extras = _load_package_pyproject("tba-runtime-identity")["project"][
         "optional-dependencies"
@@ -87,221 +111,119 @@ def test_pyproject_uses_published_pins_and_extras():
     assert runtime_extras["tigrcorn"] == ["tigrcorn==0.3.8; python_version >= '3.11'"]
     assert "tigrcorn==0.3.8; python_version >= '3.11'" in runtime_extras["servers"]
 
-    jose_dependencies = set(
-        _load_package_pyproject("tba-provider-identity-jose")["project"]["dependencies"]
-    )
-    oidc_dependencies = set(
-        _load_package_pyproject("tba-protocol-oidc")["project"]["dependencies"]
-    )
-    facade_dependencies = set(
-        _load_package_pyproject("tba-auth")["project"]["dependencies"]
-    )
-    pqc_provider_dependencies = set(
-        _load_package_pyproject("tba-provider-security-signing-pqc")["project"][
-            "dependencies"
-        ]
-    )
-    admin_gate_dependencies = set(
-        _load_package_pyproject("tigrbl-authz-policy-admin-gate")["project"][
-            "dependencies"
-        ]
-    )
-    authz_rules_dependencies = set(
-        _load_package_pyproject("tba-concrete-authorization-policy-rules")["project"][
-            "dependencies"
-        ]
-    )
-    identity_credentials_dependencies = set(
-        _load_package_pyproject("tigrbl-identity-credentials-concrete")["project"][
-            "dependencies"
-        ]
-    )
-    identity_identities_dependencies = set(
-        _load_package_pyproject("tigrbl-identity-identities-concrete")["project"][
-            "dependencies"
-        ]
-    )
-    identity_admin_dependencies = set(
-        _load_package_pyproject("tba-runtime-identity-administration")["project"]["dependencies"]
-    )
-    authority_graph_dependencies = set(
-        _load_package_pyproject("tba-durability-authorization-policy-authority-derivation-graph")[
-            "project"
-        ]["dependencies"]
-    )
-    trust_graph_dependencies = set(
-        _load_package_pyproject("tba-durability-identity-administration-trust-federation-graph")[
-            "project"
-        ]["dependencies"]
-    )
-    authz_dependencies = set(
-        _load_package_pyproject("tba-runtime-authorization-policy")["project"]["dependencies"]
-    )
-    verifier_dependencies = set(
-        _load_package_pyproject("tba-provider-authorization-resource-server-verifier")["project"][
-            "dependencies"
-        ]
-    )
-    jwks_cache_dependencies = set(
-        _load_package_pyproject("tba-provider-security-token-jwks-cache")["project"][
-            "dependencies"
-        ]
-    )
-    introspection_dependencies = set(
-        _load_package_pyproject("tba-provider-token-introspection")[
-            "project"
-        ]["dependencies"]
-    )
-    sender_constraint_dependencies = set(
-        _load_package_pyproject("tigrbl-security-sender-constraint-validator")[
-            "project"
-        ]["dependencies"]
-    )
-    resource_server_dependencies = set(
-        _load_package_pyproject("tba-protocol-oauth-protected-resource")["project"][
-            "dependencies"
-        ]
-    )
-    storage_dependencies = set(
-        _load_package_pyproject("tba-storage-core")["project"]["dependencies"]
-    )
-    storage_runtime_dependencies = set(
-        _load_package_pyproject("tba-runtime-identity-storage")["project"][
-            "dependencies"
-        ]
-    )
-    operator_dependencies = set(
-        _load_package_pyproject("tba-operator-identity")["project"]["dependencies"]
-    )
-    deprecated_policy_dependencies = set(
-        _load_package_pyproject("tigrbl-identity-policy")["project"]["dependencies"]
-    )
+    jose_dependencies = _dependencies("tba-provider-identity-jose")
+    oidc_dependencies = _dependencies("tba-protocol-oidc")
+    facade_dependencies = _dependencies("tba-auth")
+    pqc_provider_dependencies = _dependencies("tba-provider-security-signing-pqc")
+    admin_gate_dependencies = _dependencies("tigrbl-authz-policy-admin-gate")
+    authz_rules_dependencies = _dependencies("tba-concrete-authorization-policy-rules")
+    identity_credentials_dependencies = _dependencies("tba-concrete-credential-password")
+    identity_identities_dependencies = _dependencies("tba-concrete-identity-principals")
+    identity_admin_dependencies = _dependencies("tba-runtime-identity-administration")
+    authority_graph_dependencies = _dependencies("tba-durability-authorization-policy-authority-derivation-graph")
+    trust_graph_dependencies = _dependencies("tba-durability-identity-administration-trust-federation-graph")
+    authz_dependencies = _dependencies("tba-runtime-authorization-policy")
+    verifier_dependencies = _dependencies("tba-provider-authorization-resource-server-verifier")
+    jwks_cache_dependencies = _dependencies("tba-provider-security-token-jwks-cache")
+    introspection_dependencies = _dependencies("tba-provider-token-introspection")
+    sender_constraint_dependencies = _dependencies("tigrbl-security-sender-constraint-validator")
+    resource_server_dependencies = _dependencies("tba-protocol-oauth-protected-resource")
+    storage_dependencies = _dependencies("tba-storage-core")
+    storage_runtime_dependencies = _dependencies("tba-runtime-identity-storage")
+    operator_dependencies = _dependencies("tba-operator-identity")
+    deprecated_policy_dependencies = _dependencies("tigrbl-identity-policy")
 
-    assert "pqcrypto==0.4.0" not in jose_dependencies
-    assert "tba-provider-security-signing-pqc==0.1.0" in jose_dependencies
-    assert (
-        "tigrbl-auth-protocol-oidc-backchannel-replay-store==0.4.0.dev2"
-        not in oidc_dependencies
-    )
-    assert "tba-storage-core==0.4.0.dev2" not in oidc_dependencies
-    assert "tba-identity-concrete==0.4.0.dev2" not in oidc_dependencies
-    assert oidc_dependencies.isdisjoint(removed_helper_pins)
-    assert "pqcrypto==0.4.0" not in facade_dependencies
-    assert "tba-provider-security-signing-pqc==0.1.0" in facade_dependencies
-    assert (
-        "tba-durability-authorization-policy-authority-derivation-graph==0.4.0.dev2"
-        not in facade_dependencies
-    )
-    assert "tba-concrete-authority-graph==0.4.0.dev2" in facade_dependencies
-    assert "tba-runtime-authorization-policy-concrete==0.4.0.dev2" not in facade_dependencies
-    assert "tba-concrete-authorization-policy-rules==0.4.0.dev2" in facade_dependencies
-    assert facade_dependencies.isdisjoint(removed_helper_pins)
-    assert "pqcrypto==0.4.0" in pqc_provider_dependencies
-    assert "pqcrypto==0.4.0" not in admin_gate_dependencies
-    assert admin_gate_dependencies == {"tba-router-administration-gate==0.4.0.dev2"}
-    assert "pqcrypto==0.4.0" not in authz_rules_dependencies
-    assert "tba-contracts-identity==0.4.0.dev2" in authz_rules_dependencies
-    assert "tba-primitives-identity==0.4.0.dev2" not in authz_rules_dependencies
-    assert "pqcrypto==0.4.0" not in identity_credentials_dependencies
-    assert "pqcrypto==0.4.0" not in identity_identities_dependencies
-    assert "tba-contracts-identity==0.4.0.dev2" in identity_credentials_dependencies
-    assert "tba-contracts-identity==0.4.0.dev2" in identity_identities_dependencies
-    assert "tba-primitives-identity==0.4.0.dev2" not in identity_credentials_dependencies
-    assert "tba-provider-identity-jose==0.4.0.dev2" not in identity_credentials_dependencies
-    assert (
-        "tigrbl-identity-admin-control-plane==0.4.0.dev2" not in identity_admin_dependencies
-    )
-    assert "tba-capability-administrative-resource==0.4.0.dev2" in identity_admin_dependencies
-    assert "tba-capability-operator-administration==0.4.0.dev2" in identity_admin_dependencies
-    assert (
-        "tigrbl-identity-admin-advanced-authenticator-registry==0.4.0.dev2"
-        not in identity_admin_dependencies
-    )
-    assert (
-        "tigrbl-identity-admin-policy-registry==0.4.0.dev2"
-        not in identity_admin_dependencies
-    )
-    assert (
-        "tigrbl-identity-admin-federation-registry==0.4.0.dev2"
-        not in identity_admin_dependencies
-    )
-    assert (
-        "tba-durability-authority-graph==0.4.0.dev2" in authority_graph_dependencies
-    )
-    assert "tba-storage-core==0.4.0.dev2" not in authority_graph_dependencies
-    assert (
-        "tba-durability-trust-federation-graph==0.4.0.dev2"
-        in trust_graph_dependencies
-    )
-    assert "tba-storage-core==0.4.0.dev2" not in trust_graph_dependencies
-    assert (
-        "tba-provider-identity-administration-relationship-graph==0.4.0.dev2"
-        in identity_admin_dependencies
-    )
-    assert "tba-provider-identity-jose==0.4.0.dev2" not in identity_admin_dependencies
-    assert "tba-concrete-jose==0.4.0.dev2" in identity_admin_dependencies
-    assert "tba-identity-concrete==0.4.0.dev2" not in identity_admin_dependencies
-    assert "tigrbl-identity-identities-concrete==0.4.0.dev2" not in identity_admin_dependencies
-    assert "tigrbl-identity-credentials-concrete==0.4.0.dev2" not in identity_admin_dependencies
+    assert "pqcrypto" not in jose_dependencies
+    assert "tba-provider-security-signing-pqc" in jose_dependencies
+    assert "tigrbl-auth-protocol-oidc-backchannel-replay-store" not in oidc_dependencies
+    assert "tba-storage-core" not in oidc_dependencies
+    assert "tba-identity-concrete" not in oidc_dependencies
+    assert oidc_dependencies.isdisjoint(removed_helpers)
+    assert "pqcrypto" not in facade_dependencies
+    assert "tba-provider-security-signing-pqc" in facade_dependencies
+    assert "tba-durability-authorization-policy-authority-derivation-graph" not in facade_dependencies
+    assert "tba-concrete-authority-graph" in facade_dependencies
+    assert "tba-runtime-authorization-policy-concrete" not in facade_dependencies
+    assert "tba-concrete-authorization-policy-rules" in facade_dependencies
+    assert facade_dependencies.isdisjoint(removed_helpers)
+    assert "pqcrypto" in pqc_provider_dependencies
+    assert "pqcrypto==0.4.0" in _load_package_pyproject("tba-provider-security-signing-pqc")["project"]["dependencies"]
+    assert "pqcrypto" not in admin_gate_dependencies
+    assert admin_gate_dependencies == {"tigrbl-auth-router-admin-gate"}
+    assert "tba-router-administration-gate" in dependencies
+    assert "pqcrypto" not in _dependencies("tba-router-administration-gate")
+    assert "pqcrypto" not in authz_rules_dependencies
+    assert "tba-contracts-identity" in authz_rules_dependencies
+    assert "tba-primitives-identity" not in authz_rules_dependencies
+    assert "pqcrypto" not in identity_credentials_dependencies
+    assert "pqcrypto" not in identity_identities_dependencies
+    assert "tba-contracts-identity" in identity_credentials_dependencies
+    assert "tba-contracts-identity" in identity_identities_dependencies
+    assert "tba-primitives-identity" not in identity_credentials_dependencies
+    assert "tba-provider-identity-jose" not in identity_credentials_dependencies
+    assert "tigrbl-identity-admin-control-plane" not in identity_admin_dependencies
+    assert "tba-capability-administrative-resource" in identity_admin_dependencies
+    assert "tba-capability-operator-administration" in identity_admin_dependencies
+    assert "tigrbl-identity-admin-advanced-authenticator-registry" not in identity_admin_dependencies
+    assert "tigrbl-identity-admin-policy-registry" not in identity_admin_dependencies
+    assert "tigrbl-identity-admin-federation-registry" not in identity_admin_dependencies
+    assert "tba-durability-authority-graph" in authority_graph_dependencies
+    assert "tba-storage-core" not in authority_graph_dependencies
+    assert "tba-durability-trust-federation-graph" in trust_graph_dependencies
+    assert "tba-storage-core" not in trust_graph_dependencies
+    assert "tba-provider-identity-administration-relationship-graph" in identity_admin_dependencies
+    assert "tba-provider-identity-jose" not in identity_admin_dependencies
+    assert "tba-concrete-jose" in identity_admin_dependencies
+    assert "tba-identity-concrete" not in identity_admin_dependencies
+    assert "tigrbl-identity-identities-concrete" not in identity_admin_dependencies
+    assert "tigrbl-identity-credentials-concrete" not in identity_admin_dependencies
     assert {
-        "tba-concrete-device-identity==0.4.0.dev2",
-        "tba-concrete-workload-identity==0.4.0.dev2",
-        "tba-concrete-mfa-factor==0.4.0.dev2",
-        "tba-concrete-passwordless-credential==0.4.0.dev2",
-        "tba-concrete-webauthn-credential==0.4.0.dev2",
+        "tba-concrete-device-identity",
+        "tba-concrete-workload-identity",
+        "tba-concrete-mfa-factor",
+        "tba-concrete-passwordless-credential",
+        "tba-concrete-webauthn-credential",
     } <= identity_admin_dependencies
-    assert identity_admin_dependencies.isdisjoint(removed_helper_pins)
-    assert "pqcrypto==0.4.0" not in authz_dependencies
-    assert "tba-runtime-authorization-policy-concrete==0.4.0.dev2" not in authz_dependencies
-    assert "tba-concrete-authorization-policy-rules==0.4.0.dev2" in authz_dependencies
-    assert "tba-storage-core==0.4.0.dev2" not in authz_dependencies
-    assert "tba-runtime-identity==0.4.0.dev2" not in authz_dependencies
-    assert "tba-capability-access-governance==0.4.0.dev2" in authz_dependencies
-    assert "tba-capability-policy-administration==0.4.0.dev2" in authz_dependencies
-    assert "tba-capability-policy-assurance==0.4.0.dev2" in authz_dependencies
-    assert authz_dependencies.isdisjoint(removed_helper_pins)
-    assert "tba-runtime-authorization-policy==0.4.0.dev2" not in storage_dependencies
-    assert "tba-protocol-oauth==0.4.0.dev2" not in storage_runtime_dependencies
-    assert "tba-protocol-oidc==0.4.0.dev2" not in storage_runtime_dependencies
-    assert "tba-protocol-oauth-protected-resource==0.4.0.dev2" not in storage_runtime_dependencies
-    assert "tba-runtime-identity==0.4.0.dev2" not in storage_runtime_dependencies
-    assert "pqcrypto==0.4.0" not in verifier_dependencies
-    assert "tba-contracts-identity==0.4.0.dev2" in verifier_dependencies
-    assert "tba-provider-security-token-jwks-cache==0.1.0" in verifier_dependencies
-    assert "tba-provider-token-introspection==0.1.0" in verifier_dependencies
-    assert "tba-protocol-oauth-protected-resource==0.4.0.dev2" not in verifier_dependencies
-    assert "tba-bases-token-introspection==0.4.0.dev2" in jwks_cache_dependencies
-    assert "tba-bases-token-introspection==0.4.0.dev2" in introspection_dependencies
-    assert "tba-bases-security-trust-domain==0.1.0" not in jwks_cache_dependencies
-    assert "tba-bases-security-trust-domain==0.1.0" not in introspection_dependencies
-    assert sender_constraint_dependencies == {
-        "tba-capability-protected-resource-authorization==0.4.0.dev2"
-    }
-    assert (
-        "tba-security-token-verification==0.4.0.dev2"
-        not in resource_server_dependencies
-    )
-    assert (
-        "tba-provider-authorization-resource-server-verifier==0.4.0.dev2"
-        in resource_server_dependencies
-    )
-    assert (
-        "tba-capability-protected-resource-authorization==0.4.0.dev2"
-        in resource_server_dependencies
-    )
-    assert resource_server_dependencies.isdisjoint(removed_helper_pins)
-    assert "tba-runtime-authorization-policy==0.4.0.dev2" in operator_dependencies
-    assert "tba-runtime-authorization-policy-concrete==0.4.0.dev2" not in operator_dependencies
-    assert operator_dependencies.isdisjoint(removed_helper_pins)
-    assert "tba-runtime-authorization-policy==0.4.0.dev2" in deprecated_policy_dependencies
-    assert (
-        "tigrbl-authz-policy-invariant-registry==0.4.0.dev2"
-        in deprecated_policy_dependencies
-    )
-    assert (
-        "tba-runtime-authorization-policy-concrete==0.4.0.dev2" not in deprecated_policy_dependencies
-    )
-    assert deprecated_policy_dependencies.isdisjoint(removed_helper_pins)
+    assert identity_admin_dependencies.isdisjoint(removed_helpers)
+    assert "pqcrypto" not in authz_dependencies
+    assert "tba-runtime-authorization-policy-concrete" not in authz_dependencies
+    assert "tba-concrete-authorization-policy-rules" in authz_dependencies
+    assert "tba-storage-core" not in authz_dependencies
+    assert "tba-runtime-identity" not in authz_dependencies
+    assert "tba-capability-access-governance" in authz_dependencies
+    assert "tba-capability-policy-administration" in authz_dependencies
+    assert "tba-capability-policy-assurance" in authz_dependencies
+    assert authz_dependencies.isdisjoint(removed_helpers)
+    assert "tba-runtime-authorization-policy" not in storage_dependencies
+    assert "tba-protocol-oauth" not in storage_runtime_dependencies
+    assert "tba-protocol-oidc" not in storage_runtime_dependencies
+    assert "tba-protocol-oauth-protected-resource" not in storage_runtime_dependencies
+    assert "tba-runtime-identity" not in storage_runtime_dependencies
+    assert "pqcrypto" not in verifier_dependencies
+    assert "tba-contracts-identity" in verifier_dependencies
+    assert "tba-provider-security-token-jwks-cache" in verifier_dependencies
+    assert "tba-provider-token-introspection" in verifier_dependencies
+    assert "tba-protocol-oauth-protected-resource" not in verifier_dependencies
+    assert "tba-bases-token-introspection" in jwks_cache_dependencies
+    assert "tba-bases-token-introspection" in introspection_dependencies
+    assert "tba-bases-security-trust-domain" not in jwks_cache_dependencies
+    assert "tba-bases-security-trust-domain" not in introspection_dependencies
+    assert sender_constraint_dependencies == {"tigrbl-protected-resource-authorization-capability"}
+    assert {
+        "tba-concrete-dpop-confirmation-binding",
+        "tba-concrete-mtls-confirmation-binding",
+    } <= _dependencies("tba-capability-protected-resource-authorization")
+    assert "tba-security-token-verification" not in resource_server_dependencies
+    assert "tba-provider-authorization-resource-server-verifier" in resource_server_dependencies
+    assert "tba-capability-protected-resource-authorization" in resource_server_dependencies
+    assert resource_server_dependencies.isdisjoint(removed_helpers)
+    assert "tba-runtime-authorization-policy" in operator_dependencies
+    assert "tba-runtime-authorization-policy-concrete" not in operator_dependencies
+    assert operator_dependencies.isdisjoint(removed_helpers)
+    assert "tigrbl-authz-policy" in deprecated_policy_dependencies
+    assert "tigrbl-authz-policy-invariant-registry" in deprecated_policy_dependencies
+    assert "tba-runtime-authorization-policy-concrete" not in deprecated_policy_dependencies
+    assert deprecated_policy_dependencies.isdisjoint(removed_helpers)
 
 
 def test_tba_router_uses_upstream_tigrbl_router():
@@ -442,7 +364,8 @@ def test_state_report_tracks_dependency_model_checkpoint():
     assert summary["test_extra_present"] is True
     assert isinstance(summary["migration_portability_passed"], bool)
     assert summary["base_dependency_count"] >= 12
-    assert (
-        summary["base_exact_pinned_dependency_count"]
-        == summary["base_dependency_count"]
-    )
+    base = _load_pyproject()["project"]["dependencies"]
+    bounded = {entry for entry in base if "==" not in entry}
+    assert bounded == {"pydantic>=2.12.5,<3", "tigrbl-core>=0.4.12,<=0.4.13"}
+    assert summary["base_dependency_count"] == len(base)
+    assert summary["base_exact_pinned_dependency_count"] == len(base) - len(bounded)

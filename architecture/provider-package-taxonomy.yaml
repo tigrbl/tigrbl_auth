@@ -61,20 +61,25 @@ canonical_providers:
   - tba-provider-secret-hashing-bcrypt
   - tba-provider-cose-cryptography
   - tba-provider-jose-cryptography
-  - tba-provider-jose-swarmauri
   - tba-provider-security-signing-pqc
   - tba-provider-trust-anchor
   policy:
   - tba-provider-authorization-policy-decision-engine
   remote_and_resolution:
   - tba-provider-did-resolver
-  - tba-provider-dns-resolver
   - tba-provider-security-oidc-federation
   - tba-provider-token-introspection
   - tba-provider-security-token-jwks-cache
   - tba-provider-security-webfinger
   - tba-provider-spiffe-bundle
   - tba-provider-spiffe-workload-api
+  certificate_and_domain_proof:
+  - tba-provider-security-proof-dns-domain
+  - tba-provider-bimi-mark-certificate
+  - tba-provider-certificate-evidence
+  - tba-provider-certificate-issuer-x509
+  shared_secret:
+  - tba-provider-secret-hashing-pbkdf2
   explicitly_ephemeral:
   - tba-provider-access-governance-memory
   - tba-provider-replay-memory
@@ -84,9 +89,6 @@ canonical_providers:
   - tba-provider-set-receiver
   - tba-provider-set-transmitter
 compatibility_or_migration_packages:
-  tigrbl-authn-credentials:
-    target: tba-credentials
-    target_layer: 070-facade
   tba-provider-authorization-resource-server-verifier:
     target: tba-capability-protected-resource-authorization
     target_layer: 040-capabilities
@@ -100,11 +102,8 @@ compatibility_or_migration_packages:
     target: relationship-graph-tables-ops-and-capability
     target_layer: 10-01-30-40
   tba-provider-identity-jose:
-    target: tba-concrete-jose-plus-tba-provider-jose-swarmauri-plus-tba-capability-key-administration-plus-tba-protocol-security-jose
+    target: tba-concrete-jose-plus-tba-provider-jose-cryptography-plus-tba-capability-key-administration-plus-tba-protocol-security-jose
     target_layer: 10-20-50
-  tba-provider-security-cose:
-    target: tba-concrete-cose-plus-tba-provider-cose-cryptography
-    target_layer: 10-20
   tba-provider-authentication-context-acr-basic:
     target: tba-concrete-acr-evaluator-basic
     target_layer: 010-concrete
@@ -133,7 +132,6 @@ compatibility_or_migration_packages:
     target: tba-concrete-pairwise-subject-identifier
     target_layer: 010-concrete
 canonical_deterministic_extractions:
-- tba-concrete-dns-zone
 - tba-concrete-acr-evaluator-basic
 - tba-concrete-amr-evaluator-basic
 - tba-concrete-authorization-provenance
@@ -143,3 +141,10 @@ canonical_deterministic_extractions:
 - tba-concrete-pairwise-subject-identifier
 - tba-concrete-pkce
 - tba-concrete-policy-decision-engine-default
+retired_packages:
+  tigrbl-authn-credentials:
+    target: tba-credentials
+    target_layer: 070-facade
+  tba-provider-security-cose:
+    target: tba-concrete-cose-plus-tba-provider-cose-cryptography
+    target_layer: 10-20

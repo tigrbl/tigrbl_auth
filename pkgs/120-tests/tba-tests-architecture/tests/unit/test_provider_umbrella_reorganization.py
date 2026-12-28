@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -13,7 +14,7 @@ def test_provider_taxonomy_names_canonical_destinations() -> None:
             encoding="utf-8"
         )
     )
-    migrations = taxonomy["compatibility_or_migration_packages"]
+    migrations = taxonomy["retired_packages"]
 
     assert migrations["tigrbl-authn-credentials"] == {
         "target": "tba-credentials",
@@ -24,19 +25,26 @@ def test_provider_taxonomy_names_canonical_destinations() -> None:
     )
 
 
-def test_compatibility_packages_reexport_canonical_objects() -> None:
-    from tba_router_administration_gate import AdminGate as CanonicalAdminGate
-    from tba_runtime_authorization_policy_admin_gate import AdminGate as LegacyAdminGate
-    from tba_concrete_cose import decode_cose_key as canonical_decode
-    from tba_credentials.lifecycle import hash_secret as canonical_hash
-    from tba_authn_credentials.lifecycle import hash_secret as authn_legacy_hash
-    from tba_provider_security_cose import decode_cose_key as legacy_decode
-    from tigrbl_principal_authentication.lifecycle import hash_secret as legacy_hash
+def test_compatibility_packages_reexport_canonical_objects(archived_module) -> None:
+    from tba_router_administration_gate import AdminGate
+    from tba_concrete_cose import decode_cose_key
+    from tba_credentials.lifecycle import hash_secret
 
-    assert LegacyAdminGate is CanonicalAdminGate
-    assert legacy_decode is canonical_decode
-    assert authn_legacy_hash is canonical_hash
-    assert legacy_hash is canonical_hash
+    with pytest.warns(DeprecationWarning):
+        admin = archived_module(
+            "tigrbl_authz_policy_admin_gate",
+            {"tigrbl_auth_router_admin_gate": "tba_router_administration_gate"},
+        )
+    with pytest.warns(DeprecationWarning):
+        cose = archived_module("tba_provider_security_cose")
+
+    assert admin.AdminGate is AdminGate
+    assert cose.decode_cose_key is decode_cose_key
+    for legacy in ("tigrbl_authn_credentials", "tigrbl_principal_authentication"):
+        lifecycle = archived_module(
+            f"{legacy}.lifecycle", {"tigrbl_credentials.lifecycle": "tba_credentials.lifecycle"}
+        )
+        assert lifecycle.hash_secret is hash_secret
 
 
 def test_credentials_facade_covers_each_credential_domain() -> None:
@@ -50,7 +58,7 @@ def test_credentials_facade_covers_each_credential_domain() -> None:
 def test_new_layer20_packages_do_not_import_downstream_layers() -> None:
     roots = (
         ROOT / "pkgs" / "020-providers" / "tba-provider-cose-cryptography",
-        ROOT / "pkgs" / "020-providers" / "tba-provider-jose-swarmauri",
+        ROOT / "pkgs" / "020-providers" / "tba-provider-jose-cryptography",
     )
     forbidden = (
         "tba_storage_core",
@@ -61,28 +69,35 @@ def test_new_layer20_packages_do_not_import_downstream_layers() -> None:
         "tba_router_",
     )
     for root in roots:
+        assert (root / "pyproject.toml").exists()
         source = "\n".join(
             path.read_text(encoding="utf-8") for path in root.rglob("*.py")
         )
         assert not any(name in source for name in forbidden), root.name
 
 
-def test_extracted_capability_families_bind_reportable_operations() -> None:
+def test_extracted_capability_families_bind_reportable_operations(archived_module) -> None:
     import asyncio
 
     from tba_capability_access_governance import AccessGovernanceCapability
-    from tigrbl_advanced_authentication_capability import (
-        AdvancedAuthenticationCapability,
-    )
+    from tba_capability_adaptive_authentication import AdaptiveAuthenticationCapability
     from tba_capability_key_administration import KeyAdministrationCapability
     from tba_capability_policy_administration import (
         PolicyAdministrationCapability,
     )
     from tba_capability_policy_assurance import PolicyAssuranceCapability
 
+    advanced = archived_module(
+        "tigrbl_advanced_authentication_capability.capability",
+        {
+            "tigrbl_capability": "tba_concrete_capability",
+            "tigrbl_identity_contracts.capabilities": "tba_contracts_identity.capabilities",
+        },
+    )
     capabilities = (
+        (advanced.AdvancedAuthenticationCapability(lambda value: value), "begin"),
         (AccessGovernanceCapability(lambda value: value), "manage_entitlements"),
-        (AdvancedAuthenticationCapability(lambda value: value), "begin"),
+        (AdaptiveAuthenticationCapability(lambda value: value), "evaluate_adaptive_context"),
         (KeyAdministrationCapability(lambda value: value), "rotate"),
         (PolicyAdministrationCapability(lambda value: value), "administer"),
         (PolicyAssuranceCapability(lambda value: value), "evaluate"),
