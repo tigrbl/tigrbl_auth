@@ -41,19 +41,11 @@ families:
     jose: tba-bases-jose
     cose: tba-bases-cose
 compatibility_aggregates:
-  tba-bases-identity-claims:
-    canonical: tba-bases-claim
   tba-bases-identity-model:
     canonical:
       - tba-bases-identity
       - tba-bases-authentication-credential
       - tba-primitives-identity
-  tba-bases-identity-authenticator:
-    canonical: tba-bases-authenticator
-  tba-bases-public-key-authenticator:
-    canonical: tba-bases-public-key-authentication
-  tba-bases-security-artifact:
-    canonical: tba-bases-protected-artifact
   tba-bases-security-trust-domain:
     canonical:
       - tba-bases-certificate
@@ -69,3 +61,12 @@ pending_extraction:
   authorization: tba-authorization-bases
   delegation: tba-delegation-bases
   release_assurance: tba-release-assurance-bases
+retired_aggregates:
+  tba-bases-identity-claims:
+    canonical: tba-bases-claim
+  tba-bases-identity-authenticator:
+    canonical: tba-bases-authenticator
+  tba-bases-public-key-authenticator:
+    canonical: tba-bases-public-key-authentication
+  tba-bases-security-artifact:
+    canonical: tba-bases-protected-artifact

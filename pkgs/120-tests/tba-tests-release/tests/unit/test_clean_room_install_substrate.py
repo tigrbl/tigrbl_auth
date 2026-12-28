@@ -44,8 +44,9 @@ def test_install_substrate_warns_when_sibling_supported_pythons_are_absent(monke
     if current_version not in install_substrate.SUPPORTED_PYTHON_VERSIONS:
         return
 
-    monkeypatch.setattr(
-        install_substrate,
+    # The CLI assembles its public API from modules with separate globals.
+    monkeypatch.setitem(
+        build_install_substrate_report.__globals__,
         "_detect_supported_pythons",
         lambda: [
             {

@@ -6,7 +6,7 @@ def _explicitly_inherits(base: type, contract: type) -> bool:
 
 
 def test_authenticator_bases_explicitly_inherit_contracts() -> None:
-    from tba_bases_identity_authenticator import (
+    from tba_bases_authenticator import (
         AuthenticatorBase,
         ChallengeAuthenticatorBase,
     )

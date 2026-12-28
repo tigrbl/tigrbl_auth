@@ -76,10 +76,6 @@
   "end_session_endpoint": "https://authn.example.com/logout",
   "protected_resource_metadata": "https://authn.example.com/.well-known/oauth-protected-resource",
   "tba_auth_capabilities": [
-    "account-consents",
-    "account-credentials",
-    "account-profile",
-    "account-sessions",
     "attestation-appraisal",
     "authorize",
     "authzen-evaluation",

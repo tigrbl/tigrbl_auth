@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from tigrbl.requests import Request
+from tba_provider_secret_hashing_bcrypt import BcryptSecretHasher
 from tba_auth.rfc.rfc7636_pkce import makeCodeChallenge, makeCodeVerifier
 import tba_server_identity.token_request as token_endpoint
 
@@ -41,7 +42,7 @@ async def test_authorization_code_exchange_mints_session_bound_id_token_claims(m
     client = SimpleNamespace(
         id=client_id,
         tenant_id=tenant_id,
-        verify_secret=lambda _secret: True,
+        client_secret_hash=BcryptSecretHasher().hash_secret("fixture-secret").encoded,
     )
     minted: dict[str, object] = {}
     events: list[str] = []
@@ -50,6 +51,7 @@ async def test_authorization_code_exchange_mints_session_bound_id_token_claims(m
         return (
             {
                 "grant_type": "authorization_code",
+                "client_secret": "fixture-secret",
                 "client_id": str(client_id),
                 "code": str(code_id),
                 "redirect_uri": "https://client.example/callback",
@@ -59,7 +61,7 @@ async def test_authorization_code_exchange_mints_session_bound_id_token_claims(m
         )
 
     async def fake_load_client(_db, _client_id):
-        return client, None
+        return client, SimpleNamespace(registration_metadata={"token_endpoint_auth_method": "client_secret_post"})
 
     async def fake_read_handler_record(model, _db, row_id):
         if model is token_endpoint.AuthCode:

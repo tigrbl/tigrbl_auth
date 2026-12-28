@@ -1,4 +1,4 @@
-import pickle
+import cbor2
 from hashlib import sha256
 
 from tba_contracts_identity.digital_credentials import (
@@ -8,24 +8,26 @@ from tba_contracts_identity.digital_credentials import (
 )
 from tba_provider_mdoc_issuer import MdocIssuerProvider
 from tba_provider_mdoc_verifier import MdocVerifierProvider
-from tba_provider_security_cose import CoseSign1Provider
+from tba_concrete_cose import CoseSign1Envelope
 
 
 def _encode(value):
-    return pickle.dumps(dict(value), protocol=4)
+    return cbor2.dumps(dict(value), canonical=True)
 
 
 def _decode(value):
-    return pickle.loads(value)
+    return cbor2.loads(value)
 
 
-def _cose():
-    return CoseSign1Provider(
-        signer=lambda payload, headers, aad: b"COSE" + payload,
-        verifier=lambda encoded, aad, profile: (
-            encoded.startswith(b"COSE") and profile == "mdoc-issuer"
-        ),
-    )
+class _CoseFixture:
+    """Exercise the injected mdoc signer and verifier ports independently of key I/O."""
+
+    def sign1(self, payload, protected):
+        assert protected == {1: -7}
+        return CoseSign1Envelope(b"COSE" + payload, payload, protected)
+
+    def verify1(self, encoded, external_aad, profile):
+        return encoded.startswith(b"COSE") and external_aad == b"" and profile == "mdoc-issuer"
 
 
 def _request():
@@ -64,10 +66,10 @@ def _request():
 
 
 def test_mdoc_issuer_and_verifier_compose_cbor_cose_and_digest_validation():
-    issuance = MdocIssuerProvider(_cose(), _encode, -7).issue(_request())
+    issuance = MdocIssuerProvider(_CoseFixture(), _encode, -7).issue(_request())
     assert issuance.credential is not None
     verifier = MdocVerifierProvider(
-        _cose(),
+        _CoseFixture(),
         _encode,
         _decode,
         lambda encoded: encoded.removeprefix(b"COSE"),
@@ -83,7 +85,7 @@ def test_mdoc_issuer_and_verifier_compose_cbor_cose_and_digest_validation():
 
 
 def test_mdoc_verifier_rejects_tampered_issuer_signed_item():
-    issuance = MdocIssuerProvider(_cose(), _encode, -7).issue(_request())
+    issuance = MdocIssuerProvider(_CoseFixture(), _encode, -7).issue(_request())
     raw = _decode(issuance.credential.payload)
     raw["issuerSigned"]["nameSpaces"]["org.iso.18013.5.1"][0]["elementValue"] = (
         "Mallory"
@@ -94,7 +96,7 @@ def test_mdoc_verifier_rejects_tampered_issuer_signed_item():
         subject=issuance.credential.subject,
     )
     verifier = MdocVerifierProvider(
-        _cose(), _encode, _decode, lambda encoded: encoded.removeprefix(b"COSE")
+        _CoseFixture(), _encode, _decode, lambda encoded: encoded.removeprefix(b"COSE")
     )
     result = verifier.verify(CredentialVerificationRequest(tampered, tampered.format))
     assert not result.valid and "digest mismatch" in result.errors[0]

@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib
 from pathlib import Path
 
+import pytest
 import yaml
 
 
@@ -36,7 +37,7 @@ def test_compatibility_aggregates_depend_on_canonical_owners() -> None:
             assert owner in metadata, (aggregate, owner)
 
 
-def test_canonical_and_compatibility_exports_are_identical() -> None:
+def test_canonical_and_compatibility_exports_are_identical(archived_module) -> None:
     pairs = {
         "tba_bases_identity_claims": "tba_bases_claim",
         "tba_bases_identity_authenticator": "tba_bases_authenticator",
@@ -44,7 +45,8 @@ def test_canonical_and_compatibility_exports_are_identical() -> None:
         "tba_bases_security_artifact": "tba_bases_protected_artifact",
     }
     for compatibility_name, canonical_name in pairs.items():
-        compatibility = importlib.import_module(compatibility_name)
+        with pytest.warns(DeprecationWarning):
+            compatibility = archived_module(compatibility_name)
         canonical = importlib.import_module(canonical_name)
         for name in canonical.__all__:
             assert getattr(compatibility, name) is getattr(canonical, name)

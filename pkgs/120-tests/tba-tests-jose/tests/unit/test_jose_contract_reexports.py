@@ -10,6 +10,9 @@ ALLOWED_JOSE_DATACLASSES: set[str] = {
     "src/tba_provider_identity_jose/jwe_policy.py::JWEPolicy",
     "src/tba_provider_identity_jose/keys.py::JoseKey",
     "src/tba_provider_identity_jose/keys.py::JoseKeyRotationResult",
+    "src/tba_provider_identity_jose/configuration.py::DefaultJoseProviderSettings",
+    "src/tba_provider_identity_jose/framework.py::KeySpec",
+    "src/tba_provider_identity_jose/framework.py::KeyReference",
 }
 
 

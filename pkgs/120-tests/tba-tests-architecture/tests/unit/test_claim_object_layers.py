@@ -37,7 +37,7 @@ from tba_concrete_claim_transaction_id import TransactionIdClaim
 from tba_concrete_claim_title import TitleClaim
 from tba_concrete_claim_verified_claims import VerifiedClaimsClaim
 from tba_contracts_identity.claims import Claim, ClaimSet
-from tba_bases_identity_claims import ClaimBase
+from tba_bases_claim import ClaimBase
 from tba_primitives_identity import ClaimType, RegisteredClaim
 
 

@@ -1,7 +1,7 @@
 import pytest
 
 from tba_concrete_claim_subject import SubjectClaim
-from tba_bases_identity_claims import ClaimSetComposerBase
+from tba_bases_claim import ClaimSetComposerBase
 from tba_contracts_identity.claims import Claim, ClaimDisclosure, ClaimProvenance
 from tba_primitives_identity import (
     ClaimDisclosureMode,

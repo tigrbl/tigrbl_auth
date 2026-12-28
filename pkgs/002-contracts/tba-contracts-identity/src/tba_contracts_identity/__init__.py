@@ -21,6 +21,8 @@ from .resource_server import *
 from .resource_validation_metadata import *
 from .tokens import *
 from .admin import *
+from .admin_tenants import PlatformAdministrator
+from .audit.admin import AdminAuditEvent
 from .admin_services import *
 from .adaptive_access import *
 from .assurance import *
@@ -46,17 +48,3 @@ from .residency import *
 from .topology import *
 
 __all__ = [name for name in globals() if not name.startswith("_")]
-
-# Transitional migration compatibility shims.
-# These legacy package-level imports are kept as a narrow deprecation bridge
-# while downstream consumers migrate to canonical contract package names.
-try:  # pragma: no cover - exercised via consumer migration checks
-    from tba_administration_contracts import *  # noqa: F401,F403
-    from tba_contracts_authorization import *  # noqa: F401,F403
-    from tba_audit_contracts import *  # noqa: F401,F403
-    from tba_delegation_contracts import *  # noqa: F401,F403
-    from tba_governance_contracts import *  # noqa: F401,F403
-except ModuleNotFoundError:
-    # Canonical contracts are optional during rollout; keep the legacy package
-    # importable even when only the legacy monolith is installed.
-    pass

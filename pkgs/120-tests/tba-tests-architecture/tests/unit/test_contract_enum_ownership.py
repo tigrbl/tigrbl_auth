@@ -15,6 +15,22 @@ ALLOWED_NON_CONTRACT_ENUMS = {
 }
 
 
+# Wire statuses and runtime state machines are local to these packages.
+# Require the exact owner so a copy elsewhere still fails this guard.
+LOCAL_ENUM_OWNERS = {
+    "tba_protocol_bimi/types.py": {"AssertionStatus"},
+    "tba_protocol_dmarc/types.py": {"PolicyStatus"},
+    "tba_profile_communications_identity_bimi/types.py": {
+        "CheckOutcome", "CertificateOutcome", "MarkType",
+    },
+    "tba_runtime_hosted_authorization_continuation/contracts.py": {
+        "ContinuationStatus", "ContinuationReason",
+    },
+    "tba_runtime_mfa_lifecycle/contracts.py": {"CeremonyKind", "LifecycleStatus"},
+    "tba_runtime_oidc_provider_logout/contracts.py": {"LogoutStatus"},
+}
+
+
 def _enum_class_names(path: Path) -> set[str]:
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     names: set[str] = set()
@@ -57,6 +73,11 @@ def test_reusable_enums_resolve_from_contract_packages() -> None:
     from tba_protocol_oidc import provider as oidc_provider
     from tba_protocol_oidc_relying_party import client as rp_client
 
+    from tba_contracts_identity import communications
+    from tba_capability_communications_identity import DomainCheck, DomainOutcome
+
+    assert DomainOutcome is communications.DomainOutcome
+    assert DomainCheck is communications.DomainCheck
     assert boundary.JoseKeyStatus is keys.JoseKeyStatus
     assert boundary.JoseKeyUse is keys.JoseKeyUse
     assert principal_factories.PrincipalKind is PrincipalKind
@@ -78,6 +99,9 @@ def test_reusable_enums_are_not_defined_outside_contract_packages() -> None:
         if relative.parts[0] in {"000-primitives", "002-contracts"}:
             continue
         for enum_name in sorted(_enum_class_names(path)):
+            owner = "/".join(relative.parts[-2:])
+            if enum_name in LOCAL_ENUM_OWNERS.get(owner, ()):
+                continue
             if enum_name in ALLOWED_NON_CONTRACT_ENUMS:
                 continue
             offenders.append(f"{relative.as_posix()}::{enum_name}")

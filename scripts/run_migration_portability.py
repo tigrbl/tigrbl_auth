@@ -53,11 +53,30 @@ async def _column_snapshot() -> dict[str, list[str]]:
     }
 
 
-async def _schema_snapshot() -> dict[str, Any]:
+# These tables first appear in the agent, directory and platform administrator
+# components after the forward-only ownership transition (revision 0038).
+POST_ADOPTION_TABLES = frozenset({
+    "agent_identities", "agent_workload_bindings",
+    "directory_client_bindings", "directory_memberships",
+    "platform_administrator_identities", "principal_directories",
+})
+
+
+async def schema_snapshot(*, legacy: bool = False) -> dict[str, Any]:
     from tba_auth.migrations import verify_schema_async
 
     verification = await verify_schema_async()
-    return asdict(verification)
+    snapshot = asdict(verification)
+    if legacy:
+        expected = set(verification.expected_tables) - POST_ADOPTION_TABLES
+        actual = set(verification.actual_tables)
+        snapshot.update(
+            expected_tables=sorted(expected),
+            missing_tables=sorted(expected - actual),
+            unexpected_tables=sorted(actual - expected - {"schema_migrations"}),
+            passed=expected <= actual <= expected | {"schema_migrations"},
+        )
+    return snapshot
 
 
 def _revision_inventory() -> list[dict[str, Any]]:
@@ -195,7 +214,7 @@ async def _exercise_backend(
     try:
         async with runtime_context() as provider:
             await seed_legacy_schema(provider)
-            upgrade_schema = await _schema_snapshot()
+            upgrade_schema = await schema_snapshot(legacy=True)
             upgrade_columns = await _column_snapshot()
             upgrade_applied = await _applied_revision_snapshot(revision_order)
             head_revision_after_upgrade = upgrade_applied[-1] if upgrade_applied else None
@@ -223,7 +242,7 @@ async def _exercise_backend(
             )
 
             downgraded = await downgrade_one_async()
-            downgrade_schema = await _schema_snapshot()
+            downgrade_schema = await schema_snapshot(legacy=True)
             downgrade_columns = await _column_snapshot()
             applied_after_downgrade = await _applied_revision_snapshot(revision_order)
             head_revision_after_downgrade = applied_after_downgrade[-1] if applied_after_downgrade else None
@@ -259,7 +278,7 @@ async def _exercise_backend(
             )
 
             reapply = await apply_all_async()
-            reapply_schema = await _schema_snapshot()
+            reapply_schema = await schema_snapshot()
             reapply_columns = await _column_snapshot()
             reapply_applied = await _applied_revision_snapshot(revision_order)
             head_revision_after_reapply = reapply_applied[-1] if reapply_applied else None

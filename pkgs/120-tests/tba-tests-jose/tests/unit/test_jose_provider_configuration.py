@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import tomllib
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -35,7 +36,11 @@ def test_provider_and_rfc_modules_do_not_import_higher_layers() -> None:
     assert "swarmauri" not in combined.lower()
 
     manifest = (package.parents[1] / "pyproject.toml").read_text(encoding="utf-8")
-    assert "swarmauri" not in manifest.lower()
+    metadata = tomllib.loads(manifest)
+    # Author contact domains do not declare dependencies.
+    for key in ("authors", "maintainers"):
+        metadata["project"].pop(key, None)
+    assert "swarmauri" not in str(metadata).lower()
 
 
 def test_certificate_thumbprint_confirmation_is_deterministic() -> None:

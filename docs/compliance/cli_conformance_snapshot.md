@@ -16,8 +16,8 @@
 
 ```text
 usage: tba-auth [-h]
-                   {serve,verify,gate,spec,claims,evidence,doctor,bootstrap,migrate,release,tenant,client,identity,flow,session,token,keys,discovery,import,export}
-                   ...
+                {serve,verify,gate,spec,claims,evidence,doctor,bootstrap,migrate,release,tenant,client,identity,flow,session,token,keys,discovery,import,export}
+                ...
 
 Tigrbl-native identity CLI for the tba_auth package.
 
@@ -52,15 +52,15 @@ options:
 
 ```text
 usage: tba-auth bootstrap [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                             [--tenant TENANT] [--issuer ISSUER]
-                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                             [--runtime-style {plugin,standalone}] [--strict]
-                             [--no-strict] [--format {json,yaml,text}]
-                             [--output OUTPUT] [--verbose] [--trace]
-                             {status,manifest,apply,verify} ...
+                          [--tenant TENANT] [--issuer ISSUER]
+                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                          [--runtime-style {plugin,standalone}] [--strict]
+                          [--no-strict] [--format {json,yaml,text}]
+                          [--output OUTPUT] [--verbose] [--trace]
+                          {status,manifest,apply,verify} ...
 
 Materialize and verify baseline bootstrap manifests for deployment or plugin installation.
 
@@ -99,20 +99,18 @@ options:
 ### `tba-auth bootstrap apply`
 
 ```text
-usage: tba-auth bootstrap apply [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT]
-                                   [--bundle-dir BUNDLE_DIR] [--yes]
-                                   [--dry-run] [--wait] [--timeout TIMEOUT]
+usage: tba-auth bootstrap apply [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--bundle-dir BUNDLE_DIR] [--yes] [--dry-run]
+                                [--wait] [--timeout TIMEOUT]
 
 Materialize bootstrap manifests and record an applied bootstrap checkpoint.
 
@@ -153,18 +151,18 @@ options:
 
 ```text
 usage: tba-auth bootstrap manifest [-h] [--env-file ENV_FILE]
-                                      [--profile PROFILE] [--tenant TENANT]
-                                      [--issuer ISSUER]
-                                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                      [--runtime-style {plugin,standalone}]
-                                      [--strict] [--no-strict]
-                                      [--format {json,yaml,text}]
-                                      [--output OUTPUT] [--verbose] [--trace]
-                                      [--repo-root REPO_ROOT]
-                                      [--bundle-dir BUNDLE_DIR]
+                                   [--profile PROFILE] [--tenant TENANT]
+                                   [--issuer ISSUER]
+                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                   [--runtime-style {plugin,standalone}]
+                                   [--strict] [--no-strict]
+                                   [--format {json,yaml,text}]
+                                   [--output OUTPUT] [--verbose] [--trace]
+                                   [--repo-root REPO_ROOT]
+                                   [--bundle-dir BUNDLE_DIR]
 
 Write deployment, claims, evidence, and contract manifests for the selected profile.
 
@@ -201,18 +199,17 @@ options:
 
 ```text
 usage: tba-auth bootstrap status [-h] [--env-file ENV_FILE]
-                                    [--profile PROFILE] [--tenant TENANT]
-                                    [--issuer ISSUER]
-                                    [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                    [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                    [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                    [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                    [--runtime-style {plugin,standalone}]
-                                    [--strict] [--no-strict]
-                                    [--format {json,yaml,text}]
-                                    [--output OUTPUT] [--verbose] [--trace]
-                                    [--repo-root REPO_ROOT]
-                                    [--report-dir REPORT_DIR]
+                                 [--profile PROFILE] [--tenant TENANT]
+                                 [--issuer ISSUER]
+                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                 [--runtime-style {plugin,standalone}]
+                                 [--strict] [--no-strict]
+                                 [--format {json,yaml,text}] [--output OUTPUT]
+                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                 [--report-dir REPORT_DIR]
 
 Summarize bootstrap readiness for the selected profile and surfaces.
 
@@ -249,18 +246,17 @@ options:
 
 ```text
 usage: tba-auth bootstrap verify [-h] [--env-file ENV_FILE]
-                                    [--profile PROFILE] [--tenant TENANT]
-                                    [--issuer ISSUER]
-                                    [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                    [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                    [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                    [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                    [--runtime-style {plugin,standalone}]
-                                    [--strict] [--no-strict]
-                                    [--format {json,yaml,text}]
-                                    [--output OUTPUT] [--verbose] [--trace]
-                                    [--repo-root REPO_ROOT]
-                                    [--report-dir REPORT_DIR]
+                                 [--profile PROFILE] [--tenant TENANT]
+                                 [--issuer ISSUER]
+                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                 [--runtime-style {plugin,standalone}]
+                                 [--strict] [--no-strict]
+                                 [--format {json,yaml,text}] [--output OUTPUT]
+                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                 [--report-dir REPORT_DIR]
 
 Verify bootstrap manifests, effective artifacts, and applied checkpoint state.
 
@@ -297,15 +293,15 @@ options:
 
 ```text
 usage: tba-auth claims [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          {lint,show,status} ...
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       {lint,show,status} ...
 
 Operate on the claims plane.
 
@@ -344,16 +340,15 @@ options:
 
 ```text
 usage: tba-auth claims lint [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--report-dir REPORT_DIR]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
 
 Validate declared claims against mappings and boundaries.
 
@@ -390,15 +385,15 @@ options:
 
 ```text
 usage: tba-auth claims show [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT]
 
 Materialize the effective claims manifest for the active deployment.
 
@@ -432,18 +427,17 @@ options:
 ### `tba-auth claims status`
 
 ```text
-usage: tba-auth claims status [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--report-dir REPORT_DIR]
+usage: tba-auth claims status [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT]
+                              [--report-dir REPORT_DIR]
 
 Summarize declared, effective, and promotable claims.
 
@@ -480,16 +474,16 @@ options:
 
 ```text
 usage: tba-auth client [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          {create,update,delete,get,list,rotate-secret,enable,disable}
-                          ...
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       {create,update,delete,get,list,rotate-secret,enable,disable}
+                       ...
 
 Storage-backed client lifecycle administration commands.
 
@@ -532,22 +526,19 @@ options:
 ### `tba-auth client create`
 
 ```text
-usage: tba-auth client create [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--from-file FROM_FILE]
-                                 [--set key=value]
-                                 [--if-exists {fail,replace,merge,skip}]
-                                 [--yes] [--dry-run] [--wait]
-                                 [--timeout TIMEOUT]
+usage: tba-auth client create [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID]
+                              [--from-file FROM_FILE] [--set key=value]
+                              [--if-exists {fail,replace,merge,skip}] [--yes]
+                              [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Create a storage-backed client record.
 
@@ -591,18 +582,17 @@ options:
 ### `tba-auth client delete`
 
 ```text
-usage: tba-auth client delete [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--yes] [--dry-run]
+usage: tba-auth client delete [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID] [--yes]
+                              [--dry-run]
 
 Delete a storage-backed client record.
 
@@ -639,19 +629,17 @@ options:
 ### `tba-auth client disable`
 
 ```text
-usage: tba-auth client disable [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT] [--id ID] [--yes]
-                                  [--dry-run]
+usage: tba-auth client disable [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--id ID] [--yes] [--dry-run]
 
 Mark a client record disabled.
 
@@ -688,18 +676,17 @@ options:
 ### `tba-auth client enable`
 
 ```text
-usage: tba-auth client enable [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--yes] [--dry-run]
+usage: tba-auth client enable [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID] [--yes]
+                              [--dry-run]
 
 Mark a client record enabled.
 
@@ -737,15 +724,15 @@ options:
 
 ```text
 usage: tba-auth client get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                              [--tenant TENANT] [--issuer ISSUER]
-                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                              [--runtime-style {plugin,standalone}] [--strict]
-                              [--no-strict] [--format {json,yaml,text}]
-                              [--output OUTPUT] [--verbose] [--trace]
-                              [--repo-root REPO_ROOT] [--id ID]
+                           [--tenant TENANT] [--issuer ISSUER]
+                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                           [--runtime-style {plugin,standalone}] [--strict]
+                           [--no-strict] [--format {json,yaml,text}]
+                           [--output OUTPUT] [--verbose] [--trace]
+                           [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed client record.
 
@@ -781,19 +768,18 @@ options:
 
 ```text
 usage: tba-auth client list [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--filter FILTER] [--limit LIMIT]
-                               [--offset OFFSET]
-                               [--sort {id,name,status,created_at,updated_at}]
-                               [--status STATUS]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--filter FILTER]
+                            [--limit LIMIT] [--offset OFFSET]
+                            [--sort {id,name,status,created_at,updated_at}]
+                            [--status STATUS]
 
 List storage-backed client records.
 
@@ -834,18 +820,18 @@ options:
 
 ```text
 usage: tba-auth client rotate-secret [-h] [--env-file ENV_FILE]
-                                        [--profile PROFILE] [--tenant TENANT]
-                                        [--issuer ISSUER]
-                                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                        [--runtime-style {plugin,standalone}]
-                                        [--strict] [--no-strict]
-                                        [--format {json,yaml,text}]
-                                        [--output OUTPUT] [--verbose]
-                                        [--trace] [--repo-root REPO_ROOT]
-                                        [--id ID] [--yes] [--dry-run]
+                                     [--profile PROFILE] [--tenant TENANT]
+                                     [--issuer ISSUER]
+                                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                     [--runtime-style {plugin,standalone}]
+                                     [--strict] [--no-strict]
+                                     [--format {json,yaml,text}]
+                                     [--output OUTPUT] [--verbose] [--trace]
+                                     [--repo-root REPO_ROOT] [--id ID] [--yes]
+                                     [--dry-run]
 
 Rotate storage-backed client secret material.
 
@@ -882,21 +868,19 @@ options:
 ### `tba-auth client update`
 
 ```text
-usage: tba-auth client update [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--from-file FROM_FILE]
-                                 [--set key=value]
-                                 [--if-missing {fail,create,skip}] [--yes]
-                                 [--dry-run] [--wait] [--timeout TIMEOUT]
+usage: tba-auth client update [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID]
+                              [--from-file FROM_FILE] [--set key=value]
+                              [--if-missing {fail,create,skip}] [--yes]
+                              [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Update a storage-backed client record.
 
@@ -941,15 +925,15 @@ options:
 
 ```text
 usage: tba-auth discovery [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                             [--tenant TENANT] [--issuer ISSUER]
-                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                             [--runtime-style {plugin,standalone}] [--strict]
-                             [--no-strict] [--format {json,yaml,text}]
-                             [--output OUTPUT] [--verbose] [--trace]
-                             {show,validate,publish,diff} ...
+                          [--tenant TENANT] [--issuer ISSUER]
+                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                          [--runtime-style {plugin,standalone}] [--strict]
+                          [--no-strict] [--format {json,yaml,text}]
+                          [--output OUTPUT] [--verbose] [--trace]
+                          {show,validate,publish,diff} ...
 
 Discovery and metadata workflows bound to repository snapshots.
 
@@ -988,19 +972,17 @@ options:
 ### `tba-auth discovery diff`
 
 ```text
-usage: tba-auth discovery diff [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT] [--input INPUT]
-                                  [--report-dir REPORT_DIR]
+usage: tba-auth discovery diff [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--input INPUT] [--report-dir REPORT_DIR]
 
 Diff active discovery metadata against a provided or published baseline.
 
@@ -1038,18 +1020,18 @@ options:
 
 ```text
 usage: tba-auth discovery publish [-h] [--env-file ENV_FILE]
-                                     [--profile PROFILE] [--tenant TENANT]
-                                     [--issuer ISSUER]
-                                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                     [--runtime-style {plugin,standalone}]
-                                     [--strict] [--no-strict]
-                                     [--format {json,yaml,text}]
-                                     [--output OUTPUT] [--verbose] [--trace]
-                                     [--repo-root REPO_ROOT]
-                                     [--checksum CHECKSUM] [--yes] [--dry-run]
+                                  [--profile PROFILE] [--tenant TENANT]
+                                  [--issuer ISSUER]
+                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                  [--runtime-style {plugin,standalone}]
+                                  [--strict] [--no-strict]
+                                  [--format {json,yaml,text}]
+                                  [--output OUTPUT] [--verbose] [--trace]
+                                  [--repo-root REPO_ROOT]
+                                  [--checksum CHECKSUM] [--yes] [--dry-run]
 
 Publish discovery metadata into a release-ready output directory.
 
@@ -1086,18 +1068,16 @@ options:
 ### `tba-auth discovery show`
 
 ```text
-usage: tba-auth discovery show [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT]
+usage: tba-auth discovery show [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
 
 Show the active discovery snapshot for the selected profile.
 
@@ -1132,18 +1112,18 @@ options:
 
 ```text
 usage: tba-auth discovery validate [-h] [--env-file ENV_FILE]
-                                      [--profile PROFILE] [--tenant TENANT]
-                                      [--issuer ISSUER]
-                                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                      [--runtime-style {plugin,standalone}]
-                                      [--strict] [--no-strict]
-                                      [--format {json,yaml,text}]
-                                      [--output OUTPUT] [--verbose] [--trace]
-                                      [--repo-root REPO_ROOT]
-                                      [--report-dir REPORT_DIR]
+                                   [--profile PROFILE] [--tenant TENANT]
+                                   [--issuer ISSUER]
+                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                   [--runtime-style {plugin,standalone}]
+                                   [--strict] [--no-strict]
+                                   [--format {json,yaml,text}]
+                                   [--output OUTPUT] [--verbose] [--trace]
+                                   [--repo-root REPO_ROOT]
+                                   [--report-dir REPORT_DIR]
 
 Validate discovery metadata and supporting contracts.
 
@@ -1180,15 +1160,15 @@ options:
 
 ```text
 usage: tba-auth doctor [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
 
 Aggregate core verification, runtime profile, contracts, evidence, and gate status.
 
@@ -1225,16 +1205,15 @@ options:
 
 ```text
 usage: tba-auth evidence [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                            [--tenant TENANT] [--issuer ISSUER]
-                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                            [--runtime-style {plugin,standalone}] [--strict]
-                            [--no-strict] [--format {json,yaml,text}]
-                            [--output OUTPUT] [--verbose] [--trace]
-                            {bundle,status,verify,peer-status,peer-execute}
-                            ...
+                         [--tenant TENANT] [--issuer ISSUER]
+                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                         [--runtime-style {plugin,standalone}] [--strict]
+                         [--no-strict] [--format {json,yaml,text}]
+                         [--output OUTPUT] [--verbose] [--trace]
+                         {bundle,status,verify,peer-status,peer-execute} ...
 
 Operate on Tier 3/Tier 4 evidence automation.
 
@@ -1274,19 +1253,17 @@ options:
 ### `tba-auth evidence bundle`
 
 ```text
-usage: tba-auth evidence bundle [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--tier {3,4,all}]
-                                   [--bundle-dir BUNDLE_DIR]
+usage: tba-auth evidence bundle [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--tier {3,4,all}] [--bundle-dir BUNDLE_DIR]
 
 Build a release/evidence bundle filtered by the effective deployment.
 
@@ -1324,20 +1301,20 @@ options:
 
 ```text
 usage: tba-auth evidence peer-execute [-h] [--env-file ENV_FILE]
-                                         [--profile PROFILE] [--tenant TENANT]
-                                         [--issuer ISSUER]
-                                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                         [--runtime-style {plugin,standalone}]
-                                         [--strict] [--no-strict]
-                                         [--format {json,yaml,text}]
-                                         [--output OUTPUT] [--verbose]
-                                         [--trace] [--repo-root REPO_ROOT]
-                                         [--peer-profile PEER_PROFILE]
-                                         [--execution-mode {self-check,dry-run,record-only}]
-                                         [--report-dir REPORT_DIR]
+                                      [--profile PROFILE] [--tenant TENANT]
+                                      [--issuer ISSUER]
+                                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                      [--runtime-style {plugin,standalone}]
+                                      [--strict] [--no-strict]
+                                      [--format {json,yaml,text}]
+                                      [--output OUTPUT] [--verbose] [--trace]
+                                      [--repo-root REPO_ROOT]
+                                      [--peer-profile PEER_PROFILE]
+                                      [--execution-mode {self-check,dry-run,record-only}]
+                                      [--report-dir REPORT_DIR]
 
 Materialize peer execution manifests for configured profiles.
 
@@ -1378,18 +1355,18 @@ options:
 
 ```text
 usage: tba-auth evidence peer-status [-h] [--env-file ENV_FILE]
-                                        [--profile PROFILE] [--tenant TENANT]
-                                        [--issuer ISSUER]
-                                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                        [--runtime-style {plugin,standalone}]
-                                        [--strict] [--no-strict]
-                                        [--format {json,yaml,text}]
-                                        [--output OUTPUT] [--verbose]
-                                        [--trace] [--repo-root REPO_ROOT]
-                                        [--report-dir REPORT_DIR]
+                                     [--profile PROFILE] [--tenant TENANT]
+                                     [--issuer ISSUER]
+                                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                     [--runtime-style {plugin,standalone}]
+                                     [--strict] [--no-strict]
+                                     [--format {json,yaml,text}]
+                                     [--output OUTPUT] [--verbose] [--trace]
+                                     [--repo-root REPO_ROOT]
+                                     [--report-dir REPORT_DIR]
 
 Summarize configured peer execution profiles and bundle refs.
 
@@ -1425,19 +1402,17 @@ options:
 ### `tba-auth evidence status`
 
 ```text
-usage: tba-auth evidence status [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--tier {3,4,all}]
-                                   [--report-dir REPORT_DIR]
+usage: tba-auth evidence status [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--tier {3,4,all}] [--report-dir REPORT_DIR]
 
 Summarize Tier 3/Tier 4 evidence readiness.
 
@@ -1474,19 +1449,17 @@ options:
 ### `tba-auth evidence verify`
 
 ```text
-usage: tba-auth evidence verify [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT]
-                                   [--report-dir REPORT_DIR]
+usage: tba-auth evidence verify [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--report-dir REPORT_DIR]
 
 Run evidence/peer readiness checks.
 
@@ -1523,15 +1496,15 @@ options:
 
 ```text
 usage: tba-auth export [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          {validate,run,status} ...
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       {validate,run,status} ...
 
 Export storage-backed identity state into portable artifacts.
 
@@ -1570,17 +1543,17 @@ options:
 
 ```text
 usage: tba-auth export run [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                              [--tenant TENANT] [--issuer ISSUER]
-                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                              [--runtime-style {plugin,standalone}] [--strict]
-                              [--no-strict] [--format {json,yaml,text}]
-                              [--output OUTPUT] [--verbose] [--trace]
-                              [--repo-root REPO_ROOT] [--include-secrets]
-                              [--redact] [--checksum CHECKSUM] [--yes]
-                              [--dry-run] [--wait] [--timeout TIMEOUT]
+                           [--tenant TENANT] [--issuer ISSUER]
+                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                           [--runtime-style {plugin,standalone}] [--strict]
+                           [--no-strict] [--format {json,yaml,text}]
+                           [--output OUTPUT] [--verbose] [--trace]
+                           [--repo-root REPO_ROOT] [--include-secrets]
+                           [--redact] [--checksum CHECKSUM] [--yes]
+                           [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Export storage-backed identity state to a portable artifact.
 
@@ -1621,17 +1594,16 @@ options:
 ### `tba-auth export status`
 
 ```text
-usage: tba-auth export status [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
+usage: tba-auth export status [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT]
 
 Show the last storage-backed export status.
 
@@ -1665,20 +1637,19 @@ options:
 ### `tba-auth export validate`
 
 ```text
-usage: tba-auth export validate [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--include-secrets]
-                                   [--redact] [--checksum CHECKSUM]
-                                   [--report-dir REPORT_DIR]
+usage: tba-auth export validate [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--include-secrets] [--redact]
+                                [--checksum CHECKSUM]
+                                [--report-dir REPORT_DIR]
 
 Validate export configuration and current storage-backed identity state.
 
@@ -1718,15 +1689,15 @@ options:
 
 ```text
 usage: tba-auth flow [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                        [--tenant TENANT] [--issuer ISSUER]
-                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                        [--runtime-style {plugin,standalone}] [--strict]
-                        [--no-strict] [--format {json,yaml,text}]
-                        [--output OUTPUT] [--verbose] [--trace]
-                        {create,update,delete,get,list,enable,disable} ...
+                     [--tenant TENANT] [--issuer ISSUER]
+                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                     [--runtime-style {plugin,standalone}] [--strict]
+                     [--no-strict] [--format {json,yaml,text}]
+                     [--output OUTPUT] [--verbose] [--trace]
+                     {create,update,delete,get,list,enable,disable} ...
 
 Storage-backed flow lifecycle administration commands.
 
@@ -1769,19 +1740,18 @@ options:
 
 ```text
 usage: tba-auth flow create [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--from-file FROM_FILE]
-                               [--set key=value]
-                               [--if-exists {fail,replace,merge,skip}] [--yes]
-                               [--dry-run] [--wait] [--timeout TIMEOUT]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID]
+                            [--from-file FROM_FILE] [--set key=value]
+                            [--if-exists {fail,replace,merge,skip}] [--yes]
+                            [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Create a storage-backed flow record.
 
@@ -1826,16 +1796,16 @@ options:
 
 ```text
 usage: tba-auth flow delete [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--yes] [--dry-run]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID] [--yes]
+                            [--dry-run]
 
 Delete a storage-backed flow record.
 
@@ -1873,16 +1843,16 @@ options:
 
 ```text
 usage: tba-auth flow disable [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                                [--tenant TENANT] [--issuer ISSUER]
-                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                [--runtime-style {plugin,standalone}]
-                                [--strict] [--no-strict]
-                                [--format {json,yaml,text}] [--output OUTPUT]
-                                [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                [--id ID] [--yes] [--dry-run]
+                             [--tenant TENANT] [--issuer ISSUER]
+                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                             [--runtime-style {plugin,standalone}] [--strict]
+                             [--no-strict] [--format {json,yaml,text}]
+                             [--output OUTPUT] [--verbose] [--trace]
+                             [--repo-root REPO_ROOT] [--id ID] [--yes]
+                             [--dry-run]
 
 Mark a flow record disabled.
 
@@ -1920,16 +1890,16 @@ options:
 
 ```text
 usage: tba-auth flow enable [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--yes] [--dry-run]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID] [--yes]
+                            [--dry-run]
 
 Mark a flow record enabled.
 
@@ -1967,15 +1937,15 @@ options:
 
 ```text
 usage: tba-auth flow get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                            [--tenant TENANT] [--issuer ISSUER]
-                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                            [--runtime-style {plugin,standalone}] [--strict]
-                            [--no-strict] [--format {json,yaml,text}]
-                            [--output OUTPUT] [--verbose] [--trace]
-                            [--repo-root REPO_ROOT] [--id ID]
+                         [--tenant TENANT] [--issuer ISSUER]
+                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                         [--runtime-style {plugin,standalone}] [--strict]
+                         [--no-strict] [--format {json,yaml,text}]
+                         [--output OUTPUT] [--verbose] [--trace]
+                         [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed flow record.
 
@@ -2011,18 +1981,18 @@ options:
 
 ```text
 usage: tba-auth flow list [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                             [--tenant TENANT] [--issuer ISSUER]
-                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                             [--runtime-style {plugin,standalone}] [--strict]
-                             [--no-strict] [--format {json,yaml,text}]
-                             [--output OUTPUT] [--verbose] [--trace]
-                             [--repo-root REPO_ROOT] [--filter FILTER]
-                             [--limit LIMIT] [--offset OFFSET]
-                             [--sort {id,name,status,created_at,updated_at}]
-                             [--status STATUS]
+                          [--tenant TENANT] [--issuer ISSUER]
+                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                          [--runtime-style {plugin,standalone}] [--strict]
+                          [--no-strict] [--format {json,yaml,text}]
+                          [--output OUTPUT] [--verbose] [--trace]
+                          [--repo-root REPO_ROOT] [--filter FILTER]
+                          [--limit LIMIT] [--offset OFFSET]
+                          [--sort {id,name,status,created_at,updated_at}]
+                          [--status STATUS]
 
 List storage-backed flow records.
 
@@ -2063,19 +2033,18 @@ options:
 
 ```text
 usage: tba-auth flow update [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--from-file FROM_FILE]
-                               [--set key=value]
-                               [--if-missing {fail,create,skip}] [--yes]
-                               [--dry-run] [--wait] [--timeout TIMEOUT]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID]
+                            [--from-file FROM_FILE] [--set key=value]
+                            [--if-missing {fail,create,skip}] [--yes]
+                            [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Update a storage-backed flow record.
 
@@ -2120,16 +2089,16 @@ options:
 
 ```text
 usage: tba-auth gate [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                        [--tenant TENANT] [--issuer ISSUER]
-                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                        [--runtime-style {plugin,standalone}] [--strict]
-                        [--no-strict] [--format {json,yaml,text}]
-                        [--output OUTPUT] [--verbose] [--trace]
-                        [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
-                        [--name NAME]
+                     [--tenant TENANT] [--issuer ISSUER]
+                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                     [--runtime-style {plugin,standalone}] [--strict]
+                     [--no-strict] [--format {json,yaml,text}]
+                     [--output OUTPUT] [--verbose] [--trace]
+                     [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
+                     [--name NAME]
 
 Run one release gate or the full ordered release gate catalog.
 
@@ -2167,16 +2136,16 @@ options:
 
 ```text
 usage: tba-auth identity [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                            [--tenant TENANT] [--issuer ISSUER]
-                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                            [--runtime-style {plugin,standalone}] [--strict]
-                            [--no-strict] [--format {json,yaml,text}]
-                            [--output OUTPUT] [--verbose] [--trace]
-                            {create,update,delete,get,list,set-password,lock,unlock}
-                            ...
+                         [--tenant TENANT] [--issuer ISSUER]
+                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                         [--runtime-style {plugin,standalone}] [--strict]
+                         [--no-strict] [--format {json,yaml,text}]
+                         [--output OUTPUT] [--verbose] [--trace]
+                         {create,update,delete,get,list,set-password,lock,unlock}
+                         ...
 
 Storage-backed identity lifecycle administration commands.
 
@@ -2219,22 +2188,21 @@ options:
 ### `tba-auth identity create`
 
 ```text
-usage: tba-auth identity create [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--id ID]
-                                   [--from-file FROM_FILE] [--set key=value]
-                                   [--if-exists {fail,replace,merge,skip}]
-                                   [--yes] [--dry-run] [--wait]
-                                   [--timeout TIMEOUT]
+usage: tba-auth identity create [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--id ID] [--from-file FROM_FILE]
+                                [--set key=value]
+                                [--if-exists {fail,replace,merge,skip}]
+                                [--yes] [--dry-run] [--wait]
+                                [--timeout TIMEOUT]
 
 Create a storage-backed identity record.
 
@@ -2278,19 +2246,17 @@ options:
 ### `tba-auth identity delete`
 
 ```text
-usage: tba-auth identity delete [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--id ID] [--yes]
-                                   [--dry-run]
+usage: tba-auth identity delete [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--id ID] [--yes] [--dry-run]
 
 Delete a storage-backed identity record.
 
@@ -2328,16 +2294,15 @@ options:
 
 ```text
 usage: tba-auth identity get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                                [--tenant TENANT] [--issuer ISSUER]
-                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                [--runtime-style {plugin,standalone}]
-                                [--strict] [--no-strict]
-                                [--format {json,yaml,text}] [--output OUTPUT]
-                                [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                [--id ID]
+                             [--tenant TENANT] [--issuer ISSUER]
+                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                             [--runtime-style {plugin,standalone}] [--strict]
+                             [--no-strict] [--format {json,yaml,text}]
+                             [--output OUTPUT] [--verbose] [--trace]
+                             [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed identity record.
 
@@ -2372,21 +2337,19 @@ options:
 ### `tba-auth identity list`
 
 ```text
-usage: tba-auth identity list [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--filter FILTER] [--limit LIMIT]
-                                 [--offset OFFSET]
-                                 [--sort {id,name,status,created_at,updated_at}]
-                                 [--status STATUS]
+usage: tba-auth identity list [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--filter FILTER]
+                              [--limit LIMIT] [--offset OFFSET]
+                              [--sort {id,name,status,created_at,updated_at}]
+                              [--status STATUS]
 
 List storage-backed identity records.
 
@@ -2426,18 +2389,17 @@ options:
 ### `tba-auth identity lock`
 
 ```text
-usage: tba-auth identity lock [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--yes] [--dry-run]
+usage: tba-auth identity lock [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID] [--yes]
+                              [--dry-run]
 
 Mark an identity record locked.
 
@@ -2475,19 +2437,19 @@ options:
 
 ```text
 usage: tba-auth identity set-password [-h] [--env-file ENV_FILE]
-                                         [--profile PROFILE] [--tenant TENANT]
-                                         [--issuer ISSUER]
-                                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                         [--runtime-style {plugin,standalone}]
-                                         [--strict] [--no-strict]
-                                         [--format {json,yaml,text}]
-                                         [--output OUTPUT] [--verbose]
-                                         [--trace] [--repo-root REPO_ROOT]
-                                         [--id ID] [--from-file FROM_FILE]
-                                         [--set key=value] [--yes] [--dry-run]
+                                      [--profile PROFILE] [--tenant TENANT]
+                                      [--issuer ISSUER]
+                                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                      [--runtime-style {plugin,standalone}]
+                                      [--strict] [--no-strict]
+                                      [--format {json,yaml,text}]
+                                      [--output OUTPUT] [--verbose] [--trace]
+                                      [--repo-root REPO_ROOT] [--id ID]
+                                      [--from-file FROM_FILE]
+                                      [--set key=value] [--yes] [--dry-run]
 
 Set or rotate a storage-backed identity password hash.
 
@@ -2527,19 +2489,17 @@ options:
 ### `tba-auth identity unlock`
 
 ```text
-usage: tba-auth identity unlock [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--id ID] [--yes]
-                                   [--dry-run]
+usage: tba-auth identity unlock [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--id ID] [--yes] [--dry-run]
 
 Mark an identity record unlocked.
 
@@ -2576,21 +2536,20 @@ options:
 ### `tba-auth identity update`
 
 ```text
-usage: tba-auth identity update [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--id ID]
-                                   [--from-file FROM_FILE] [--set key=value]
-                                   [--if-missing {fail,create,skip}] [--yes]
-                                   [--dry-run] [--wait] [--timeout TIMEOUT]
+usage: tba-auth identity update [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--id ID] [--from-file FROM_FILE]
+                                [--set key=value]
+                                [--if-missing {fail,create,skip}] [--yes]
+                                [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Update a storage-backed identity record.
 
@@ -2635,15 +2594,15 @@ options:
 
 ```text
 usage: tba-auth import [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          {validate,run,status} ...
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       {validate,run,status} ...
 
 Import storage-backed identity state from portable artifacts.
 
@@ -2682,17 +2641,17 @@ options:
 
 ```text
 usage: tba-auth import run [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                              [--tenant TENANT] [--issuer ISSUER]
-                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                              [--runtime-style {plugin,standalone}] [--strict]
-                              [--no-strict] [--format {json,yaml,text}]
-                              [--output OUTPUT] [--verbose] [--trace]
-                              [--repo-root REPO_ROOT] [--input INPUT]
-                              [--checksum CHECKSUM] [--yes] [--dry-run]
-                              [--wait] [--timeout TIMEOUT]
+                           [--tenant TENANT] [--issuer ISSUER]
+                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                           [--runtime-style {plugin,standalone}] [--strict]
+                           [--no-strict] [--format {json,yaml,text}]
+                           [--output OUTPUT] [--verbose] [--trace]
+                           [--repo-root REPO_ROOT] [--input INPUT]
+                           [--checksum CHECKSUM] [--yes] [--dry-run] [--wait]
+                           [--timeout TIMEOUT]
 
 Import storage-backed identity state from a portable artifact.
 
@@ -2732,17 +2691,16 @@ options:
 ### `tba-auth import status`
 
 ```text
-usage: tba-auth import status [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
+usage: tba-auth import status [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT]
 
 Show the last storage-backed import status.
 
@@ -2776,20 +2734,18 @@ options:
 ### `tba-auth import validate`
 
 ```text
-usage: tba-auth import validate [-h] [--env-file ENV_FILE]
-                                   [--profile PROFILE] [--tenant TENANT]
-                                   [--issuer ISSUER]
-                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                   [--runtime-style {plugin,standalone}]
-                                   [--strict] [--no-strict]
-                                   [--format {json,yaml,text}]
-                                   [--output OUTPUT] [--verbose] [--trace]
-                                   [--repo-root REPO_ROOT] [--input INPUT]
-                                   [--checksum CHECKSUM]
-                                   [--report-dir REPORT_DIR]
+usage: tba-auth import validate [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                                [--tenant TENANT] [--issuer ISSUER]
+                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                [--runtime-style {plugin,standalone}]
+                                [--strict] [--no-strict]
+                                [--format {json,yaml,text}] [--output OUTPUT]
+                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                [--input INPUT] [--checksum CHECKSUM]
+                                [--report-dir REPORT_DIR]
 
 Validate an import artifact without mutating state.
 
@@ -2828,16 +2784,16 @@ options:
 
 ```text
 usage: tba-auth keys [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                        [--tenant TENANT] [--issuer ISSUER]
-                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                        [--runtime-style {plugin,standalone}] [--strict]
-                        [--no-strict] [--format {json,yaml,text}]
-                        [--output OUTPUT] [--verbose] [--trace]
-                        {generate,import,export,rotate,retire,publish-jwks,get,list,delete}
-                        ...
+                     [--tenant TENANT] [--issuer ISSUER]
+                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                     [--runtime-style {plugin,standalone}] [--strict]
+                     [--no-strict] [--format {json,yaml,text}]
+                     [--output OUTPUT] [--verbose] [--trace]
+                     {generate,import,export,rotate,retire,publish-jwks,get,list,delete}
+                     ...
 
 Storage-backed key lifecycle and JWKS publication commands.
 
@@ -2882,16 +2838,16 @@ options:
 
 ```text
 usage: tba-auth keys delete [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--yes] [--dry-run]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID] [--yes]
+                            [--dry-run]
 
 Delete a storage-backed key record.
 
@@ -2929,17 +2885,17 @@ options:
 
 ```text
 usage: tba-auth keys export [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--include-secrets] [--redact]
-                               [--checksum CHECKSUM]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID]
+                            [--include-secrets] [--redact]
+                            [--checksum CHECKSUM]
 
 Export storage-backed key metadata to a JSON or YAML file.
 
@@ -2977,22 +2933,21 @@ options:
 ### `tba-auth keys generate`
 
 ```text
-usage: tba-auth keys generate [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--kid KID] [--alg ALG]
-                                 [--use {sig,enc}] [--kty {RSA,EC,OKP,oct}]
-                                 [--curve {Ed25519,P-256,P-384,X25519}]
-                                 [--activate] [--retire-after RETIRE_AFTER]
-                                 [--publish] [--yes] [--dry-run]
+usage: tba-auth keys generate [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID] [--kid KID]
+                              [--alg ALG] [--use {sig,enc}]
+                              [--kty {RSA,EC,OKP,oct}]
+                              [--curve {Ed25519,P-256,P-384,X25519}]
+                              [--activate] [--retire-after RETIRE_AFTER]
+                              [--publish] [--yes] [--dry-run]
 
 Generate storage-backed key metadata and optional JWKS publication.
 
@@ -3041,15 +2996,15 @@ options:
 
 ```text
 usage: tba-auth keys get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                            [--tenant TENANT] [--issuer ISSUER]
-                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                            [--runtime-style {plugin,standalone}] [--strict]
-                            [--no-strict] [--format {json,yaml,text}]
-                            [--output OUTPUT] [--verbose] [--trace]
-                            [--repo-root REPO_ROOT] [--id ID]
+                         [--tenant TENANT] [--issuer ISSUER]
+                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                         [--runtime-style {plugin,standalone}] [--strict]
+                         [--no-strict] [--format {json,yaml,text}]
+                         [--output OUTPUT] [--verbose] [--trace]
+                         [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed key record.
 
@@ -3085,18 +3040,17 @@ options:
 
 ```text
 usage: tba-auth keys import [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--from-file FROM_FILE]
-                               [--input INPUT] [--activate] [--publish]
-                               [--yes] [--dry-run]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID]
+                            [--from-file FROM_FILE] [--input INPUT]
+                            [--activate] [--publish] [--yes] [--dry-run]
 
 Import storage-backed key metadata from a JSON or YAML file.
 
@@ -3139,18 +3093,18 @@ options:
 
 ```text
 usage: tba-auth keys list [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                             [--tenant TENANT] [--issuer ISSUER]
-                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                             [--runtime-style {plugin,standalone}] [--strict]
-                             [--no-strict] [--format {json,yaml,text}]
-                             [--output OUTPUT] [--verbose] [--trace]
-                             [--repo-root REPO_ROOT] [--filter FILTER]
-                             [--limit LIMIT] [--offset OFFSET]
-                             [--sort {id,name,status,created_at,updated_at}]
-                             [--status STATUS]
+                          [--tenant TENANT] [--issuer ISSUER]
+                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                          [--runtime-style {plugin,standalone}] [--strict]
+                          [--no-strict] [--format {json,yaml,text}]
+                          [--output OUTPUT] [--verbose] [--trace]
+                          [--repo-root REPO_ROOT] [--filter FILTER]
+                          [--limit LIMIT] [--offset OFFSET]
+                          [--sort {id,name,status,created_at,updated_at}]
+                          [--status STATUS]
 
 List storage-backed key records.
 
@@ -3191,19 +3145,18 @@ options:
 
 ```text
 usage: tba-auth keys publish-jwks [-h] [--env-file ENV_FILE]
-                                     [--profile PROFILE] [--tenant TENANT]
-                                     [--issuer ISSUER]
-                                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                     [--runtime-style {plugin,standalone}]
-                                     [--strict] [--no-strict]
-                                     [--format {json,yaml,text}]
-                                     [--output OUTPUT] [--verbose] [--trace]
-                                     [--repo-root REPO_ROOT]
-                                     [--include-secrets] [--redact]
-                                     [--checksum CHECKSUM]
+                                  [--profile PROFILE] [--tenant TENANT]
+                                  [--issuer ISSUER]
+                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                  [--runtime-style {plugin,standalone}]
+                                  [--strict] [--no-strict]
+                                  [--format {json,yaml,text}]
+                                  [--output OUTPUT] [--verbose] [--trace]
+                                  [--repo-root REPO_ROOT] [--include-secrets]
+                                  [--redact] [--checksum CHECKSUM]
 
 Publish the current storage-backed JWKS document.
 
@@ -3241,16 +3194,16 @@ options:
 
 ```text
 usage: tba-auth keys retire [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--yes] [--dry-run] [--publish]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID] [--yes]
+                            [--dry-run] [--publish]
 
 Mark a storage-backed key retired.
 
@@ -3289,20 +3242,20 @@ options:
 
 ```text
 usage: tba-auth keys rotate [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID] [--kid KID] [--alg ALG]
-                               [--use {sig,enc}] [--kty {RSA,EC,OKP,oct}]
-                               [--curve {Ed25519,P-256,P-384,X25519}]
-                               [--activate] [--retire-after RETIRE_AFTER]
-                               [--publish] [--yes] [--dry-run]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID] [--kid KID]
+                            [--alg ALG] [--use {sig,enc}]
+                            [--kty {RSA,EC,OKP,oct}]
+                            [--curve {Ed25519,P-256,P-384,X25519}]
+                            [--activate] [--retire-after RETIRE_AFTER]
+                            [--publish] [--yes] [--dry-run]
 
 Generate successor key metadata and retire the previous active key.
 
@@ -3351,15 +3304,15 @@ options:
 
 ```text
 usage: tba-auth migrate [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                           [--tenant TENANT] [--issuer ISSUER]
-                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                           [--runtime-style {plugin,standalone}] [--strict]
-                           [--no-strict] [--format {json,yaml,text}]
-                           [--output OUTPUT] [--verbose] [--trace]
-                           {status,plan,apply,verify} ...
+                        [--tenant TENANT] [--issuer ISSUER]
+                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                        [--runtime-style {plugin,standalone}] [--strict]
+                        [--no-strict] [--format {json,yaml,text}]
+                        [--output OUTPUT] [--verbose] [--trace]
+                        {status,plan,apply,verify} ...
 
 Migration-chain status, planning, application, and verification workflows.
 
@@ -3398,19 +3351,17 @@ options:
 ### `tba-auth migrate apply`
 
 ```text
-usage: tba-auth migrate apply [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--yes] [--dry-run] [--wait]
-                                 [--timeout TIMEOUT]
+usage: tba-auth migrate apply [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--yes] [--dry-run]
+                              [--wait] [--timeout TIMEOUT]
 
 Record a migration application checkpoint for the structured plan.
 
@@ -3449,15 +3400,15 @@ options:
 
 ```text
 usage: tba-auth migrate plan [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                                [--tenant TENANT] [--issuer ISSUER]
-                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                [--runtime-style {plugin,standalone}]
-                                [--strict] [--no-strict]
-                                [--format {json,yaml,text}] [--output OUTPUT]
-                                [--verbose] [--trace] [--repo-root REPO_ROOT]
+                             [--tenant TENANT] [--issuer ISSUER]
+                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                             [--runtime-style {plugin,standalone}] [--strict]
+                             [--no-strict] [--format {json,yaml,text}]
+                             [--output OUTPUT] [--verbose] [--trace]
+                             [--repo-root REPO_ROOT]
 
 Emit the structured migration plan and replacement order.
 
@@ -3491,19 +3442,17 @@ options:
 ### `tba-auth migrate status`
 
 ```text
-usage: tba-auth migrate status [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT]
-                                  [--report-dir REPORT_DIR]
+usage: tba-auth migrate status [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--report-dir REPORT_DIR]
 
 List migration revisions and current-to-target move status.
 
@@ -3539,19 +3488,17 @@ options:
 ### `tba-auth migrate verify`
 
 ```text
-usage: tba-auth migrate verify [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT]
-                                  [--report-dir REPORT_DIR]
+usage: tba-auth migrate verify [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--report-dir REPORT_DIR]
 
 Run migration-plan and project-tree verification.
 
@@ -3588,15 +3535,15 @@ options:
 
 ```text
 usage: tba-auth release [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                           [--tenant TENANT] [--issuer ISSUER]
-                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                           [--runtime-style {plugin,standalone}] [--strict]
-                           [--no-strict] [--format {json,yaml,text}]
-                           [--output OUTPUT] [--verbose] [--trace]
-                           {bundle,sign,verify,status,recertify} ...
+                        [--tenant TENANT] [--issuer ISSUER]
+                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                        [--runtime-style {plugin,standalone}] [--strict]
+                        [--no-strict] [--format {json,yaml,text}]
+                        [--output OUTPUT] [--verbose] [--trace]
+                        {bundle,sign,verify,status,recertify} ...
 
 Release automation and recertification workflows.
 
@@ -3636,20 +3583,18 @@ options:
 ### `tba-auth release bundle`
 
 ```text
-usage: tba-auth release bundle [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT]
-                                  [--bundle-dir BUNDLE_DIR]
-                                  [--artifact {claims,evidence,contracts,all}]
+usage: tba-auth release bundle [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--bundle-dir BUNDLE_DIR]
+                               [--artifact {claims,evidence,contracts,all}]
 
 Build a release bundle containing claims, evidence, contracts, ADR index, and peer refs.
 
@@ -3688,18 +3633,18 @@ options:
 
 ```text
 usage: tba-auth release recertify [-h] [--env-file ENV_FILE]
-                                     [--profile PROFILE] [--tenant TENANT]
-                                     [--issuer ISSUER]
-                                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                     [--runtime-style {plugin,standalone}]
-                                     [--strict] [--no-strict]
-                                     [--format {json,yaml,text}]
-                                     [--output OUTPUT] [--verbose] [--trace]
-                                     [--repo-root REPO_ROOT]
-                                     [--report-dir REPORT_DIR]
+                                  [--profile PROFILE] [--tenant TENANT]
+                                  [--issuer ISSUER]
+                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                  [--runtime-style {plugin,standalone}]
+                                  [--strict] [--no-strict]
+                                  [--format {json,yaml,text}]
+                                  [--output OUTPUT] [--verbose] [--trace]
+                                  [--repo-root REPO_ROOT]
+                                  [--report-dir REPORT_DIR]
 
 Re-run recertification for Tigrbl and standards-boundary changes.
 
@@ -3736,17 +3681,16 @@ options:
 
 ```text
 usage: tba-auth release sign [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                                [--tenant TENANT] [--issuer ISSUER]
-                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                [--runtime-style {plugin,standalone}]
-                                [--strict] [--no-strict]
-                                [--format {json,yaml,text}] [--output OUTPUT]
-                                [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                [--bundle-dir BUNDLE_DIR]
-                                [--signing-key SIGNING_KEY]
+                             [--tenant TENANT] [--issuer ISSUER]
+                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                             [--runtime-style {plugin,standalone}] [--strict]
+                             [--no-strict] [--format {json,yaml,text}]
+                             [--output OUTPUT] [--verbose] [--trace]
+                             [--repo-root REPO_ROOT] [--bundle-dir BUNDLE_DIR]
+                             [--signing-key SIGNING_KEY]
 
 Create externally verifiable Ed25519 attestations for an existing release bundle.
 
@@ -3784,19 +3728,17 @@ options:
 ### `tba-auth release status`
 
 ```text
-usage: tba-auth release status [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT]
-                                  [--report-dir REPORT_DIR]
+usage: tba-auth release status [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--report-dir REPORT_DIR]
 
 Summarize the current release bundle and release-gate posture.
 
@@ -3832,19 +3774,17 @@ options:
 ### `tba-auth release verify`
 
 ```text
-usage: tba-auth release verify [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT]
-                                  [--bundle-dir BUNDLE_DIR]
+usage: tba-auth release verify [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--bundle-dir BUNDLE_DIR]
 
 Verify release-bundle attestations and manifest integrity for an existing signed bundle.
 
@@ -3881,38 +3821,37 @@ options:
 
 ```text
 usage: tba-auth serve [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                         [--tenant TENANT] [--issuer ISSUER]
-                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                         [--runtime-style {plugin,standalone}] [--strict]
-                         [--no-strict] [--format {json,yaml,text}]
-                         [--output OUTPUT] [--verbose] [--trace]
-                         [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
-                         [--environment ENVIRONMENT]
-                         [--server {hypercorn,tigrcorn,uvicorn}] [--host HOST]
-                         [--port PORT] [--workers WORKERS] [--uds UDS]
-                         [--log-level LOG_LEVEL]
-                         [--access-log | --no-access-log] [--proxy-headers]
-                         [--lifespan {auto,on,off}]
-                         [--graceful-timeout GRACEFUL_TIMEOUT]
-                         [--pid-file PID_FILE] [--health | --no-health]
-                         [--metrics | --no-metrics] [--public | --no-public]
-                         [--admin | --no-admin] [--rpc | --no-rpc]
-                         [--diagnostics | --no-diagnostics]
-                         [--require-tls | --no-require-tls]
-                         [--enable-mtls | --no-enable-mtls]
-                         [--cookies | --no-cookies]
-                         [--jwks-refresh-seconds JWKS_REFRESH_SECONDS]
-                         [--dry-run] [--check] [--db-safe-start]
-                         [--uvicorn-loop {auto,asyncio,uvloop}]
-                         [--uvicorn-http {auto,h11,httptools}]
-                         [--uvicorn-ws {auto,websockets,wsproto,none}]
-                         [--hypercorn-worker-class {asyncio,trio,uvloop}]
-                         [--hypercorn-http2 | --no-hypercorn-http2]
-                         [--tigrcorn-contract {auto,serve,run,server}]
-                         [--tigrcorn-mode {asgi,auto}]
+                      [--tenant TENANT] [--issuer ISSUER]
+                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                      [--runtime-style {plugin,standalone}] [--strict]
+                      [--no-strict] [--format {json,yaml,text}]
+                      [--output OUTPUT] [--verbose] [--trace]
+                      [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
+                      [--environment ENVIRONMENT]
+                      [--server {hypercorn,tigrcorn,uvicorn}] [--host HOST]
+                      [--port PORT] [--workers WORKERS] [--uds UDS]
+                      [--log-level LOG_LEVEL] [--access-log | --no-access-log]
+                      [--proxy-headers] [--lifespan {auto,on,off}]
+                      [--graceful-timeout GRACEFUL_TIMEOUT]
+                      [--pid-file PID_FILE] [--health | --no-health]
+                      [--metrics | --no-metrics] [--public | --no-public]
+                      [--admin | --no-admin] [--rpc | --no-rpc]
+                      [--diagnostics | --no-diagnostics]
+                      [--require-tls | --no-require-tls]
+                      [--enable-mtls | --no-enable-mtls]
+                      [--cookies | --no-cookies]
+                      [--jwks-refresh-seconds JWKS_REFRESH_SECONDS]
+                      [--dry-run] [--check] [--db-safe-start]
+                      [--uvicorn-loop {auto,asyncio,uvloop}]
+                      [--uvicorn-http {auto,h11,httptools}]
+                      [--uvicorn-ws {auto,websockets,wsproto,none}]
+                      [--hypercorn-worker-class {asyncio,trio,uvloop}]
+                      [--hypercorn-http2 | --no-hypercorn-http2]
+                      [--tigrcorn-contract {auto,serve,run,server}]
+                      [--tigrcorn-mode {asgi,auto}]
 
 Resolve deployment, materialize a runner-qualified runtime plan, validate the selected profile, and optionally launch runtime.
 
@@ -4002,15 +3941,15 @@ options:
 
 ```text
 usage: tba-auth session [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                           [--tenant TENANT] [--issuer ISSUER]
-                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                           [--runtime-style {plugin,standalone}] [--strict]
-                           [--no-strict] [--format {json,yaml,text}]
-                           [--output OUTPUT] [--verbose] [--trace]
-                           {get,list,revoke,revoke-all} ...
+                        [--tenant TENANT] [--issuer ISSUER]
+                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                        [--runtime-style {plugin,standalone}] [--strict]
+                        [--no-strict] [--format {json,yaml,text}]
+                        [--output OUTPUT] [--verbose] [--trace]
+                        {get,list,revoke,revoke-all} ...
 
 Storage-backed session administration commands.
 
@@ -4050,16 +3989,15 @@ options:
 
 ```text
 usage: tba-auth session get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--id ID]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed session record.
 
@@ -4095,19 +4033,18 @@ options:
 
 ```text
 usage: tba-auth session list [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                                [--tenant TENANT] [--issuer ISSUER]
-                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                [--runtime-style {plugin,standalone}]
-                                [--strict] [--no-strict]
-                                [--format {json,yaml,text}] [--output OUTPUT]
-                                [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                [--filter FILTER] [--limit LIMIT]
-                                [--offset OFFSET]
-                                [--sort {id,name,status,created_at,updated_at}]
-                                [--status STATUS]
+                             [--tenant TENANT] [--issuer ISSUER]
+                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                             [--runtime-style {plugin,standalone}] [--strict]
+                             [--no-strict] [--format {json,yaml,text}]
+                             [--output OUTPUT] [--verbose] [--trace]
+                             [--repo-root REPO_ROOT] [--filter FILTER]
+                             [--limit LIMIT] [--offset OFFSET]
+                             [--sort {id,name,status,created_at,updated_at}]
+                             [--status STATUS]
 
 List storage-backed session records.
 
@@ -4147,19 +4084,17 @@ options:
 ### `tba-auth session revoke`
 
 ```text
-usage: tba-auth session revoke [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT] [--id ID] [--yes]
-                                  [--dry-run]
+usage: tba-auth session revoke [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--id ID] [--yes] [--dry-run]
 
 Mark a storage-backed session revoked.
 
@@ -4197,19 +4132,18 @@ options:
 
 ```text
 usage: tba-auth session revoke-all [-h] [--env-file ENV_FILE]
-                                      [--profile PROFILE] [--tenant TENANT]
-                                      [--issuer ISSUER]
-                                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                      [--runtime-style {plugin,standalone}]
-                                      [--strict] [--no-strict]
-                                      [--format {json,yaml,text}]
-                                      [--output OUTPUT] [--verbose] [--trace]
-                                      [--repo-root REPO_ROOT]
-                                      [--filter FILTER] [--status STATUS]
-                                      [--yes] [--dry-run]
+                                   [--profile PROFILE] [--tenant TENANT]
+                                   [--issuer ISSUER]
+                                   [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                   [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                   [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                   [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                   [--runtime-style {plugin,standalone}]
+                                   [--strict] [--no-strict]
+                                   [--format {json,yaml,text}]
+                                   [--output OUTPUT] [--verbose] [--trace]
+                                   [--repo-root REPO_ROOT] [--filter FILTER]
+                                   [--status STATUS] [--yes] [--dry-run]
 
 Mark all storage-backed sessions revoked.
 
@@ -4248,15 +4182,15 @@ options:
 
 ```text
 usage: tba-auth spec [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                        [--tenant TENANT] [--issuer ISSUER]
-                        [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                        [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                        [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                        [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                        [--runtime-style {plugin,standalone}] [--strict]
-                        [--no-strict] [--format {json,yaml,text}]
-                        [--output OUTPUT] [--verbose] [--trace]
-                        {generate,validate,diff,report} ...
+                     [--tenant TENANT] [--issuer ISSUER]
+                     [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                     [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                     [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                     [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                     [--runtime-style {plugin,standalone}] [--strict]
+                     [--no-strict] [--format {json,yaml,text}]
+                     [--output OUTPUT] [--verbose] [--trace]
+                     {generate,validate,diff,report} ...
 
 Operate on the OpenAPI and OpenRPC contract surfaces.
 
@@ -4296,18 +4230,18 @@ options:
 
 ```text
 usage: tba-auth spec diff [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                             [--tenant TENANT] [--issuer ISSUER]
-                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                             [--runtime-style {plugin,standalone}] [--strict]
-                             [--no-strict] [--format {json,yaml,text}]
-                             [--output OUTPUT] [--verbose] [--trace]
-                             [--repo-root REPO_ROOT]
-                             [--kind {openapi,openrpc,all}]
-                             [--baseline-file BASELINE_FILE]
-                             [--report-dir REPORT_DIR]
+                          [--tenant TENANT] [--issuer ISSUER]
+                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                          [--runtime-style {plugin,standalone}] [--strict]
+                          [--no-strict] [--format {json,yaml,text}]
+                          [--output OUTPUT] [--verbose] [--trace]
+                          [--repo-root REPO_ROOT]
+                          [--kind {openapi,openrpc,all}]
+                          [--baseline-file BASELINE_FILE]
+                          [--report-dir REPORT_DIR]
 
 Regenerate contracts and compare them to committed artifacts.
 
@@ -4347,19 +4281,18 @@ options:
 ### `tba-auth spec generate`
 
 ```text
-usage: tba-auth spec generate [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--kind {openapi,openrpc,all}]
-                                 [--report-dir REPORT_DIR]
+usage: tba-auth spec generate [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT]
+                              [--kind {openapi,openrpc,all}]
+                              [--report-dir REPORT_DIR]
 
 Generate OpenAPI/OpenRPC artifacts for the selected deployment.
 
@@ -4398,17 +4331,17 @@ options:
 
 ```text
 usage: tba-auth spec report [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--kind {openapi,openrpc,all}]
-                               [--report-dir REPORT_DIR]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT]
+                            [--kind {openapi,openrpc,all}]
+                            [--report-dir REPORT_DIR]
 
 Summarize active contract contents and profile coverage.
 
@@ -4446,19 +4379,18 @@ options:
 ### `tba-auth spec validate`
 
 ```text
-usage: tba-auth spec validate [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--kind {openapi,openrpc,all}]
-                                 [--report-dir REPORT_DIR]
+usage: tba-auth spec validate [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT]
+                              [--kind {openapi,openrpc,all}]
+                              [--report-dir REPORT_DIR]
 
 Validate generated contracts against repository expectations.
 
@@ -4497,15 +4429,15 @@ options:
 
 ```text
 usage: tba-auth tenant [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          {create,update,delete,get,list,enable,disable} ...
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       {create,update,delete,get,list,enable,disable} ...
 
 Storage-backed tenant lifecycle administration commands.
 
@@ -4547,22 +4479,19 @@ options:
 ### `tba-auth tenant create`
 
 ```text
-usage: tba-auth tenant create [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--from-file FROM_FILE]
-                                 [--set key=value]
-                                 [--if-exists {fail,replace,merge,skip}]
-                                 [--yes] [--dry-run] [--wait]
-                                 [--timeout TIMEOUT]
+usage: tba-auth tenant create [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID]
+                              [--from-file FROM_FILE] [--set key=value]
+                              [--if-exists {fail,replace,merge,skip}] [--yes]
+                              [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Create a storage-backed tenant record.
 
@@ -4606,18 +4535,17 @@ options:
 ### `tba-auth tenant delete`
 
 ```text
-usage: tba-auth tenant delete [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--yes] [--dry-run]
+usage: tba-auth tenant delete [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID] [--yes]
+                              [--dry-run]
 
 Delete a storage-backed tenant record.
 
@@ -4654,19 +4582,17 @@ options:
 ### `tba-auth tenant disable`
 
 ```text
-usage: tba-auth tenant disable [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT] [--id ID] [--yes]
-                                  [--dry-run]
+usage: tba-auth tenant disable [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--id ID] [--yes] [--dry-run]
 
 Mark a tenant record disabled.
 
@@ -4703,18 +4629,17 @@ options:
 ### `tba-auth tenant enable`
 
 ```text
-usage: tba-auth tenant enable [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--yes] [--dry-run]
+usage: tba-auth tenant enable [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID] [--yes]
+                              [--dry-run]
 
 Mark a tenant record enabled.
 
@@ -4752,15 +4677,15 @@ options:
 
 ```text
 usage: tba-auth tenant get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                              [--tenant TENANT] [--issuer ISSUER]
-                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                              [--runtime-style {plugin,standalone}] [--strict]
-                              [--no-strict] [--format {json,yaml,text}]
-                              [--output OUTPUT] [--verbose] [--trace]
-                              [--repo-root REPO_ROOT] [--id ID]
+                           [--tenant TENANT] [--issuer ISSUER]
+                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                           [--runtime-style {plugin,standalone}] [--strict]
+                           [--no-strict] [--format {json,yaml,text}]
+                           [--output OUTPUT] [--verbose] [--trace]
+                           [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed tenant record.
 
@@ -4796,19 +4721,18 @@ options:
 
 ```text
 usage: tba-auth tenant list [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                               [--tenant TENANT] [--issuer ISSUER]
-                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                               [--runtime-style {plugin,standalone}]
-                               [--strict] [--no-strict]
-                               [--format {json,yaml,text}] [--output OUTPUT]
-                               [--verbose] [--trace] [--repo-root REPO_ROOT]
-                               [--filter FILTER] [--limit LIMIT]
-                               [--offset OFFSET]
-                               [--sort {id,name,status,created_at,updated_at}]
-                               [--status STATUS]
+                            [--tenant TENANT] [--issuer ISSUER]
+                            [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                            [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                            [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                            [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                            [--runtime-style {plugin,standalone}] [--strict]
+                            [--no-strict] [--format {json,yaml,text}]
+                            [--output OUTPUT] [--verbose] [--trace]
+                            [--repo-root REPO_ROOT] [--filter FILTER]
+                            [--limit LIMIT] [--offset OFFSET]
+                            [--sort {id,name,status,created_at,updated_at}]
+                            [--status STATUS]
 
 List storage-backed tenant records.
 
@@ -4848,21 +4772,19 @@ options:
 ### `tba-auth tenant update`
 
 ```text
-usage: tba-auth tenant update [-h] [--env-file ENV_FILE]
-                                 [--profile PROFILE] [--tenant TENANT]
-                                 [--issuer ISSUER]
-                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                 [--runtime-style {plugin,standalone}]
-                                 [--strict] [--no-strict]
-                                 [--format {json,yaml,text}] [--output OUTPUT]
-                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                 [--id ID] [--from-file FROM_FILE]
-                                 [--set key=value]
-                                 [--if-missing {fail,create,skip}] [--yes]
-                                 [--dry-run] [--wait] [--timeout TIMEOUT]
+usage: tba-auth tenant update [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                              [--tenant TENANT] [--issuer ISSUER]
+                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                              [--runtime-style {plugin,standalone}] [--strict]
+                              [--no-strict] [--format {json,yaml,text}]
+                              [--output OUTPUT] [--verbose] [--trace]
+                              [--repo-root REPO_ROOT] [--id ID]
+                              [--from-file FROM_FILE] [--set key=value]
+                              [--if-missing {fail,create,skip}] [--yes]
+                              [--dry-run] [--wait] [--timeout TIMEOUT]
 
 Update a storage-backed tenant record.
 
@@ -4907,15 +4829,15 @@ options:
 
 ```text
 usage: tba-auth token [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                         [--tenant TENANT] [--issuer ISSUER]
-                         [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                         [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                         [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                         [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                         [--runtime-style {plugin,standalone}] [--strict]
-                         [--no-strict] [--format {json,yaml,text}]
-                         [--output OUTPUT] [--verbose] [--trace]
-                         {get,list,introspect,revoke,exchange} ...
+                      [--tenant TENANT] [--issuer ISSUER]
+                      [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                      [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                      [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                      [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                      [--runtime-style {plugin,standalone}] [--strict]
+                      [--no-strict] [--format {json,yaml,text}]
+                      [--output OUTPUT] [--verbose] [--trace]
+                      {get,list,introspect,revoke,exchange} ...
 
 Storage-backed token administration commands.
 
@@ -4955,20 +4877,18 @@ options:
 ### `tba-auth token exchange`
 
 ```text
-usage: tba-auth token exchange [-h] [--env-file ENV_FILE]
-                                  [--profile PROFILE] [--tenant TENANT]
-                                  [--issuer ISSUER]
-                                  [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                  [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                  [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                  [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                  [--runtime-style {plugin,standalone}]
-                                  [--strict] [--no-strict]
-                                  [--format {json,yaml,text}]
-                                  [--output OUTPUT] [--verbose] [--trace]
-                                  [--repo-root REPO_ROOT] [--id ID]
-                                  [--from-file FROM_FILE] [--set key=value]
-                                  [--yes] [--dry-run]
+usage: tba-auth token exchange [-h] [--env-file ENV_FILE] [--profile PROFILE]
+                               [--tenant TENANT] [--issuer ISSUER]
+                               [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                               [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                               [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                               [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                               [--runtime-style {plugin,standalone}]
+                               [--strict] [--no-strict]
+                               [--format {json,yaml,text}] [--output OUTPUT]
+                               [--verbose] [--trace] [--repo-root REPO_ROOT]
+                               [--id ID] [--from-file FROM_FILE]
+                               [--set key=value] [--yes] [--dry-run]
 
 Create a derived storage-backed token exchange record.
 
@@ -5009,15 +4929,15 @@ options:
 
 ```text
 usage: tba-auth token get [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                             [--tenant TENANT] [--issuer ISSUER]
-                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                             [--runtime-style {plugin,standalone}] [--strict]
-                             [--no-strict] [--format {json,yaml,text}]
-                             [--output OUTPUT] [--verbose] [--trace]
-                             [--repo-root REPO_ROOT] [--id ID]
+                          [--tenant TENANT] [--issuer ISSUER]
+                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                          [--runtime-style {plugin,standalone}] [--strict]
+                          [--no-strict] [--format {json,yaml,text}]
+                          [--output OUTPUT] [--verbose] [--trace]
+                          [--repo-root REPO_ROOT] [--id ID]
 
 Return a single storage-backed token record.
 
@@ -5053,17 +4973,17 @@ options:
 
 ```text
 usage: tba-auth token introspect [-h] [--env-file ENV_FILE]
-                                    [--profile PROFILE] [--tenant TENANT]
-                                    [--issuer ISSUER]
-                                    [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                    [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                    [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                    [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                    [--runtime-style {plugin,standalone}]
-                                    [--strict] [--no-strict]
-                                    [--format {json,yaml,text}]
-                                    [--output OUTPUT] [--verbose] [--trace]
-                                    [--repo-root REPO_ROOT] [--id ID]
+                                 [--profile PROFILE] [--tenant TENANT]
+                                 [--issuer ISSUER]
+                                 [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                                 [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                                 [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                                 [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                                 [--runtime-style {plugin,standalone}]
+                                 [--strict] [--no-strict]
+                                 [--format {json,yaml,text}] [--output OUTPUT]
+                                 [--verbose] [--trace] [--repo-root REPO_ROOT]
+                                 [--id ID]
 
 Return active/revoked status and metadata for a token record.
 
@@ -5099,18 +5019,18 @@ options:
 
 ```text
 usage: tba-auth token list [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                              [--tenant TENANT] [--issuer ISSUER]
-                              [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                              [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                              [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                              [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                              [--runtime-style {plugin,standalone}] [--strict]
-                              [--no-strict] [--format {json,yaml,text}]
-                              [--output OUTPUT] [--verbose] [--trace]
-                              [--repo-root REPO_ROOT] [--filter FILTER]
-                              [--limit LIMIT] [--offset OFFSET]
-                              [--sort {id,name,status,created_at,updated_at}]
-                              [--status STATUS]
+                           [--tenant TENANT] [--issuer ISSUER]
+                           [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                           [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                           [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                           [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                           [--runtime-style {plugin,standalone}] [--strict]
+                           [--no-strict] [--format {json,yaml,text}]
+                           [--output OUTPUT] [--verbose] [--trace]
+                           [--repo-root REPO_ROOT] [--filter FILTER]
+                           [--limit LIMIT] [--offset OFFSET]
+                           [--sort {id,name,status,created_at,updated_at}]
+                           [--status STATUS]
 
 List storage-backed token records.
 
@@ -5151,16 +5071,16 @@ options:
 
 ```text
 usage: tba-auth token revoke [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                                [--tenant TENANT] [--issuer ISSUER]
-                                [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                                [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                                [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                                [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                                [--runtime-style {plugin,standalone}]
-                                [--strict] [--no-strict]
-                                [--format {json,yaml,text}] [--output OUTPUT]
-                                [--verbose] [--trace] [--repo-root REPO_ROOT]
-                                [--id ID] [--yes] [--dry-run]
+                             [--tenant TENANT] [--issuer ISSUER]
+                             [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                             [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                             [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                             [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                             [--runtime-style {plugin,standalone}] [--strict]
+                             [--no-strict] [--format {json,yaml,text}]
+                             [--output OUTPUT] [--verbose] [--trace]
+                             [--repo-root REPO_ROOT] [--id ID] [--yes]
+                             [--dry-run]
 
 Mark a storage-backed token revoked.
 
@@ -5198,16 +5118,16 @@ options:
 
 ```text
 usage: tba-auth verify [-h] [--env-file ENV_FILE] [--profile PROFILE]
-                          [--tenant TENANT] [--issuer ISSUER]
-                          [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
-                          [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
-                          [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
-                          [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
-                          [--runtime-style {plugin,standalone}] [--strict]
-                          [--no-strict] [--format {json,yaml,text}]
-                          [--output OUTPUT] [--verbose] [--trace]
-                          [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
-                          [--scope {governance,claims,runtime-foundation,feature-surface-modularity,boundary-enforcement,wrapper-hygiene,contract-sync,contracts,evidence-peer,project-tree-layout,migration-plan,state-reports,test-classification,release-gates,all}]
+                       [--tenant TENANT] [--issuer ISSUER]
+                       [--surface-set {admin-rest,developer-app,diagnostics,my-account-app,platform-admin-app,public-app,public-rest,resource-validation-app,service-admin-app,tenant-admin-app}]
+                       [--slice {device,dpop,jar,mtls,par,rar,token-exchange}]
+                       [--extension {dns-privacy,set,webauthn-passkeys,webpush}]
+                       [--plugin-mode {admin-only,diagnostics-only,mixed,public-only}]
+                       [--runtime-style {plugin,standalone}] [--strict]
+                       [--no-strict] [--format {json,yaml,text}]
+                       [--output OUTPUT] [--verbose] [--trace]
+                       [--repo-root REPO_ROOT] [--report-dir REPORT_DIR]
+                       [--scope {governance,claims,runtime-foundation,feature-surface-modularity,boundary-enforcement,wrapper-hygiene,contract-sync,contracts,evidence-peer,project-tree-layout,migration-plan,state-reports,test-classification,release-gates,all}]
 
 Execute one or more verification scopes and emit structured results.
 

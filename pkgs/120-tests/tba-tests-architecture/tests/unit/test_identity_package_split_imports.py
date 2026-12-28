@@ -14,6 +14,12 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
     import tomli as tomllib
 
 
+from tba_tests_identity.identity_packages import (
+    PACKAGE_ROOTS,
+    DIST_TO_IMPORT_ROOT,
+)
+
+
 ROOT = Path(__file__).resolve().parents[5]
 PKGS = ROOT / "pkgs"
 
@@ -32,134 +38,6 @@ DEPRECATED_DIST_NAMES = {
     "tigrbl-identity-resource-server",
     "tigrbl-identity-rp",
 }
-
-PACKAGE_ROOTS = [
-    "tba_contracts_security_trust",
-    "tba_bases_security_trust_domain",
-    "tba_provider_security_certificate_mtls",
-    "tba_provider_security_proof_dpop",
-    "tba_provider_security_proof_pkce",
-    "tba_provider_security_dpop_cnf_binding_validator",
-    "tba_provider_security_mtls_cnf_binding_validator",
-    "tigrbl_security_sender_constraint_validator",
-    "tba_provider_token_introspection",
-    "tba_provider_security_token_jwks_cache",
-    "tba_certification_release",
-    "tigrbl_auth_protocol_oidc_backchannel_replay_store",
-    "tba_protocol_oauth",
-    "tba_protocol_oidc",
-    "tba_protocol_oidc_relying_party",
-    "tba_credentials",
-    "tigrbl_authn_credentials",
-    "tigrbl_authz_policy_admin_gate",
-    "tba_durability_authorization_policy_authority_derivation_graph",
-    "tba_concrete_authority_graph",
-    "tba_concrete_authorization_policy_attributes_mapping",
-    "tba_concrete_authorization_policy_combiner_default",
-    "tba_concrete_authorization_policy_evaluators_default",
-    "tba_concrete_authorization_policy_obligations",
-    "tba_concrete_authorization_policy_rules",
-    "tba_provider_authorization_policy_decision_engine",
-    "tigrbl_authz_policy_invariant_registry",
-    "tba_runtime_authorization_policy",
-    "tba_protocol_oauth_protected_resource",
-    "tba_provider_authorization_resource_server_verifier",
-    "tba_primitives_identity",
-    "tba_contracts_identity",
-    "tigrbl_identity_credentials_concrete",
-    "tigrbl_identity_identities_concrete",
-    "tigrbl_identity_admin_advanced_authenticator_registry",
-    "tba_provider_authentication_anomaly_detector",
-    "tigrbl_identity_admin_control_plane",
-    "tigrbl_identity_admin_federation_registry",
-    "tigrbl_identity_admin_policy_registry",
-    "tba_provider_identity_administration_relationship_graph",
-    "tba_durability_identity_administration_trust_federation_graph",
-    "tba_concrete_trust_federation_graph",
-    "tba_concrete_identity_principals",
-    "tigrbl_identity_credentials",
-    "tba_runtime_identity_authoring",
-    "tba_provider_identity_jose",
-    "tigrbl_identity_policy",
-    "tigrbl_identity_oauth",
-    "tigrbl_identity_oidc",
-    "tba_runtime_identity_administration",
-    "tba_storage_core",
-    "tba_server_identity",
-    "tba_runtime_identity",
-    "tba_operator_identity",
-    "tba_cli_identity",
-    "tigrbl_identity_resource_server",
-    "tigrbl_identity_rp",
-    "tba_tests_identity",
-    "tba_provider_security_authorization_provenance_builder",
-    "tba_contracts_security_key_rotation_policy",
-]
-
-DIST_TO_IMPORT_ROOT = {
-    "tba-contracts-security-trust": "tba_contracts_security_trust",
-    "tba-bases-security-trust-domain": "tba_bases_security_trust_domain",
-    "tba-provider-security-certificate-mtls": "tba_provider_security_certificate_mtls",
-    "tba-provider-security-proof-dpop": "tba_provider_security_proof_dpop",
-    "tba-provider-security-proof-pkce": "tba_provider_security_proof_pkce",
-    "tba-provider-security-dpop-cnf-binding-validator": "tba_provider_security_dpop_cnf_binding_validator",
-    "tba-provider-security-mtls-cnf-binding-validator": "tba_provider_security_mtls_cnf_binding_validator",
-    "tigrbl-security-sender-constraint-validator": "tigrbl_security_sender_constraint_validator",
-    "tba-provider-token-introspection": "tba_provider_token_introspection",
-    "tba-provider-security-token-jwks-cache": "tba_provider_security_token_jwks_cache",
-    "tba-certification-release": "tba_certification_release",
-    "tigrbl-auth-protocol-oidc-backchannel-replay-store": "tigrbl_auth_protocol_oidc_backchannel_replay_store",
-    "tba-protocol-oauth": "tba_protocol_oauth",
-    "tba-protocol-oidc": "tba_protocol_oidc",
-    "tba-protocol-oidc-relying-party": "tba_protocol_oidc_relying_party",
-    "tba-credentials": "tba_credentials",
-    "tigrbl-authn-credentials": "tigrbl_authn_credentials",
-    "tigrbl-authz-policy-admin-gate": "tigrbl_authz_policy_admin_gate",
-    "tba-durability-authorization-policy-authority-derivation-graph": "tba_durability_authorization_policy_authority_derivation_graph",
-    "tba-concrete-authority-graph": "tba_concrete_authority_graph",
-    "tba-concrete-authorization-policy-attributes-mapping": "tba_concrete_authorization_policy_attributes_mapping",
-    "tba-concrete-authorization-policy-combiner-default": "tba_concrete_authorization_policy_combiner_default",
-    "tba-concrete-authorization-policy-evaluators-default": "tba_concrete_authorization_policy_evaluators_default",
-    "tba-concrete-authorization-policy-obligations": "tba_concrete_authorization_policy_obligations",
-    "tba-concrete-authorization-policy-rules": "tba_concrete_authorization_policy_rules",
-    "tba-provider-authorization-policy-decision-engine": "tba_provider_authorization_policy_decision_engine",
-    "tigrbl-authz-policy-invariant-registry": "tigrbl_authz_policy_invariant_registry",
-    "tba-runtime-authorization-policy": "tba_runtime_authorization_policy",
-    "tba-protocol-oauth-protected-resource": "tba_protocol_oauth_protected_resource",
-    "tba-provider-authorization-resource-server-verifier": "tba_provider_authorization_resource_server_verifier",
-    "tba-primitives-identity": "tba_primitives_identity",
-    "tba-contracts-identity": "tba_contracts_identity",
-    "tigrbl-identity-credentials-concrete": "tigrbl_identity_credentials_concrete",
-    "tigrbl-identity-identities-concrete": "tigrbl_identity_identities_concrete",
-    "tigrbl-identity-admin-advanced-authenticator-registry": "tigrbl_identity_admin_advanced_authenticator_registry",
-    "tba-provider-authentication-anomaly-detector": "tba_provider_authentication_anomaly_detector",
-    "tigrbl-identity-admin-control-plane": "tigrbl_identity_admin_control_plane",
-    "tigrbl-identity-admin-federation-registry": "tigrbl_identity_admin_federation_registry",
-    "tigrbl-identity-admin-policy-registry": "tigrbl_identity_admin_policy_registry",
-    "tba-provider-identity-administration-relationship-graph": "tba_provider_identity_administration_relationship_graph",
-    "tba-durability-identity-administration-trust-federation-graph": "tba_durability_identity_administration_trust_federation_graph",
-    "tba-concrete-trust-federation-graph": "tba_concrete_trust_federation_graph",
-    "tba-concrete-identity-principals": "tba_concrete_identity_principals",
-    "tigrbl-identity-credentials": "tigrbl_identity_credentials",
-    "tba-runtime-identity-authoring": "tba_runtime_identity_authoring",
-    "tba-provider-identity-jose": "tba_provider_identity_jose",
-    "tigrbl-identity-policy": "tigrbl_identity_policy",
-    "tigrbl-identity-oauth": "tigrbl_identity_oauth",
-    "tigrbl-identity-oidc": "tigrbl_identity_oidc",
-    "tba-runtime-identity-administration": "tba_runtime_identity_administration",
-    "tba-storage-core": "tba_storage_core",
-    "tba-server-identity": "tba_server_identity",
-    "tba-runtime-identity": "tba_runtime_identity",
-    "tba-operator-identity": "tba_operator_identity",
-    "tba-cli-identity": "tba_cli_identity",
-    "tigrbl-identity-resource-server": "tigrbl_identity_resource_server",
-    "tigrbl-identity-rp": "tigrbl_identity_rp",
-    "tba-tests-identity": "tba_tests_identity",
-    "tba-auth": "tba_auth",
-    "tba-provider-security-authorization-provenance-builder": "tba_provider_security_authorization_provenance_builder",
-    "tba-contracts-security-key-rotation-policy": "tba_contracts_security_key_rotation_policy",
-}
-
 
 def _install_package_src_paths() -> None:
     for src in PKGS.rglob("src"):
@@ -244,7 +122,7 @@ def test_identity_server_declares_tigrbl_framework_dependency() -> None:
 
     dependencies = set(metadata["project"].get("dependencies", []))
     assert "tigrbl==0.4.10" in dependencies
-    assert "tigrbl-core==0.4.12" in dependencies
+    assert "tigrbl-core>=0.4.12,<=0.4.13" in dependencies
 
 
 def test_oauth_protocol_declares_security_proof_dependencies() -> None:
@@ -258,9 +136,9 @@ def test_oauth_protocol_declares_security_proof_dependencies() -> None:
         dependency.startswith("swarmauri_")
         for dependency in metadata["project"].get("dependencies", [])
     )
-    assert "tba-provider-security-proof-pkce==0.1.0" in set(
-        metadata["project"].get("dependencies", [])
-    )
+    name = "tba-provider-security-proof-pkce"
+    provider = tomllib.loads((_package_path(name) / "pyproject.toml").read_text(encoding="utf-8"))
+    assert f"{name}=={provider['project']['version']}" in metadata["project"]["dependencies"]
 
 
 def test_runtime_token_service_exports_async_runtime_helper() -> None:

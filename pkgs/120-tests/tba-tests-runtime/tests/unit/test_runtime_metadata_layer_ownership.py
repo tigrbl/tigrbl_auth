@@ -85,8 +85,8 @@ def test_oauth_security_profiles_consume_injected_runtime_state() -> None:
     ).read_text(encoding="utf-8")
     server_adapter = (
         ROOT
-        / "pkgs/060-runtime/tba-server-identity/src/tba_server_identity"
-        / "introspection_surface.py"
+        / "pkgs/090-backend-apps/tba-app-backend-core/src/tba_app_backend_core"
+        / "surfaces/introspection_surface.py"
     ).read_text(encoding="utf-8")
 
     assert "tba-runtime-identity" not in manifest

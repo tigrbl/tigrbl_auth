@@ -10,13 +10,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[5]
 TAXONOMY = ROOT / "architecture" / "contract-package-taxonomy.yaml"
 CONTRACTS = ROOT / "pkgs" / "002-contracts"
-CANONICAL_MIGRATED_PACKAGES = (
-    "tba-administration-contracts",
-    "tba-contracts-authorization",
-    "tba-audit-contracts",
-    "tba-delegation-contracts",
-    "tba-governance-contracts",
-)
+# These families are owned by dedicated submodules of the identity contracts
+# distribution. Its package root remains the compatibility export surface.
+IDENTITY_OWNERS = {
+    "PlatformAdministrator": "admin_tenants",
+    "ScopeMatchRequest": "authorization_scopes",
+    "AdminAuditEvent": "audit.admin",
+    "DelegatedAdminScope": "delegation.admin",
+    "AccessReviewItem": "governance.accessreview",
+}
 
 
 def test_active_contract_taxonomy_names_live_packages() -> None:
@@ -68,31 +70,8 @@ def test_compatibility_facades_preserve_canonical_object_identity() -> None:
             "tba_contracts_identity.attestation",
             "AttestationEvidence",
         ),
-        (
-            "tba_administration_contracts",
-            "tba_contracts_identity",
-            "PlatformAdministrator",
-        ),
-        (
-            "tba_contracts_authorization",
-            "tba_contracts_identity",
-            "ScopeMatchRequest",
-        ),
-        (
-            "tba_audit_contracts",
-            "tba_contracts_identity",
-            "AdminAuditEvent",
-        ),
-        (
-            "tba_delegation_contracts",
-            "tba_contracts_identity",
-            "DelegatedAdminScope",
-        ),
-        (
-            "tba_governance_contracts",
-            "tba_contracts_identity",
-            "AccessReviewItem",
-        ),
+        *((f"tba_contracts_identity.{owner}", "tba_contracts_identity", name)
+          for name, owner in IDENTITY_OWNERS.items()),
     )
     for canonical_module, compatibility_module, name in pairs:
         canonical = getattr(import_module(canonical_module), name)
@@ -131,23 +110,18 @@ def test_canonical_contract_packages_do_not_import_compatibility_aggregate() -> 
         "tba-contracts-replay",
         "tba-contracts-security-event",
         "tba-contracts-workload-identity",
-        *CANONICAL_MIGRATED_PACKAGES,
+        "tba-contracts-authorization",
     )
     for package in packages:
+        assert (CONTRACTS / package / "src").is_dir(), package
         for path in (CONTRACTS / package / "src").rglob("*.py"):
             assert "tba_contracts_identity" not in path.read_text(encoding="utf-8"), path
 
 
 def test_identity_contract_shims_export_canonical_objects_for_migrated_families() -> None:
     identity_contracts = import_module("tba_contracts_identity")
-    canonical_exports = (
-        ("tba_administration_contracts", "PlatformAdministrator"),
-        ("tba_contracts_authorization", "ScopeMatchRequest"),
-        ("tba_audit_contracts", "AdminAuditEvent"),
-        ("tba_delegation_contracts", "DelegatedAdminScope"),
-        ("tba_governance_contracts", "AccessReviewItem"),
-    )
-    for canonical_package, symbol in canonical_exports:
+    for symbol, owner in IDENTITY_OWNERS.items():
+        canonical_package = f"tba_contracts_identity.{owner}"
         canonical = getattr(import_module(canonical_package), symbol)
-        compatibility = getattr(identity_contracts, symbol)
-        assert compatibility is canonical, (canonical_package, symbol)
+        assert canonical.__module__ == canonical_package
+        assert getattr(identity_contracts, symbol) is canonical

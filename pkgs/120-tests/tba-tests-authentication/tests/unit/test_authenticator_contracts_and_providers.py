@@ -15,7 +15,7 @@ from tba_provider_authenticator_recovery_code_local import RecoveryCodeLocalAuth
 from tba_provider_authenticator_remote_introspection import RemoteIntrospectionAuthenticator
 from tba_provider_authenticator_service_key_local import ServiceKeyLocalAuthenticator
 from tba_provider_authenticator_session_local import SessionLocalAuthenticator
-from tba_bases_identity_authenticator import (
+from tba_bases_authenticator import (
     AuthenticatorBase,
     ChallengeAuthenticatorBase,
 )
@@ -29,7 +29,7 @@ from tba_contracts_identity.credentials import CredentialKind
 
 def test_authenticator_contracts_do_not_define_composite_surface():
     import tba_contracts_identity.authenticators as contracts
-    import tba_bases_identity_authenticator as bases
+    import tba_bases_authenticator as bases
 
     assert not hasattr(contracts, "ICompositeAuthenticator")
     assert not hasattr(bases, "CompositeAuthenticatorBase")

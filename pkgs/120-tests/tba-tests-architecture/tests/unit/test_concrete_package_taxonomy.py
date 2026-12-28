@@ -30,27 +30,18 @@ def test_declared_canonical_concrete_packages_exist() -> None:
 
 
 def test_layer_10_never_imports_higher_layers() -> None:
-    forbidden_fragments = (
-        "_provider",
-        "_storage_runtime",
-        "_capability",
-        "_protocol_",
-        "_runtime",
-        "_api_",
-    )
-    exceptions = {"tba_concrete_capability", "tba_concrete_capability_default"}
+    # Match import roots, not fragments such as "_api_" in credential_api_key.
+    forbidden = {
+        src.name
+        for layer in (ROOT / "pkgs").iterdir()
+        if layer.is_dir() and "020-" <= layer.name < "990-"
+        for src in layer.glob("*/src/*")
+        if (src / "__init__.py").is_file()
+    }
+    assert "tba_runtime_identity" in forbidden
     for path in sorted(CONCRETE.rglob("*.py")):
-        if "tests" in path.parts:
-            continue
-        package = next(part for part in path.parts if part.startswith("tba-"))
-        module = package.replace("-", "_")
-        if module in exceptions:
-            continue
-        for imported in _imports(path):
-            assert not any(part in imported for part in forbidden_fragments), (
-                path,
-                imported,
-            )
+        if "tests" not in path.parts:
+            assert not _imports(path) & forbidden, path
 
 
 def test_identity_and_authentication_credential_packages_use_canonical_bases() -> None:
@@ -58,7 +49,12 @@ def test_identity_and_authentication_credential_packages_use_canonical_bases() -
     for package in data["families"]["identity"]["packages"]:
         metadata = (CONCRETE / package / "pyproject.toml").read_text(encoding="utf-8")
         assert "tba-bases-identity" in metadata, package
-    credential_packages = sorted(CONCRETE.glob("tba-*-credential-concrete"))
+    credential_packages = sorted(
+        set(CONCRETE.glob("tba-concrete-credential-*"))
+        | set(CONCRETE.glob("tba-concrete-*-credential"))
+    )
+    credential_use = set(data["families"]["credential_use"]["packages"])
+    assert credential_packages
     digital = set(data["families"]["digital_credential"]["packages"])
     for package in credential_packages:
         metadata = (package / "pyproject.toml").read_text(encoding="utf-8")
@@ -67,4 +63,6 @@ def test_identity_and_authentication_credential_packages_use_canonical_bases() -
             if package.name in digital
             else "tba-bases-authentication-credential"
         )
+        if package.name in credential_use:
+            expected = "tba-bases-credential-use"
         assert expected in metadata, package.name

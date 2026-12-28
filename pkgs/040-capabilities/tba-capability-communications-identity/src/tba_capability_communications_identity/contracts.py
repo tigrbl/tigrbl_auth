@@ -1,28 +1,10 @@
-from collections.abc import Mapping
-from dataclasses import dataclass, field
-from enum import Enum
-from typing import Protocol
+"""Compatibility exports for the shared domain assessment contracts."""
 
+from tba_contracts_identity.communications import (
+    AuditWriter,
+    DomainCheck,
+    DomainChecker,
+    DomainOutcome,
+)
 
-class DomainOutcome(str, Enum):
-    READY = "ready"
-    NOT_READY = "not_ready"
-    INDETERMINATE = "indeterminate"
-
-
-@dataclass(frozen=True, slots=True)
-class DomainCheck:
-    domain: str
-    outcome: DomainOutcome
-    details: Mapping[str, str | None] = field(default_factory=dict)
-
-
-class DomainChecker(Protocol):
-    @property
-    def profile(self) -> str: ...
-
-    def check(self, domain: str, /) -> DomainCheck: ...
-
-
-class AuditWriter(Protocol):
-    async def __call__(self, *, db: object, **payload: object) -> object: ...
+__all__ = ["AuditWriter", "DomainCheck", "DomainChecker", "DomainOutcome"]

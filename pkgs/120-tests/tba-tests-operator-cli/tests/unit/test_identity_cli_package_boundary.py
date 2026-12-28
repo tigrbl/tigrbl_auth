@@ -86,7 +86,13 @@ def test_workspace_console_script_delegates_to_identity_cli_without_packaging_ro
     assert pyproject["project"]["scripts"]["tba-auth"] == "tba_cli_identity.cli.main:main"
     assert pyproject["tool"]["uv"]["package"] is False
     assert "tba_auth_workspace" not in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "." not in pyproject["tool"]["pytest"]["ini_options"]["pythonpath"]
+    # pytest also imports repository scripts. The command itself must still
+    # resolve to the installed CLI package without a workspace shim.
+    from tba_cli_identity.cli import main
+
+    assert Path(main.__file__).resolve() == CLI_SRC / "tba_cli_identity/cli/main.py"
+    assert not (ROOT / "tba_cli_identity").exists()
+    assert not (ROOT / "tba_cli_identity.py").exists()
     assert "pkgs/060-runtime/tba-cli-identity/src" in pyproject["tool"]["pytest"]["ini_options"]["pythonpath"]
 
 

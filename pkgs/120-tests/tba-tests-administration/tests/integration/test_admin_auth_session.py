@@ -17,7 +17,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from tba_app_backend_platform_administration.app import build_app
 from tba_auth.config.deployment import DEFAULT_VALUES, resolve_deployment
 from tba_auth.crypto import hash_pw
-from tba_auth.db import get_db as legacy_get_db
 from tba_app_backend_core.surfaces import AdminRouter
 from tba_auth.runtime.engine_resolver import (
     register_api_provider,
@@ -29,9 +28,8 @@ from tba_runtime_identity_administration.bootstrap import ensure_default_superus
 from tba_primitives_identity.digests import sha256_text_digest
 from tba_server_identity import admin_recovery
 from tba_auth.tables import Tenant, User
-from tba_runtime_identity_storage.engine import get_db as tables_get_db
-from tba_auth.tables.engine import get_db as engine_get_db
 
+from tba_tests_identity.admin_http import _ensure_runtime_tables, _override_db
 
 pytestmark = pytest.mark.integration
 
@@ -53,36 +51,6 @@ def _settings(tmp_path: Path) -> SimpleNamespace:
         bootstrap_admin_force_password_change=True,
     )
     return SimpleNamespace(**values)
-
-
-def _override_db(app: object, session: AsyncSession) -> None:
-    def _dependency_override():
-        return session
-
-    for dependency in (legacy_get_db, tables_get_db, engine_get_db):
-        app.router.dependency_overrides[dependency] = _dependency_override
-        app.dependency_overrides[dependency] = _dependency_override
-
-
-async def _ensure_runtime_tables(provider: object) -> None:
-    setattr(AdminRouter, "_ddl_executed", False)
-    initialize = getattr(AdminRouter, "initialize", None)
-    if callable(initialize):
-        await initialize()
-    raw_engine, _ = provider.ensure()
-
-    def _create_runtime_tables(sync_conn):
-        from tba_auth.tables import RestOltpTable
-
-        RestOltpTable.metadata.create_all(bind=sync_conn, checkfirst=True)
-
-    begin_ctx = raw_engine.begin()
-    if hasattr(begin_ctx, "__aenter__"):
-        async with begin_ctx as conn:
-            await conn.run_sync(_create_runtime_tables)
-    else:
-        with begin_ctx as conn:
-            _create_runtime_tables(conn)
 
 
 @asynccontextmanager
@@ -140,23 +108,16 @@ async def _bootstrap_rotate_and_login_admin(client, settings_obj) -> None:
     assert login.json()["must_change_password"] is True
     assert client.cookies.get("sid") is None
 
+    bootstrap = {"identifier": "admin", "current_password": settings_obj.bootstrap_admin_password}
     reuse = await client.post(
         "/admin/auth/change-password",
-        json={
-            "identifier": "admin",
-            "current_password": settings_obj.bootstrap_admin_password,
-            "new_password": settings_obj.bootstrap_admin_password,
-        },
+        json={**bootstrap, "new_password": settings_obj.bootstrap_admin_password},
     )
     assert reuse.status_code == 400
     assert client.cookies.get("sid") is None
     change = await client.post(
         "/admin/auth/change-password",
-        json={
-            "identifier": "admin",
-            "current_password": settings_obj.bootstrap_admin_password,
-            "new_password": "RotatedBootstrapPass123!",
-        },
+        json={**bootstrap, "new_password": "RotatedBootstrapPass123!"},
     )
     assert change.status_code == 200, change.text
     assert change.json()["authenticated"] is True

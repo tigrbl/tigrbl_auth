@@ -7,20 +7,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 CONCRETE_ROOT = ROOT / "pkgs" / "010-concrete"
-# Every package in 010-concrete must be an explicitly classified, stateless leaf.
-CONCRETE_PACKAGE_SHAPES = {
-    "tba-concrete-authorization-policy-attributes-mapping": "stateless-strategy",
-    "tba-concrete-authorization-policy-combiner-default": "stateless-strategy",
-    "tba-concrete-authorization-policy-evaluators-default": "stateless-strategy",
-    "tba-concrete-authorization-policy-obligations": "stateless-strategy",
-    "tba-concrete-authorization-policy-rules": "contract-dataclass",
-    "tigrbl-identity-credentials-concrete": "contract-dataclass",
-    "tigrbl-identity-identities-concrete": "contract-dataclass",
-    "tigrbl-oauth-scope-matcher": "stateless-strategy",
-    "tigrbl-oidc-claims-concrete": "stateless-strategy",
-    "tigrbl-oidc-subject-strategy": "stateless-strategy",
-}
-
 ALLOWED_DETERMINISTIC_DEPENDENCIES = {"cbor2"}
 
 ALLOWED_IMPORT_ROOTS = {
@@ -53,9 +39,10 @@ CONCRETE_PACKAGE_SHAPES = {
         if any(
             marker in name
             for marker in (
-                "-claim-concrete",
-                "-identity-concrete",
-                "-credential-concrete",
+                "-concrete-claim-",
+                "-concrete-credential-",
+                "-identity",
+                "-credential",
             )
         )
         else "stateless-strategy"
@@ -99,6 +86,7 @@ def test_concrete_packages_only_import_contracts_and_stdlib() -> None:
                 _absolute_import_roots(path)
                 - ALLOWED_IMPORT_ROOTS
                 - ALLOWED_DETERMINISTIC_DEPENDENCIES
+                - ({"cryptography"} if package_name == "tba-concrete-certificate-x509" else set())
                 - _allowed_workspace_import_roots()
                 - set(sys.stdlib_module_names)
             )

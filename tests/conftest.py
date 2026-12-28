@@ -315,7 +315,7 @@ def disable_tls_requirement():
 
 
 @asynccontextmanager
-async def _runtime_engine_context(database_url: str):
+async def _runtime_engine_context(database_url: str, *, initialize_schema: bool = True):
     runtime = _import_runtime_objects(require_public_app=False)
     Engine = runtime["Engine"]
     EngineSpec = runtime["EngineSpec"]
@@ -342,32 +342,34 @@ async def _runtime_engine_context(database_url: str):
     if app is not None:
         register_api_provider(app, provider)
     set_default_provider(provider)
-    setattr(surface_api, "_ddl_executed", False)
-    await surface_api.initialize()
     raw_engine, _ = provider.ensure()
-    from tba_runtime_identity_storage.migrations.runtime import (
-        _bootstrap_sqlite_schema,
-        _ensure_sqlite_attachment_on_connection,
-    )
-
-    sqlite_attachments = _bootstrap_sqlite_schema(raw_engine)
-
-    def _create_runtime_tables(sync_conn):
-        from tba_auth.tables import RestOltpTable
-        from tba_storage_core.migrations.helpers import ensure_schema
-
-        _ensure_sqlite_attachment_on_connection(sync_conn, sqlite_attachments)
-        ensure_schema(sync_conn)
-        RestOltpTable.metadata.create_all(bind=sync_conn, checkfirst=True)
-
-    begin_ctx = raw_engine.begin()
-    if hasattr(begin_ctx, "__aenter__"):
-        async with begin_ctx as conn:
-            await conn.run_sync(_create_runtime_tables)
-    else:
-        with begin_ctx as conn:
-            _create_runtime_tables(conn)
     try:
+        # Migration tests must start without tables from later component revisions.
+        if initialize_schema:
+            setattr(surface_api, "_ddl_executed", False)
+            await surface_api.initialize()
+            from tba_runtime_identity_storage.migrations.runtime import (
+                _bootstrap_sqlite_schema,
+                _ensure_sqlite_attachment_on_connection,
+            )
+
+            sqlite_attachments = _bootstrap_sqlite_schema(raw_engine)
+
+            def _create_runtime_tables(sync_conn):
+                from tba_auth.tables import RestOltpTable
+                from tba_storage_core.migrations.helpers import ensure_schema
+
+                _ensure_sqlite_attachment_on_connection(sync_conn, sqlite_attachments)
+                ensure_schema(sync_conn)
+                RestOltpTable.metadata.create_all(bind=sync_conn, checkfirst=True)
+
+            begin_ctx = raw_engine.begin()
+            if hasattr(begin_ctx, "__aenter__"):
+                async with begin_ctx as conn:
+                    await conn.run_sync(_create_runtime_tables)
+            else:
+                with begin_ctx as conn:
+                    _create_runtime_tables(conn)
         yield engine
     finally:
         if str(database_url).startswith("postgresql"):

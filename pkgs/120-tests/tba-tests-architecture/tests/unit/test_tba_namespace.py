@@ -24,8 +24,8 @@ def test_workspace_package_names_and_sources_use_tba():
             target = ROOT / source["path"] / "pyproject.toml"
             assert target.is_file(), source
             assert tomllib.loads(target.read_text(encoding="utf-8"))["project"]["name"] == name
-    assert "tigrbl==0.4.5.dev4" in root["project"]["dependencies"]
-    assert "tigrbl-runtime==0.4.5.dev4" in root["project"]["dependencies"]
+    assert "tigrbl==0.4.10" in root["project"]["dependencies"]
+    assert "tigrbl-runtime==0.4.11" in root["project"]["dependencies"]
 
 
 def test_npm_manifests_and_local_dependencies_use_tba():
@@ -77,6 +77,7 @@ def test_layer_75_contains_only_explicit_client_names():
         "tba-client-policy-decision",
         "tba-client-relying-party-session",
         "tba-typescript-client-oidc-relying-party",
+        "tba-typescript-client-app-connections",
         "tba-typescript-client-relying-party-session",
         "tba-typescript-client-policy-decision",
         "tba-typescript-client-platform-administration",
@@ -102,7 +103,7 @@ def test_protocol_and_profile_roles_are_prefixes_in_separate_layers():
 
 def test_approved_role_first_matrix_matches_live_packages():
     rows = json.loads((ROOT / "docs/packaging/role-first-renaming.json").read_text())
-    roles = {"primitives", "storage", "contracts", "bases", "concrete", "provider", "durability", "capability", "protocol", "profile", "runtime", "server", "operator", "cli", "plugin", "certification", "client", "router", "middleware", "app", "ui", "example", "testkit"}
+    roles = {"primitives", "storage", "contracts", "bases", "concrete", "provider", "durability", "capability", "protocol", "profile", "runtime", "server", "operator", "cli", "plugin", "certification", "client", "router", "middleware", "app", "ui", "example", "testkit", "tests", "codec"}
     seen = set()
     for row in rows:
         directory = ROOT / row["new_path"]
@@ -145,7 +146,12 @@ def test_implementation_names_use_unambiguous_vocabulary():
             stem = name.removeprefix("@tbauth/").removeprefix("tba-")
             role, _, subject = stem.partition("-")
             tokens = subject.split("-")
-            assert not forbidden.intersection(tokens), name
+            # Test suites identify the UI under test, including the established
+            # admin UIX suite. The implementation vocabulary remains strict.
+            if name == "tba-tests-admin-uix":
+                assert path.parent.parent.name == "120-tests"
+            else:
+                assert not forbidden.intersection(tokens), name
             assert role not in tokens, name
 
 

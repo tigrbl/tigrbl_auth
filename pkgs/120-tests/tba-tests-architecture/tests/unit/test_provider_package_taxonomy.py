@@ -41,6 +41,7 @@ def _package_layers() -> dict[str, str]:
 def test_every_layer_20_package_has_exactly_one_disposition() -> None:
     data = _data()
     canonical = _canonical(data)
+    assert len(canonical) == sum(map(len, data["canonical_providers"].values()))
     migrating = set(data["compatibility_or_migration_packages"])
     discovered = {
         path.name

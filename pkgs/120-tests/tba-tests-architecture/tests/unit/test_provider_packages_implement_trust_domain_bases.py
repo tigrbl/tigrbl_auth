@@ -10,6 +10,27 @@ PROVIDERS = ROOT / "pkgs" / "020-providers"
 PROVIDER_TAXONOMY = ROOT / "architecture" / "provider-package-taxonomy.yaml"
 
 TRUST_BASE_PROVIDER_PACKAGES = {
+    "tba-provider-attestation-appraiser",
+    "tba-provider-attestation-packed",
+    "tba-provider-attestation-reference",
+    "tba-provider-attestation-tpm",
+    "tba-provider-attestation-u2f",
+    "tba-provider-certificate-path-validator",
+    "tba-provider-did-resolver",
+    "tba-provider-digital-credential-status",
+    "tba-provider-eat-verifier",
+    "tba-provider-fido-metadata-service",
+    "tba-provider-mdoc-issuer",
+    "tba-provider-mdoc-verifier",
+    "tba-provider-replay-memory",
+    "tba-provider-set-receiver",
+    "tba-provider-set-transmitter",
+    "tba-provider-spiffe-bundle",
+    "tba-provider-spiffe-workload-api",
+    "tba-provider-wallet-attestation-verifier",
+    "tba-provider-authenticator-webauthn-local",
+    "tba-provider-authenticator-totp-local",
+    "tba-provider-certificate-issuer-x509",
     "tba-provider-authenticator-api-key-local",
     "tba-provider-authenticator-client-secret-local",
     "tba-provider-authenticator-dpop-proof",
@@ -39,7 +60,6 @@ TRUST_BASE_PROVIDER_PACKAGES = {
 }
 
 COMPOSITION_PROVIDER_PACKAGES = {
-    "tba-runtime-authorization-policy",
     "tba-provider-authorization-policy-decision-engine",
     "tba-provider-access-governance-memory",
     "tba-provider-certificate-status",
@@ -50,12 +70,13 @@ COMPOSITION_PROVIDER_PACKAGES = {
     "tba-provider-identity-administration-relationship-graph",
     "tba-provider-key-attestation-verifier",
     "tba-provider-platform-attestation",
-    "tba-provider-security-cose",
+    "tba-provider-bimi-mark-certificate",
+    "tba-provider-certificate-evidence",
     "tba-provider-trust-anchor",
 }
 
 DIRECT_CONTRACT_PROVIDER_PACKAGES = {
-    # Bcrypt is the sole implementation of the shared-secret hashing contract;
+    # Both hashers implement the shared-secret hashing contract directly;
     # a layer-05 behavior base would add no shared implementation seam.
     "tba-provider-secret-hashing-bcrypt",
     # These protocol-specific providers implement their layer-02 ports directly;
@@ -63,7 +84,9 @@ DIRECT_CONTRACT_PROVIDER_PACKAGES = {
     "tba-provider-security-oidc-federation",
     "tba-provider-security-webfinger",
     "tba-provider-cose-cryptography",
-    "tba-provider-jose-swarmauri",
+    "tba-provider-jose-cryptography",
+    "tba-provider-security-proof-dns-domain",
+    "tba-provider-secret-hashing-pbkdf2",
 }
 
 
@@ -97,11 +120,10 @@ def test_provider_packages_have_explicit_trust_boundary_kind() -> None:
         | COMPOSITION_PROVIDER_PACKAGES
         | DIRECT_CONTRACT_PROVIDER_PACKAGES
     )
-    assert classified <= packages
+    assert classified == packages
     assert not (TRUST_BASE_PROVIDER_PACKAGES & COMPOSITION_PROVIDER_PACKAGES)
-    assert (
-        not (classified - DIRECT_CONTRACT_PROVIDER_PACKAGES)
-        & DIRECT_CONTRACT_PROVIDER_PACKAGES
+    assert DIRECT_CONTRACT_PROVIDER_PACKAGES.isdisjoint(
+        TRUST_BASE_PROVIDER_PACKAGES | COMPOSITION_PROVIDER_PACKAGES
     )
 
 
