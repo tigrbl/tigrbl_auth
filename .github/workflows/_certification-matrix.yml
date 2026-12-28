@@ -167,7 +167,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      POSTGRES_URL: postgresql://postgres:postgres@127.0.0.1:5432/tba_auth_ci
+      POSTGRES_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/tba_auth_ci
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
