@@ -189,7 +189,7 @@ jobs:
       - name: Verify isolated uv environments
         run: uv run --no-project python scripts/test_package_isolation.py
       - name: Verify PyPI environment selection
-        run: uv run --locked --only-group dev python -m pytest -q scripts/tests/test_pypi_environment.py scripts/tests/test_validate_sdist.py
+        run: uv run --locked --only-group dev python -m pytest -q --pylicense-package=pytest scripts/tests/test_pypi_environment.py scripts/tests/test_validate_sdist.py
       - name: Upload package test plan
         if: ${{ steps.matrix.outputs.count != '0' }}
         uses: actions/upload-artifact@v7
