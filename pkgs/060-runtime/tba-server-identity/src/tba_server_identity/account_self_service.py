@@ -32,6 +32,8 @@ from tba_runtime_identity_storage.ops.consents import (
 )
 from tba_runtime_identity_storage.ops.sessions import terminate_session
 from tba_provider_secret_hashing_bcrypt import BcryptSecretHasher
+from tba_runtime_identity.deployment import deployment_from_request
+from tba_runtime_identity.settings import settings
 
 
 _SECRET_HASHER = BcryptSecretHasher()
@@ -266,16 +268,23 @@ async def current_account_principal(
     authorization: str | None = None,
     api_key: str | None = None,
     dpop: str | None = None,
+    required_scopes: frozenset[str] = frozenset(),
     db: object,
 ) -> AccountPrincipal:
-    from tba_server_identity.security.auth import get_current_principal
+    from tba_server_identity.security.auth import resolve_current_principal
 
-    row = await get_current_principal(
+    deployment = deployment_from_request(request, settings)
+    row = await resolve_current_principal(
         request,
-        authorization=authorization,
+        authorization=authorization or "",
         api_key=api_key,
         dpop=dpop,
         db=db,
+        expected_token_audience=str(deployment.protected_resource_identifier),
+        expected_token_issuer=str(deployment.issuer),
+        required_token_type="access",
+        required_token_scopes=required_scopes,
+        require_token_tenant_match=True,
     )
     return account_principal(row)
 

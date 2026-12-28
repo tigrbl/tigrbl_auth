@@ -19,10 +19,8 @@ import type { CreateTenantIdentityInput, TenantIdentity, UpdateTenantIdentityInp
 const emptyIdentityForm: CreateTenantIdentityInput = {
   username: "",
   email: "",
-  password: "ChangeMe123!",
-  is_admin: false,
-  must_change_password: true,
-  roles: []
+  password: "",
+  must_change_password: true
 };
 
 function roleLabel(identity: TenantIdentity) {
@@ -71,9 +69,7 @@ export function IdentitiesPage({
       username: identity.username ?? "",
       email: identity.email ?? "",
       is_active: identity.is_active !== false,
-      is_admin: Boolean(identity.is_admin),
-      must_change_password: Boolean(identity.must_change_password),
-      roles: identity.roles ?? []
+      must_change_password: Boolean(identity.must_change_password)
     });
     setError("");
     setSuccess("");
@@ -100,9 +96,7 @@ export function IdentitiesPage({
         username: editForm.username?.trim(),
         email: editForm.email?.trim().toLowerCase(),
         is_active: editForm.is_active,
-        is_admin: editForm.is_admin,
-        must_change_password: editForm.must_change_password,
-        roles: editForm.roles
+        must_change_password: editForm.must_change_password
       });
       setEditIdentity(null);
     }, "Identity updated.");
@@ -110,7 +104,7 @@ export function IdentitiesPage({
 
   return (
     <div className="tba-page-stack">
-      <PageHeader title="Tenant identities" description="Create, edit, lock, unlock, and delete tenant users and administrators." />
+      <PageHeader title="Tenant identities" description="Create, edit, lock, unlock, and delete tenant users." />
       <InlineMutationResult error={error} success={success} />
       <DetailPanel title="Visible identities">
         <ResourceToolbar
@@ -143,15 +137,11 @@ export function IdentitiesPage({
         />
       </DetailPanel>
 
-      <CreateResourceDialog open={createOpen} title="Create identity" description="Provision a tenant-scoped user or administrator." onClose={() => setCreateOpen(false)}>
+      <CreateResourceDialog open={createOpen} title="Create identity" description="Provision a tenant-scoped user." onClose={() => setCreateOpen(false)}>
         <ResourceForm onSubmit={submitCreate} footer={<Button type="submit">Create identity</Button>}>
           <FormField label="Username" value={createForm.username} onChange={(event) => setCreateForm({ ...createForm, username: event.target.value })} required />
           <FormField label="Email" value={createForm.email} onChange={(event) => setCreateForm({ ...createForm, email: event.target.value })} type="email" required />
           <FormField label="Temporary password" value={createForm.password} onChange={(event) => setCreateForm({ ...createForm, password: event.target.value })} type="password" required />
-          <label className="tba-choice-row">
-            <input type="checkbox" checked={Boolean(createForm.is_admin)} onChange={(event) => setCreateForm({ ...createForm, is_admin: event.target.checked })} />
-            Tenant administrator
-          </label>
           <label className="tba-choice-row">
             <input type="checkbox" checked={Boolean(createForm.must_change_password)} onChange={(event) => setCreateForm({ ...createForm, must_change_password: event.target.checked })} />
             Force password change
@@ -166,10 +156,6 @@ export function IdentitiesPage({
           <label className="tba-choice-row">
             <input type="checkbox" checked={editForm.is_active !== false} onChange={(event) => setEditForm({ ...editForm, is_active: event.target.checked })} />
             Active
-          </label>
-          <label className="tba-choice-row">
-            <input type="checkbox" checked={Boolean(editForm.is_admin)} onChange={(event) => setEditForm({ ...editForm, is_admin: event.target.checked })} />
-            Tenant administrator
           </label>
           <label className="tba-choice-row">
             <input type="checkbox" checked={Boolean(editForm.must_change_password)} onChange={(event) => setEditForm({ ...editForm, must_change_password: event.target.checked })} />

@@ -50,10 +50,10 @@ describe("tenant-admin identity CRUD workflows", () => {
     await client.deleteIdentity("user-1");
 
     expect(calls).toEqual([
-      { body: { username: "alice", email: "alice@example.test", password: "Start123!" }, method: "POST", path: "/user" },
-      { body: { is_active: false }, method: "PATCH", path: "/user/user-1" },
-      { body: { is_active: true }, method: "PATCH", path: "/user/user-1" },
-      { body: undefined, method: "DELETE", path: "/user/user-1" }
+      { body: { username: "alice", email: "alice@example.test", password: "Start123!" }, method: "POST", path: "/admin/identities" },
+      { body: { is_active: false }, method: "PATCH", path: "/admin/identities/user-1" },
+      { body: { is_active: true }, method: "PATCH", path: "/admin/identities/user-1" },
+      { body: undefined, method: "DELETE", path: "/admin/identities/user-1" }
     ]);
   });
 
@@ -71,7 +71,7 @@ describe("tenant-admin identity CRUD workflows", () => {
     await expect(client.revokeConsent("consent/one two")).rejects.toThrow("403 Forbidden");
 
     expect(calls).toEqual([
-      { method: "PATCH", url: expect.stringContaining("/user/user%2Fone%20two") },
+      { method: "PATCH", url: expect.stringContaining("/admin/identities/user%2Fone%20two") },
       { method: "DELETE", url: expect.stringContaining("/consent/consent%2Fone%20two") }
     ]);
   });

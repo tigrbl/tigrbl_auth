@@ -2350,16 +2350,24 @@ name = "tba-app-backend-tenant-administration"
 version = "0.4.0.dev6"
 source = { editable = "pkgs/090-backend-apps/tba-app-backend-tenant-administration" }
 dependencies = [
+    { name = "pydantic" },
     { name = "tba-app-backend-core" },
     { name = "tba-auth" },
+    { name = "tba-contracts-identity" },
     { name = "tba-router-administration-gate" },
+    { name = "tba-server-identity" },
+    { name = "tigrbl" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "pydantic", specifier = ">=2.12.5,<3" },
     { name = "tba-app-backend-core", specifier = "==0.4.0.dev5" },
     { name = "tba-auth", specifier = "==0.4.0.dev6" },
+    { name = "tba-contracts-identity", specifier = "==0.4.2" },
     { name = "tba-router-administration-gate", specifier = "==0.4.0.dev5" },
+    { name = "tba-server-identity", specifier = "==0.4.0.dev6" },
+    { name = "tigrbl", specifier = "==0.4.10" },
 ]
 
 [package.metadata.requires-dev]

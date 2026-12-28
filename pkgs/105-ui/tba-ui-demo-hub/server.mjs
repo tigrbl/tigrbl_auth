@@ -4,7 +4,8 @@ import { extname, join, normalize } from "node:path";
 
 const port = Number(process.env.PORT || 80);
 const root = "/usr/share/demo-hub";
-const demoPassword = process.env.TBA_AUTH_DEMO_ADMIN_PASSWORD || "AdminPass123!";
+const demoPassword = process.env.TBA_AUTH_DEMO_ADMIN_PASSWORD;
+if (!demoPassword) throw new Error("TBA_AUTH_DEMO_ADMIN_PASSWORD is required");
 
 const bases = {
   public: process.env.TBA_AUTH_PUBLIC_BACKEND_APP_BASE_URL || "http://host.docker.internal:8013",
@@ -101,7 +102,7 @@ async function loginAdmin(base) {
     method: "POST",
     body: { identifier: "admin", password: demoPassword }
   });
-  if (!login.ok || !login.cookie) {
+  if (!login.ok || !login.json?.authenticated || !login.cookie) {
     throw new Error(`admin login failed ${login.status}: ${textSample(login.text)}`);
   }
   return login.cookie;

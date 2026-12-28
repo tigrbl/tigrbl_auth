@@ -9,7 +9,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      TBA_AUTH_DEMO_ADMIN_PASSWORD: AdminPass123!
+      TBA_AUTH_DEMO_ADMIN_PASSWORD: ${TBA_AUTH_DEMO_ADMIN_PASSWORD:?Set a dedicated demo administrator password}
       TBA_AUTH_PUBLIC_BACKEND_APP_BASE_URL: http://host.docker.internal:8013
       TBA_AUTH_RESOURCE_VALIDATION_BACKEND_APP_BASE_URL: http://host.docker.internal:8014
       TBA_AUTH_PLATFORM_ADMIN_BACKEND_APP_BASE_URL: http://host.docker.internal:8015

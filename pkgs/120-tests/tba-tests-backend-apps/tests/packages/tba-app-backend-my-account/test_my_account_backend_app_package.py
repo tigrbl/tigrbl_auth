@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from importlib import import_module
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 import pytest
@@ -24,6 +24,8 @@ account_session_module = import_module("tba_app_backend_my_account.sessions")
 account_consent_module = import_module("tba_app_backend_my_account.consents")
 account_user_module = import_module("tba_app_backend_my_account.profiles")
 account_common_module = import_module("tba_app_backend_my_account.common")
+account_service_module = import_module("tba_server_identity.account_self_service")
+auth_module = import_module("tba_server_identity.security.auth")
 
 
 def _settings() -> SimpleNamespace:
@@ -117,6 +119,197 @@ async def test_my_account_accepts_an_embedding_app_principal_provider() -> None:
     )
 
     assert actual is expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("method", "expected_scope"),
+    (
+        ("GET", "account:read"),
+        ("PATCH", "account:write"),
+        ("DELETE", "account:write"),
+    ),
+)
+async def test_my_account_dependency_requires_method_scope(
+    method: str, expected_scope: str
+) -> None:
+    expected = AccountPrincipal(identity_id=str(uuid4()), tenant_id=str(uuid4()))
+    request = SimpleNamespace(
+        app=SimpleNamespace(state=SimpleNamespace()),
+        headers={"Authorization": "Bearer access-token"},
+        method=method,
+        scope={"method": method},
+    )
+
+    with patch.object(
+        account_common_module,
+        "current_account_principal",
+        AsyncMock(return_value=expected),
+    ) as resolver:
+        actual = await account_common_module.current_principal_dependency(
+            request, db=object()
+        )
+
+    assert actual is expected
+    assert resolver.await_args.kwargs["required_scopes"] == frozenset({expected_scope})
+
+
+@pytest.mark.asyncio
+async def test_account_principal_binds_tokens_to_my_account_deployment() -> None:
+    deployment = resolve_deployment(
+        _settings(), profile="production", product_surface=PRODUCT_SURFACE
+    )
+    request = SimpleNamespace(scope={"tba_auth_deployment": deployment})
+    expected = SimpleNamespace(id=uuid4(), tenant_id=uuid4())
+    db = object()
+
+    with patch.object(
+        auth_module,
+        "resolve_current_principal",
+        AsyncMock(return_value=expected),
+    ) as resolver:
+        principal = await account_service_module.current_account_principal(
+            request,
+            authorization="Bearer access-token",
+            required_scopes=frozenset({"account:read"}),
+            db=db,
+        )
+
+    assert principal == AccountPrincipal(str(expected.id), str(expected.tenant_id))
+    assert resolver.await_args.kwargs == {
+        "authorization": "Bearer access-token",
+        "api_key": None,
+        "dpop": None,
+        "db": db,
+        "expected_token_audience": deployment.protected_resource_identifier,
+        "expected_token_issuer": deployment.issuer,
+        "required_token_type": "access",
+        "required_token_scopes": frozenset({"account:read"}),
+        "require_token_tenant_match": True,
+    }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("credential", ("api_key", "browser_session"))
+async def test_my_account_token_policy_preserves_non_bearer_principals(
+    credential: str,
+) -> None:
+    principal = SimpleNamespace(id=uuid4(), tenant_id=uuid4())
+    request = SimpleNamespace(headers={}, scope={}, state=SimpleNamespace())
+    api_key_user = principal if credential == "api_key" else None
+    browser_user = principal if credential == "browser_session" else None
+
+    with (
+        patch.object(
+            auth_module,
+            "_user_from_api_key",
+            AsyncMock(return_value=api_key_user),
+        ),
+        patch.object(
+            auth_module,
+            "_user_from_browser_session",
+            AsyncMock(return_value=browser_user),
+        ),
+        patch.object(
+            auth_module,
+            "extract_bearer_token",
+            AsyncMock(return_value=None),
+        ) as extract_bearer,
+    ):
+        result = await auth_module.resolve_current_principal(
+            request,
+            authorization="",
+            api_key="api-key" if credential == "api_key" else None,
+            dpop=None,
+            db=object(),
+            expected_token_audience="https://account.example.test",
+            expected_token_issuer="https://issuer.example.test",
+            required_token_type="access",
+            required_token_scopes=frozenset({"account:read"}),
+            require_token_tenant_match=True,
+        )
+
+    assert result is principal
+    extract_bearer.assert_not_awaited()
+
+
+async def _resolve_bearer_claims(claims: dict[str, object]):
+    user = SimpleNamespace(id=uuid4(), tenant_id=uuid4())
+    claims = {
+        "sub": str(user.id),
+        "tid": str(user.tenant_id),
+        "typ": "access",
+        "scope": "account:read",
+        **claims,
+    }
+    request = SimpleNamespace(headers={}, scope={}, state=SimpleNamespace())
+    coder = SimpleNamespace(async_decode=AsyncMock(return_value=claims))
+    user_lookup = AsyncMock(return_value=user)
+    patches = (
+        patch.object(auth_module, "_user_from_api_key", AsyncMock(return_value=None)),
+        patch.object(auth_module, "_user_from_browser_session", AsyncMock(return_value=None)),
+        patch.object(auth_module, "extract_bearer_token", AsyncMock(return_value="token")),
+        patch.object(auth_module, "_get_jwt_coder", AsyncMock(return_value=coder)),
+        patch.object(auth_module, "first_user_by_filters", user_lookup),
+        patch.object(auth_module, "presented_certificate_thumbprint", return_value=None),
+        patch.object(auth_module, "verify_access_token_sender_constraint_async"),
+    )
+    for active_patch in patches:
+        active_patch.start()
+    try:
+        result = await auth_module.resolve_current_principal(
+            request,
+            authorization="Bearer token",
+            api_key=None,
+            dpop=None,
+            db=object(),
+            expected_token_audience="https://account.example.test",
+            expected_token_issuer="https://issuer.example.test",
+            required_token_type="access",
+            required_token_scopes=frozenset({"account:read"}),
+            require_token_tenant_match=True,
+        )
+    finally:
+        for active_patch in reversed(patches):
+            active_patch.stop()
+    return result, user, coder, user_lookup
+
+
+@pytest.mark.asyncio
+async def test_my_account_accepts_bound_access_token() -> None:
+    result, user, coder, user_lookup = await _resolve_bearer_claims({})
+
+    assert result is user
+    assert user_lookup.await_args.args[1] == {
+        "id": str(user.id),
+        "tenant_id": str(user.tenant_id),
+        "is_active": True,
+    }
+    coder.async_decode.assert_awaited_once_with(
+        "token",
+        cert_thumbprint=None,
+        audience="https://account.example.test",
+        issuer="https://issuer.example.test",
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("claims", "expected_status"),
+    (
+        ({"typ": "id"}, 401),
+        ({"typ": "refresh"}, 401),
+        ({"scope": "openid profile"}, 403),
+        ({"tid": "another-tenant"}, 401),
+    ),
+)
+async def test_my_account_rejects_confused_bearer_tokens(
+    claims: dict[str, object], expected_status: int
+) -> None:
+    with pytest.raises(Exception) as rejected:
+        await _resolve_bearer_claims(claims)
+
+    assert getattr(rejected.value, "status_code", None) == expected_status
 
 
 def test_my_account_build_app_uses_environment_backed_default_settings() -> None:

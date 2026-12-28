@@ -116,7 +116,7 @@ PROTOCOL_PUBLIC_CAPABILITIES: Final[tuple[dict[str, Any], ...]] = (
         "kind": "publisher",
         "surface_set": "public-rest",
         "mount_group": "login",
-        "paths": ("/login",),
+        "paths": ("/login", "/login/password-change"),
         "methods": ("post",),
         "flags": ("enable_rfc6749",),
         "summary": "Password login helper",

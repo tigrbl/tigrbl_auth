@@ -81,4 +81,4 @@ def test_token_revocation_flow_in_readme():
     importlib.reload(app_module)
     client = TestClient(app_module.app)
     resp = client.post("/revoke", data={"token": "deadbeef"})
-    assert resp.status_code == 200 and resp.json() == {}
+    assert resp.status_code == 401

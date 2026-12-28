@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any
+from uuid import UUID
 
 from tba_capability_client_registration import ClientRegistrationCapability
 from tba_contracts_identity.oauth import (
@@ -137,7 +138,11 @@ def build_client_registration_capability(db: Any) -> ClientRegistrationCapabilit
         return record
 
     async def audit(event: Mapping[str, object]) -> None:
-        await append_audit_event_record({"payload": dict(event), "db": db})
+        payload = dict(event)
+        for field in ("tenant_id", "actor_client_id"):
+            if payload.get(field) is not None:
+                payload[field] = UUID(str(payload[field]))
+        await append_audit_event_record({"payload": payload, "db": db})
 
     return ClientRegistrationCapability(create, get, update, disable, audit)
 

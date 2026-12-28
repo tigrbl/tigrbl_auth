@@ -66,11 +66,12 @@ export function useTenantAdmin() {
     void refresh();
   }, [refresh]);
 
-  async function login(identifier: string, password: string) {
+  async function login(identifier: string, password: string, replacement?: string) {
     setError("");
     try {
-      const nextSession = await tenantAdminClient.login(identifier, password);
+      const nextSession = await tenantAdminClient.login(identifier, password, replacement);
       setSession(nextSession);
+      if (!nextSession.authenticated || nextSession.must_change_password) return;
       await loadData();
     } catch (nextError) {
       setError(nextError instanceof Error ? nextError.message : "Unable to sign in.");

@@ -21,7 +21,7 @@ def build_protected_resource_metadata_router(
         include_in_schema=True,
         tags=[".well-known"],
     )
-    async def metadata(request: Request):
+    async def resource_metadata(request: Request):
         return await protected_resource_metadata(request)
 
     return router

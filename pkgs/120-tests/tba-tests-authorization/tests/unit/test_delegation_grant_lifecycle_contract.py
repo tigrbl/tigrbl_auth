@@ -6,6 +6,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
+from unittest.mock import AsyncMock
+
 import pytest
 
 from tba_contracts_identity.delegation import (
@@ -332,17 +334,30 @@ def test_delegation_grant_oauth_boundary_no_policy_ownership_contract(
 
     class FakeJwt:
         async def async_decode(
-            self, token: str, verify_exp: bool = True
+            self, token: str, **kwargs: object
         ) -> dict[str, object]:
             if token == "subject-token":
                 return {
                     "sub": "bob",
-                    "tid": "tenant-a",
+                    "tid": "60000000-0000-4000-8000-000000000002",
                     "scope": "client.read",
-                    "iss": "issuer-a",
+                    "iss": "https://issuer.example",
+                    "aud": "https://issuer.example/resource",
+                    "typ": "access",
+                    "act": {"sub": "alice"},
                     "delegation_grant_id": "dgr:stored",
+                    "exp": 2_000_000_000,
+                    "iat": 1_900_000_000,
                 }
-            return {"sub": "alice", "tid": "tenant-a", "iss": "issuer-a"}
+            return {
+                "sub": "alice",
+                "tid": "60000000-0000-4000-8000-000000000002",
+                "iss": "https://issuer.example",
+                "aud": "https://issuer.example/resource",
+                "typ": "access",
+                "exp": 2_000_000_000,
+                "iat": 1_900_000_000,
+            }
 
         async def async_sign(self, **kwargs: object) -> str:
             return "issued-token"
@@ -357,6 +372,14 @@ def test_delegation_grant_oauth_boundary_no_policy_ownership_contract(
 
     async def capture_audit_event(**kwargs: object) -> None:
         captured["audit"] = kwargs
+
+    async def authenticate_exchange_client(**kwargs: object):
+        return oauth_exchange._AuthenticatedExchangeClient(
+            client_id="60000000-0000-4000-8000-000000000001",
+            tenant_id="60000000-0000-4000-8000-000000000002",
+            allowed_scopes=("client.read",),
+            allowed_audiences=("https://issuer.example/resource",),
+        )
 
     monkeypatch.setattr(oauth_exchange, "_jwt_coder", FakeJwt())
     monkeypatch.setattr(
@@ -382,13 +405,18 @@ def test_delegation_grant_oauth_boundary_no_policy_ownership_contract(
     monkeypatch.setattr(oauth_exchange, "append_audit_event_async", capture_audit_event)
     monkeypatch.setattr(
         oauth_exchange,
-        "validate_sender_constraint",
-        lambda *args, **kwargs: SimpleNamespace(
+        "_authenticate_exchange_client",
+        authenticate_exchange_client,
+    )
+    monkeypatch.setattr(
+        oauth_exchange,
+        "validate_sender_constraint_async",
+        AsyncMock(return_value=SimpleNamespace(
             mechanism="bearer",
             cert_thumbprint=None,
             confirmation_claim=None,
             token_type="Bearer",
-        ),
+        )),
     )
 
     request = SimpleNamespace(
@@ -406,7 +434,9 @@ def test_delegation_grant_oauth_boundary_no_policy_ownership_contract(
         headers={},
     )
 
-    response = asyncio.run(oauth_exchange.token_exchange(request))
+    response = asyncio.run(
+        oauth_exchange.token_exchange(request=request, db=object())
+    )
 
     claims = captured["claims"]
     linkage = claims["delegation_token_linkage"]

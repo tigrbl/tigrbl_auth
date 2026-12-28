@@ -58,7 +58,7 @@ export const adminAuthService = {
     await postJson('/admin/auth/reset-password', { token, password });
   },
 
-  async changePassword(current_password: string, new_password: string): Promise<AdminSessionState> {
-    return postJson<AdminSessionState>('/admin/auth/change-password', { current_password, new_password });
+  async changePassword(identifier: string, current_password: string, new_password: string): Promise<AdminSessionState> {
+    return postJson<AdminSessionState>('/admin/auth/change-password', { identifier, current_password, new_password });
   },
 };

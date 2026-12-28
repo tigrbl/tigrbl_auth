@@ -11,6 +11,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tba_auth.crypto import hash_pw
+from tba_runtime_identity.settings import settings
+from tba_runtime_identity_storage.revocation import is_revoked_async
 from tba_auth.tables import Client, ClientRegistration, Tenant, User
 from tba_auth.services.persistence import get_token_record_async
 from tba_auth.services.token_service import JWTCoder, issue_persisted_token_pair
@@ -40,6 +42,7 @@ async def _create_user(
     email: str,
     password: str = "TestPassword123!",
     is_active: bool = True,
+    is_admin: bool = False,
 ) -> User:
     user = User(
         tenant_id=tenant.id,
@@ -47,6 +50,7 @@ async def _create_user(
         email=email,
         password_hash=hash_pw(password),
         is_active=is_active,
+        is_admin=is_admin,
     )
     db_session.add(user)
     await db_session.commit()
@@ -59,11 +63,11 @@ async def _create_confidential_client(
     *,
     secret: str = "client-secret",
 ) -> Client:
-    client = Client.new(
+    client = Client(
         tenant_id=tenant.id,
-        client_id=str(uuid4()),
-        client_secret=secret,
-        redirects=["https://client.example/callback"],
+        id=uuid4(),
+        client_secret_hash=hash_pw(secret),
+        redirect_uris="https://client.example/callback",
     )
     db_session.add(client)
     await db_session.commit()
@@ -90,6 +94,21 @@ class TestRegistrationFlow:
         self, async_client: AsyncClient, db_session: AsyncSession
     ) -> None:
         tenant = await _create_tenant(db_session, "register")
+        await _create_user(
+            db_session,
+            tenant,
+            username="registration-admin",
+            email="registration-admin@example.com",
+            is_admin=True,
+        )
+        login = await async_client.post(
+            "/login",
+            json={
+                "identifier": "registration-admin",
+                "password": "TestPassword123!",
+            },
+        )
+        assert login.status_code == status.HTTP_200_OK
 
         response_data = await _register_client(async_client, tenant.slug)
 
@@ -114,21 +133,55 @@ class TestRegistrationFlow:
         assert client is not None
         assert registration is not None
 
-    async def test_register_client_rejects_unknown_tenant(
-        self, async_client: AsyncClient
+    async def test_register_client_rejects_cross_tenant_slug(
+        self, async_client: AsyncClient, db_session: AsyncSession
     ) -> None:
+        tenant = await _create_tenant(db_session, "register-boundary")
+        await _create_user(
+            db_session,
+            tenant,
+            username="boundary-admin",
+            email="boundary-admin@example.com",
+            is_admin=True,
+        )
+        login = await async_client.post(
+            "/login",
+            json={
+                "identifier": "boundary-admin",
+                "password": "TestPassword123!",
+            },
+        )
+        assert login.status_code == status.HTTP_200_OK
+
         response = await async_client.post(
             "/register",
             json={"tenant_slug": "missing-tenant", "redirect_uris": ["https://client.example/callback"]},
         )
 
-        assert response.status_code == status.HTTP_404_NOT_FOUND
-        assert response.json()["detail"] == "tenant not found"
+        assert response.status_code == status.HTTP_403_FORBIDDEN
+        assert response.json()["detail"] == (
+            "tenant_slug does not match authenticated administrator tenant"
+        )
 
     async def test_register_client_requires_https_redirects(
         self, async_client: AsyncClient, db_session: AsyncSession
     ) -> None:
         tenant = await _create_tenant(db_session, "register-https")
+        await _create_user(
+            db_session,
+            tenant,
+            username="https-registration-admin",
+            email="https-registration-admin@example.com",
+            is_admin=True,
+        )
+        login = await async_client.post(
+            "/login",
+            json={
+                "identifier": "https-registration-admin",
+                "password": "TestPassword123!",
+            },
+        )
+        assert login.status_code == status.HTTP_200_OK
 
         response = await async_client.post(
             "/register",
@@ -175,7 +228,7 @@ class TestLoginFlow:
         assert data["session_id"]
         assert async_client.cookies.get("sid") is not None
 
-        payload = await (await JWTCoder.async_default()).async_decode(data["access_token"])
+        payload = await (await JWTCoder.async_default(revocation_checker=is_revoked_async)).async_decode(data["access_token"])
         assert payload["sub"] == str(user.id)
         assert payload["tid"] == str(tenant.id)
 
@@ -285,9 +338,11 @@ class TestTokenEndpoint:
             secret="refresh-secret",
         )
 
-        jwt_coder = await JWTCoder.async_default()
+        jwt_coder = await JWTCoder.async_default(revocation_checker=is_revoked_async)
         access_token, refresh_token = await issue_persisted_token_pair(
             jwt=jwt_coder,
+            issuer=settings.issuer,
+            audience=settings.protected_resource_identifier,
             sub=str(user.id),
             tid=str(tenant.id),
             client_id=str(client.id),
@@ -299,7 +354,7 @@ class TestTokenEndpoint:
             auth=BasicAuth(str(client.id), "refresh-secret"),
         )
 
-        assert response.status_code == status.HTTP_200_OK
+        assert response.status_code == status.HTTP_200_OK, response.text
         data = response.json()
         assert data["token_type"] == "bearer"
         assert data["access_token"] != access_token
@@ -349,9 +404,11 @@ class TestTokenEndpoint:
             secret="family-secret",
         )
 
-        jwt_coder = await JWTCoder.async_default()
+        jwt_coder = await JWTCoder.async_default(revocation_checker=is_revoked_async)
         _, refresh_token = await issue_persisted_token_pair(
             jwt=jwt_coder,
+            issuer=settings.issuer,
+            audience=settings.protected_resource_identifier,
             sub=str(user.id),
             tid=str(tenant.id),
             client_id=str(client.id),
@@ -422,7 +479,7 @@ class TestIntrospectionEndpoint:
         client = await _create_confidential_client(db_session, tenant)
 
         access_token, _ = await issue_persisted_token_pair(
-            jwt=await JWTCoder.async_default(),
+            jwt=await JWTCoder.async_default(revocation_checker=is_revoked_async),
             sub=str(user.id),
             tid=str(tenant.id),
             client_id=str(client.id),

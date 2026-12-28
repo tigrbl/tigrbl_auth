@@ -9,6 +9,7 @@ from .token_runtime import (
     ISSUER,
     JSONResponse,
     JWT_BEARER_GRANT_TYPE,
+    InvalidTokenError,
     OAuthPolicyViolation,
     PRIVATE_KEY_JWT_AUTH_METHOD,
     RFC6749Error,
@@ -117,7 +118,7 @@ async def token_request(*, request, db):
                 audience=assertion_audience,
                 client_id=provisional_client_id,
             )
-        except ValueError as exc:
+        except (InvalidTokenError, ValueError) as exc:
             return _json_error(
                 "invalid_client",
                 status_code=status.HTTP_401_UNAUTHORIZED,
@@ -174,7 +175,7 @@ async def token_request(*, request, db):
             await consume_client_assertion(db, client, client_assertion_claims)
         except ReplayUnavailable:
             return _json_error("temporarily_unavailable", status_code=503)
-        except ValueError as exc:
+        except (InvalidTokenError, ValueError) as exc:
             return _json_error(
                 "invalid_client",
                 status_code=status.HTTP_401_UNAUTHORIZED,
@@ -212,7 +213,13 @@ async def token_request(*, request, db):
             status_code=status.HTTP_401_UNAUTHORIZED,
             description="client is not configured for JWT client authentication",
         )
-    elif client_secret:
+    elif registered_auth_method in {"client_secret_basic", "client_secret_post"}:
+        if not client_secret:
+            return _json_error(
+                "invalid_client",
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                headers={"WWW-Authenticate": "Basic"},
+            )
         if policy.fapi_mode:
             return _json_error(
                 "invalid_client",
@@ -229,6 +236,11 @@ async def token_request(*, request, db):
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 headers={"WWW-Authenticate": "Basic"},
             )
+    else:
+        return _json_error(
+            "invalid_client",
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
 
     if data.get("client_id") and data["client_id"] != str(client_id):
         return _json_error(

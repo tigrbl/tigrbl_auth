@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any, Mapping
+from urllib.parse import urlsplit, urlunsplit
 
 from tba_contracts_identity.protocol_configuration import (
     protocol_settings as settings,
@@ -43,6 +44,24 @@ def _access_token_signing_algs() -> list[str]:
     return algs
 
 
+def _proof_target(request: Any) -> str:
+    """Use the HTTP request URI without query or fragment for RFC 9449."""
+    url = urlsplit(str(getattr(request, "url", "")))
+    if url.scheme in {"https", "http"} and url.netloc:
+        return urlunsplit((url.scheme, url.netloc, url.path, "", ""))
+    scope = getattr(request, "scope", {}) or {}
+    scheme = scope.get("scheme")
+    server = scope.get("server")
+    if url.netloc or scheme not in {"https", "http"} or not server:
+        raise ValueError("absolute DPoP request URI required")
+    host, port = server
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    if port and port != (443 if scheme == "https" else 80):
+        host = f"{host}:{port}"
+    return urlunsplit((scheme, host, url.path, "", ""))
+
+
 def validate_sender_constraint(
     request: Any,
     deployment: OAuthDeploymentProfile,
@@ -59,7 +78,7 @@ def validate_sender_constraint(
         jkt = verify_proof(
             dpop_proof,
             getattr(request, "method", "POST"),
-            str(getattr(request, "url", "")),
+            _proof_target(request),
             replay_checker=replay_checker,
             nonce_consumer=nonce_consumer,
         )
@@ -106,7 +125,7 @@ async def validate_sender_constraint_async(
         jkt = await verify_proof_async(
             dpop_proof,
             getattr(request, "method", "POST"),
-            str(getattr(request, "url", "")),
+            _proof_target(request),
             replay_checker=replay_checker,
             nonce_consumer=nonce_consumer,
         )
@@ -182,7 +201,7 @@ def verify_access_token_sender_constraint(
             verified_jkt = verify_proof(
                 dpop_proof,
                 getattr(request, "method", "GET"),
-                str(getattr(request, "url", "")),
+                _proof_target(request),
                 jkt=str(jkt),
                 access_token=access_token,
                 replay_checker=replay_checker,
@@ -274,7 +293,7 @@ async def verify_access_token_sender_constraint_async(
             verified_jkt = await verify_proof_async(
                 dpop_proof,
                 getattr(request, "method", "GET"),
-                str(getattr(request, "url", "")),
+                _proof_target(request),
                 jkt=str(jkt),
                 access_token=access_token,
                 replay_checker=replay_checker,

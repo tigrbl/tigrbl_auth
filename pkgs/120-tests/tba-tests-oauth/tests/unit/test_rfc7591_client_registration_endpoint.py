@@ -28,7 +28,7 @@ async def test_legacy_client_registration_endpoint_is_removed(running_app):
 
 
 @pytest.mark.asyncio
-async def test_rfc7591_redirect_uris_must_use_https(running_app):
+async def test_rfc7591_registration_requires_authentication(running_app):
     resp = await running_app.post(
         "/register",
         json={
@@ -36,4 +36,4 @@ async def test_rfc7591_redirect_uris_must_use_https(running_app):
             "redirect_uris": ["http://insecure.example/cb"],
         },
     )
-    assert resp.status_code == 400
+    assert resp.status_code == 401

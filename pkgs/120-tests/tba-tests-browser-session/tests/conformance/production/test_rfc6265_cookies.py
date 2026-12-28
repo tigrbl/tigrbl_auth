@@ -15,6 +15,10 @@ def test_opaque_session_cookie_roundtrip_uses_versioned_value():
     assert parsed.secret == 'secret'
 
 
+def test_session_cookie_rejects_unversioned_session_identifier():
+    assert parse_session_cookie_value('00000000-0000-0000-0000-000000000001') is None
+
+
 def test_extract_session_cookie_prefers_materialized_cookie_mapping():
     class Request:
         cookies = {'sid': 'v1.00000000-0000-0000-0000-000000000001.secret'}

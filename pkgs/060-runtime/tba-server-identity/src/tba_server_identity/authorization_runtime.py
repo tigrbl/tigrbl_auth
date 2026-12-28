@@ -4,14 +4,21 @@ from __future__ import annotations
 
 import inspect
 import json
+from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
+from html import escape
+from secrets import token_urlsafe
 from typing import Any
 from urllib.parse import urlencode
 from uuid import UUID, uuid4
 
-from tigrbl import HTMLResponse, RedirectResponse, Request
+from tigrbl import HTMLResponse, RedirectResponse, Request, field_value
 from tigrbl.runtime.status import HTTPException, status
-from tba_runtime_identity_storage.ops.oauth_state import persist_authorization_code
+from tba_runtime_identity_storage.ops.consents import list_consents_for_user
+from tba_runtime_identity_storage.ops.oauth_state import (
+    persist_authorization_code,
+    read_client_registration,
+)
 
 
 from ._authorization_inputs import (
@@ -19,6 +26,90 @@ from ._authorization_inputs import (
     _resolve_pushed_authorization_request,
     _resolve_request_object,
 )
+from .client_registration_support import DEFAULT_CLIENT_SCOPES
+
+
+_DEFAULT_CLIENT_SCOPE_SET = frozenset(DEFAULT_CLIENT_SCOPES)
+
+
+def _scope_set(value: object) -> frozenset[str]:
+    if not isinstance(value, str):
+        return frozenset()
+    return frozenset(value.split())
+
+
+def _claim_scopes(claims: Mapping[str, object]) -> frozenset[str]:
+    required: set[str] = set()
+    for target in ("id_token", "userinfo"):
+        if target not in claims:
+            continue
+        target_claims = claims.get(target)
+        if not isinstance(target_claims, Mapping):
+            raise ValueError(f"{target} claims must be an object")
+        if "email" in target_claims:
+            required.add("email")
+        if any(key in target_claims for key in ("name", "preferred_username")):
+            required.add("profile")
+    return frozenset(required)
+
+
+async def _client_scope_ceiling(db: Any, client_id: UUID) -> frozenset[str]:
+    aggregate = await read_client_registration(
+        {"payload": {"client_id": client_id}, "db": db}
+    )
+    if aggregate is None:
+        return _DEFAULT_CLIENT_SCOPE_SET
+    metadata = field_value(aggregate.get("registration"), "registration_metadata")
+    if metadata is None:
+        return _DEFAULT_CLIENT_SCOPE_SET
+    if not isinstance(metadata, Mapping):
+        return frozenset()
+    registered_scope = metadata.get("scope")
+    if registered_scope is None:
+        return _DEFAULT_CLIENT_SCOPE_SET
+    return _scope_set(registered_scope)
+
+
+def _consent_is_active(row: object, *, now: datetime) -> bool:
+    if field_value(row, "state") != "active":
+        return False
+    if field_value(row, "revoked_at") is not None:
+        return False
+    expires_at = field_value(row, "expires_at")
+    if expires_at is None:
+        return True
+    if not isinstance(expires_at, datetime):
+        return False
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    return expires_at > now
+
+
+async def _consented_scopes(
+    db: Any,
+    *,
+    user_id: UUID,
+    tenant_id: UUID,
+    client_id: UUID,
+) -> frozenset[str]:
+    rows = await list_consents_for_user(
+        {
+            "payload": {"user_id": user_id, "tenant_id": tenant_id},
+            "db": db,
+        }
+    )
+    now = datetime.now(timezone.utc)
+    approved: set[str] = set()
+    for row in rows:
+        if (
+            str(field_value(row, "user_id")) != str(user_id)
+            or str(field_value(row, "tenant_id")) != str(tenant_id)
+            or str(field_value(row, "client_id")) != str(client_id)
+            or not _consent_is_active(row, now=now)
+        ):
+            continue
+        approved.update(_scope_set(field_value(row, "scope")))
+    return frozenset(approved)
 
 
 async def authorize_request(
@@ -143,6 +234,8 @@ async def authorize_request(
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST, {"error": "invalid_request_uri"}
         )
+    if not scopes.issubset(await _client_scope_ceiling(db, client_uuid)):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, {"error": "invalid_scope"})
 
     session = await resolve_browser_session_record(db, request, deployment=deployment)
     if login_hint and session and session.username != login_hint:
@@ -219,6 +312,12 @@ async def authorize_request(
             if not isinstance(parsed, dict):
                 raise ValueError
             requested_claims = parsed
+            if not _claim_scopes(parsed).issubset(scopes):
+                raise HTTPException(
+                    status.HTTP_400_BAD_REQUEST, {"error": "invalid_scope"}
+                )
+        except HTTPException:
+            raise
         except Exception as exc:
             raise HTTPException(
                 status.HTTP_400_BAD_REQUEST, {"error": "invalid_request"}
@@ -252,6 +351,21 @@ async def authorize_request(
             raise HTTPException(
                 status.HTTP_400_BAD_REQUEST, {"error": "invalid_request"}
             ) from exc
+
+    consented_scopes = await _consented_scopes(
+        db,
+        user_id=session.user_id,
+        tenant_id=session.tenant_id,
+        client_id=client_uuid,
+    )
+    if not scopes.issubset(consented_scopes):
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            {
+                "error": "consent_required",
+                "error_description": "active user consent does not cover the requested scopes",
+            },
+        )
 
     await bind_browser_session_client_record(db, session.id, client_id=client_uuid)
     session.client_id = client_uuid
@@ -318,9 +432,11 @@ async def authorize_request(
         if requested_claims and "id_token" in requested_claims:
             user_obj = await read_handler_record(User, db, UUID(user_sub))
             idc = requested_claims["id_token"]
-            if "email" in idc:
+            if "email" in idc and "email" in scopes:
                 extra_claims["email"] = user_obj.email if user_obj else ""
-            if any(k in idc for k in ("name", "preferred_username")):
+            if "profile" in scopes and any(
+                k in idc for k in ("name", "preferred_username")
+            ):
                 extra_claims["name"] = session.username
         if access:
             extra_claims["at_hash"] = oidc_hash(access)
@@ -367,14 +483,27 @@ async def authorize_request(
         )
     elif mode == "form_post":
         inputs = "".join(
-            f'<input type="hidden" name="{k}" value="{v}" />' for k, v in params_out
+            f'<input type="hidden" name="{escape(k, quote=True)}" '
+            f'value="{escape(v, quote=True)}" />'
+            for k, v in params_out
         )
+        script_nonce = token_urlsafe(32)
         body = (
             "<!DOCTYPE html><html><body>"
-            + f'<form method="post" action="{redirect_uri}">{inputs}</form>'
-            + "<script>document.forms[0].submit()</script></body></html>"
+            + f'<form method="post" action="{escape(str(redirect_uri), quote=True)}">'
+            + f"{inputs}</form>"
+            + f'<script nonce="{script_nonce}">'
+            + "document.forms[0].submit()</script></body></html>"
         )
-        response = HTMLResponse(content=body)
+        response = HTMLResponse(
+            content=body,
+            headers={
+                "Content-Security-Policy": (
+                    "default-src 'none'; base-uri 'none'; "
+                    f"script-src 'nonce-{script_nonce}'"
+                )
+            },
+        )
     else:
         response = RedirectResponse(
             f"{redirect_uri}?{urlencode(params_out)}" if params_out else redirect_uri

@@ -20,7 +20,7 @@ import type { CreateIdentityInput, Identity, Tenant, UpdateIdentityInput } from 
 const emptyIdentityForm = {
   username: "",
   email: "",
-  password: "ChangeMe123!",
+  password: "",
   is_admin: true,
   is_superuser: false,
   must_change_password: true

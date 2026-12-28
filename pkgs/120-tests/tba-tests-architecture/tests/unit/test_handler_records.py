@@ -76,12 +76,13 @@ async def test_browser_session_resolution_can_skip_last_seen_flush(
     expected_updates: int,
 ) -> None:
     session_id = uuid4()
+    cookie_secret = "cookie-secret"
     row = SimpleNamespace(
         id=session_id,
         ended_at=None,
         session_state="active",
         expires_at=None,
-        cookie_secret_hash=None,
+        cookie_secret_hash=handler_records.hash_cookie_secret(cookie_secret),
         last_seen_at=None,
     )
     updates: list[dict[str, object]] = []
@@ -89,7 +90,7 @@ async def test_browser_session_resolution_can_skip_last_seen_flush(
     monkeypatch.setattr(
         handler_records,
         "parse_session_cookie_value",
-        lambda value: SimpleNamespace(session_id=session_id, secret=None),
+        lambda value: SimpleNamespace(session_id=session_id, secret=cookie_secret),
     )
     monkeypatch.setattr(handler_records, "extract_session_cookie", lambda request: "cookie")
 
@@ -119,6 +120,81 @@ async def test_browser_session_resolution_can_skip_last_seen_flush(
         assert updates[0]["last_seen_at"] is not None
     else:
         assert row.last_seen_at is None
+
+
+@pytest.mark.asyncio
+async def test_browser_session_resolution_rejects_bare_session_id(monkeypatch) -> None:
+    session_id = uuid4()
+    monkeypatch.setattr(
+        handler_records, "extract_session_cookie", lambda request: str(session_id)
+    )
+
+    async def _unexpected_read(model, db, ident):
+        raise AssertionError("bare session identifier must not reach storage")
+
+    monkeypatch.setattr(handler_records, "read_handler_record", _unexpected_read)
+    deployment = SimpleNamespace(flag_enabled=lambda name: True)
+
+    resolved = await handler_records.resolve_browser_session_record(
+        object(),
+        object(),
+        deployment=deployment,
+    )
+
+    assert resolved is None
+
+
+@pytest.mark.parametrize(
+    ("presented_secret", "stored_secret_hash"),
+    (
+        ("", handler_records.hash_cookie_secret("")),
+        ("attacker-secret", None),
+        ("attacker-secret", handler_records.hash_cookie_secret("different-secret")),
+    ),
+)
+@pytest.mark.asyncio
+async def test_browser_session_resolution_requires_matching_secret(
+    monkeypatch,
+    presented_secret: str,
+    stored_secret_hash: str | None,
+) -> None:
+    session_id = uuid4()
+    row = SimpleNamespace(
+        id=session_id,
+        ended_at=None,
+        session_state="active",
+        expires_at=None,
+        cookie_secret_hash=stored_secret_hash,
+        last_seen_at=None,
+    )
+    monkeypatch.setattr(
+        handler_records,
+        "parse_session_cookie_value",
+        lambda value: SimpleNamespace(
+            session_id=session_id,
+            secret=presented_secret,
+        ),
+    )
+    monkeypatch.setattr(handler_records, "extract_session_cookie", lambda request: "cookie")
+
+    async def _read(model, db, ident):
+        assert ident == session_id
+        return row
+
+    async def _unexpected_update(model, db, ident, payload):
+        raise AssertionError("unverified session must not update storage")
+
+    monkeypatch.setattr(handler_records, "read_handler_record", _read)
+    monkeypatch.setattr(handler_records, "update_handler_record", _unexpected_update)
+    deployment = SimpleNamespace(flag_enabled=lambda name: True)
+
+    resolved = await handler_records.resolve_browser_session_record(
+        object(),
+        object(),
+        deployment=deployment,
+    )
+
+    assert resolved is None
 
 
 @pytest.mark.asyncio

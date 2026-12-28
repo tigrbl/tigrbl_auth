@@ -50,6 +50,10 @@ class TokenExchangeContext:
     sender_constraint: TokenExchangeSenderConstraint
     verifier_logic_id: str
     required_claims: tuple[str, ...] = ()
+    client_id: str | None = None
+    client_tenant_id: str | None = None
+    allowed_scopes: tuple[str, ...] = ()
+    allowed_audiences: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

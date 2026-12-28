@@ -3,6 +3,8 @@ from __future__ import annotations
 from types import SimpleNamespace
 from urllib.parse import urlencode
 
+from unittest.mock import AsyncMock
+
 import pytest
 
 from tba_auth.services.authorization_provenance import (
@@ -22,6 +24,7 @@ class _FakeRequest:
 
 class _FakeDeployment:
     issuer = "https://issuer.example/tenants/acme"
+    protected_resource_identifier = "https://rs.example"
 
     def flag_enabled(self, flag: str) -> bool:
         return flag == "enable_rfc8693"
@@ -121,15 +124,24 @@ async def test_token_exchange_runtime_persists_authorization_trace_and_delegatio
     audited: dict[str, object] = {}
 
     class _JWT:
-        async def async_decode(self, token, verify_exp=True):
+        async def async_decode(self, token, **kwargs):
             if token == "actor-token":
-                return {"sub": "actor-1", "iss": "https://issuer.example/root"}
+                return {
+                    "sub": "actor-1",
+                    "tid": "60000000-0000-4000-8000-000000000002",
+                    "iss": "https://issuer.example/tenants/acme",
+                    "aud": "https://rs.example",
+                    "typ": "access",
+                }
             return {
                 "sub": "user-1",
-                "tid": "tenant-a",
-                "iss": "https://issuer.example/root",
+                "tid": "60000000-0000-4000-8000-000000000002",
+                "iss": "https://issuer.example/tenants/acme",
                 "aud": "https://rs.example",
+                "typ": "access",
                 "scope": "read",
+                "act": {"sub": "actor-1"},
+                "delegation_grant_id": "grant-1",
             }
 
         async def async_sign(self, **kwargs):
@@ -144,9 +156,17 @@ async def test_token_exchange_runtime_persists_authorization_trace_and_delegatio
     async def _audit(**kwargs):
         audited.update(kwargs)
 
+    async def _authenticate(**kwargs):
+        return token_exchange_mod._AuthenticatedExchangeClient(
+            client_id="60000000-0000-4000-8000-000000000001",
+            tenant_id="60000000-0000-4000-8000-000000000002",
+            allowed_scopes=("read",),
+            allowed_audiences=("https://rs.example",),
+        )
+
     monkeypatch.setattr(token_exchange_mod, "_jwt_coder", lambda: _JWT())
     monkeypatch.setattr(token_exchange_mod, "deployment_from_request", lambda request, settings: _FakeDeployment())
-    monkeypatch.setattr(token_exchange_mod, "validate_sender_constraint", lambda *args, **kwargs: _FakeSenderConstraint())
+    monkeypatch.setattr(token_exchange_mod, "validate_sender_constraint_async", AsyncMock(return_value=_FakeSenderConstraint()))
     monkeypatch.setattr(
         token_exchange_mod,
         "build_protected_resource_verifier_contract",
@@ -154,6 +174,11 @@ async def test_token_exchange_runtime_persists_authorization_trace_and_delegatio
     )
     monkeypatch.setattr(token_exchange_mod, "upsert_token_record_async", _upsert)
     monkeypatch.setattr(token_exchange_mod, "append_audit_event_async", _audit)
+    monkeypatch.setattr(
+        token_exchange_mod,
+        "_authenticate_exchange_client",
+        _authenticate,
+    )
 
     request = _FakeRequest(
         body=urlencode(
@@ -166,11 +191,12 @@ async def test_token_exchange_runtime_persists_authorization_trace_and_delegatio
                 "requested_token_type": "access_token",
                 "audience": "https://rs.example",
                 "resource": "https://rs.example",
+                "delegation_grant_id": "grant-1",
             }
         ).encode("utf-8")
     )
 
-    response = await token_exchange_mod.token_exchange(request)
+    response = await token_exchange_mod.token_exchange(request=request, db=object())
 
     assert response["access_token"] == "access-token"
     claims = persisted["claims"]

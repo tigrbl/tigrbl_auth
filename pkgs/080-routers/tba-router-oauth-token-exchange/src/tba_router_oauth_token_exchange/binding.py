@@ -6,19 +6,20 @@ import inspect
 from collections.abc import Awaitable, Callable, Mapping
 from typing import TypeAlias
 
-from tigrbl import Request, TigrblApp, TigrblRouter
+from tigrbl import Depends, Request, TigrblApp, TigrblRouter
 from tigrbl.core.crud.params import Header
 
 
+DatabaseDependency: TypeAlias = Callable[..., object]
 TokenExchangeTarget: TypeAlias = Callable[
-    [Request, str | None],
-    Mapping[str, object] | Awaitable[Mapping[str, object]],
+    ..., Mapping[str, object] | Awaitable[Mapping[str, object]]
 ]
 
 
 def build_token_exchange_router(
     *,
     token_exchange_request: TokenExchangeTarget,
+    get_db: DatabaseDependency,
 ) -> TigrblRouter:
     """Build the RFC 8693 POST carrier around injected orchestration."""
 
@@ -27,9 +28,10 @@ def build_token_exchange_router(
     @router.route("/token/exchange", methods=["POST"])
     async def token_exchange(
         request: Request,
+        db: object = Depends(get_db),
         dpop: str | None = Header(None, alias="DPoP"),
     ) -> Mapping[str, object]:
-        value = token_exchange_request(request, dpop)
+        value = token_exchange_request(request=request, db=db, dpop=dpop)
         if inspect.isawaitable(value):
             value = await value
         return value
@@ -56,6 +58,7 @@ def include_token_exchange_endpoint(
 
 
 __all__ = [
+    "DatabaseDependency",
     "TokenExchangeTarget",
     "build_token_exchange_router",
     "include_token_exchange_endpoint",

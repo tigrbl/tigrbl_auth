@@ -1,5 +1,6 @@
 export interface TenantAdminSession {
   authenticated: boolean;
+  must_change_password?: boolean;
   session_id?: string | null;
   user_id?: string | null;
   tenant_id?: string | null;
@@ -26,18 +27,14 @@ export interface CreateTenantIdentityInput {
   username: string;
   email: string;
   password: string;
-  is_admin?: boolean;
   must_change_password?: boolean;
-  roles?: string[];
 }
 
 export interface UpdateTenantIdentityInput {
   username?: string;
   email?: string;
   is_active?: boolean;
-  is_admin?: boolean;
   must_change_password?: boolean;
-  roles?: string[];
 }
 
 export interface TenantClient {

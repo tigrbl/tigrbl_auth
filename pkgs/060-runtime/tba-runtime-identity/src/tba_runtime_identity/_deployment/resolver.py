@@ -135,6 +135,10 @@ def resolve_deployment(
     for capability_name, meta in SURFACE_CAPABILITY_REGISTRY.items():
         if meta.get("surface_set") not in effective_surface_sets:
             continue
+        # The My Account backend owns this router. The generic public
+        # publisher does not install its authenticated self-service routes.
+        if meta.get("mount_group") == "my_account" and product_surface_name != "my-account-app":
+            continue
         if not _capability_allowed(capability_name, product_meta):
             continue
         required_flags = tuple(meta.get("flags", ()))

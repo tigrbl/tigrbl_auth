@@ -17,7 +17,10 @@ _LOGIN_BODY = {
     "content": {
         "application/json": {
             "schema": {"$ref": "#/components/schemas/CredsIn"},
-            "example": {"identifier": "admin", "password": "AdminPass123!"},
+            "example": {
+                "identifier": "admin",
+                "password": "<operator-supplied-password>",
+            },
         }
     },
 }
@@ -77,7 +80,7 @@ _TOKEN_BODY = {
                         "client_id": "<registered-client-id>",
                         "client_secret": "<registered-client-secret>",
                         "username": "admin",
-                        "password": "AdminPass123!",
+                        "password": "<rotated-password>",
                         "scope": "openid profile email",
                     },
                 },

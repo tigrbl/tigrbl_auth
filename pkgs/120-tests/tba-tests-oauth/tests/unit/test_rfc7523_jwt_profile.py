@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
+import json
 import time
 from unittest.mock import patch
 
@@ -22,6 +26,31 @@ from tba_auth.rfc.rfc7523 import (
 from tba_auth.runtime_cfg import settings
 
 
+def _known_secret_client_assertion() -> str:
+    def encode(value: object) -> str:
+        raw = json.dumps(value, separators=(",", ":"), sort_keys=True).encode()
+        return base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+
+    now = int(time.time())
+    header = encode({"alg": "HS256", "typ": "JWT"})
+    payload = encode(
+        {
+            "iss": "client",
+            "sub": "client",
+            "aud": "https://issuer.example/token",
+            "exp": now + 60,
+            "iat": now,
+            "jti": "forged-assertion",
+        }
+    )
+    signing_input = f"{header}.{payload}".encode()
+    signature = hmac.new(
+        b"insecure-dev-secret", signing_input, hashlib.sha256
+    ).digest()
+    encoded_signature = base64.urlsafe_b64encode(signature).rstrip(b"=").decode()
+    return f"{header}.{payload}.{encoded_signature}"
+
+
 @pytest.mark.unit
 def test_validate_client_jwt_bearer_success_with_strict_claims() -> None:
     token = encode_jwt(
@@ -40,6 +69,17 @@ def test_validate_client_jwt_bearer_success_with_strict_claims() -> None:
     )
     assert claims["iss"] == "client"
     assert RFC7523_SPEC_URL.startswith("https://")
+
+
+@pytest.mark.unit
+def test_validate_client_jwt_bearer_rejects_known_secret_hs256() -> None:
+    with pytest.raises(InvalidTokenError):
+        validate_client_jwt_bearer(
+            _known_secret_client_assertion(),
+            audience="https://issuer.example/token",
+            client_id="client",
+            require_strict_claims=True,
+        )
 
 
 @pytest.mark.unit

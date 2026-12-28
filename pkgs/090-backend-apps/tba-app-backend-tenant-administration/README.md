@@ -336,7 +336,7 @@ Useful checks:
 - `GET /openapi.json`
 - `GET /openrpc.json`
 - `POST /rpc` with `X-API-Key: dev-tenant-admin-key`
-- `GET /user`, `/client`, `/clientregistration`, `/consent`
+- `GET /admin/identities`, `/client`, `/clientregistration`, `/consent`
 
 The tenant-admin surface intentionally does not expose `/tenant`, public
 OAuth/OIDC routes, platform tenant lifecycle RPC, or service/workload admin

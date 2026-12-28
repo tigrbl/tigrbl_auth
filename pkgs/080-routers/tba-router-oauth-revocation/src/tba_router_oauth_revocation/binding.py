@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import inspect
-from collections.abc import Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from typing import TypeAlias
 from urllib.parse import parse_qs
 
-from tigrbl import Request, TigrblApp, TigrblRouter
+from tigrbl import Depends, Request, TigrblApp, TigrblRouter
 from tigrbl.runtime.status import HTTPException, status
 from tba_protocol_oauth.schemas import RevocationOut
 from tba_protocol_oauth.standards.revocation import (
@@ -17,9 +17,14 @@ from tba_protocol_oauth.standards.revocation import (
 )
 
 
+DatabaseDependency: TypeAlias = Callable[..., object]
 RevocationServiceResolver: TypeAlias = Callable[
     [Request], RFC7009RevocationService
 ]
+CallerAuthorizer: TypeAlias = Callable[
+    [Request, Mapping[str, object], object], bool | Awaitable[bool]
+]
+TransportPolicy: TypeAlias = Callable[[Request], None]
 
 
 async def _request_form_data(request: Request) -> dict[str, object]:
@@ -54,6 +59,9 @@ async def _request_form_data(request: Request) -> dict[str, object]:
 def build_revocation_router(
     *,
     service_for_request: RevocationServiceResolver,
+    authorize_caller: CallerAuthorizer,
+    require_transport: TransportPolicy,
+    get_db: DatabaseDependency,
 ) -> TigrblRouter:
     router = TigrblRouter()
 
@@ -62,7 +70,11 @@ def build_revocation_router(
         methods=["POST"],
         response_model=RevocationOut,
     )
-    async def revoke(request: Request) -> dict[str, bool]:
+    async def revoke(
+        request: Request,
+        db: object = Depends(get_db),
+    ) -> dict[str, bool]:
+        require_transport(request)
         form_data = await _request_form_data(request)
         token = str(form_data.get("token") or "").strip()
         if not token:
@@ -70,9 +82,20 @@ def build_revocation_router(
                 status.HTTP_400_BAD_REQUEST,
                 "token parameter required",
             )
+        service = service_for_request(request)
+        if not service.enabled:
+            raise HTTPException(
+                status.HTTP_404_NOT_FOUND,
+                "revocation disabled",
+            )
         token_type_hint = str(form_data.get("token_type_hint") or "").strip()
+        authorization = authorize_caller(request, form_data, db)
+        if inspect.isawaitable(authorization):
+            authorization = await authorization
+        if authorization is not True:
+            return {"revoked": True}
         try:
-            await service_for_request(request).revoke(
+            await service.revoke(
                 token,
                 token_type_hint=token_type_hint or None,
             )

@@ -408,11 +408,17 @@ def postgres_database_url() -> str | None:
 
 
 @pytest_asyncio.fixture
-async def test_db_engine(tmp_path_factory: pytest.TempPathFactory) -> AsyncGenerator[Any, None]:
+async def test_db_engine(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> AsyncGenerator[Any, None]:
     """Create and initialize a test database engine."""
     db_path = tmp_path_factory.mktemp("runtime-db") / "tba_auth_test.db"
     test_database_url = f"sqlite+aiosqlite:///{db_path}"
     async with _runtime_engine_context(test_database_url) as engine:
+        # The runtime also opens independent sessions for token lifecycle checks.
+        from tba_runtime_identity_storage import session as storage_session_module
+
+        monkeypatch.setattr(
+            storage_session_module, "resolve_storage_provider", lambda: engine.provider
+        )
         try:
             yield engine
         finally:
@@ -521,7 +527,11 @@ def enable_rfc8693():
     from tba_runtime_identity.deployment import resolve_deployment
 
     app = _import_runtime_objects()["app"]
-    deployment_owner = getattr(app, "_app", app)
+    deployment_owner = app.materialize() if hasattr(app, "materialize") else app
+    # The public OpenAPI wrapper forwards reads, but writes must reach the
+    # actual gate that sets the request-scoped deployment.
+    while "deployment" not in vars(deployment_owner) and "app" in vars(deployment_owner):
+        deployment_owner = deployment_owner.app
     original = settings.enable_rfc8693
     original_gate_deployment = getattr(deployment_owner, "deployment", None)
     original_deployment = getattr(app.state, "tba_auth_deployment", None)
@@ -533,6 +543,7 @@ def enable_rfc8693():
     )
     flags = dict(deployment.flags)
     flags["enable_rfc8693"] = True
+    flags["enable_rfc9449"] = settings.enable_rfc9449
     app.state.tba_auth_deployment = replace(
         deployment,
         flags=flags,

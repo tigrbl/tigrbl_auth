@@ -5,13 +5,24 @@ from types import SimpleNamespace
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from tigrbl import TigrblApp
 
 from tba_app_backend_core import build_app
+from tba_app_backend_core.plugin import install as install_backend_plugin
 from tba_auth.config.deployment import resolve_deployment
+from tba_runtime_identity_storage.engine import dsn
 
 
-def _settings(tmp_path, key: str = "test-admin-key") -> SimpleNamespace:
-    return SimpleNamespace(admin_api_key=key, admin_api_key_dir=str(tmp_path))
+def _settings(
+    tmp_path,
+    key: str = "test-admin-key",
+    *,
+    plugin_mode: str | None = None,
+) -> SimpleNamespace:
+    values = {"admin_api_key": key, "admin_api_key_dir": str(tmp_path)}
+    if plugin_mode is not None:
+        values["surface_plugin_mode"] = plugin_mode
+    return SimpleNamespace(**values)
 
 
 def test_admin_gate_canonical_package_owns_public_surface():
@@ -63,6 +74,34 @@ async def test_admin_enabled_runtime_requires_local_admin_key(tmp_path):
     assert invalid.status_code == 403
     assert invalid.json()["error"] == "invalid_admin_api_key"
     assert rpc.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_admin_enabled_plugin_requires_key_and_preserves_public_routes(tmp_path):
+    settings_obj = _settings(tmp_path, plugin_mode="mixed")
+    settings_obj.active_surface_sets = ("developer-app",)
+    host = TigrblApp(
+        title="plugin-host",
+        version="test",
+        openapi_url="/openapi.json",
+        docs_url="/docs",
+        engine=dsn,
+    )
+    app = install_backend_plugin(host, settings_obj)
+
+    async with AsyncClient(
+        transport=ASGITransport(app=host), base_url="http://test"
+    ) as client:
+        missing = await client.get("/client")
+        invalid = await client.get("/client", headers={"X-API-Key": "wrong"})
+        discovery = await client.get("/.well-known/openid-configuration")
+
+    assert app is host
+    assert missing.status_code == 401
+    assert missing.json()["error"] == "missing_admin_api_key"
+    assert invalid.status_code == 403
+    assert invalid.json()["error"] == "invalid_admin_api_key"
+    assert discovery.status_code == 200
 
 
 @pytest.mark.asyncio

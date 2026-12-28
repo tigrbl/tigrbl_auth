@@ -49,9 +49,7 @@ from tigrbl import (
 )
 from tba_runtime_identity_storage.tenant_state import enabled_tenant_record
 
-from tba_server_identity.security.client_registration import (
-    build_client_registration_capability,
-)
+from tba_server_identity.admin_bootstrap import user_is_admin
 from tba_server_identity.client_registration_support import (
     bearer_token as _bearer_token,
     merge_registration_metadata as _merge_registration_metadata,
@@ -59,6 +57,10 @@ from tba_server_identity.client_registration_support import (
     validate_registration_metadata,
     validate_token_endpoint_auth_method as _validated_token_endpoint_auth_method,
 )
+from tba_server_identity.security.client_registration import (
+    build_client_registration_capability,
+)
+from tba_server_identity.security.auth import resolve_current_principal
 
 
 def _tenant_from_operator_record(
@@ -122,15 +124,44 @@ async def _validated_registration_payload(
     db,
     payload: DynamicClientRegistrationIn,
     deployment=None,
+    tenant: Tenant | None = None,
 ) -> tuple[Tenant, dict[str, object]]:
     deployment = deployment if deployment is not None else resolve_deployment(settings)
     policy = runtime_security_profile(deployment)
-    tenant = await _resolve_registration_tenant(
-        db=db,
-        tenant_slug=payload.tenant_slug,
-    )
+    if tenant is None:
+        tenant = await _resolve_registration_tenant(
+            db=db,
+            tenant_slug=payload.tenant_slug,
+        )
+    elif payload.tenant_slug != tenant.slug:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "tenant_slug does not match authenticated administrator tenant",
+        )
     derived_metadata = validate_registration_metadata(payload, policy=policy)
     return tenant, derived_metadata
+
+
+async def _authorized_registration_tenant(db, principal: object) -> Tenant:
+    if not user_is_admin(principal):
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "tenant administrator authorization required",
+        )
+    try:
+        tenant_id = UUID(str(getattr(principal, "tenant_id", "")))
+    except ValueError as exc:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "tenant administrator authorization required",
+        ) from exc
+    tenant = await read_record(Tenant, db, tenant_id)
+    if tenant is None:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "tenant administrator authorization required",
+        )
+    return tenant
 
 
 def _deployment(request: Request):
@@ -159,6 +190,7 @@ async def register_client(
     request: Request,
     db,
     payload: DynamicClientRegistrationIn,
+    registration_principal: object,
 ) -> dict[str, object]:
     deployment = _deployment(request)
     if not deployment.flag_enabled("enable_rfc7591"):
@@ -166,10 +198,15 @@ async def register_client(
             status.HTTP_404_NOT_FOUND,
             "dynamic client registration disabled",
         )
+    authorized_tenant = await _authorized_registration_tenant(
+        db,
+        registration_principal,
+    )
     tenant, derived_metadata = await _validated_registration_payload(
         db=db,
         payload=payload,
         deployment=deployment,
+        tenant=authorized_tenant,
     )
     policy = runtime_security_profile(deployment)
     client_id = str(uuid4())
@@ -282,7 +319,12 @@ async def update_registered_client(
     record, bearer = await _require_registration_access(request, db, client_id)
     current = dict(record.metadata)
     tenant = await read_record(Tenant, db, UUID(str(record.tenant_id)))
-    current.setdefault("tenant_slug", tenant.slug if tenant is not None else "public")
+    if tenant is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            "client registration tenant not found",
+        )
+    current.setdefault("tenant_slug", tenant.slug)
     current.setdefault("redirect_uris", list(record.redirect_uris))
     current.setdefault("grant_types", list(record.grant_types))
     current.setdefault("response_types", list(record.response_types))
@@ -294,6 +336,7 @@ async def update_registered_client(
         db=db,
         payload=validated,
         deployment=_deployment(request),
+        tenant=tenant,
     )
     metadata = _merge_registration_metadata(
         validated,
@@ -325,12 +368,28 @@ async def delete_registered_client(
     return {"status": "deleted", "client_id": disabled.client_id}
 
 
+async def _registration_principal(request: Request, db):
+    deployment = _deployment(request)
+    return await resolve_current_principal(
+        request,
+        db=db,
+        authorization=request.headers.get("Authorization", ""),
+        api_key=request.headers.get("x-api-key"),
+        dpop=request.headers.get("DPoP"),
+        expected_token_audience=str(deployment.protected_resource_identifier),
+        expected_token_issuer=str(deployment.issuer),
+        required_token_type="access",
+        require_token_tenant_match=True,
+    )
+
+
 router = build_client_registration_router(
     register_client=register_client,
     get_registration=get_registered_client,
     update_registration=update_registered_client,
     delete_registration=delete_registered_client,
     get_db=get_db,
+    get_registration_principal=_registration_principal,
 )
 
 
@@ -350,6 +409,7 @@ include_rfc7592 = include_client_registration_endpoint
 
 __all__ = [
     "_bearer_token",
+    "_authorized_registration_tenant",
     "_merge_registration_metadata",
     "_registration_response",
     "_require_registration_access",

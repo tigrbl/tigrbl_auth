@@ -26,6 +26,7 @@ const App: React.FC = () => {
   const [auth_mode, set_auth_mode] = useState<AuthMode>('login');
   const [auth_error, set_auth_error] = useState<string | null>(null);
   const [auth_loading, set_auth_loading] = useState(false);
+  const [required_password_change_identifier, set_required_password_change_identifier] = useState<string | null>(null);
   const delegated_scope = loadDelegatedAdminScope();
 
   const refresh_tenants = async () => {
@@ -100,8 +101,10 @@ const App: React.FC = () => {
       const nextSession = await adminAuthService.login(identifier, password);
       set_session(nextSession);
       if (nextSession.must_change_password) {
+        set_required_password_change_identifier(identifier);
         set_auth_mode('change-password');
       } else {
+        set_required_password_change_identifier(null);
         set_auth_mode('login');
         await refresh_tenants();
       }
@@ -143,8 +146,16 @@ const App: React.FC = () => {
     set_auth_loading(true);
     set_auth_error(null);
     try {
-      const nextSession = await adminAuthService.changePassword(currentPassword, newPassword);
+      if (!required_password_change_identifier) {
+        throw new Error('Sign in again before changing the required password.');
+      }
+      const nextSession = await adminAuthService.changePassword(
+        required_password_change_identifier,
+        currentPassword,
+        newPassword,
+      );
       set_session(nextSession);
+      set_required_password_change_identifier(null);
       set_auth_mode('login');
       await refresh_tenants();
     } catch (error) {
@@ -159,6 +170,7 @@ const App: React.FC = () => {
     set_session(null);
     set_tenants([]);
     set_current_tenant(null);
+    set_required_password_change_identifier(null);
     set_auth_mode('login');
   };
 

@@ -93,7 +93,7 @@ async def dispatch_token_grant(
         except ValidationError as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, exc.errors())
         user = await authenticate_password_fn(parsed.username, parsed.password, db)
-        if user is None:
+        if user is None or getattr(user, "must_change_password", False):
             return JSONResponse(
                 {"error": "invalid_grant"}, status_code=status.HTTP_400_BAD_REQUEST
             )

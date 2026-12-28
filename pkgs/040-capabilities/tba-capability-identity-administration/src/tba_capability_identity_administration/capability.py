@@ -161,6 +161,9 @@ class IdentityAdministrationCapability(MembershipAdministration, Capability):
         current = await self.read_identity(actor, identity_id)
         if current is None:
             raise IdentityAdministrationNotFoundError("user not found")
+        self._require_privilege_assignment(
+            actor, is_admin=current.is_admin, is_superuser=current.is_superuser
+        )
         next_admin = spec.is_admin if spec.is_admin is not None else current.is_admin
         next_superuser = (
             spec.is_superuser if spec.is_superuser is not None else current.is_superuser
@@ -191,8 +194,9 @@ class IdentityAdministrationCapability(MembershipAdministration, Capability):
             raise IdentityAdministrationValidationError(
                 "cannot delete the current administrator"
             )
-        if current.is_superuser and not actor.is_superuser:
-            raise IdentityAdministrationPolicyError("superuser privileges are required")
+        self._require_privilege_assignment(
+            actor, is_admin=current.is_admin, is_superuser=current.is_superuser
+        )
         deleted = await _resolve(self._deleter(identity_id))
         if not isinstance(deleted, AdminIdentity):
             raise TypeError("identity deleter returned an invalid record")

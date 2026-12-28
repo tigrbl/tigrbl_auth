@@ -67,13 +67,22 @@ async def _profile_client(
     tmp_path,
     db_session: AsyncSession,
     monkeypatch: pytest.MonkeyPatch,
+    *,
+    present_client_certificate: bool = True,
 ):
     settings_obj = _profile_settings(profile, tmp_path)
     deployment = resolve_deployment(settings_obj, profile=profile, plugin_mode="public-only")
     _apply_runtime_settings(monkeypatch, settings_obj, deployment)
     app = build_app(settings_obj, deployment=deployment)
     _override_db(app, db_session)
-    async with AsyncClient(transport=ASGITransport(app=app), base_url=deployment.issuer) as client:
+
+    async def transport_app(scope, receive, send):
+        if present_client_certificate and deployment.flag_enabled("enable_rfc8705"):
+            # Model a certificate authenticated by the TLS terminator.
+            scope = {**scope, "client_cert_sha256": "a" * 43}
+        await app(scope, receive, send)
+
+    async with AsyncClient(transport=ASGITransport(app=transport_app), base_url=deployment.issuer) as client:
         yield client, deployment
 
 
@@ -104,6 +113,7 @@ async def _seed_user(db_session: AsyncSession, tenant: Tenant, username: str, pa
         username=username,
         email=f"{username}@example.com",
         password_hash=hash_pw(password),
+        is_admin=True,
     )
     db_session.add(user)
     await db_session.commit()
@@ -144,10 +154,35 @@ async def _exercise_profile_operations(
     registration: dict | None = None
     account_headers: dict[str, str] = {}
 
-    async def expect(method: str, path: str, **kwargs):
-        response = await client.request(method.upper(), path, **kwargs)
-        observed.add((method, path if "{" not in path else kwargs.pop("_template")))
-        return response
+    if ("get", "/standards") in documented_operations:
+        response = await client.get("/standards")
+        observed.add(("get", "/standards"))
+        assert response.status_code == HTTPStatus.OK, response.text
+        assert response.json()["standards"]
+
+    for path, expected in (
+        ("/login/password-change", HTTPStatus.UNPROCESSABLE_ENTITY),
+        ("/attestations/appraise", HTTPStatus.BAD_REQUEST),
+        ("/presentation/verify", HTTPStatus.BAD_REQUEST),
+        ("/security-events/receive", HTTPStatus.BAD_REQUEST),
+    ):
+        if ("post", path) in documented_operations:
+            response = await client.post(path, json={})
+            observed.add(("post", path))
+            assert response.status_code == expected, response.text
+            assert response.json()["detail"]
+
+    # These profiles have no installed advanced protocol components.
+    for path, component in (
+        ("/access/v1/evaluation", "authzen"),
+        ("/credential", "oid4vci"),
+        ("/gnap/tx", "gnap"),
+    ):
+        if ("post", path) in documented_operations:
+            response = await client.post(path, json={})
+            observed.add(("post", path))
+            assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE, response.text
+            assert response.json()["detail"] == f"{component} protocol component is not configured"
 
     for discovery_path, required_field in (
         ("/.well-known/openid-configuration", "issuer"),
@@ -192,6 +227,14 @@ async def _exercise_profile_operations(
         observed.add(("post", "/login"))
         assert response.status_code == HTTPStatus.OK, response.text
         access_token = response.json().get("access_token")
+        if deployment.flag_enabled("enable_rfc8705"):
+            from tba_auth.jwtoken import JWTCoder
+
+            coder = await JWTCoder.async_default()
+            claims = await coder.async_decode(
+                access_token, cert_thumbprint="a" * 43, verify_revocation=False
+            )
+            assert claims["cnf"]["x5t#S256"] == "a" * 43
         if access_token:
             account_headers = {"Authorization": f"Bearer {access_token}"}
 
@@ -238,8 +281,7 @@ async def _exercise_profile_operations(
     if ("post", "/revoke") in documented_operations:
         response = await client.post("/revoke", data={"token": f"{deployment.profile}-token"})
         observed.add(("post", "/revoke"))
-        assert response.status_code == HTTPStatus.OK, response.text
-        assert response.json() == {"revoked": True}
+        assert response.status_code == HTTPStatus.UNAUTHORIZED, response.text
 
     if ("get", "/userinfo") in documented_operations:
         response = await client.get("/userinfo")
@@ -377,8 +419,7 @@ async def test_profile_openapi_includes_all_active_contract_routes(
     assert response.status_code == HTTPStatus.OK, response.text
     payload = response.json()
     paths = set(payload.get("paths", {}))
-    missing = set(deployment.active_contract_routes) - paths
-    assert not missing, sorted(missing)
+    assert paths == set(deployment.active_contract_routes)
 
 
 @pytest.mark.asyncio
@@ -406,6 +447,29 @@ async def test_profile_documented_endpoints_behave_as_expected(
             username,
             password,
         )
+
+
+@pytest.mark.asyncio
+async def test_fapi_login_requires_trusted_client_certificate(
+    tmp_path,
+    db_session: AsyncSession,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    tenant = await _create_tenant(db_session, "mtls-login")
+    username, password = "mtls-user", "TestPassword123!"
+    await _seed_user(db_session, tenant, username, password)
+    async with _profile_client(
+        "fapi2-security", tmp_path, db_session, monkeypatch, present_client_certificate=False
+    ) as (client, _):
+        response = await client.post(
+            "/login",
+            headers={"X-Client-Cert-SHA256": "a" * 43},
+            json={"identifier": username, "password": password},
+        )
+        assert response.status_code == HTTPStatus.UNAUTHORIZED, response.text
+        assert response.json()["detail"] == "client certificate required"
+        assert "sid" not in response.cookies
+        assert "access_token" not in response.json()
 
 
 @pytest.mark.asyncio

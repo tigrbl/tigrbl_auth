@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import errno
 import json
 import os
 import pathlib
+import stat
+import tempfile
 from functools import lru_cache
 from typing import Any
 from uuid import uuid4
@@ -21,6 +24,8 @@ from .pqc import (
 _DEFAULT_KEY_DIR = pathlib.Path(os.getenv("JWT_ED25519_KEY_DIR", "runtime_secrets"))
 _DEFAULT_KEY_PATH = _DEFAULT_KEY_DIR / "jwt_ed25519.kid"
 _DEFAULT_PQC_KEY_PATH = pathlib.Path(os.getenv("JWT_ML_DSA_65_KEY_PATH", str(_DEFAULT_KEY_DIR / "jwt_ml_dsa_65.json")))
+_PQC_KEY_DIRECTORY_MODE = 0o700
+_PQC_KEY_FILE_MODE = 0o600
 
 
 @lru_cache(maxsize=1)
@@ -81,9 +86,65 @@ async def rotate_ed25519_jwt_key() -> str:
     return ref.kid
 
 
+def _require_private_path(path: pathlib.Path, file_stat: os.stat_result, *, directory: bool = False) -> None:
+    expected_type = stat.S_ISDIR if directory else stat.S_ISREG
+    if not expected_type(file_stat.st_mode):
+        raise PermissionError(f"PQC private key {'directory' if directory else 'file'} must not be a symbolic link")
+    get_effective_uid = getattr(os, "geteuid", None)
+    if get_effective_uid is not None and file_stat.st_uid != get_effective_uid():
+        raise PermissionError(f"PQC private key {'directory' if directory else 'file'} must be owned by the current user")
+
+
+def _prepare_pqc_key_directory(path: pathlib.Path) -> None:
+    parent = path.parent
+    created = False
+    try:
+        parent.mkdir(parents=True, mode=_PQC_KEY_DIRECTORY_MODE)
+        created = True
+    except FileExistsError:
+        pass
+    parent_stat = parent.stat(follow_symlinks=False)
+    _require_private_path(parent, parent_stat, directory=True)
+    if created:
+        os.chmod(parent, _PQC_KEY_DIRECTORY_MODE)
+        parent_stat = parent.stat(follow_symlinks=False)
+    if os.name != "nt" and stat.S_IMODE(parent_stat.st_mode) & 0o022:
+        raise PermissionError("PQC private key directory must not be group- or world-writable")
+
+
 def _read_pqc_jwk(path: pathlib.Path) -> dict[str, str] | None:
-    try: payload = json.loads(path.read_text(encoding="utf-8"))
-    except Exception: return None
+    _prepare_pqc_key_directory(path)
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NONBLOCK", 0)
+    nofollow = getattr(os, "O_NOFOLLOW", 0)
+    if nofollow:
+        flags |= nofollow
+    elif path.is_symlink():
+        raise PermissionError("PQC private key file must not be a symbolic link")
+    try:
+        descriptor = os.open(path, flags)
+    except FileNotFoundError:
+        return None
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise PermissionError("PQC private key file must not be a symbolic link") from exc
+        raise
+    try:
+        file_stat = os.fstat(descriptor)
+        _require_private_path(path, file_stat)
+        mode = stat.S_IMODE(file_stat.st_mode)
+        if os.name == "nt":
+            from ._windows_key_file import require_private_acl
+
+            require_private_acl(descriptor)
+        elif mode != _PQC_KEY_FILE_MODE:
+            raise PermissionError(f"PQC private key file must have mode 0600, not {mode:04o}")
+        with os.fdopen(descriptor, "r", encoding="utf-8") as stream:
+            descriptor = -1
+            try: payload = json.load(stream)
+            except Exception: return None
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
     if not isinstance(payload, dict): return None
     try: public_key_from_pqc_jwk(payload); secret_key_from_pqc_jwk(payload)
     except Exception: return None
@@ -91,8 +152,30 @@ def _read_pqc_jwk(path: pathlib.Path) -> dict[str, str] | None:
 
 
 def _write_pqc_jwk(path: pathlib.Path, jwk: dict[str, str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(jwk, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    _prepare_pqc_key_directory(path)
+    descriptor = -1
+    temporary_path: str | None = None
+    try:
+        if os.name == "nt":
+            from ._windows_key_file import private_tempfile
+
+            descriptor, temporary_path = private_tempfile(path)
+        else:
+            descriptor, temporary_path = tempfile.mkstemp(
+                prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+            )
+            os.fchmod(descriptor, _PQC_KEY_FILE_MODE)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            descriptor = -1
+            stream.write(json.dumps(jwk, indent=2, sort_keys=True) + "\n")
+        os.replace(temporary_path, path)
+        temporary_path = None
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        if temporary_path is not None:
+            try: os.unlink(temporary_path)
+            except FileNotFoundError: pass
 
 
 def generate_pqc_jwt_keypair(*, path: pathlib.Path | None = None) -> dict[str, str]:

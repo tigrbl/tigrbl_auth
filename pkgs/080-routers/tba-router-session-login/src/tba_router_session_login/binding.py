@@ -16,6 +16,7 @@ class CredsIn(BaseModel):
 
 
 class RequiredPasswordChangeIn(BaseModel):
+    identifier: constr(strip_whitespace=True, min_length=3, max_length=120)
     current_password: constr(min_length=8, max_length=256)
     new_password: constr(min_length=8, max_length=256)
 
@@ -63,6 +64,7 @@ def build_login_router(
             return await required_password_change_request(
                 request=request,
                 db=db,
+                identifier=payload.identifier,
                 current_password=payload.current_password,
                 new_password=payload.new_password,
             )

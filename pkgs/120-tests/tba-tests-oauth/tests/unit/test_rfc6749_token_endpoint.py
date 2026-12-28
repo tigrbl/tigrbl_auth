@@ -3,6 +3,7 @@
 import pytest
 import pytest_asyncio
 from http import HTTPStatus as status
+from types import SimpleNamespace
 from httpx import ASGITransport, AsyncClient, BasicAuth
 from unittest.mock import AsyncMock
 
@@ -106,6 +107,30 @@ async def test_password_grant_requires_username_and_password(
 
 @pytest.mark.unit
 @pytest.mark.asyncio
+@pytest.mark.parametrize("pending", [True, False])
+async def test_password_grant_requires_completed_rotation(
+    client, enable_rfc6749, monkeypatch, pending
+):
+    user = SimpleNamespace(id="subject", tenant_id="tenant", must_change_password=pending)
+    monkeypatch.setattr(
+        "tba_server_identity.token_request.authenticate_password",
+        AsyncMock(return_value=user),
+    )
+    response = await client.post(
+        "/token",
+        data={"grant_type": "password", "username": "user", "password": "secret"},
+        auth=AUTH,
+    )
+    if pending:
+        assert response.status_code == 400
+        assert response.json() == {"error": "invalid_grant"}
+    else:
+        assert response.status_code == 200
+        assert response.json()["access_token"] == "access-token"
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
 async def test_password_grant_rejects_failed_capability_authentication(
     client,
     enable_rfc6749,
@@ -175,6 +200,26 @@ async def test_client_credentials_grant_returns_token(client, enable_rfc6749):
     assert "access_token" in body
     assert "refresh_token" in body
     assert body["token_type"] == "bearer"
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "credentials",
+    [
+        {"client_id": CLIENT_ID},
+        {"client_id": CLIENT_ID, "client_secret": ""},
+    ],
+)
+async def test_client_credentials_rejects_missing_or_empty_secret(
+    client, enable_rfc6749, credentials
+):
+    resp = await client.post(
+        "/token",
+        data={"grant_type": "client_credentials", **credentials},
+    )
+    assert resp.status_code == status.HTTP_401_UNAUTHORIZED
+    assert resp.json()["error"] == "invalid_client"
 
 
 @pytest.mark.unit

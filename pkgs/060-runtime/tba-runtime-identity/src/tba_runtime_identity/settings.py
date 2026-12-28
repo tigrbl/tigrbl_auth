@@ -190,7 +190,10 @@ class Settings(BaseSettings):
     )
     bootstrap_admin_password: Optional[str] = Field(
         default=os.environ.get("TBA_AUTH_BOOTSTRAP_ADMIN_PASSWORD"),
-        description="Optional bootstrap super-admin password. If omitted, a local-only password is generated.",
+        description=(
+            "Deployment-supplied bootstrap super-admin password, required only "
+            "when the matching administrator does not already exist."
+        ),
     )
     bootstrap_admin_tenant_slug: str = Field(
         default=os.environ.get("TBA_AUTH_BOOTSTRAP_ADMIN_TENANT_SLUG", "public"),

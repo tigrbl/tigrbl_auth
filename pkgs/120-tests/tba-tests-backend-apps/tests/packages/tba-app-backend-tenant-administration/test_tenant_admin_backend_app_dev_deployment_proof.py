@@ -44,7 +44,10 @@ def test_tenant_admin_api_dev_deployment_exposes_tenant_control_plane() -> None:
         openapi = client.get("/openapi.json")
         assert openapi.status_code == 200, openapi.text
         paths = openapi.json()["paths"]
-        assert "/user" in paths
+        assert "/user" not in paths
+        assert "/user/{item_id}" not in paths
+        assert "/admin/identities" in paths
+        assert "/admin/identities/{user_id}" in paths
         assert "/client" in paths
         assert "/clientregistration" in paths
         assert "/consent" in paths
@@ -70,9 +73,13 @@ def test_tenant_admin_api_dev_deployment_exposes_tenant_control_plane() -> None:
         )
         assert valid_key.status_code == 404, valid_key.text
 
-        invalid_key = client.get("/user", headers={"X-API-Key": "wrong"})
+        invalid_key = client.get(
+            "/admin/identities", headers={"X-API-Key": "wrong"}
+        )
         assert invalid_key.status_code == 403
         assert invalid_key.json()["error"] == "invalid_admin_api_key"
+        raw_user = client.get("/user", headers={"X-API-Key": ADMIN_API_KEY})
+        assert raw_user.status_code == 404, raw_user.text
 
         for forbidden in (
             "/tenant",

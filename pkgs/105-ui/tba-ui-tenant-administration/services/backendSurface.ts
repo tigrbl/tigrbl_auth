@@ -3,8 +3,8 @@ export const BACKEND_APP_BASE_URL_ENV = "VITE_TBA_AUTH_TENANT_ADMIN_BACKEND_APP_
 export const BACKEND_APP_BASE_URL = (import.meta.env.VITE_TBA_AUTH_TENANT_ADMIN_BACKEND_APP_BASE_URL ?? "http://localhost:8016").replace(/\/+$/, "");
 export const SURFACE_PURPOSE = "Tenant-scoped control plane for users, admins, JWKS, and local policy.";
 
-export const FORBIDDEN_PATH_PREFIXES = ["/login", "/authorize", "/token", "/register", "/tenant"];
-export const ALLOWED_PATH_PREFIXES = ["/rpc", "/user", "/client", "/clientregistration", "/consent", "/admin/auth", "/keyrotationevent"];
+export const FORBIDDEN_PATH_PREFIXES = ["/login", "/authorize", "/token", "/register", "/tenant", "/user"];
+export const ALLOWED_PATH_PREFIXES = ["/rpc", "/client", "/clientregistration", "/consent", "/admin/auth", "/admin/identities", "/keyrotationevent"];
 
 export function assertSurfacePath(path: string): void {
   if (!path.startsWith("/")) {

@@ -26,7 +26,6 @@ PLATFORM_ADMIN_BACKEND_APP_CONTRACT = PlatformAdminBackendAppContract(
     admin_resources=(
         "Realm",
         "Tenant",
-        "User",
         "AuditEvent",
         "CryptoKey",
         "CryptoKeyVersion",

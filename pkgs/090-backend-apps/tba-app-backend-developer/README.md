@@ -339,7 +339,7 @@ Useful checks:
 | --- | --- |
 | `GET /openapi.json` | Developer OpenAPI document |
 | `GET /openrpc.json` | Client-management OpenRPC document |
-| `POST /register` | Dynamic client-registration route exists without admin key |
+| `POST /register` | Tenant-admin client registration without a control-plane API key |
 | `GET /client` | Admin-key guarded client REST surface |
 | `GET /clientregistration` | Admin-key guarded client-registration REST surface |
 | `GET /tenants/public/.well-known/jwks.json` | Tenant JWKS metadata helper |

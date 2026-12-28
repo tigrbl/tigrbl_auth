@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from pydantic import ValidationError
 
 from tba_app_backend_core.surfaces import admin_resource_path_prefixes
 from tba_auth.config.deployment import DEFAULT_VALUES, resolve_deployment
@@ -16,6 +17,8 @@ platform_admin_package = import_module("tba_app_backend_platform_administration"
 PRODUCT_SURFACE = platform_admin_package.PRODUCT_SURFACE
 PLATFORM_ADMIN_BACKEND_APP_CONTRACT = platform_admin_package.PLATFORM_ADMIN_BACKEND_APP_CONTRACT
 build_app = platform_admin_package.build_app
+AdminIdentityProvisionIn = platform_admin_package.AdminIdentityProvisionIn
+AdminIdentityUpdateIn = platform_admin_package.AdminIdentityUpdateIn
 
 
 def _settings(tmp_path: Path) -> SimpleNamespace:
@@ -77,7 +80,7 @@ def test_platform_admin_contract_routes_are_platform_control_plane_only() -> Non
 
     assert "/admin/tenant" in admin_resource_path_prefixes(deployment)
     assert "/admin/realm" in admin_resource_path_prefixes(deployment)
-    assert "/admin/identity" in admin_resource_path_prefixes(deployment)
+    assert "/admin/identity" not in admin_resource_path_prefixes(deployment)
     assert "/realm" not in admin_resource_path_prefixes(deployment)
     assert "/tenant" not in admin_resource_path_prefixes(deployment)
     assert "/user" not in admin_resource_path_prefixes(deployment)
@@ -85,6 +88,24 @@ def test_platform_admin_contract_routes_are_platform_control_plane_only() -> Non
 
     for route in PLATFORM_ADMIN_BACKEND_APP_CONTRACT.forbidden_exact_routes:
         assert route not in deployment.active_routes
+
+
+def test_platform_identity_inputs_reject_raw_credential_state() -> None:
+    for model in (AdminIdentityProvisionIn, AdminIdentityUpdateIn):
+        assert model.model_config["extra"] == "forbid"
+        assert "password_hash" not in model.model_fields
+        assert "password_reset_token_hash" not in model.model_fields
+
+    with pytest.raises(ValidationError):
+        AdminIdentityProvisionIn.model_validate(
+            {
+                "tenant_id": "tenant-1",
+                "username": "alice",
+                "email": "alice@example.test",
+                "password": "Start123!",
+                "password_hash": "attacker-controlled",
+            }
+        )
 
 
 @pytest.mark.asyncio
@@ -108,8 +129,8 @@ async def test_platform_admin_openapi_is_rest_control_plane_only(
     assert "/admin/realm" in paths
     assert "/admin/realm/{realm_id}" in paths
     assert "/admin/realm/{realm_id}/tenant" in paths
-    assert "/admin/identity" in paths
-    assert "/admin/identity/{item_id}" in paths
+    assert "/admin/identity" not in paths
+    assert "/admin/identity/{item_id}" not in paths
     assert "/admin/identities" in paths
     assert "/admin/identities/{user_id}" in paths
     assert "/authsession" not in paths
@@ -126,17 +147,11 @@ async def test_platform_admin_openapi_is_rest_control_plane_only(
     schemas = openapi_response.json()["components"]["schemas"]
     assert "AdminTenantOut" in schemas
     assert "AdminRealmOut" in schemas
-    assert "UserCreateRequest" in schemas
-    assert "UserUpdateRequest" in schemas
+    assert "UserCreateRequest" not in schemas
+    assert "UserUpdateRequest" not in schemas
     assert paths["/admin/tenant"]["post"]["responses"]["200"]["content"][
         "application/json"
     ]["schema"]["$ref"] == "#/components/schemas/AdminTenantOut"
-    assert (
-        paths["/admin/identity"]["post"]["requestBody"]["content"][
-            "application/json"
-        ]["schema"]["$ref"]
-        == "#/components/schemas/UserCreateRequest"
-    )
     assert (
         paths["/admin/identities"]["get"]["responses"]["200"]["content"][
             "application/json"
