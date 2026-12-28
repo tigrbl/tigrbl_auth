@@ -872,15 +872,15 @@ wheels = [
 
 [[package]]
 name = "license-gate"
-version = "0.1.0"
+version = "0.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f9/f2/44ee9d0719746f455708d5bdd4119b6e6024462f40321c12317d0706f170/license_gate-0.1.0.tar.gz", hash = "sha256:a1bda0c47bb064247ad180985a8d4c8961f6d8fd28671e2073025f28d54f156f", size = 14157, upload-time = "2026-12-04T12:13:57.051Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/07/5b00cc7a4837873c51c73473c4f50b02df4b967fb5c0dadda52141d13ac0/license_gate-0.1.4.tar.gz", hash = "sha256:b762d81e130ef5836b1aff9784c14980b2af5bba0bb7b799213d2c8953d315c4", size = 16379, upload-time = "2026-12-28T07:01:37.578Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/dc/fa98ad670731a8c75cc799cdf24a309a2f7698b5b8de94f3c4c28398398e/license_gate-0.1.0-py3-none-any.whl", hash = "sha256:e0454212dad890153942d99e7010d029cdcb467923f136427d81516e6067b7b2", size = 14775, upload-time = "2026-12-04T12:13:56.116Z" },
+    { url = "https://files.pythonhosted.org/packages/66/a7/818884ddcfd933a4cdada7d6d2339fba42da600ec21ec4a2cc27596f5c73/license_gate-0.1.4-py3-none-any.whl", hash = "sha256:70ff512143ac5077d8be9a64efaec8d44fc5d28f5d3c30e4277af709111f2e6a", size = 16153, upload-time = "2026-12-28T07:01:36.579Z" },
 ]
 
 [[package]]
