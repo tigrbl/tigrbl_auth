@@ -1551,11 +1551,11 @@ wheels = [
 
 [[package]]
 name = "python-dotenv"
-version = "1.2.4"
+version = "1.2.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0", size = 60824, upload-time = "2026-10-01T05:36:10Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz", hash = "sha256:1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245", size = 73214, upload-time = "2026-12-26T03:55:13.294Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc", size = 23266, upload-time = "2026-10-01T05:36:08.633Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/a4/fcf237989bf55cbec89815d0520bc804748ff216537b905b8bc1efa902b6/python_dotenv-1.2.5-py3-none-any.whl", hash = "sha256:073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300", size = 25450, upload-time = "2026-12-26T03:55:11.797Z" },
 ]
 
 [[package]]
@@ -1642,7 +1642,7 @@ wheels = [
 
 [[package]]
 name = "readme-standards"
-version = "0.2.0"
+version = "0.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
@@ -1650,9 +1650,9 @@ dependencies = [
     { name = "packaging" },
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/6e/cdfe02de427cf6007958744c9163e9e6e71a98ef95028212a5338cfafaed/readme_standards-0.2.0.tar.gz", hash = "sha256:41eddcca8d66938d3588a4fbec738111fdfaf65d29d545fa2772a553a8338b63", size = 737602, upload-time = "2026-12-05T03:53:04.478Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3f/ca/dabae8f8b37841e2caad24adf6c736679cb166647ac35654d3e00d90b441/readme_standards-0.3.2.tar.gz", hash = "sha256:b2eaaafc54392d1dfa4ad09decf2becd5e926073e0e3682cae1366afa69bd016", size = 746160, upload-time = "2026-12-28T13:31:33.954Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/51/3f08af400b34f9ef7df769b76878967426006563001b55c5e5b274b09c07/readme_standards-0.2.0-py3-none-any.whl", hash = "sha256:54f06b889829ef10e76df697f7d56da62f336cf541bb5826b5c0fdc678390185", size = 36772, upload-time = "2026-12-05T03:53:03.241Z" },
+    { url = "https://files.pythonhosted.org/packages/35/92/f1dc522c7dbcee39945dbd910376f674c91a3b1cfd3c2f32ad7b25a8dc19/readme_standards-0.3.2-py3-none-any.whl", hash = "sha256:fbbdcaa3ce574ca89180b9dc3f62a8e0b7e491f30331915c6f71140658f8a0e9", size = 38021, upload-time = "2026-12-28T13:31:33Z" },
 ]
 
 [[package]]
@@ -12427,7 +12427,7 @@ requires-dist = [
     { name = "tba-storage-principals", specifier = "==0.4.0.dev4" },
     { name = "tba-storage-tenancy", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-token", specifier = "==0.4.0.dev3" },
-    { name = "tigrbl-concrete", specifier = "==0.4.12" },
+    { name = "tigrbl-concrete", specifier = "==0.4.13" },
     { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
     { name = "tigrbl-migrations", specifier = ">=0.4.10" },
 ]
@@ -12909,7 +12909,7 @@ requires-dist = [
     { name = "tba-storage-webauthn", specifier = "==0.4.0.dev3" },
     { name = "tba-storage-workload-identity", specifier = "==0.4.0.dev3" },
     { name = "tigrbl", specifier = "==0.4.10" },
-    { name = "tigrbl-concrete", specifier = "==0.4.12" },
+    { name = "tigrbl-concrete", specifier = "==0.4.13" },
     { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
     { name = "tigrbl-migrations", specifier = ">=0.4.10" },
 ]
@@ -14112,7 +14112,7 @@ requires-dist = [
     { name = "pytest-json-report", marker = "extra == 'test'", specifier = "==1.5.0" },
     { name = "pytest-timeout", marker = "extra == 'test'", specifier = "==2.4.0" },
     { name = "pytest-xdist", marker = "extra == 'test'", specifier = "==3.9.0" },
-    { name = "python-dotenv", specifier = "==1.2.4" },
+    { name = "python-dotenv", specifier = "==1.2.5" },
     { name = "python-multipart", specifier = "==0.0.37" },
     { name = "pyyaml", specifier = "==6.0.5" },
     { name = "requests", marker = "extra == 'test'", specifier = "==2.34.2" },
@@ -14633,7 +14633,7 @@ requires-dist = [
     { name = "tigrbl-atoms", specifier = "==0.4.12" },
     { name = "tigrbl-base", specifier = "==0.4.10" },
     { name = "tigrbl-canon", specifier = "==0.4.5" },
-    { name = "tigrbl-concrete", specifier = "==0.4.12" },
+    { name = "tigrbl-concrete", specifier = "==0.4.13" },
     { name = "tigrbl-core", specifier = ">=0.4.12,<=0.4.13" },
     { name = "tigrbl-kernel", specifier = "==0.4.12" },
     { name = "tigrbl-migrations", specifier = "==0.4.10" },
@@ -14660,7 +14660,7 @@ dev = [
     { name = "pytest-json-report", specifier = ">=1.5.0" },
     { name = "pytest-timeout", specifier = ">=2.3.1" },
     { name = "pytest-xdist", specifier = ">=3.6.1" },
-    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.2.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.3.2" },
     { name = "requests", specifier = ">=2.32.3" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "ssot-registry", specifier = ">=0.2.8" },
@@ -14917,10 +14917,9 @@ wheels = [
 
 [[package]]
 name = "tigrbl-concrete"
-version = "0.4.12"
+version = "0.4.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "orjson" },
     { name = "pydantic" },
     { name = "sqlalchemy" },
     { name = "tigrbl-atoms" },
@@ -14936,9 +14935,9 @@ dependencies = [
     { name = "tigrbl-runtime" },
     { name = "tigrbl-typing" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c8/81/4b531b88b5dd6e06ccea97727d0cf11bbd853a0e6af8223b5d19015f187a/tigrbl_concrete-0.4.12.tar.gz", hash = "sha256:47591f11bf9f688dede2206b9bbb20a7e4fe7b476d062d3fbdecc90e4b5f95e2", size = 166572, upload-time = "2026-12-17T07:12:53.048Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/02/3c/f0909566df50804b72a1da57ce0b98f6c51c8b029b4be6d97dc568e61f4e/tigrbl_concrete-0.4.13.tar.gz", hash = "sha256:4ff2d67fd488c4ffc2282d479f5f3c02bbdc57aae16d21ba157e07bceb8595f5", size = 166407, upload-time = "2026-12-22T12:51:25.207Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/e9/ad3530d8a72ba685a1333e86abad45ef5fcf2cc4b9a8bc0cf64d3cfe53c5/tigrbl_concrete-0.4.12-py3-none-any.whl", hash = "sha256:83bfcb910665ec36d1409359f423593740d48b51a6495198c1126bf3ca1c99f5", size = 223265, upload-time = "2026-12-17T07:12:51.708Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/a7/76ccf0aa2699a87ab0fa7864998f29f54549d2ca3a3e1cebae4cf38632c4/tigrbl_concrete-0.4.13-py3-none-any.whl", hash = "sha256:cb5ee64b09404faca1e6cd136631f4e28bccee0ac234b97d72473f1d4efb2307", size = 223088, upload-time = "2026-12-22T12:51:24.049Z" },
 ]
 
 [[package]]
